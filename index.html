@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offr | Unlock Your Next Offr</title>
+<meta name="description" content="Unlock your next Offr in finance. Internships at boutique and mid-sized firms, interview questions by firm and round, and coaching from students who've done it.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="wm" href="#home" aria-label="Offr home"><img src="brand/offr-wordmark-3d.svg" alt="Offr" width="99" height="34"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#library">Resource Library</a>
+      <a href="#tracker">Job Tracker</a>
+      <a href="#quiz">Career Quiz</a>
+      <a href="#coaching">Coaching</a>
+    </nav>
+    <a class="btn" href="#coaching" data-tab="student">Book a Coach <i class="ic ic-go" aria-hidden="true"></i></a>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="view" data-view="home">
+  <div class="band hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="lab">For Students in Singapore, Any School</p>
+      <h1>Unlock Your Next Offr</h1>
+      <p class="lede">Internships at the boutiques, funds and family offices your career fair never invites. Interview questions sorted by firm and round. And seniors who've been through it, in person.</p>
+      <div class="hero-cta">
+        <a class="btn big" href="#tracker">Browse Open Roles <i class="ic ic-go" aria-hidden="true"></i></a>
+        <a class="btn ghost big" href="#library" data-lib="bank">Interview Questions by Firm</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="appwin" aria-label="Preview of the Offr job board">
+        <div class="aw-side" aria-hidden="true">
+          <p class="aw-h">Jobs</p>
+          <span class="on">Open Roles</span><span>Saved Roles</span><span>Job Tracker</span>
+          <p class="aw-h">Prep</p>
+          <span>Interview Bank</span><span>Career Quiz</span><span>Coaching</span>
+        </div>
+        <div class="aw-main">
+          <div class="aw-top"><b>Open Roles</b><span class="aw-search">Search roles or firms</span></div>
+          <div class="aw-chips" aria-hidden="true"><span>Sector</span><span>Firm Size</span><span>Type</span><span>Closing Soon</span></div>
+          <ul class="aw-list" id="heroRoles"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee">
+    <p class="lab">In the Interview Bank</p>
+    <div class="mq" aria-label="Firms in the interview bank"><div class="mq-track" id="mq"></div></div>
+  </div>
+
+  <div class="band" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="bloom feature">
+        <article class="evcard" id="feature">
+          <p class="lab">Next Event</p>
+          <h2 class="f-title">Offr Night 01: Off the Record</h2>
+          <dl class="www">
+            <div><dt>When</dt><dd class="f-when">Sat 19 Dec 2026, 7–9pm</dd></div>
+            <div><dt>Where</dt><dd class="f-where">NUS i3 Building</dd></div>
+            <div><dt>Who</dt><dd>Students from any school, any year</dd></div>
+          </dl>
+          <div class="arrows"><a href="#events">See the Calendar <i class="ic ic-go" aria-hidden="true"></i></a></div>
+        </article>
+        <div class="feat-po" id="featPoster" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="shead center"><p class="lab">What We Do</p><h2>From First Application to Signed Offer</h2></div>
+      <div class="feats">
+        <div class="feat">
+          <div class="feat-txt"><span class="num">01</span><h3>Entry-Level Roles to Get Your Foot in the Door</h3><p>First internships at boutique advisers, small funds, family offices and research houses, listed next to the big names. Tap In to save a role and keep its deadline in your tracker.</p><a class="btn" href="#tracker">Job Tracker <i class="ic ic-go" aria-hidden="true"></i></a></div>
+          <div class="feat-art hb" data-hb="1" aria-hidden="true">
+            <div class="mini board3">
+              <div><p>Saved <span>2</span></p><i><b>Jungle Ventures</b>Investment Intern</i><i><b>Heliconia Capital</b>Investment Intern</i></div>
+              <div><p>Applied <span>2</span></p><i><b>TC Capital</b>M&amp;A Intern</i><i><b>Maybank Securities</b>Equity Research Intern</i></div>
+              <div><p>Interviewing <span>1</span></p><i class="hot"><b>Lazard</b>Financial Advisory Analyst<small>Rd 2 on Thu</small></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="feat flip">
+          <div class="feat-txt"><span class="num">02</span><h3>Questions, Firm by Firm</h3><p>What each firm asked in each round, from students who sat the interview. Buy one round or the whole firm.</p><a class="btn" href="#library" data-lib="bank">Interview Bank <i class="ic ic-go" aria-hidden="true"></i></a></div>
+          <div class="feat-art hb" data-hb="2" aria-hidden="true">
+            <div class="mini qcardm">
+              <div class="qh"><b>TC Capital</b><span>Boutique Adviser · IB</span></div>
+              <div class="qr"><span>Rd 1</span><p>Call with an analyst<small>"Why a boutique over a bulge bracket?"</small></p><em>S$3</em></div>
+              <div class="qr"><span>Rd 2</span><p>Technicals<small>"Walk me through a DCF."</small></p><em>S$3</em></div>
+              <div class="qf"><span>Whole Firm</span><em>S$8</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-txt"><span class="num">03</span><h3>Offr Nights</h3><p>Seniors who've interned talk first. Then you meet MDs and hiring managers from the smaller firms.</p><a class="btn" href="#events">Event Calendar <i class="ic ic-go" aria-hidden="true"></i></a></div>
+          <div class="feat-art hb" data-hb="3" aria-hidden="true">
+            <div class="mini evm">
+              <div class="poster" style="background-image:url(photos/panel.jpg)"><span class="po-k">Offr Night</span><span class="po-n">19<small>Dec</small></span></div>
+              <div><b>Off the Record</b><p>Sat 19 Dec, 7–9pm</p><p>NUS i3 Building</p><span class="pill ok">Confirmed</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="feat flip">
+          <div class="feat-txt"><span class="num">04</span><h3>1-1 Coaching</h3><p>CV fixes, mock interviews and superday prep with students who've done the internship. S$5 per 30 minutes.</p><a class="btn" href="#coaching">Book a Coach <i class="ic ic-go" aria-hidden="true"></i></a></div>
+          <div class="feat-art hb" data-hb="4" aria-hidden="true">
+            <div class="mini coachm">
+              <p class="cm-rate"><b>S$5</b> per 30 min</p>
+              <ul><li>CV and Cover Letter Review<span>30 min</span></li><li>Mock Interview<span>60 min</span></li><li>Superday Prep<span>60 min</span></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band soft">
+    <div class="wrap">
+      <div class="shead"><p class="lab">Find Your Path</p><h2>Where Do You Start?</h2></div>
+      <div class="paths">
+        <div class="path">
+          <div class="bloom thumb" data-b="1" aria-hidden="true"></div>
+          <h3>I'm a Student</h3>
+          <p>Not sure which part of finance fits, or already applying and need to prep.</p>
+          <ul class="links">
+            <li><a href="#quiz">Take the Career Quiz <i class="ic ic-go" aria-hidden="true"></i></a></li>
+            <li><a href="#library" data-lib="bank">Find Your Firm's Interview Questions <i class="ic ic-go" aria-hidden="true"></i></a></li>
+            <li><a href="#coaching">Book a Mock Interview <i class="ic ic-go" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+        <div class="path">
+          <div class="bloom thumb" data-b="2" aria-hidden="true"></div>
+          <h3>I've Done an Internship</h3>
+          <p>Help the next batch. Write a review, share your interview questions, or coach.</p>
+          <ul class="links">
+            <li><a href="#library" data-lib="res">Write an Internship Review <i class="ic ic-go" aria-hidden="true"></i></a></li>
+            <li><a href="#coaching" data-topic="Contribute Interview Questions">Share Your Interview Questions <i class="ic ic-go" aria-hidden="true"></i></a></li>
+            <li><a href="#coaching" data-topic="Something Else">Become a Coach <i class="ic ic-go" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+        <div class="path">
+          <div class="bloom thumb" data-b="3" aria-hidden="true"></div>
+          <h3>I'm Hiring</h3>
+          <p>Smaller firms rarely get a booth at school career fairs. We bring students who've done the prep to you.</p>
+          <ul class="links">
+            <li><a href="#coaching" data-tab="firm">Get a Table at an Offr Night <i class="ic ic-go" aria-hidden="true"></i></a></li>
+            <li><a href="#coaching" data-tab="firm">List Your Internships <i class="ic ic-go" aria-hidden="true"></i></a></li>
+            <li><a href="#coaching" data-tab="firm">Ask for a Shortlist <i class="ic ic-go" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap faqwrap">
+      <div class="shead"><p class="lab">FAQ</p><h2>Common Questions</h2></div>
+      <div class="faq">
+        <details><summary><span class="num">01</span>Is this only for NUS students?<i class="ic ic-plus" aria-hidden="true"></i></summary><p>No. Offr is open to students from every university and polytechnic in Singapore, and to Singaporeans studying overseas.</p></details>
+        <details><summary><span class="num">02</span>What's free and what's paid?<i class="ic ic-plus" aria-hidden="true"></i></summary><p>Browsing roles, the job tracker, the career quiz and the guides are free. Interview question packs cost S$3 per round or S$8 per firm, or S$15 for the library pass, which unlocks everything. Coaching is S$5 per 30 minutes.</p></details>
+        <details><summary><span class="num">03</span>Where do the interview questions come from?<i class="ic ic-plus" aria-hidden="true"></i></summary><p>From students who sat the interviews and wrote down what they were asked, round by round. Each pack lists the questions and notes on what the interviewer was looking for.</p></details>
+        <details><summary><span class="num">04</span>Who are the coaches?<i class="ic ic-plus" aria-hidden="true"></i></summary><p>Students who've already done finance internships at banks, boutiques, funds and research houses. Not career consultants.</p></details>
+        <details><summary><span class="num">05</span>I'm at a firm and want to hire. How does it work?<i class="ic ic-plus" aria-hidden="true"></i></summary><p>Tell us the roles and timing. You can list internships, take a table at an Offr Night, or ask us for a shortlist. Before each night we send a one-page summary of who's coming.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="view" data-view="events" hidden>
+  <div class="evhero">
+    <div class="wrap">
+      <h1>Upcoming Events</h1>
+      <p class="lede">Offr Nights, workshops and clinics in Singapore. Open to students from every school.</p>
+    </div>
+  </div>
+  <div class="band tight">
+    <div class="wrap">
+      <div class="evbar">
+        <label class="evctl"><span class="sr">Date</span><input type="date" id="evDate"></label>
+        <label class="evctl"><span class="sr">Type</span><select id="evType"><option value="all">All Types</option><option value="night">Offr Nights</option><option value="workshop">Workshops</option><option value="clinic">Clinics</option></select></label>
+        <div class="evview" role="group" aria-label="View">
+          <button type="button" data-evv="agenda" aria-pressed="true"><i class="ic ic-grid" aria-hidden="true"></i>Agenda</button>
+          <button type="button" data-evv="calendar" aria-pressed="false"><i class="ic ic-cal" aria-hidden="true"></i>Calendar</button>
+        </div>
+      </div>
+      <div id="evAgenda"></div>
+      <div id="evCalendar" hidden></div>
+      <p class="note">Only Offr Night 01 is confirmed. Everything after it is a draft schedule.</p>
+    </div>
+  </div>
+  <dialog class="evdlg" id="evDlg" aria-labelledby="evDlgT"><div class="evdlg-in" id="evDlgBody"></div></dialog>
+</section>
+
+<!-- LIBRARY -->
+<section class="view" data-view="library" hidden>
+  <div class="evhero">
+    <div class="wrap">
+      <h1>Resource Library</h1>
+      <p class="lede">Free guides and templates, plus interview questions sorted by sector, firm size, firm and round.</p>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div class="libbar">
+        <div class="seg" role="tablist" aria-label="Library sections">
+          <button type="button" role="tab" id="lt-bank" data-lt="bank" aria-selected="true">Interview Questions</button>
+          <button type="button" role="tab" id="lt-res" data-lt="res" aria-selected="false">Guides</button>
+        </div>
+        <button type="button" class="btn ghost" id="cartBtn"><i class="ic ic-cart" aria-hidden="true"></i>Cart <span class="badge" id="cartCount">0</span></button>
+      </div>
+
+      <div id="libBank" role="tabpanel" aria-labelledby="lt-bank">
+        <div class="passline"><p><strong>Library Pass, S$15.</strong> Every round at every firm, plus all future packs.</p><button type="button" class="btn dark" data-buy="pass">Add the Pass</button></div>
+        <div class="steps">
+          <div class="step"><span class="stepn">1</span><span>Sector</span></div>
+          <div class="chips" id="bankSec" role="group" aria-label="Sector"></div>
+          <div class="step"><span class="stepn">2</span><span>Firm Size</span></div>
+          <div class="tiers" id="bankTier" role="group" aria-label="Firm size"></div>
+          <div class="step"><span class="stepn">3</span><span>Firm</span></div>
+        </div>
+        <div class="firmtools"><div class="field"><label class="sr" for="firmQ">Search Firms</label><input id="firmQ" type="search" placeholder="Search firms"></div><p class="count" id="firmCount"></p></div>
+        <div class="firms" id="firmGrid"></div>
+        <div class="firmdetail" id="firmDetail" hidden></div>
+        <p class="note">Sample catalogue. Firm list follows our tier guide; question counts and prices are placeholders until packs are uploaded.</p>
+      </div>
+
+      <div id="libRes" role="tabpanel" aria-labelledby="lt-res" hidden>
+        <div class="lib-tools">
+          <div class="field search"><label class="sr" for="libQ">Search Guides</label><input id="libQ" type="search" placeholder="Search, e.g. CV, LBO, stock pitch"></div>
+          <div class="field"><label class="sr" for="libType">Type</label><select id="libType"></select></div>
+          <p class="count" id="libCount" aria-live="polite"></p>
+        </div>
+        <div class="chips" id="libChips" role="group" aria-label="Filter by sector"></div>
+        <div class="grid" id="libGrid"></div>
+        <div class="contrib">
+          <div><h2>Interned Somewhere? Write It Up</h2><p>Reviews are written by students who did the internship. Yours goes up under your name, or anonymously.</p></div>
+          <a class="btn" href="#coaching" data-topic="Contribute a Review">Contribute a Review <i class="ic ic-go" aria-hidden="true"></i></a>
+        </div>
+        <p class="note">Sample entries.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="cart" hidden aria-label="Cart">
+    <div class="drawer-in">
+      <div class="drawer-head"><h2>Cart</h2><button type="button" class="iconbtn" id="cartClose" aria-label="Close cart"><i class="ic ic-close" aria-hidden="true"></i></button></div>
+      <div id="cartBody"></div>
+    </div>
+  </aside>
+</section>
+
+<!-- TRACKER -->
+<section class="view" data-view="tracker" hidden>
+  <div class="band phead slim">
+    <div class="wrap">
+      <p class="lab">Find</p>
+      <div class="jt-head">
+        <h1>Job Tracker</h1>
+        <div class="seg" role="tablist" aria-label="Job tracker views">
+          <button type="button" role="tab" id="jt-browse" data-jt="browse" aria-selected="true">Browse Roles <span class="badge" id="roleCount"></span></button>
+          <button type="button" role="tab" id="jt-mine" data-jt="mine" aria-selected="false">My Applications <span class="badge" id="mineCount"></span></button>
+          <button type="button" role="tab" id="jt-dir" data-jt="dir" aria-selected="false">Firm Directory <span class="badge" id="dirCount"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band tight" id="jtBrowse" role="tabpanel" aria-labelledby="jt-browse">
+    <div class="wrap jb">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div class="field"><label for="rQ">Search</label><input id="rQ" type="search" placeholder="Role or firm"></div>
+        <fieldset><legend>Sector</legend><div class="fchecks" id="fSector"></div></fieldset>
+        <fieldset><legend>Firm Size</legend><div class="fchecks" id="fTier"></div></fieldset>
+        <fieldset><legend>Type</legend><div class="fchecks" id="fType"></div></fieldset>
+        <fieldset><legend>Location</legend><div class="fchecks" id="fLoc"></div></fieldset>
+        <label class="toggle"><input type="checkbox" id="fHideOut"><span>Show Roles I'm Out On</span></label>
+        <button type="button" class="linkbtn" id="fReset">Clear Filters</button>
+      </aside>
+      <div>
+        <div class="listbar"><p class="count" id="rCount"></p><button type="button" class="btn ghost ftoggle" id="fToggle" aria-expanded="false" aria-controls="filters">Filters</button><div class="field inline"><label for="rSort">Sort</label><select id="rSort"><option value="new">Newest</option><option value="close">Closing Soon</option></select></div></div>
+        <ul class="jobs" id="jobs"></ul>
+        <p class="note">Live roles come from firms' own job sites, MyCareersFuture and student job channels, refreshed by fetch-jobs.mjs. Hand-picked roles have sample deadlines.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band tight" id="jtDir" role="tabpanel" aria-labelledby="jt-dir" hidden>
+    <div class="wrap">
+      <div class="dir-tools">
+        <div class="field"><label class="sr" for="dirQ">Search Firms</label><input id="dirQ" type="search" placeholder="Search firms"></div>
+        <div class="chips" id="dirChips" role="group" aria-label="Filter by tier"></div>
+      </div>
+      <div id="dirList"></div>
+      <p class="note">Where each firm takes applications. Many boutiques don't post roles, so write in with a short email and your CV.</p>
+    </div>
+  </div>
+
+  <div class="band tight" id="jtMine" role="tabpanel" aria-labelledby="jt-mine" hidden>
+    <div class="wrap">
+      <div class="kpis" id="kpis"></div>
+      <div class="mybar">
+        <div class="seg small" role="group" aria-label="Layout">
+          <button type="button" data-lv="list" aria-pressed="true">List</button>
+          <button type="button" data-lv="board" aria-pressed="false">Board</button>
+        </div>
+        <button type="button" class="btn" id="addBtn">Add an Application</button>
+      </div>
+      <form class="panel" id="appForm" hidden>
+        <h3 id="formTitle">Add an Application</h3>
+        <div class="fgrid">
+          <div class="field"><label for="fFirm">Firm</label><input id="fFirm" required></div>
+          <div class="field wide"><label for="fRole">Role</label><input id="fRole" required placeholder="e.g. Summer Analyst, Investment Banking"></div>
+          <div class="field"><label for="fStage">Stage</label><select id="fStage"></select></div>
+          <div class="field"><label for="fDue">Deadline or Next Step</label><input id="fDue" type="date"></div>
+          <div class="field"><label for="fLink">Link to Posting</label><input id="fLink" type="url" placeholder="https://"></div>
+          <div class="field wide"><label for="fNote">Notes</label><input id="fNote" placeholder="e.g. Superday Tuesday, revise DCF"></div>
+          <div class="field form-btns"><button class="btn" type="submit" id="fSave">Save</button><button class="btn ghost" type="button" id="fCancel">Cancel</button></div>
+        </div>
+      </form>
+      <div id="mine"></div>
+      <p class="note">Saved in this browser only. <button type="button" class="linkbtn" id="clearBtn">Clear the Examples</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" data-view="quiz" hidden>
+  <div class="evhero">
+    <div class="wrap">
+      <h1>Which Part of Finance Fits You?</h1>
+      <p class="lede">Seven questions about how you like to work. About two minutes.</p>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap qwrap">
+      <div id="quizBox" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHING -->
+<section class="view" data-view="coaching" hidden>
+  <div class="evhero">
+    <div class="wrap">
+      <h1>Coaching and Contact</h1>
+      <p class="lede">Book 1-1 help, share what you know, or tell us what you're hiring for.</p>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div class="seg" role="tablist" aria-label="Who are you?">
+        <button type="button" role="tab" id="tab-student" data-tab="student" aria-selected="true" aria-controls="p-student">I'm a Student</button>
+        <button type="button" role="tab" id="tab-firm" data-tab="firm" aria-selected="false" aria-controls="p-firm">I'm Hiring</button>
+      </div>
+
+      <div class="cgrid" id="p-student" role="tabpanel" aria-labelledby="tab-student">
+        <div>
+          <p class="rate"><b>S$5</b> per 30 minutes, any session</p>
+          <p class="body">Coaches are students who've already done finance internships at banks, boutiques, funds and research houses.</p>
+          <ul class="sess">
+            <li><b>Career Direction Call</b><span>30 min</span><p>Work out which part of finance fits and where to start.</p></li>
+            <li><b>CV and Cover Letter Review</b><span>30 min</span><p>Line-by-line fixes so your CV survives a quick scan.</p></li>
+            <li><b>Mock Interview</b><span>60 min</span><p>Technical or fit, with written feedback after.</p></li>
+            <li><b>Superday Prep</b><span>60 min</span><p>A full run-through of the final round, including a case or paper LBO.</p></li>
+            <li><b>Structured Programme</b><span>4 weeks</span><p>Small cohort: technicals, a mock superday and a firm shortlist at the end. Price on request.</p></li>
+          </ul>
+        </div>
+        <div>
+          <form class="panel form" id="studentForm" novalidate>
+            <div class="two">
+              <div class="field"><label for="sName">Name</label><input id="sName" name="name" required autocomplete="name"></div>
+              <div class="field"><label for="sEmail">Email</label><input id="sEmail" name="email" type="email" required autocomplete="email"></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="sTg">Telegram Handle</label><input id="sTg" name="telegram" required placeholder="@yourhandle" autocomplete="off" autocapitalize="off" spellcheck="false" pattern="@?[A-Za-z0-9_]{5,32}" title="Your Telegram username, e.g. @larawong (5 to 32 letters, numbers or underscores)"></div>
+              <div class="field"><label for="sSchool">School</label><input id="sSchool" name="school" list="schools" placeholder="Any school"><datalist id="schools"><option value="NUS"><option value="NTU"><option value="SMU"><option value="SUSS"><option value="SUTD"><option value="SIT"><option value="Polytechnic"><option value="Overseas university"></datalist></div>
+            </div>
+            <fieldset class="field"><legend>Interested In</legend><div class="checks" id="sInterest"></div></fieldset>
+            <div class="two">
+              <div class="field"><label for="sYear">Year</label><select id="sYear" name="year"><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Graduated</option><option>Other</option></select></div>
+              <div class="field"><label for="sSession">What Would You Like?</label><select id="sSession" name="session"><option>Career Direction Call</option><option>CV and Cover Letter Review</option><option>Mock Interview</option><option>Superday Prep</option><option>Structured Programme</option><option>Contribute Interview Questions</option><option>Contribute a Review</option><option>Something Else</option></select></div>
+            </div>
+            <div class="field"><label for="sTimes">Good Times for You</label><input id="sTimes" name="times" placeholder="e.g. weekday evenings after 7pm"></div>
+            <div class="field"><label for="sMsg">Anything We Should Know?</label><textarea id="sMsg" name="message" rows="4" placeholder="e.g. Superday at a boutique next Thursday"></textarea></div>
+            <button class="btn" type="submit">Send Request <i class="ic ic-go" aria-hidden="true"></i></button>
+          </form>
+          <div class="panel done" hidden></div>
+        </div>
+      </div>
+
+      <div class="cgrid" id="p-firm" role="tabpanel" aria-labelledby="tab-firm" hidden>
+        <div>
+          <h2>Hiring Through Offr</h2>
+          <p class="body">For boutique advisers, funds, family offices and research houses that want interns but don't get a booth at the big career fairs.</p>
+          <ul class="sess">
+            <li><b>A Table at an Offr Night</b><p>Meet students in person. You get a one-page summary of who's coming, by school, year and sector interest.</p></li>
+            <li><b>A Shortlist for One Role</b><p>Tell us what the role needs and we'll put forward students who've trained for it with us.</p></li>
+            <li><b>Your Roles on Our Job Board</b><p>List internships where students looking for small firms will see them.</p></li>
+          </ul>
+          <p class="body">Prefer email? <a class="js-mail" href="mailto:hello@fireside-sg.com">hello@fireside-sg.com</a></p>
+        </div>
+        <div>
+          <form class="panel form" id="firmForm" novalidate>
+            <div class="two">
+              <div class="field"><label for="cFirm">Firm</label><input id="cFirm" name="firm" required autocomplete="organization"></div>
+              <div class="field"><label for="cName">Your Name</label><input id="cName" name="name" required autocomplete="name"></div>
+            </div>
+            <div class="field"><label for="cEmail">Work Email</label><input id="cEmail" name="email" type="email" required autocomplete="email"></div>
+            <fieldset class="field rolesfs"><legend>Roles You're Hiring For</legend>
+              <div class="roles" id="roleRows"></div>
+              <button type="button" class="btn ghost addrole" id="addRole"><i class="ic ic-plus" aria-hidden="true"></i>Add Another Role</button>
+            </fieldset>
+            <div class="field"><label for="cTiming">When</label><select id="cTiming" name="timing"><option>Within the Next Month</option><option>Next 1–3 Months</option><option>Later This Year</option><option>Just Exploring</option></select></div>
+            <fieldset class="field"><legend>Interested In</legend>
+              <div class="checks">
+                <label><input type="checkbox" name="help" value="A table at an Offr Night"><span>A Table at an Offr Night</span></label>
+                <label><input type="checkbox" name="help" value="A shortlist for one role"><span>A Shortlist for One Role</span></label>
+                <label><input type="checkbox" name="help" value="Listing roles"><span>Listing Roles</span></label>
+              </div>
+            </fieldset>
+            <div class="field"><label for="cMsg">Anything Else?</label><textarea id="cMsg" name="message" rows="4"></textarea></div>
+            <button class="btn" type="submit">Send <i class="ic ic-go" aria-hidden="true"></i></button>
+          </form>
+          <div class="panel done" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-tag">Questions, Ideas, or Hiring? Talk to Us</p>
+      <a class="btn" href="#coaching">Get in Touch <i class="ic ic-go" aria-hidden="true"></i></a>
+    </div>
+    <div class="foot-cols">
+      <div><p class="fh">Students</p><a href="#tracker">Job Tracker</a><a href="#library" data-lib="bank">Interview Questions</a><a href="#library" data-lib="res">Guides</a><a href="#quiz">Career Quiz</a></div>
+      <div><p class="fh">Meet</p><a href="#events">Event Calendar</a><a href="#coaching">Coaching</a></div>
+      <div><p class="fh">Firms</p><a href="#coaching" data-tab="firm">Hire Through Offr</a><a href="#coaching" data-tab="firm">List a Role</a></div>
+      <div><p class="fh">Contact</p><a class="js-mail" href="mailto:hello@fireside-sg.com">hello@fireside-sg.com</a><p>Singapore</p></div>
+    </div>
+    <div class="foot-bottom"><a class="wm" href="#home" aria-label="Offr home"><img src="brand/offr-wordmark-3d-reversed.svg" alt="Offr" width="99" height="34"></a><p>© 2026 Offr. Unlock your next Offr.</p></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="directory.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

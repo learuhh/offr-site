@@ -1,0 +1,999 @@
+{
+/* ---------- settings: edit before going live ---------- */
+const CONFIG = {
+  email: 'hello@fireside-sg.com', // switch to the Offr address once the domain is bought
+  registerUrl: '',  // Google Form link for Offr Night sign-ups
+  formEndpoint: '', // e.g. a Formspree URL so the coaching forms actually send
+  checkoutUrl: '',  // e.g. a Stripe payment link for question packs
+  logoKey: 'pk_Q8NPdZ_FQ1Gtukav5dLFQw' // logo.dev publishable key (pk_...). Blank = letter tiles instead of logos
+};
+const PRICE = { round: 3, firm: 8, pass: 15 };
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const DAY = 864e5;
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const plus = n => iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + n));
+const daysTo = s => Math.round((parse(s) - today) / DAY);
+const fmt = (s, o) => parse(s).toLocaleDateString('en-SG', o);
+const short = s => fmt(s, { day: 'numeric', month: 'short' });
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const LOGO_COLS = ['#1E1B18', '#3A3430', '#5C554D', '#1F6B4A', '#0F3D2A'];
+const initials = n => n.replace(/&|\./g, ' ').split(/\s+/).filter(w => /^[A-Za-z0-9]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+/* Firm logos. With CONFIG.logoKey set, logos load from logo.dev by each firm's web domain.
+   A file in logos/ listed in LOGO_FILES wins over that. Anything missing or failing gets a letter tile. */
+const LOGO_FILES = {
+  "J.P. Morgan": "logos/j-p-morgan.png",
+  "Goldman Sachs": "logos/goldman-sachs.png",
+  "Morgan Stanley": "logos/morgan-stanley.png",
+  "Bank of America": "logos/bank-of-america.png",
+  "Citi": "logos/citi.png",
+  "UBS": "logos/ubs.png",
+  "Deutsche Bank": "logos/deutsche-bank.png",
+  "Barclays": "logos/barclays.png",
+  "HSBC": "logos/hsbc.png",
+  "Nomura": "logos/nomura.png",
+  "Lazard": "logos/lazard.png",
+  "Evercore": "logos/evercore.png",
+  "Houlihan Lokey": "logos/houlihan-lokey.png",
+  "Moelis & Company": "logos/moelis-and-company.png",
+  "Rothschild & Co": "logos/rothschild-and-co.png",
+  "Jefferies": "logos/jefferies.png",
+  "BDA Partners": "logos/bda-partners.png",
+  "Macquarie Capital": "logos/macquarie-capital.png",
+  "DBS": "logos/dbs.png",
+  "CLSA": "logos/clsa.png",
+  "SMBC": "logos/smbc.png",
+  "OCBC": "logos/ocbc.png",
+  "UOB": "logos/uob.png",
+  "Maybank": "logos/maybank.png",
+  "CIMB": "logos/cimb.png",
+  "DealFlow.sg": "logos/dealflow-sg.png",
+  "Blackstone": "logos/blackstone.png",
+  "KKR": "logos/kkr.png",
+  "TPG": "logos/tpg.png",
+  "Apollo": "logos/apollo.png",
+  "PAG": "logos/pag.png",
+  "GIC": "logos/gic.png",
+  "Temasek": "logos/temasek.png",
+  "Navis Capital": "logos/navis-capital.png",
+  "Creador": "logos/creador.png",
+  "Quadria Capital": "logos/quadria-capital.png",
+  "Peak XV": "logos/peak-xv.png",
+  "East Ventures": "logos/east-ventures.png",
+  "Openspace Ventures": "logos/openspace-ventures.png",
+  "Jungle Ventures": "logos/jungle-ventures.png",
+  "Golden Gate Ventures": "logos/golden-gate-ventures.png",
+  "Insignia Ventures": "logos/insignia-ventures.png",
+  "Antler": "logos/antler.png",
+  "Iterative": "logos/iterative.png",
+  "Hustle Fund": "logos/hustle-fund.png",
+  "Maybank Securities": "logos/maybank-securities.png",
+  "DBS Group Research": "logos/dbs-group-research.png",
+  "UOB Kay Hian": "logos/uob-kay-hian.png",
+  "Phillip Securities": "logos/phillip-securities.png",
+  "Lim & Tan Securities": "logos/lim-and-tan-securities.png",
+  "Standard Chartered": "logos/standard-chartered.png",
+  "Optiver": "logos/optiver.png",
+  "IMC Trading": "logos/imc-trading.png",
+  "Flow Traders": "logos/flow-traders.png",
+  "Point72": "logos/point72.png",
+  "Jane Street": "logos/jane-street.png",
+  "Jump Trading": "logos/jump-trading.png",
+  "DRW": "logos/drw.png",
+  "Hudson River Trading": "logos/hudson-river-trading.png",
+  "Tower Research Capital": "logos/tower-research-capital.png",
+  "Virtu Financial": "logos/virtu-financial.png",
+  "Squarepoint Capital": "logos/squarepoint-capital.png",
+  "Favour Capital": "logos/favour-capital.png",
+  "CGS International": "logos/cgs-international.png",
+  "Heliconia Capital": "logos/heliconia-capital.png",
+  "Southern Capital Group": "logos/southern-capital-group.png",
+  "Reciprocus International": "logos/reciprocus-international.png",
+  "Visionnaires Capital": "logos/visionnaires-capital.png",
+  "Abacus Capital": "logos/abacus-capital.png",
+  "Tiro Capital": "logos/tiro-capital.png",
+  "NTAN Corporate Advisory": "logos/ntan-corporate-advisory.png",
+  "Ivory Capital": "logos/ivory-capital.png",
+  "Seabridge Partners": "logos/seabridge-partners.png",
+  "Point Hope": "logos/point-hope.png",
+  "Vibranium Capital": "logos/vibranium-capital.png",
+  "PrimePartners": "logos/primepartners.png",
+  "Solomid Capital": "logos/solomid-capital.png",
+  "SAC Capital": "logos/sac-capital.png",
+  "Pickering Pacific": "logos/pickering-pacific.png",
+  "Crossbridge Capital": "logos/crossbridge-capital.png",
+  "Oakwood & Drehem Capital": "logos/oakwood-and-drehem-capital.png",
+  "Greenhill": "logos/greenhill.png",
+  "PJT Partners": "logos/pjt-partners.png",
+  "Redpeak Advisers": "logos/redpeak-advisers.png",
+  "Rippledot Capital Advisers": "logos/rippledot-capital-advisers.png",
+  "Perella Weinberg": "logos/perella-weinberg.png",
+  "Raine Group": "logos/raine-group.png",
+  "Societe Generale": "logos/societe-generale.png",
+  "BNP Paribas": "logos/bnp-paribas.png",
+  "ING": "logos/ing.png",
+  "DC Advisory": "logos/dc-advisory.png",
+  "RHB": "logos/rhb.png",
+  "ICBC": "logos/icbc.png",
+  "Bank of China": "logos/bank-of-china.png",
+  "Scotiabank": "logos/scotiabank.png",
+  "PwC": "logos/pwc.png",
+  "Deloitte": "logos/deloitte.png",
+  "EY": "logos/ey.png",
+  "KPMG": "logos/kpmg.png",
+  "MUFG": "logos/mufg.png",
+  "Mizuho": "logos/mizuho.png",
+  "DNB": "logos/dnb.png",
+  "FTI Consulting": "logos/fti-consulting.png",
+  "TD Securities": "logos/td-securities.png",
+  "LBBW": "logos/lbbw.png",
+  "Pareto Securities": "logos/pareto-securities.png",
+  "Campbell Lutyens": "logos/campbell-lutyens.png",
+  "Ontario Teachers' Pension Plan": "logos/ontario-teachers-pension-plan.png",
+  "CDPQ": "logos/cdpq.png",
+  "OMERS": "logos/omers.png",
+  "Macquarie Asset Management": "logos/macquarie-asset-management.png",
+  "Dymon Asia": "logos/dymon-asia.png",
+  "ICG": "logos/icg.png",
+  "I Squared Capital": "logos/i-squared-capital.png",
+  "Warburg Pincus": "logos/warburg-pincus.png",
+  "DigitalBridge": "logos/digitalbridge.png",
+  "Seatown": "logos/seatown.png",
+  "65 Equity Partners": "logos/65-equity-partners.png",
+  "Aquilius Investment Partners": "logos/aquilius-investment-partners.png",
+  "Partners Group": "logos/partners-group.png",
+  "L Catterton": "logos/l-catterton.png",
+  "Novo Holdings": "logos/novo-holdings.png",
+  "Balyasny Asset Management": "logos/balyasny-asset-management.png",
+  "Stonepeak": "logos/stonepeak.png",
+  "Ardian": "logos/ardian.png",
+  "Seraya Partners": "logos/seraya-partners.png",
+  "CICC": "logos/cicc.png",
+  "BlackRock": "logos/blackrock.png",
+};
+const DOMAINS = {
+  'J.P. Morgan': 'jpmorgan.com', 'Goldman Sachs': 'goldmansachs.com', 'Morgan Stanley': 'morganstanley.com', 'Bank of America': 'bankofamerica.com',
+  'Citi': 'citi.com', 'UBS': 'ubs.com', 'Deutsche Bank': 'db.com', 'Barclays': 'barclays.com', 'HSBC': 'hsbc.com', 'Nomura': 'nomura.com',
+  'Lazard': 'lazard.com', 'Evercore': 'evercore.com', 'Houlihan Lokey': 'hl.com', 'Moelis & Company': 'moelis.com', 'Rothschild & Co': 'rothschildandco.com',
+  'Jefferies': 'jefferies.com', 'BDA Partners': 'bdapartners.com', 'Macquarie Capital': 'macquarie.com', 'DBS': 'dbs.com', 'CLSA': 'clsa.com',
+  'SMBC': 'smbc.co.jp', 'OCBC': 'ocbc.com', 'UOB': 'uob.com.sg', 'Maybank': 'maybank.com', 'CIMB': 'cimb.com', 'DealFlow.sg': 'dealflow.sg',
+  'Blackstone': 'blackstone.com', 'KKR': 'kkr.com', 'TPG': 'tpg.com', 'Apollo': 'apollo.com', 'PAG': 'pag.com', 'GIC': 'gic.com.sg', 'Temasek': 'temasek.com.sg',
+  'Navis Capital': 'naviscapital.com', 'Creador': 'creador.com', 'Quadria Capital': 'quadriacap.com',
+  'Peak XV': 'peakxv.com', 'East Ventures': 'east.vc', 'Openspace Ventures': 'openspace.vc', 'Jungle Ventures': 'jungle.vc', 'Golden Gate Ventures': 'goldengate.vc',
+  'Insignia Ventures': 'insignia.vc', 'Antler': 'antler.co', 'Iterative': 'iterative.vc', 'Hustle Fund': 'hustlefund.vc',
+  'Maybank Securities': 'maybank.com', 'DBS Group Research': 'dbs.com', 'UOB Kay Hian': 'uobkayhian.com', 'Phillip Securities': 'phillip.com.sg',
+  'Lim & Tan Securities': 'limtan.com.sg', 'Standard Chartered': 'sc.com', 'Optiver': 'optiver.com', 'IMC Trading': 'imc.com', 'Flow Traders': 'flowtraders.com',
+  'Point72': 'point72.com', 'Jane Street': 'janestreet.com', 'Jump Trading': 'jumptrading.com', 'DRW': 'drw.com', 'Hudson River Trading': 'hudsonrivertrading.com',
+  'Tower Research Capital': 'tower-research.com', 'Virtu Financial': 'virtu.com', 'Squarepoint Capital': 'squarepoint-capital.com',
+  'Favour Capital': 'favourcapital.com', 'CGS International': 'cgsi.com', 'Heliconia Capital': 'heliconia.com.sg', 'Southern Capital Group': 'southern-capital.com',
+  'Reciprocus International': 'reciprocus.com', 'Visionnaires Capital': 'vision-cap.com', 'Abacus Capital': 'abacuscapital.com', 'Tiro Capital': 'tirocapital.com', 'NTAN Corporate Advisory': 'ntan.com.sg', 'Ivory Capital': 'ivorycapitalasia.com', 'Seabridge Partners': 'seabridgeasia.com', 'Point Hope': 'pointhopegroup.com', 'Vibranium Capital': 'vibranium.sg', 'PrimePartners': 'primepartners.com.sg', 'Solomid Capital': 'solomidcapital.com', 'SAC Capital': 'saccapital.com.sg', 'Pickering Pacific': 'pickeringpacific.com', 'Crossbridge Capital': 'crossbridgecapital.com', 'Oakwood & Drehem Capital': 'oakwoodgrp.com', 'Greenhill': 'greenhill.com', 'PJT Partners': 'pjtpartners.com', 'Redpeak Advisers': 'redpeak.sg', 'Rippledot Capital Advisers': 'rippledot.com', 'Perella Weinberg': 'pwpartners.com', 'Raine Group': 'raine.com', 'Societe Generale': 'societegenerale.com', 'BNP Paribas': 'bnpparibas.com', 'ING': 'ing.com', 'DC Advisory': 'dcadvisory.com', 'RHB': 'rhbgroup.com', 'ICBC': 'icbc.com.sg', 'Bank of China': 'bankofchina.com', 'Scotiabank': 'scotiabank.com', 'PwC': 'pwc.com', 'Deloitte': 'deloitte.com', 'EY': 'ey.com', 'KPMG': 'kpmg.com', 'MUFG': 'mufg.jp', 'Mizuho': 'mizuhogroup.com', 'DNB': 'dnb.no', 'FTI Consulting': 'fticonsulting.com', 'TD Securities': 'tdsecurities.com', 'LBBW': 'lbbw.de', 'Pareto Securities': 'paretosec.com', 'Campbell Lutyens': 'campbell-lutyens.com', "Ontario Teachers' Pension Plan": 'otpp.com', 'CDPQ': 'cdpq.com', 'OMERS': 'omers.com', 'Macquarie Asset Management': 'macquarie.com', 'Dymon Asia': 'dymonasia.com', 'ICG': 'icgam.com', 'I Squared Capital': 'isquaredcapital.com', 'Warburg Pincus': 'warburgpincus.com', 'DigitalBridge': 'digitalbridge.com', 'Seatown': 'seatown.com.sg', '65 Equity Partners': '65equitypartners.com', 'Aquilius Investment Partners': 'aquilius.com', 'Partners Group': 'partnersgroup.com', 'L Catterton': 'lcatterton.com', 'Novo Holdings': 'novoholdings.dk', 'Balyasny Asset Management': 'bamfunds.com', 'Stonepeak': 'stonepeak.com', 'Ardian': 'ardian.com', 'Seraya Partners': 'serayapartners.com', 'CICC': 'cicc.com', 'BlackRock': 'blackrock.com'
+};
+const logoSrc = n => LOGO_FILES[n] || (CONFIG.logoKey && DOMAINS[n] ? `https://img.logo.dev/${DOMAINS[n]}?token=${encodeURIComponent(CONFIG.logoKey)}&size=96&format=png&retina=true` : '');
+const tile = n => `<span class="logo" style="background:${LOGO_COLS[hash(n) % LOGO_COLS.length]}" aria-hidden="true">${esc(initials(n))}</span>`;
+const logo = n => logoSrc(n)
+  ? `<span class="logo img" aria-hidden="true"><img src="${esc(logoSrc(n))}" alt="" loading="lazy" referrerpolicy="origin" data-firm="${esc(n)}"></span>`
+  : tile(n);
+/* if a logo fails to load, swap in the letter tile */
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.dataset.firm) return;
+  const box = img.closest('.logo.img');
+  if (box) box.outerHTML = tile(img.dataset.firm);
+}, true);
+const S$ = n => `S$${n}`;
+
+let toastTimer;
+function toast(msg, action, fn) {
+  const t = $('#toast');
+  t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button type="button">${esc(action)}</button>` : ''}`;
+  if (action) $('button', t).onclick = () => { fn(); t.classList.remove('on'); };
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 5000);
+}
+function chips(el, items, cur, cb) {
+  el.innerHTML = items.map(([v, l]) => `<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${v === cur}">${esc(l)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('.chip'); if (b) cb(b.dataset.v); };
+}
+
+/* ---------- sectors ---------- */
+const SECTORS = {
+  IB: { short: 'IB', name: 'Investment Banking', col: '#1F6B4A',
+    desc: 'You like building things that have to be right, and you can live with long weeks when a deal is close. At a boutique the team is small, so you see the whole deal.',
+    week: ['Updating a model for a company being sold', 'Building a buyer list and pulling comparable deals', 'Turning numbers into pages the MD can present'] },
+  PE: { short: 'PE', name: 'Private Equity', col: '#1F6B4A',
+    desc: 'You want to own the decision, not just advise on it. You like asking whether a business is worth holding for years, then proving it with numbers.',
+    week: ['Screening companies against the fund\'s criteria', 'Building a returns model for a possible buyout', 'Writing up why the fund should or shouldn\'t invest'] },
+  VC: { short: 'VC', name: 'Venture Capital', col: '#1F6B4A',
+    desc: 'You\'re drawn to people and ideas before they\'re proven. Less modelling, more judgement, and a lot of conversations with founders.',
+    week: ['Meeting founders and writing up their pitch', 'Sizing a market from scratch', 'A short memo on a very young company'] },
+  ER: { short: 'ER', name: 'Equity Research', col: '#1F6B4A',
+    desc: 'You like going deep on one question until you have a view, then defending it in writing. Steadier hours, a lot of reading.',
+    week: ['Updating an earnings model after results', 'Writing a note on whether a stock is mispriced', 'Calling management or industry contacts'] },
+  ST: { short: 'S&T', name: 'Sales & Trading', col: '#1F6B4A',
+    desc: 'You think fast, like a scoreboard, and want decisions in minutes rather than months. The day starts early and ends when the market closes.',
+    week: ['Reading overnight news before the open', 'Pricing products and answering clients live', 'Tracking positions and P&L through the day'] },
+  PB: { short: 'PB', name: 'Private Banking & Wealth', col: '#1F6B4A',
+    desc: 'You care about people as much as markets. The work is about earning a client\'s trust over years and looking after their money well.',
+    week: ['Preparing portfolio reviews for client meetings', 'Researching products and investment ideas', 'Sitting in on meetings with relationship managers'] }
+};
+const KEYS = Object.keys(SECTORS);
+const BANK_SECS = ['IB', 'PE', 'VC', 'ER', 'ST'];
+const TIER_NAMES = { L: 'Large', M: 'Medium', S: 'Small' };
+
+/* ---------- events ---------- */
+const KINDS = { night: 'Offr Night', workshop: 'Workshop', clinic: 'Clinic' };
+const EVENTS = [
+  { id: 'e1', date: '2026-12-19', time: '7–9pm', kind: 'night', confirmed: true, short: 'Offr Night 01', title: 'Offr Night 01: Off the Record', place: 'NUS i3 Building', who: 'Any school, any year',
+    desc: 'Seniors who interned in IB, PE, VC and equity research talk through how they got in, what the work was really like, and what they\'d do differently. Small groups, with time for your questions.' },
+  { id: 'e2', date: '2027-01-09', time: '10am–1pm', kind: 'workshop', short: 'Technicals Workshop', title: 'Technicals for Boutique M&A Interviews', place: 'Central, venue to be confirmed', who: 'Anyone applying to IB or PE',
+    desc: 'The three statements, enterprise vs equity value, a simple DCF, and the questions small advisory firms actually ask. Bring a laptop.' },
+  { id: 'e3', date: '2027-01-20', time: '7:30–9:30pm', kind: 'clinic', short: 'CV Clinic', title: 'CV Clinic', place: 'Online', who: 'Anyone with a draft CV',
+    desc: 'Fifteen-minute CV reviews, one on one. Come with a draft, leave with a list of fixes.' },
+  { id: 'e4', date: '2027-01-23', time: '2–5pm', kind: 'workshop', short: 'Stock Pitch Workshop', title: 'Writing Your First Stock Pitch', place: 'Central, venue to be confirmed', who: 'ER and AM applicants',
+    desc: 'Pick a listed company, build a simple view and pitch it in five minutes. Feedback from seniors who did research internships.' },
+  { id: 'e5', date: '2027-02-05', time: '6:30–9pm', kind: 'night', photo: 'fair', price: 'S$20', short: 'Offr Night 02', title: 'Offr Night 02: Meet the Firms', place: 'Venue to be confirmed', who: 'Any school, S$20 a ticket',
+    desc: 'Career-fair style, but with boutique advisers, small funds and family offices. MDs and hiring managers on the floor.' },
+  { id: 'e6', date: '2027-02-27', time: '10am–1pm', kind: 'workshop', short: 'Paper LBO Workshop', title: 'Paper LBOs and PE Case Basics', place: 'Central, venue to be confirmed', who: 'PE applicants',
+    desc: 'How a buyout works on one page, then a timed paper LBO in pairs.' },
+  { id: 'e7', date: '2027-03-13', time: '9:30am–5pm', kind: 'clinic', short: 'Mock Interview Day', title: 'Mock Interview Day', place: 'Venue to be confirmed', who: 'Anyone with interviews coming up',
+    desc: 'Back-to-back technical and fit interviews with seniors, with written feedback after each one.' }
+];
+const ev = { from: iso(today), type: 'all', view: 'agenda', shown: 6, weeks: 6 };
+const byType = () => EVENTS.filter(e => ev.type === 'all' || e.kind === ev.type).sort((a, b) => a.date.localeCompare(b.date));
+const dayLabel = s => `${fmt(s, { weekday: 'short' })}, ${fmt(s, { month: 'short' })} ${parse(s).getDate()}`;
+const tagLabel = d => `<span class="dt-m${d.getDate() === 1 ? ' first' : ''}">${d.toLocaleDateString('en-SG', { month: 'short' })} </span>${d.getDate()}`;
+// event photos: black and white, pixelating toward the top-right corner (made by make-photos.py)
+const PHOTOS = { panel: "photos/panel.jpg", fair: "photos/fair.jpg" };
+const photoOf = e => PHOTOS[e.photo || (e.kind === 'clinic' ? 'fair' : 'panel')];
+// poster: the event photo with the day set large
+const poster = e => `<span class="poster" style="background-image:url(${photoOf(e)})" aria-hidden="true"><span class="po-k">${esc(KINDS[e.kind])}</span><span class="po-n">${parse(e.date).getDate()}<small>${fmt(e.date, { month: 'short' })}</small></span></span>`;
+function bookBtn(e, full) {
+  const w = full ? ' wide' : '';
+  if (daysTo(e.date) < 0) return `<button type="button" class="btn ghost${w}" disabled>Past Event</button>`;
+  if (!e.confirmed) return `<button type="button" class="btn ghost${w}" disabled>Coming Soon</button>`;
+  return CONFIG.registerUrl
+    ? `<a class="btn${w}" href="${esc(CONFIG.registerUrl)}" target="_blank" rel="noopener">Book Now <i class="ic ic-ext" aria-hidden="true"></i></a>`
+    : `<a class="btn${w}" href="mailto:${CONFIG.email}?subject=${encodeURIComponent('Register: ' + e.title)}">Book Now <i class="ic ic-go" aria-hidden="true"></i></a>`;
+}
+function renderAgenda() {
+  const list = byType().filter(e => e.date >= ev.from);
+  const box = $('#evAgenda');
+  if (!list.length) { box.innerHTML = '<p class="empty">There are no events after this date.</p>'; return; }
+  box.innerHTML = `<ol class="evgrid">${list.slice(0, ev.shown).map(e => `<li class="evc" id="ev-${e.id}">
+<button type="button" class="evc-art" data-open="${e.id}" aria-label="${esc(e.title)}, ${dayLabel(e.date)}. Details">${poster(e)}
+<span class="evc-cap"><span class="evc-d">${dayLabel(e.date)}</span><span class="evc-t">${esc(e.short)}</span></span></button>
+<p class="evc-meta"><span class="nw">${esc(e.time)}</span>, ${esc(e.place)}</p>
+${bookBtn(e, true)}</li>`).join('')}</ol>
+${ev.shown < list.length ? '<div class="more"><button type="button" class="btn ghost" id="evMore">Load More</button></div>' : '<p class="more-end">No More Events To Show</p>'}`;
+}
+function renderCal() {
+  const f = parse(ev.from), start = new Date(f.getFullYear(), f.getMonth(), f.getDate() - (f.getDay() + 6) % 7), byDay = {};
+  byType().forEach(e => (byDay[e.date] ||= []).push(e));
+  let html = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(d => `<div class="dow"><span>${d}</span><span aria-hidden="true">${d.slice(0, 3)}</span></div>`).join('');
+  for (let i = 0; i < ev.weeks * 7; i++) {
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), k = iso(d), es = byDay[k] || [];
+    let inner = '';
+    if (es.length === 1) inner = `<button type="button" class="cpo" style="background-image:url(${photoOf(es[0])})" data-open="${es[0].id}" aria-label="${esc(es[0].title)}, details"><span class="cpo-t">${esc(es[0].short)}</span></button>`;
+    else if (es.length > 1) inner = `<ul class="clist">${es.map(e => `<li><button type="button" data-open="${e.id}">${esc(e.short)}</button></li>`).join('')}</ul>`;
+    html += `<div class="day${k < iso(today) ? ' past' : ''}${k === iso(today) ? ' today' : ''}${es.length === 1 ? ' one' : ''}"><span class="dt">${tagLabel(d)}</span>${inner}</div>`;
+  }
+  $('#evCalendar').innerHTML = `<div class="cal" id="cal">${html}</div><div class="more"><button type="button" class="btn ghost" id="calMore">Show More Weeks</button></div>`;
+}
+function openEvent(id) {
+  const e = EVENTS.find(x => x.id === id); if (!e) return;
+  const mail = e.confirmed && !CONFIG.registerUrl && daysTo(e.date) >= 0 ? `<span class="mail">or email ${CONFIG.email}</span>` : '';
+  $('#evDlgBody').innerHTML = `${poster(e)}<div class="evdlg-txt">
+<button type="button" class="iconbtn evdlg-x" data-close aria-label="Close"><i class="ic ic-close" aria-hidden="true"></i></button>
+<p class="ag-date">${fmt(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
+<h2 id="evDlgT">${esc(e.title)}</h2>
+<dl class="www"><div><dt>When</dt><dd>${esc(e.time)}</dd></div><div><dt>Where</dt><dd>${esc(e.place)}</dd></div><div><dt>Who</dt><dd>${esc(e.who)}</dd></div></dl>
+<p class="evdlg-desc">${esc(e.desc)}</p>
+<div class="evdlg-act">${bookBtn(e)}${mail}</div>
+${e.confirmed ? '' : '<p class="note">Draft date. Booking opens once it\'s confirmed.</p>'}</div>`;
+  $('#evDlg').showModal();
+}
+function renderEvents() {
+  $('#evDate').value = ev.from; $('#evType').value = ev.type;
+  $$('[data-evv]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.evv === ev.view)));
+  $('#evAgenda').hidden = ev.view !== 'agenda'; $('#evCalendar').hidden = ev.view !== 'calendar';
+  renderAgenda(); renderCal();
+}
+$('#evDate').onchange = e => { ev.from = e.target.value || iso(today); ev.shown = 6; ev.weeks = 6; renderEvents(); };
+$('#evType').onchange = e => { ev.type = e.target.value; ev.shown = 6; renderEvents(); };
+$$('[data-evv]').forEach(b => b.onclick = () => { ev.view = b.dataset.evv; renderEvents(); });
+$('#evAgenda').addEventListener('click', e => { if (e.target.closest('#evMore')) { ev.shown += 6; renderAgenda(); } });
+$('#evCalendar').addEventListener('click', e => { if (e.target.closest('#calMore')) { ev.weeks += 6; renderCal(); } });
+$('[data-view=events]').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openEvent(b.dataset.open); });
+$('#evDlg').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) e.currentTarget.close(); });
+function renderFeature() {
+  const e = EVENTS.filter(x => x.confirmed && daysTo(x.date) >= 0).sort((a, b) => a.date.localeCompare(b.date))[0];
+  if (!e) { $('#feature').hidden = true; return; }
+  $('#feature .f-title').textContent = e.title;
+  $('#feature .f-when').textContent = `${fmt(e.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}, ${e.time}`;
+  $('#feature .f-where').textContent = e.place;
+  $('#featPoster').innerHTML = poster(e);
+}
+
+/* ---------- interview question bank ---------- */
+const TIERS = {
+  IB: { L: 'Bulge brackets and equivalents', M: 'Elite boutiques, middle-market and regional banks', S: 'Independent boutique advisers' },
+  PE: { L: 'Global funds and sovereign investors', M: 'Regional mid-market funds', S: 'Small-cap funds' },
+  VC: { L: 'Multi-stage regional funds', M: 'Early-stage funds', S: 'Seed funds and micro VCs' },
+  ER: { L: 'Global bank research', M: 'Regional brokers and local banks', S: 'Local brokers' },
+  ST: { L: 'Global banks', M: 'Local and regional banks', S: 'Proprietary trading firms' }
+};
+const F = s => s.split(';').map(x => { const [n, k] = x.split('|'); return { n: n.trim(), k: k.trim() }; });
+const FIRMS = {
+  IB: { L: F('J.P. Morgan|Bulge Bracket;Goldman Sachs|Bulge Bracket;Morgan Stanley|Bulge Bracket;Bank of America|Bulge Bracket;Citi|Bulge Bracket;UBS|Bulge Bracket;Deutsche Bank|Bulge Bracket;Barclays|Bulge Bracket;HSBC|Bulge Equivalent;Nomura|Bulge Equivalent'),
+        M: F('Lazard|Elite Boutique;Evercore|Elite Boutique;Houlihan Lokey|Elite Boutique;Moelis & Company|Elite Boutique;Rothschild & Co|Elite Boutique;Jefferies|Elite Boutique;BDA Partners|Elite Boutique;Macquarie Capital|Middle Market;DBS|Middle Market;CLSA|Middle Market;SMBC|Middle Market;OCBC|Regional Bank;UOB|Regional Bank;Maybank|Regional Bank;CIMB|Regional Bank'),
+        S: F('TC Capital|Boutique Adviser;Favour Capital|Boutique Adviser;DealFlow.sg|Boutique Adviser;Evercrest|Boutique Adviser') },
+  PE: { L: F('Blackstone|Global Fund;KKR|Global Fund;TPG|Global Fund;Apollo|Global Fund;PAG|Asia Fund;GIC|Sovereign Investor;Temasek|Sovereign Investor'),
+        M: F('Northstar Group|Mid-Market;Navis Capital|Mid-Market;Creador|Mid-Market;Quadria Capital|Healthcare;Heliconia Capital|Growth'),
+        S: F('Southern Capital Group|Small-Cap;Tower Capital Asia|Small-Cap;Novo Tellus|Small-Cap') },
+  VC: { L: F('Peak XV|Multi-Stage;Vertex Ventures|Multi-Stage;East Ventures|Multi-Stage;Openspace Ventures|Growth'),
+        M: F('Jungle Ventures|Early Stage;Golden Gate Ventures|Early Stage;Insignia Ventures|Early Stage;Antler|Pre-Seed'),
+        S: F('Iterative|Seed;1982 Ventures|Seed, Fintech;Hustle Fund|Pre-Seed') },
+  ER: { L: F('J.P. Morgan|Global Research;Morgan Stanley|Global Research;Goldman Sachs|Global Research;UBS|Global Research'),
+        M: F('CLSA|Regional Broker;Maybank Securities|Regional Broker;CGS International|Regional Broker;DBS Group Research|Local Bank;UOB Kay Hian|Local Broker'),
+        S: F('Phillip Securities|Local Broker;Lim & Tan Securities|Local Broker') },
+  ST: { L: F('J.P. Morgan|Global Markets;Goldman Sachs|Global Markets;Citi|Global Markets;Barclays|Global Markets'),
+        M: F('DBS|Treasury and Markets;OCBC|Global Markets;UOB|Global Markets;Standard Chartered|Financial Markets'),
+        S: F('Optiver|Prop Trading;IMC Trading|Prop Trading;Flow Traders|Prop Trading') }
+};
+const R = (code, name, desc, eg) => ({ code, name, desc, eg });
+const ROUNDS = {
+  IB_L: [R('OA', 'Online Assessment', 'HireVue video and numerical tests', 'Tell us about a time you worked under pressure. (recorded, 60 seconds)'),
+         R('R1', 'First Round', 'HR and fit with an analyst or associate', 'Walk me through your CV.'),
+         R('R2', 'Second Round', 'Technicals with associates and VPs', 'Walk me through a DCF.'),
+         R('SD', 'Superday', 'Back-to-back interviews with VPs and MDs', 'Tell me about a deal you\'ve followed recently.')],
+  IB_S: [R('R1', 'First Round', 'Call with an analyst', 'Why a boutique over a bulge bracket?'),
+         R('MT', 'Modelling Test', 'Timed three-statement or valuation exercise', 'Build a three-statement model from these assumptions in 60 minutes.'),
+         R('R2', 'Second Round', 'Technicals and deal discussion', 'How would you value a company with negative earnings?'),
+         R('FN', 'Final Round', 'Meeting the MD or partners', 'Pick a sector in Southeast Asia and tell me where the deals are.')],
+  PE: [R('R1', 'First Round', 'Fit and a deal walk-through', 'Walk me through a deal on your CV.'),
+       R('MT', 'Modelling Test', 'Paper LBO, then a timed Excel LBO', 'Buy at 8x EBITDA with 50% debt, exit in five years at the same multiple. What\'s the IRR?'),
+       R('CS', 'Case Study', 'Investment recommendation on a sample company', 'Would you invest in this business? What are the three biggest risks?'),
+       R('FN', 'Partner Round', 'Investment judgement and fit', 'What company would you buy today, and why?')],
+  VC: [R('R1', 'First Round', 'Fit and why VC', 'Why VC and not banking or PE?'),
+       R('TK', 'Take-Home Task', 'Investment memo or market map', 'Map a sector in Southeast Asia and pick one startup to back.'),
+       R('FN', 'Partner Round', 'Pitch a startup you\'d back', 'Pitch us a startup we haven\'t heard of.')],
+  ER: [R('R1', 'First Round', 'Fit and markets', 'What\'s moving the market this week?'),
+       R('SP', 'Stock Pitch', 'Written or verbal pitch on a listed company', 'Pitch a stock you\'d buy, with a target price.'),
+       R('FN', 'Final Round', 'Modelling and sector questions', 'How would you forecast revenue for a REIT?')],
+  ST: [R('OA', 'Online Assessment', 'Mental maths and probability', 'What is 17 × 24? (timed)'),
+       R('R1', 'First Round', 'Markets and fit', 'Pitch me a trade.'),
+       R('SD', 'Superday', 'Desk interviews and trading games', 'You roll two dice. What\'s the chance the sum is 7?')]
+};
+const roundsFor = (sec, tier) => sec === 'IB' ? (tier === 'L' ? ROUNDS.IB_L : ROUNDS.IB_S) : ROUNDS[sec];
+const qCount = (sec, tier, firm, code) => { const span = { L: [16, 26], M: [10, 18], S: [6, 10] }[tier]; return span[0] + hash(sec + firm + code) % span[1]; };
+const bank = { sec: 'IB', tier: 'M', q: '', open: null };
+let cart = store.get('fs-cart', []);
+const saveCart = () => { store.set('fs-cart', cart); $('#cartCount').textContent = cart.length; };
+const inCart = id => cart.some(c => c.id === id);
+const hasPass = () => inCart('pass');
+
+function renderBank() {
+  chips($('#bankSec'), BANK_SECS.map(k => [k, SECTORS[k].name]), bank.sec, v => { bank.sec = v; bank.open = null; renderBank(); });
+  $('#bankTier').innerHTML = ['L', 'M', 'S'].map(t => `<button type="button" class="tier" data-t="${t}" aria-pressed="${t === bank.tier}"><b>${TIER_NAMES[t]}</b><span>${esc(TIERS[bank.sec][t])}</span></button>`).join('');
+  const list = FIRMS[bank.sec][bank.tier].filter(f => !bank.q || f.n.toLowerCase().includes(bank.q));
+  $('#firmCount').textContent = `${plural(list.length, 'firm')} in ${TIER_NAMES[bank.tier].toLowerCase()} ${SECTORS[bank.sec].short}`;
+  $('#firmGrid').after($('#firmDetail'));
+  $('#firmGrid').innerHTML = list.length ? `<div class="firm-h" aria-hidden="true"><span></span><span>Firm</span><span>Rounds</span><span>Questions</span><span>From</span><span></span></div>` + list.map(f => {
+    const rs = roundsFor(bank.sec, bank.tier), total = rs.reduce((t, r) => t + qCount(bank.sec, bank.tier, f.n, r.code), 0);
+    return `<button type="button" class="firm" data-f="${esc(f.n)}" aria-expanded="${bank.open === f.n}">${logo(f.n)}<span class="fm-n"><b>${esc(f.n)}</b><small>${esc(f.k)}</small></span><span class="fm-c">${rs.length}<small> rounds</small></span><span class="fm-c">${total}<small> questions</small></span><span class="fm-c">${S$(PRICE.round)}</span><i class="ic ic-plus" aria-hidden="true"></i></button>`;
+  }).join('') : '<p class="empty">No firms match that search.</p>';
+  renderFirm();
+  const row = bank.open && $$('#firmGrid .firm').find(b => b.dataset.f === bank.open);
+  if (row) row.after($('#firmDetail'));
+}
+function renderFirm() {
+  const box = $('#firmDetail'), f = bank.open && FIRMS[bank.sec][bank.tier].find(x => x.n === bank.open);
+  if (!f) { box.hidden = true; return; }
+  const rs = roundsFor(bank.sec, bank.tier), base = `${bank.sec}:${f.n}`;
+  const total = rs.reduce((t, r) => t + qCount(bank.sec, bank.tier, f.n, r.code), 0);
+  const firmIn = inCart('firm:' + base), pass = hasPass();
+  box.innerHTML = `<div class="fd-head"><p>${esc(f.k)}, ${TIER_NAMES[bank.tier]} ${esc(SECTORS[bank.sec].name)}. ${rs.length} rounds, ${total} questions.</p>
+<div class="buy"><span class="price">${S$(PRICE.firm)} for Every Round</span><button type="button" class="btn" data-buy="firm" ${firmIn || pass ? 'disabled' : ''}>${pass ? 'In Your Pass' : firmIn ? 'In Cart' : 'Add Firm Pack'}</button></div></div>
+<div class="rounds">${rs.map((r, i) => {
+    const id = `round:${base}:${r.code}`, got = inCart(id);
+    const label = pass ? 'In Your Pass' : firmIn ? 'In Firm Pack' : got ? 'In Cart' : 'Add';
+    return `<div class="round"><span class="rn">Rd ${i + 1}</span><div><h4>${esc(r.name)}</h4><p>${esc(r.desc)}. ${qCount(bank.sec, bank.tier, f.n, r.code)} questions.</p><p class="eg"><i>Example:</i> ${esc(r.eg)}</p></div>
+<div class="buy"><span class="price">${S$(PRICE.round)}</span><button type="button" class="btn ghost" data-buy="round" data-r="${r.code}" ${pass || firmIn || got ? 'disabled' : ''}>${label}</button></div></div>`;
+  }).join('')}</div>`;
+  box.hidden = false;
+}
+$('#bankTier').addEventListener('click', e => { const b = e.target.closest('.tier'); if (!b) return; bank.tier = b.dataset.t; bank.open = null; renderBank(); });
+$('#firmQ').oninput = e => { bank.q = e.target.value.trim().toLowerCase(); renderBank(); };
+$('#firmGrid').addEventListener('click', e => {
+  const b = e.target.closest('.firm'); if (!b) return;
+  bank.open = bank.open === b.dataset.f ? null : b.dataset.f; renderBank();
+  if (bank.open) $('#firmDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+function addToCart(item) {
+  if (hasPass() && item.id !== 'pass') { toast('Already covered by your library pass'); return; }
+  if (item.id === 'pass') cart = [];
+  if (item.id.startsWith('firm:')) cart = cart.filter(c => !c.id.startsWith('round:' + item.id.slice(5) + ':'));
+  if (!inCart(item.id)) cart.push(item);
+  saveCart(); renderBank(); toast(`Added ${item.label}`, 'View cart', openCart);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-buy]'); if (!b || b.disabled) return;
+  const kind = b.dataset.buy;
+  if (kind === 'pass') return addToCart({ id: 'pass', label: 'Library Pass', sub: 'Every round at every firm', price: PRICE.pass });
+  const f = bank.open, base = `${bank.sec}:${f}`;
+  if (kind === 'firm') return addToCart({ id: 'firm:' + base, label: `${f} Firm Pack`, sub: `${SECTORS[bank.sec].short}, all rounds`, price: PRICE.firm });
+  const r = roundsFor(bank.sec, bank.tier).find(x => x.code === b.dataset.r);
+  addToCart({ id: `round:${base}:${r.code}`, label: `${f}: ${r.name}`, sub: `${SECTORS[bank.sec].short} interview questions`, price: PRICE.round });
+});
+function renderCart() {
+  const total = cart.reduce((t, c) => t + c.price, 0);
+  const order = cart.map(c => `${c.label} (${S$(c.price)})`).join('\n') + `\nTotal: ${S$(total)}`;
+  $('#cartBody').innerHTML = cart.length ? `${cart.map(c => `<div class="citem"><div>${esc(c.label)}<small>${esc(c.sub)}</small></div><b>${S$(c.price)}</b><button type="button" class="iconbtn" data-rm="${esc(c.id)}" aria-label="Remove ${esc(c.label)}"><i class="ic ic-close" aria-hidden="true"></i></button></div>`).join('')}
+<div class="ctotal"><span>Total</span><span>${S$(total)}</span></div>
+${CONFIG.checkoutUrl ? `<a class="btn" href="${esc(CONFIG.checkoutUrl)}" target="_blank" rel="noopener">Checkout <i class="ic ic-ext" aria-hidden="true"></i></a>` :
+  `<p class="body">Online payment isn't switched on yet. Email your order to <strong>${CONFIG.email}</strong> and we'll send payment details and the packs.</p><pre class="msg">${esc(order)}</pre><button type="button" class="btn" id="copyOrder">Copy Order</button>`}`
+    : '<p class="empty">Your cart is empty. Pick a firm and add a round, the whole firm, or the library pass.</p>';
+  const c = $('#copyOrder');
+  if (c) c.onclick = () => navigator.clipboard.writeText(order).then(() => toast('Order copied')).catch(() => toast('Select the order text and copy it'));
+}
+function openCart() { renderCart(); $('#cart').hidden = false; $('#cartClose').focus(); }
+$('#cartBtn').onclick = openCart;
+$('#cartClose').onclick = () => { $('#cart').hidden = true; $('#cartBtn').focus(); };
+$('#cart').addEventListener('click', e => {
+  if (e.target.id === 'cart') { $('#cart').hidden = true; return; }
+  const r = e.target.closest('[data-rm]'); if (!r) return;
+  cart = cart.filter(c => c.id !== r.dataset.rm); saveCart(); renderCart(); renderBank();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#cart').hidden) $('#cart').hidden = true; });
+
+/* ---------- guides and templates ---------- */
+const LIB = [
+  { t: 'What Boutique IB Interns Actually Do in Week One', s: ['IB'], type: 'guide', len: '8 min read', b: 'The model you inherit, the pages you fix, and the questions worth asking early.' },
+  { t: 'PE vs VC, the Honest Version', s: ['PE', 'VC'], type: 'guide', len: '10 min read', b: 'How the work, hours and hiring differ, and which suits you if you\'re still deciding.' },
+  { t: 'How to Find Firms That Never Come to Career Fairs', s: ['ALL'], type: 'guide', len: '6 min read', b: 'Where small advisers, funds and family offices post roles, and how to reach them when they don\'t.' },
+  { t: 'Recruiting Timeline for Singapore Finance Internships', s: ['ALL'], type: 'guide', len: '5 min read', b: 'When banks, funds and boutiques open applications, month by month.' },
+  { t: 'Your First Stock Pitch, Start to Finish', s: ['ER'], type: 'guide', len: '12 min read', b: 'Picking a name, building a simple view, and fitting the pitch on one page.' },
+  { t: 'Sales & Trading Without the Jargon', s: ['ST'], type: 'guide', len: '9 min read', b: 'Desks, products and what a day on the floor looks like for an intern.' },
+  { t: 'What a Private Banking Analyst Does', s: ['PB'], type: 'guide', len: '7 min read', b: 'Client reviews, product work and how the analyst role differs from relationship management.' },
+  { t: 'Internship Reviews: Boutique Advisory', s: ['IB'], type: 'review', len: '6 reviews', b: 'Hours, pay, how much real work interns got, and whether they\'d go back.' },
+  { t: 'Internship Reviews: Family Offices', s: ['PE', 'PB'], type: 'review', len: '3 reviews', b: 'What interning at a family office is like, from students who did it.' },
+  { t: 'Internship Reviews: Early-Stage VC', s: ['VC'], type: 'review', len: '4 reviews', b: 'Sourcing, memos and how much time you actually spend with founders.' },
+  { t: 'One-Page Finance CV Template', s: ['ALL'], type: 'template', len: 'Word and Google Docs', b: 'The right order, and bullet points that lead with the result.' },
+  { t: 'Cold Email and LinkedIn Templates', s: ['ALL'], type: 'template', len: '8 templates', b: 'Short notes for reaching people at small firms, and how to follow up.' },
+  { t: 'Paper LBO Worksheet', s: ['PE'], type: 'template', len: '1 page', b: 'A blank sheet laid out the way interviewers expect you to work.' }
+];
+const TYPES = { guide: 'Guide', review: 'Internship Reviews', template: 'Template' };
+const lib = { tab: 'bank', sector: 'all', type: 'all', q: '' };
+$('#libType').innerHTML = `<option value="all">All Types</option>${Object.entries(TYPES).map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}`;
+$('#libType').onchange = e => { lib.type = e.target.value; renderRes(); };
+$('#libQ').oninput = e => { lib.q = e.target.value.trim().toLowerCase(); renderRes(); };
+const SECTOR_CHIPS = [['all', 'All'], ...KEYS.map(k => [k, k === 'PB' ? 'PB & Wealth' : SECTORS[k].short])];
+function renderRes() {
+  chips($('#libChips'), SECTOR_CHIPS, lib.sector, v => { lib.sector = v; renderRes(); });
+  const items = LIB.filter(it => (lib.sector === 'all' || it.s.includes(lib.sector) || it.s.includes('ALL')) && (lib.type === 'all' || it.type === lib.type) && (!lib.q || (it.t + ' ' + it.b).toLowerCase().includes(lib.q)));
+  $('#libCount').textContent = `Showing ${items.length} of ${LIB.length}`;
+  $('#libGrid').innerHTML = items.map(it => `<article class="res"><div class="res-k"><span>${TYPES[it.type]}</span><span>Free</span></div><h3>${esc(it.t)}</h3><p>${esc(it.b)}</p><div class="res-f"><span>${it.s.map(k => k === 'ALL' ? 'All sectors' : SECTORS[k].short).join(', ')}</span><span>${esc(it.len)}</span></div></article>`).join('')
+    || `<p class="empty">Nothing matches that yet. <a href="#coaching" data-topic="Something Else">Tell us what you'd like to see.</a></p>`;
+}
+function setLibTab(t) {
+  lib.tab = t;
+  $$('[data-lt]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.lt === t)));
+  $('#libBank').hidden = t !== 'bank'; $('#libRes').hidden = t !== 'res';
+}
+$$('[data-lt]').forEach(b => b.onclick = () => setLibTab(b.dataset.lt));
+
+/* ---------- job tracker ---------- */
+/* where each hand-picked firm takes applications (its student or careers page). Firms without a
+   checked page show no Apply button. Live roles from jobs.json carry their own posting link. */
+const APPLY = {
+  'Lazard': 'https://icbpjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LazardStudentCareers/jobs',
+  'J.P. Morgan': 'https://www.jpmorganchase.com/careers/explore-opportunities/programs',
+  'Morgan Stanley': 'https://www.morganstanley.com/people-opportunities/students-graduates',
+  'Rothschild & Co': 'https://www.rothschildandco.com/en/careers/',
+  'DBS': 'https://www.dbs.com/careers/default.page',
+  'UOB': 'https://www.uobgroup.com/careers/',
+  'CGS International': 'https://www.cgsi.com/careers',
+  'Antler': 'https://www.antler.co/careers',
+  'Iterative': 'https://www.iterative.vc/careers',
+  'Jungle Ventures': 'https://www.jungle.vc/',
+  'Favour Capital': 'https://favourcapital.com/',
+  'Lim & Tan Securities': 'https://www.limtan.com.sg/',
+  'GIC': 'https://gic.careers/programmes/gic-internship-programme/',
+  'Maybank Securities': 'https://www.maybank.com/investment-banking/sg/careers/career.page',
+  'Southern Capital Group': 'https://www.southerncapitalgroup.com/careers.html',
+  'TC Capital': 'https://www.tccapital.com/',
+  'Heliconia Capital': 'https://heliconiacapital.com/contact/'
+};
+const ROLES = [
+  ['j1', 'Lazard', 'Financial Advisory Summer Analyst 2027', 'IB', 'M', 'Summer', 'Singapore', 0, 12],
+  ['j2', 'TC Capital', 'M&A Intern, Jan–Jun 2027', 'IB', 'S', 'Off-Cycle', 'Singapore', 1, 9],
+  ['j3', 'J.P. Morgan', 'Investment Banking Summer Analyst 2027', 'IB', 'L', 'Summer', 'Singapore', 2, 5],
+  ['j4', 'Southern Capital Group', 'Private Equity Intern', 'PE', 'S', 'Off-Cycle', 'Singapore', 3, 20],
+  ['j5', 'Jungle Ventures', 'Investment Intern', 'VC', 'M', 'Part-Time', 'Singapore', 1, 14],
+  ['j6', 'Maybank Securities', 'Equity Research Intern', 'ER', 'M', 'Off-Cycle', 'Singapore', 4, 11],
+  ['j7', 'DBS', 'Treasury & Markets Intern', 'ST', 'M', 'Summer', 'Singapore', 5, 17],
+  ['j8', 'Favour Capital', 'Investment Banking Analyst Intern', 'IB', 'S', 'Off-Cycle', 'Singapore', 2, 7],
+  ['j9', 'Heliconia Capital', 'Investment Intern', 'PE', 'M', 'Off-Cycle', 'Singapore', 5, 18],
+  ['j10', 'Iterative', 'Venture Fellow', 'VC', 'S', 'Part-Time', 'Singapore', 0, 16],
+  ['j11', 'Morgan Stanley', 'Investment Banking Summer Analyst 2027', 'IB', 'L', 'Summer', 'Hong Kong', 7, 3],
+  ['j12', 'Rothschild & Co', 'Global Advisory Spring Intern', 'IB', 'M', 'Off-Cycle', 'Singapore', 3, 22],
+  ['j13', 'CGS International', 'Research Intern', 'ER', 'M', 'Off-Cycle', 'Singapore', 8, 6],
+  ['j14', 'GIC', 'Investment Internship 2027', 'PE', 'L', 'Summer', 'Singapore', 10, 2],
+  ['j15', 'Lim & Tan Securities', 'Research Intern', 'ER', 'S', 'Part-Time', 'Singapore', 2, 30],
+  ['j16', 'Evercrest', 'Corporate Finance Intern', 'IB', 'S', 'Off-Cycle', 'Singapore', 1, 13],
+  ['j17', 'UOB', 'Global Markets Intern', 'ST', 'M', 'Summer', 'Singapore', 4, 19],
+  ['j18', 'Antler', 'Venture Intern', 'VC', 'M', 'Off-Cycle', 'Singapore', 3, 10]
+].map(([id, firm, title, sec, tier, type, loc, posted, closes]) => ({ id, firm, title, sec, tier, type, loc, posted, due: plus(closes), url: APPLY[firm] || '' }));
+ROLES.push({ id: 'j19', firm: 'Oakwood & Drehem Capital', title: 'Private Credit & M&A 2027 Internship', sec: 'IB', tier: 'S', type: 'Off-Cycle', loc: 'Singapore', posted: 7, due: null, url: 'https://oakwoodgrp.com/careers/' });
+const STAGES = [['saved', 'Saved', '#CFC6BB'], ['applied', 'Applied', '#8A827A'], ['interview', 'Interviewing', '#2B2724'], ['offer', 'Offer', '#1F6B4A'], ['closed', 'Closed', '#E2DAD0']];
+const stageName = v => STAGES.find(s => s[0] === v)[1];
+const sampleApps = () => [
+  { src: 'j1', firm: 'Lazard', role: 'Financial Advisory Summer Analyst 2027', status: 'applied', due: plus(12), applied: plus(-6), note: 'HireVue done' },
+  { src: 'j2', firm: 'TC Capital', role: 'M&A Intern, Jan–Jun 2027', status: 'interview', due: plus(2), applied: plus(-14), note: 'Final round with the MD on Friday' },
+  { src: 'j3', firm: 'J.P. Morgan', role: 'Investment Banking Summer Analyst 2027', status: 'saved', due: plus(5) },
+  { src: 'j5', firm: 'Jungle Ventures', role: 'Investment Intern', status: 'applied', due: plus(14), applied: plus(-3) },
+  { src: 'j6', firm: 'Maybank Securities', role: 'Equity Research Intern', status: 'offer', due: plus(4), applied: plus(-30), note: 'Reply to the offer by this date' },
+  { src: 'j13', firm: 'CGS International', role: 'Research Intern', status: 'closed', applied: plus(-25), note: 'Rejected after first round' }
+].map((a, i) => ({ id: 's' + i, ...a }));
+let apps = store.get('fs-apps2', null) || sampleApps();
+let outs = new Set(store.get('fs-outs', []));
+const saveApps = () => { store.set('fs-apps2', apps); store.set('fs-outs', [...outs]); };
+const jf = { q: '', sec: new Set(), tier: new Set(), type: new Set(), loc: new Set(), showOut: false, sort: 'new' };
+let jtView = 'browse', layout = 'list', editing = null;
+
+function fgroup(el, key, opts) {
+  el.innerHTML = opts.map(([v, l]) => `<label><input type="checkbox" value="${esc(v)}"${jf[key].has(v) ? ' checked' : ''}><span>${esc(l)}</span><small>${ROLES.filter(r => r[key === 'sec' ? 'sec' : key] === v).length}</small></label>`).join('');
+  el.onchange = e => { const v = e.target.value; e.target.checked ? jf[key].add(v) : jf[key].delete(v); renderJobs(); };
+}
+function buildFilters() {
+  fgroup($('#fSector'), 'sec', BANK_SECS.map(k => [k, SECTORS[k].name]));
+  fgroup($('#fTier'), 'tier', [['L', 'Large'], ['M', 'Medium'], ['S', 'Small']]);
+  fgroup($('#fType'), 'type', [['Summer', 'Summer'], ['Off-Cycle', 'Off-Cycle'], ['Part-Time', 'Part-Time'], ['Graduate', 'Graduate']]);
+  fgroup($('#fLoc'), 'loc', [['Singapore', 'Singapore'], ['Hong Kong', 'Hong Kong']]);
+}
+$('#rQ').oninput = e => { jf.q = e.target.value.trim().toLowerCase(); renderJobs(); };
+$('#rSort').onchange = e => { jf.sort = e.target.value; renderJobs(); };
+$('#fHideOut').onchange = e => { jf.showOut = e.target.checked; renderJobs(); };
+$('#fToggle').onclick = e => { const f = $('#filters'), on = f.classList.toggle('show'); e.currentTarget.setAttribute('aria-expanded', String(on)); };
+$('#fReset').onclick = () => { ['sec', 'tier', 'type', 'loc'].forEach(k => jf[k].clear()); jf.q = ''; $('#rQ').value = ''; buildFilters(); renderJobs(); };
+const posted = n => n === 0 ? 'Posted today' : n === 1 ? 'Posted yesterday' : `Posted ${n}d ago`;
+function renderJobs() {
+  const ok = (set, v) => !set.size || set.has(v);
+  let list = ROLES.filter(r => ok(jf.sec, r.sec) && ok(jf.tier, r.tier) && ok(jf.type, r.type) && ok(jf.loc, r.loc) && (!r.due || daysTo(r.due) >= 0) &&
+    (!jf.q || (r.firm + ' ' + r.title).toLowerCase().includes(jf.q)) && (jf.showOut || !outs.has(r.id)));
+  list.sort((a, b) => jf.sort === 'new' ? a.posted - b.posted : (a.due || '9').localeCompare(b.due || '9'));
+  $('#rCount').textContent = `${plural(list.length, 'role')}${outs.size && !jf.showOut ? `, ${outs.size} hidden` : ''}`;
+  $('#jobs').innerHTML = list.map(r => {
+    const isIn = apps.some(a => a.src === r.id), isOut = outs.has(r.id), n = r.due ? daysTo(r.due) : null;
+    return `<li class="${isIn ? 'in' : ''}" style="${isOut ? 'opacity:.5' : ''}">${logo(r.firm)}
+<div><h3>${esc(r.title)}</h3><div class="jmeta"><span class="firmname">${esc(r.firm)}</span><span>${TIER_NAMES[r.tier]} ${SECTORS[r.sec].short}</span><span>${esc(r.loc)}</span><span>${esc(r.type)}</span><span>${posted(r.posted)}</span></div></div>
+<div class="jside">${r.due ? `<p class="jdue${n <= 7 ? ' soon' : ''}">Closes ${short(r.due)}<small>${n === 0 ? 'today' : 'in ' + plural(n, 'day')}</small></p>` : `<p class="jdue">Open Now<small>Live from ${esc(r.firm)}</small></p>`}
+${r.url ? `<a class="btn sm" href="${esc(r.url)}" target="_blank" rel="noopener" data-apply="${esc(r.id)}">Apply <i class="ic ic-ext" aria-hidden="true"></i></a>` : ''}
+<div class="io" role="group" aria-label="Interested in ${esc(r.title)} at ${esc(r.firm)}?"><button type="button" class="out-b" data-io="out" data-id="${r.id}" aria-pressed="${isOut}">Out</button><button type="button" class="in-b" data-io="in" data-id="${r.id}" aria-pressed="${isIn}"><span class="swap"><i class="ic ic-plus" aria-hidden="true"></i><i class="ic ic-check" aria-hidden="true"></i></span>In</button></div></div></li>`;
+  }).join('') || '<li class="empty" style="display:block">No roles match these filters.</li>';
+  $('#roleCount').textContent = ROLES.filter(r => !outs.has(r.id) && (!r.due || daysTo(r.due) >= 0)).length;
+  $('#mineCount').textContent = apps.length;
+}
+$('#jobs').addEventListener('click', e => {
+  const b = e.target.closest('[data-io]'); if (!b) return;
+  const r = ROLES.find(x => x.id === b.dataset.id);
+  if (b.dataset.io === 'in') {
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+    const later = fn => setTimeout(fn, 240);
+    const i = apps.findIndex(a => a.src === r.id);
+    if (i >= 0) { const a = apps.splice(i, 1)[0]; saveApps(); later(renderAll); toast('Removed from My applications', 'Undo', () => { apps.splice(i, 0, a); saveApps(); renderAll(); }); }
+    else { outs.delete(r.id); apps.push({ id: 'a' + Date.now(), src: r.id, firm: r.firm, role: r.title, status: 'saved', due: r.due, link: r.url }); saveApps(); later(renderAll); toast('Saved to My applications', 'View', () => setJt('mine')); }
+  } else {
+    if (outs.has(r.id)) { outs.delete(r.id); saveApps(); renderAll(); return; }
+    outs.add(r.id); saveApps(); renderAll();
+    toast(`Out on ${r.firm}`, 'Undo', () => { outs.delete(r.id); saveApps(); renderAll(); });
+  }
+});
+
+/* clicking Apply opens the firm's real application page and moves the role to Applied */
+document.addEventListener('click', e => {
+  const l = e.target.closest('[data-apply]'); if (!l) return;
+  const r = ROLES.find(x => x.id === l.dataset.apply); if (!r) return;
+  let a = apps.find(x => x.src === r.id);
+  if (!a) { a = { id: 'a' + Date.now(), src: r.id, firm: r.firm, role: r.title, due: r.due, link: r.url }; apps.push(a); }
+  if (a.status === 'saved' || !a.status) { a.status = 'applied'; a.applied = a.applied || iso(today); }
+  a.link = a.link || r.url; outs.delete(r.id);
+  saveApps(); setTimeout(renderAll, 300);
+  toast(`${r.firm} moved to Applied`, 'View', () => setJt('mine'));
+});
+
+function dueText(a) {
+  if (!a.due) return '<span class="muted">None</span>';
+  const n = daysTo(a.due);
+  if (a.status === 'closed') return `<span class="due gone">${short(a.due)}</span>`;
+  return `<span class="due${n >= 0 && n <= 3 ? ' soon' : n < 0 ? ' gone' : ''}">${short(a.due)}</span> <span class="muted">${n === 0 ? 'today' : n > 0 ? 'in ' + n + 'd' : -n + 'd ago'}</span>`;
+}
+const stageSel = a => `<select data-act="stage" aria-label="Stage for ${esc(a.role)}">${STAGES.map(([v, l]) => `<option value="${v}"${v === a.status ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+function renderMine() {
+  const c = v => apps.filter(a => a.status === v).length;
+  const sent = apps.filter(a => a.status !== 'saved').length, heard = c('interview') + c('offer');
+  $('#kpis').innerHTML = [[c('saved'), 'Saved'], [sent, 'Applied'], [heard, 'Interviews'], [c('offer'), 'Offers'], [sent ? Math.round(heard / sent * 100) + '%' : '–', 'Response Rate']]
+    .map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  $$('[data-lv]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lv === layout)));
+  const sorted = apps.slice().sort((a, b) => STAGES.findIndex(s => s[0] === a.status) - STAGES.findIndex(s => s[0] === b.status) || (a.due || '9').localeCompare(b.due || '9'));
+  if (!apps.length) { $('#mine').innerHTML = '<p class="empty">Nothing here yet. Tap In on a role, or add one yourself.</p>'; return; }
+  if (layout === 'list') {
+    $('#mine').innerHTML = `<div class="tscroll"><table class="apps"><thead><tr><th>Firm</th><th>Role</th><th>Stage</th><th>Deadline</th><th>Applied</th><th>Notes</th><th></th></tr></thead><tbody>${sorted.map(a => `<tr data-id="${esc(a.id)}">
+<td class="firmcell">${logo(a.firm)}${esc(a.firm)}</td><td class="rolecell">${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.role)} <i class="ic ic-ext" aria-hidden="true"></i></a>` : esc(a.role)}</td><td>${stageSel(a)}</td>
+<td data-l="Deadline">${dueText(a)}</td><td data-l="Applied">${a.applied ? short(a.applied) : '<span class="muted">–</span>'}</td><td class="notecell muted">${esc(a.note || '')}</td>
+<td class="acts"><button type="button" class="linkbtn" data-act="edit">Edit</button><button type="button" class="linkbtn" data-act="del">Delete</button></td></tr>`).join('')}</tbody></table></div>`;
+  } else {
+    $('#mine').innerHTML = `<div class="board">${STAGES.map(([v, l, col]) => { const list = sorted.filter(a => a.status === v); return `<section class="col" style="--c:${col}"><h3>${l}<span>${list.length}</span></h3>${list.map(a => `<article class="card" data-id="${esc(a.id)}"><h4>${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.role)}</a>` : esc(a.role)}</h4><p>${esc(a.firm)}</p><p>${dueText(a)}</p>${stageSel(a)}<div><button type="button" class="linkbtn" data-act="edit">Edit</button><button type="button" class="linkbtn" data-act="del">Delete</button></div></article>`).join('')}</section>`; }).join('')}</div>`;
+  }
+  $('#clearBtn').hidden = !apps.some(a => String(a.id).startsWith('s'));
+}
+function renderAll() { renderJobs(); renderMine(); }
+$('#mine').addEventListener('change', e => {
+  const s = e.target.closest('[data-act=stage]'); if (!s) return;
+  const a = apps.find(x => x.id === s.closest('[data-id]').dataset.id);
+  a.status = s.value; if (a.status !== 'saved' && !a.applied) a.applied = iso(today);
+  saveApps(); renderAll(); toast(`Moved to ${stageName(a.status)}`);
+});
+$('#mine').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const id = b.closest('[data-id]').dataset.id, i = apps.findIndex(x => x.id === id), a = apps[i];
+  if (b.dataset.act === 'edit') { openForm(a); $('#appForm').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  else { apps.splice(i, 1); saveApps(); renderAll(); toast(`Deleted ${a.firm}`, 'Undo', () => { apps.splice(i, 0, a); saveApps(); renderAll(); }); }
+});
+$$('[data-lv]').forEach(b => b.onclick = () => { layout = b.dataset.lv; renderMine(); });
+$('#fStage').innerHTML = STAGES.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+function openForm(a) {
+  editing = a ? a.id : null;
+  $('#formTitle').textContent = a ? 'Edit Application' : 'Add an Application';
+  $('#fSave').textContent = a ? 'Save Changes' : 'Save';
+  $('#fFirm').value = a?.firm || ''; $('#fRole').value = a?.role || ''; $('#fStage').value = a?.status || 'saved';
+  $('#fDue').value = a?.due || ''; $('#fLink').value = a?.link || ''; $('#fNote').value = a?.note || '';
+  $('#appForm').hidden = false; $('#fFirm').focus();
+}
+$('#addBtn').onclick = () => openForm(null);
+$('#fCancel').onclick = () => { $('#appForm').hidden = true; editing = null; };
+$('#appForm').onsubmit = e => {
+  e.preventDefault(); if (!e.target.reportValidity()) return;
+  const d = { firm: $('#fFirm').value.trim(), role: $('#fRole').value.trim(), status: $('#fStage').value, due: $('#fDue').value, link: $('#fLink').value.trim(), note: $('#fNote').value.trim() };
+  if (d.status !== 'saved') d.applied = iso(today);
+  if (editing) { const a = apps.find(x => x.id === editing); if (a.applied) d.applied = a.applied; if (d.status === 'saved') delete d.applied; Object.assign(a, d); toast('Saved your changes'); }
+  else { apps.push({ id: 'a' + Date.now(), ...d }); toast(`Added to ${stageName(d.status)}`); }
+  saveApps(); $('#appForm').hidden = true; editing = null; renderAll();
+};
+$('#clearBtn').onclick = () => {
+  const prev = apps.slice(); apps = apps.filter(a => !String(a.id).startsWith('s')); saveApps(); renderAll();
+  toast('Cleared the examples', 'Undo', () => { apps = prev; saveApps(); renderAll(); });
+};
+function setJt(v) {
+  jtView = v;
+  $$('[data-jt]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.jt === v)));
+  $('#jtBrowse').hidden = v !== 'browse'; $('#jtMine').hidden = v !== 'mine'; $('#jtDir').hidden = v !== 'dir';
+  if (v === 'dir') renderDir();
+}
+$$('[data-jt]').forEach(b => b.onclick = () => setJt(b.dataset.jt));
+
+/* ---------- firm directory ---------- */
+const dir = { g: 'all', q: '' };
+const openRoles = n => ROLES.filter(r => r.firm.toLowerCase() === n.toLowerCase() && (!r.due || daysTo(r.due) >= 0));
+function renderDir() {
+  chips($('#dirChips'), [['all', 'All'], ...DIR_GROUPS.map(g => [g, g])], dir.g, v => { dir.g = v; renderDir(); });
+  const list = DIRECTORY.filter(([n, g]) => (dir.g === 'all' || g === dir.g) && (!dir.q || n.toLowerCase().includes(dir.q)));
+  $('#dirList').innerHTML = DIR_GROUPS.filter(g => list.some(f => f[1] === g)).map(g => `<section class="dir-group"><h3>${esc(g)} <span>${list.filter(f => f[1] === g).length}</span></h3><ul class="dir">${list.filter(f => f[1] === g).map(([n, , url, how]) => {
+    const roles = openRoles(n);
+    return `<li>${logo(n)}<div><b>${esc(n)}</b><p>${esc(how)}</p></div><div class="dir-act">${roles.length ? `<button type="button" class="linkbtn" data-dirroles="${esc(n)}">${plural(roles.length, 'open role')}</button>` : ''}${url ? `<a class="btn ghost sm" href="${esc(url)}" target="_blank" rel="noopener">Website <i class="ic ic-ext" aria-hidden="true"></i></a>` : '<span class="muted">Email address coming</span>'}</div></li>`;
+  }).join('')}</ul></section>`).join('') || '<p class="empty">No firms match.</p>';
+  $('#dirCount').textContent = DIRECTORY.length;
+}
+$('#dirQ').oninput = e => { dir.q = e.target.value.trim().toLowerCase(); renderDir(); };
+$('#dirList').addEventListener('click', e => {
+  const b = e.target.closest('[data-dirroles]'); if (!b) return;
+  jf.q = b.dataset.dirroles.toLowerCase(); $('#rQ').value = b.dataset.dirroles; setJt('browse'); renderJobs();
+});
+$('#dirCount').textContent = DIRECTORY.length;
+
+/* ---------- career quiz ---------- */
+const QUESTIONS = [
+  { q: 'Which part of a group project do you end up doing?', o: [['The model and the numbers', { IB: 2, PE: 2 }], ['The pitch and the story', { VC: 2, PB: 1 }], ['The research and the write-up', { ER: 2, PE: 1 }], ['Chasing the deadline and making quick calls', { ST: 2, IB: 1 }]] },
+  { q: 'How do you feel about a 2am deadline?', o: [['Fine, if the deal is real', { IB: 2, PE: 1 }], ['I can push hard in bursts, then recover', { VC: 2, PE: 1 }], ['I want a hard stop when the market closes', { ST: 2, ER: 1 }], ['I\'d rather have steady hours', { PB: 2, ER: 1 }]] },
+  { q: 'Which question would you rather spend a week on?', o: [['What would a buyer pay for this company?', { IB: 2, PE: 1 }], ['Should we own this business for five years?', { PE: 2, IB: 1 }], ['Could this ten-person startup become huge?', { VC: 2 }], ['Is this listed stock priced wrong?', { ER: 2, ST: 1 }]] },
+  { q: 'How would you like to be judged?', o: [['Did the deal close?', { IB: 2 }], ['Did the investment pay off years later?', { PE: 2, VC: 2 }], ['Was my call on the stock right?', { ER: 2, ST: 1 }], ['Did my clients stay and trust me?', { PB: 2, ST: 1 }]] },
+  { q: 'What\'s your relationship with Excel?', o: [['Keyboard only, and I enjoy it', { IB: 2, PE: 1 }], ['A tool to test an idea, then move on', { VC: 2, ER: 1 }], ['Fast mental maths matters more to me', { ST: 2 }], ['Useful, but people matter more', { PB: 2, VC: 1 }]] },
+  { q: 'Pick a place to work.', o: [['A small team where I see every part of the deal', { IB: 2, PE: 1 }], ['A loud floor where things move by the second', { ST: 2 }], ['A quiet desk and a stack of annual reports', { ER: 2 }], ['Out of the office, meeting founders or clients', { VC: 2, PB: 2 }]] },
+  { q: 'Five years from now, you want to be…', o: [['Running deals for companies', { IB: 2, PE: 1 }], ['Backing companies with real money', { PE: 2, VC: 2 }], ['Known for good calls on markets', { ER: 2, ST: 2 }], ['Looking after a book of clients', { PB: 2 }]] }
+];
+const N = QUESTIONS.length, quiz = { i: 0, a: [] };
+function renderQuiz(focus) {
+  const box = $('#quizBox');
+  if (quiz.i >= N) return renderResult(focus);
+  const Q = QUESTIONS[quiz.i];
+  box.innerHTML = `<div class="qcard"><div class="qprog"><span>Question ${quiz.i + 1} of ${N}</span>${quiz.i > 0 ? '<button type="button" class="linkbtn" data-q="back"><i class="ic ic-back" aria-hidden="true"></i> Back</button>' : ''}</div>
+<div class="qbar"><i style="width:${quiz.i / N * 100}%"></i></div><h2 tabindex="-1">${esc(Q.q)}</h2>
+<div class="opts">${Q.o.map((o, j) => `<button type="button" class="opt" data-q="${j}" aria-pressed="${quiz.a[quiz.i] === j}"><span>${'ABCD'[j]}</span>${esc(o[0])}</button>`).join('')}</div></div>`;
+  if (focus) $('h2', box).focus({ preventScroll: true });
+}
+function renderResult(focus) {
+  const s = Object.fromEntries(KEYS.map(k => [k, 0]));
+  quiz.a.forEach((j, i) => { const w = QUESTIONS[i].o[j][1]; for (const k in w) s[k] += w[k]; });
+  const order = KEYS.slice().sort((a, b) => s[b] - s[a]), top = order[0], S = SECTORS[top], max = s[top] || 1;
+  const next = BANK_SECS.includes(top)
+    ? `<a class="btn" href="#library" data-lib="bank" data-banksec="${top}">See ${esc(S.short)} Interview Questions <i class="ic ic-go" aria-hidden="true"></i></a>`
+    : `<a class="btn" href="#library" data-lib="res" data-sector="${top}">Read the ${esc(S.short)} Guides <i class="ic ic-go" aria-hidden="true"></i></a>`;
+  $('#quizBox').innerHTML = `<div class="qcard result">
+<div class="qprog"><span>Your Closest Match</span><button type="button" class="linkbtn" data-q="retake">Retake the Quiz</button></div>
+<h2 tabindex="-1">${esc(S.name)}</h2><p class="rdesc">${esc(S.desc)}</p>
+<h3 class="rh">A Normal Week Might Include</h3><ul class="week">${S.week.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+<h3 class="rh">How You Matched</h3>${order.map(k => `<div class="mrow"><span>${esc(SECTORS[k].name)}</span><span class="mbar"><i style="--c:${k === top ? '#1F6B4A' : '#C3CAC6'};width:${Math.max(3, Math.round(s[k] / max * 100))}%"></i></span></div>`).join('')}
+<div class="ctas">${next}<a class="btn ghost" href="#coaching" data-topic="Career Direction Call">Talk It Through with a Coach</a></div>
+<p class="note">A starting point, not a verdict. Most people try two or three areas before they're sure.</p></div>`;
+  if (focus) $('#quizBox h2').focus({ preventScroll: true });
+}
+$('#quizBox').addEventListener('click', e => {
+  const b = e.target.closest('[data-q]'); if (!b) return;
+  const v = b.dataset.q;
+  if (v === 'back') quiz.i = Math.max(0, quiz.i - 1);
+  else if (v === 'retake') { quiz.i = 0; quiz.a = []; }
+  else { quiz.a[quiz.i] = +v; quiz.i++; }
+  renderQuiz(true);
+});
+
+/* ---------- coaching forms ---------- */
+const LABELS = { name: 'Name', email: 'Email', telegram: 'Telegram', school: 'School', year: 'Year', interest: 'Interested in', session: 'Request', times: 'Good times', message: 'Message', firm: 'Firm', roles: 'Roles', timing: 'Timing', help: 'Interested in' };
+$('#sInterest').innerHTML = [...KEYS.map(k => SECTORS[k].name), 'Not Sure Yet'].map(n => `<label><input type="checkbox" name="interest" value="${esc(n)}"><span>${esc(n)}</span></label>`).join('');
+function setTab(t) {
+  $$('[data-tab][role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  $('#p-student').hidden = t !== 'student'; $('#p-firm').hidden = t !== 'firm';
+}
+$$('[data-tab][role=tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+/* hiring form: one block per role, + adds another */
+let roleN = 0;
+function roleRow(first) {
+  const n = ++roleN;
+  return `<div class="role"><div class="role-head"><b>Role</b>${first ? '' : '<button type="button" class="linkbtn" data-rm>Remove</button>'}</div>
+<div class="role-grid"><div class="field"><label for="rT${n}">Role Title</label><input id="rT${n}" name="role_title" placeholder="e.g. M&amp;A Intern"></div>
+<div class="field"><label for="rS${n}">Number of Spots</label><input id="rS${n}" name="role_spots" type="number" min="1" max="99" inputmode="numeric" placeholder="e.g. 2"></div>
+<div class="field"><label for="rP${n}">Time Period</label><input id="rP${n}" name="role_period" placeholder="e.g. May–Aug 2027"></div></div></div>`;
+}
+function numberRoles() { $$('#roleRows .role-head b').forEach((b, i, all) => { b.textContent = all.length > 1 ? `Role ${i + 1}` : 'Role'; }); }
+function resetRoles() { $('#roleRows').innerHTML = roleRow(true); numberRoles(); }
+function roleLines(form) {
+  return $$('.role', form).map(r => {
+    const [t, s, p] = $$('input', r).map(i => i.value.trim());
+    return [t, s && `${s} ${+s === 1 ? 'spot' : 'spots'}`, p].filter(Boolean).join(', ');
+  }).filter(Boolean).map((v, i, all) => [all.length > 1 ? `Role ${i + 1}` : 'Role', v]);
+}
+resetRoles();
+$('#addRole').onclick = () => {
+  $('#roleRows').insertAdjacentHTML('beforeend', roleRow(false)); numberRoles();
+  $('#roleRows .role:last-child input').focus();
+};
+$('#roleRows').addEventListener('click', e => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  b.closest('.role').replaceWith(); numberRoles(); $('#addRole').focus();
+});
+function wireForm(form, subject) {
+  const done = form.nextElementSibling;
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); if (!form.reportValidity()) return;
+    const fd = new FormData(form), seen = new Set(), lines = [], fields = {};
+    for (const k of fd.keys()) {
+      if (seen.has(k)) continue; seen.add(k);
+      if (k.startsWith('role_')) { if (k === 'role_title') roleLines(form).forEach(([l, v]) => { lines.push(`${l}: ${v}`); fields[l] = v; }); continue; }
+      let v = fd.getAll(k).map(x => String(x).trim()).filter(Boolean).join(', ');
+      if (k === 'telegram' && v && !v.startsWith('@')) v = '@' + v;
+      if (v) { lines.push(`${LABELS[k] || k}: ${v}`); fields[LABELS[k] || k] = v; }
+    }
+    const text = lines.join('\n'), subj = subject(fd);
+    if (CONFIG.formEndpoint) {
+      try {
+        const r = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: subj, ...fields }) });
+        if (r.ok) { done.innerHTML = '<h3>Thanks, That\'s With Us</h3><p>We\'ll reply by email.</p>'; form.hidden = true; done.hidden = false; form.reset(); if (form.id === 'firmForm') resetRoles(); return; }
+      } catch (err) { /* fall back to email */ }
+    }
+    done.innerHTML = `<h3>Almost There</h3><p>This form isn't connected to an inbox yet, so nothing has been sent. Copy the message and email it to <strong>${CONFIG.email}</strong>.</p>
+<pre class="msg">${esc('Subject: ' + subj + '\n\n' + text)}</pre>
+<div class="ctas"><button type="button" class="btn" data-d="copy">Copy Message</button><a class="btn ghost" href="mailto:${CONFIG.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}">Open Email App</a><button type="button" class="linkbtn" data-d="edit">Edit</button></div>`;
+    form.hidden = true; done.hidden = false;
+    done.onclick = ev => {
+      const d = ev.target.closest('[data-d]'); if (!d) return;
+      if (d.dataset.d === 'edit') { done.hidden = true; form.hidden = false; return; }
+      navigator.clipboard.writeText('Subject: ' + subj + '\n\n' + text).then(() => toast('Copied. Paste it into an email to ' + CONFIG.email))
+        .catch(() => { const r = document.createRange(); r.selectNodeContents($('.msg', done)); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast('Selected. Press Ctrl+C or Cmd+C to copy'); });
+    };
+  });
+}
+wireForm($('#studentForm'), fd => `Coaching request: ${fd.get('session')} (${fd.get('name')})`);
+wireForm($('#firmForm'), fd => `Hiring enquiry: ${fd.get('firm')}`);
+
+/* ---------- routing ---------- */
+const NAMES = { home: 'Offr', events: 'Event calendar', library: 'Resource library', tracker: 'Job tracker', quiz: 'Career quiz', coaching: 'Coaching' };
+let pending = null;
+function applyPending() {
+  if (!pending) return;
+  setTab(pending.tab || 'student');
+  if (pending.topic) { const sel = $('#sSession'); if ([...sel.options].some(o => o.value === pending.topic)) sel.value = pending.topic; }
+  pending = null;
+}
+function route() {
+  const go = () => swapView();
+  go();
+}
+function swapView() {
+  let h = location.hash.slice(1);
+  if (!NAMES[h]) h = 'home';
+  $$('.view').forEach(v => v.hidden = v.dataset.view !== h);
+  $$('.nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.title = h === 'home' ? 'Offr | Unlock Your Next Offr' : `${NAMES[h]} | Offr`;
+  if (h === 'coaching') applyPending();
+  if (h !== 'library') $('#cart').hidden = true;
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const d = a.dataset;
+  if (d.lib) setLibTab(d.lib);
+  if (d.banksec) { bank.sec = d.banksec; bank.open = null; renderBank(); }
+  if (d.sector) { lib.sector = d.sector; lib.type = 'all'; lib.q = ''; $('#libQ').value = ''; renderRes(); }
+  if (d.topic || d.tab) pending = { topic: d.topic, tab: d.tab };
+  if (a.getAttribute('href') === location.hash || (a.getAttribute('href') === '#home' && !location.hash)) { e.preventDefault(); route(); }
+});
+window.addEventListener('hashchange', route);
+
+{
+  /* a short, mixed set: a strip of every firm gets too wide for iPhone Safari to draw */
+  const names = ['J.P. Morgan', 'Goldman Sachs', 'Lazard', 'GIC', 'Evercore', 'DBS', 'Blackstone', 'Rothschild & Co', 'Jungle Ventures', 'Morgan Stanley',
+    'Temasek', 'Moelis & Company', 'UOB', 'KKR', 'Antler', 'CLSA'];
+  const row = names.map(n => `<span class="mq-item">${logo(n)}${esc(n)}</span>`).join('');
+  $('#mq').innerHTML = `<div style="display:flex">${row}</div><div style="display:flex" aria-hidden="true">${row}</div>`;
+}
+$$('.js-mail').forEach(a => { a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; });
+/* home hero preview: the newest open roles */
+const heroRoles = () => { $('#heroRoles').innerHTML = [...ROLES].sort((a, b) => a.posted - b.posted).slice(0, 5).map(r => `<li>${logo(r.firm)}<div><b>${esc(r.title)}</b><span>${esc(r.firm)} · ${esc(r.type)} · ${esc(r.loc)}</span></div><em class="${r.due && daysTo(r.due) <= 10 ? 'soon' : ''}">${r.due ? 'Closes ' + short(r.due) : posted(r.posted)}</em><span class="aw-in">${r.url ? 'Apply' : 'In'}</span></li>`).join(''); };
+heroRoles();
+/* live roles: jobs.json is written by fetch-jobs.mjs from firms' public job-board feeds */
+fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j?.roles?.length) return;
+  const have = new Set(ROLES.map(r => r.id));
+  j.roles.filter(r => !have.has(r.id)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
+  buildFilters(); renderAll(); heroRoles();
+}).catch(() => {});
+saveCart(); buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); renderQuiz(false); route();
+
+/* ---------- dropdowns and date pickers, drawn by us instead of the browser (Zouk style) ---------- */
+// The native <select> / <input type=date> stays in the page, hidden, and keeps the value.
+// Code that sets .value keeps working: the setter is wrapped so the visible control follows.
+let ddOpen = null;
+function ddClose() { if (!ddOpen) return; ddOpen.pop.remove(); ddOpen.btn.setAttribute('aria-expanded', 'false'); ddOpen = null; }
+function ddPlace(btn, pop) {
+  const r = btn.getBoundingClientRect(), h = pop.offsetHeight, below = innerHeight - r.bottom;
+  pop.style.minWidth = r.width + 'px';
+  pop.style.left = Math.max(8, Math.min(r.left, innerWidth - pop.offsetWidth - 8)) + 'px';
+  pop.style.top = (below < h + 12 && r.top > h + 12 ? r.top - h - 4 : r.bottom + 4) + 'px';
+}
+function ddOpenWith(btn, pop, onKey) {
+  ddClose();
+  document.body.appendChild(pop); ddPlace(btn, pop);
+  btn.setAttribute('aria-expanded', 'true');
+  ddOpen = { btn, pop, onKey };
+}
+document.addEventListener('pointerdown', e => { if (ddOpen && !ddOpen.pop.contains(e.target) && !ddOpen.btn.contains(e.target)) ddClose(); });
+addEventListener('resize', ddClose);
+addEventListener('scroll', e => { if (ddOpen && !ddOpen.pop.contains(e.target)) ddPlace(ddOpen.btn, ddOpen.pop); }, true);
+document.addEventListener('keydown', e => {
+  if (!ddOpen) return;
+  if (e.key === 'Escape') { const b = ddOpen.btn; ddClose(); b.focus(); e.preventDefault(); return; }
+  if (e.key === 'Tab') { ddClose(); return; }
+  ddOpen.onKey && ddOpen.onKey(e);
+});
+const fire = el => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+function watchValue(el, proto, after) {
+  const d = Object.getOwnPropertyDescriptor(proto, 'value');
+  Object.defineProperty(el, 'value', { configurable: true, get() { return d.get.call(this); }, set(v) { d.set.call(this, v); after(); } });
+  const form = el.form; if (form) form.addEventListener('reset', () => setTimeout(after));
+}
+function labelFor(el, btn) {
+  if (el.id) { const l = document.querySelector(`label[for="${el.id}"]`); if (l) { l.htmlFor = btn.id; return; } }
+  const wrap = el.closest('label');
+  if (wrap) { const c = wrap.cloneNode(true); c.querySelectorAll('select,input,button').forEach(n => n.remove()); btn.dataset.name = c.textContent.trim(); return; }
+  if (el.getAttribute('aria-label')) btn.dataset.name = el.getAttribute('aria-label');
+}
+const nameIt = btn => { if (btn.dataset.name) btn.setAttribute('aria-label', `${btn.dataset.name}: ${btn.querySelector('.dd-v').textContent}`); };
+let ddN = 0;
+
+function dressSelect(sel) {
+  sel.dataset.dressed = '1';
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'dd'; btn.id = 'dd' + (++ddN);
+  btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<span class="dd-v"></span><i class="ic ic-down" aria-hidden="true"></i>';
+  sel.classList.add('dressed'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+  sel.after(btn); labelFor(sel, btn);
+  const show = () => { const o = sel.options[sel.selectedIndex]; btn.firstChild.textContent = o ? o.textContent : ''; nameIt(btn); };
+  watchValue(sel, HTMLSelectElement.prototype, show);
+  new MutationObserver(show).observe(sel, { childList: true, subtree: true, characterData: true });
+  sel.addEventListener('change', show);
+  show();
+  btn.addEventListener('click', () => {
+    if (ddOpen && ddOpen.btn === btn) { ddClose(); return; }
+    const pop = document.createElement('ul');
+    pop.className = 'dd-menu'; pop.setAttribute('role', 'listbox'); pop.id = btn.id + '-list';
+    btn.setAttribute('aria-controls', pop.id);
+    pop.innerHTML = [...sel.options].map((o, i) => `<li role="option" tabindex="-1" data-i="${i}" aria-selected="${i === sel.selectedIndex}">${esc(o.textContent)}</li>`).join('');
+    const items = [...pop.children];
+    const pick = i => { if (i !== sel.selectedIndex) { sel.selectedIndex = i; show(); fire(sel); } ddClose(); btn.focus(); };
+    pop.addEventListener('click', e => { const li = e.target.closest('li'); if (li) pick(+li.dataset.i); });
+    ddOpenWith(btn, pop, e => {
+      const at = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = Math.max(0, Math.min(items.length - 1, (at < 0 ? sel.selectedIndex : at) + (e.key === 'ArrowDown' ? 1 : -1))); items[n].focus(); }
+      else if ((e.key === 'Enter' || e.key === ' ') && at >= 0) { e.preventDefault(); pick(at); }
+    });
+    (items[sel.selectedIndex] || items[0])?.focus({ preventScroll: true });
+  });
+  btn.addEventListener('keydown', e => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !ddOpen) { e.preventDefault(); btn.click(); } });
+}
+
+const isoOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function dressDate(inp) {
+  inp.dataset.dressed = '1';
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'dd dd-date'; btn.id = 'dd' + (++ddN);
+  btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<i class="ic ic-cal" aria-hidden="true"></i><span class="dd-v"></span><i class="ic ic-down" aria-hidden="true"></i>';
+  inp.classList.add('dressed'); inp.tabIndex = -1; inp.setAttribute('aria-hidden', 'true');
+  inp.after(btn); labelFor(inp, btn);
+  const show = () => {
+    const v = inp.value, t = btn.querySelector('.dd-v');
+    t.textContent = v ? new Date(v + 'T00:00').toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Pick a Date';
+    btn.classList.toggle('empty', !v); nameIt(btn);
+  };
+  watchValue(inp, HTMLInputElement.prototype, show);
+  inp.addEventListener('change', show);
+  show();
+  btn.addEventListener('click', () => {
+    if (ddOpen && ddOpen.btn === btn) { ddClose(); return; }
+    const pop = document.createElement('div');
+    pop.className = 'dd-menu dp'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Choose a date');
+    const now = new Date(), cur = inp.value ? new Date(inp.value + 'T00:00') : now;
+    let m = new Date(cur.getFullYear(), cur.getMonth(), 1);
+    const draw = () => {
+      const lead = (m.getDay() + 6) % 7, days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+      let cells = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => `<span class="dp-dow">${d}</span>`).join('') + '<span></span>'.repeat(lead);
+      for (let d = 1; d <= days; d++) {
+        const k = isoOf(new Date(m.getFullYear(), m.getMonth(), d));
+        cells += `<button type="button" class="dp-d${k === inp.value ? ' on' : ''}${k === isoOf(now) ? ' now' : ''}" data-d="${k}">${d}</button>`;
+      }
+      pop.innerHTML = `<div class="dp-head"><button type="button" class="dp-nav" data-m="-1" aria-label="Previous month"><i class="ic ic-back" aria-hidden="true"></i></button><b>${m.toLocaleDateString('en-SG', { month: 'long', year: 'numeric' })}</b><button type="button" class="dp-nav" data-m="1" aria-label="Next month"><i class="ic ic-go" aria-hidden="true"></i></button></div><div class="dp-grid">${cells}</div>${inp.required ? '' : '<div class="dp-foot"><button type="button" class="linkbtn" data-clear>Clear</button><button type="button" class="linkbtn" data-today>Today</button></div>'}`;
+    };
+    const set = v => { inp.value = v; fire(inp); ddClose(); btn.focus(); };
+    pop.addEventListener('click', e => {
+      const nav = e.target.closest('[data-m]'); if (nav) { m = new Date(m.getFullYear(), m.getMonth() + +nav.dataset.m, 1); draw(); return; }
+      const d = e.target.closest('[data-d]'); if (d) { set(d.dataset.d); return; }
+      if (e.target.closest('[data-clear]')) set('');
+      if (e.target.closest('[data-today]')) set(isoOf(now));
+    });
+    draw();
+    ddOpenWith(btn, pop, e => {
+      const days = [...pop.querySelectorAll('.dp-d')], at = days.indexOf(document.activeElement);
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (step && at >= 0) { e.preventDefault(); const n = at + step; if (days[n]) days[n].focus(); }
+    });
+    (pop.querySelector('.dp-d.on') || pop.querySelector('.dp-d.now') || pop.querySelector('.dp-d'))?.focus({ preventScroll: true });
+  });
+}
+function dress(root = document) {
+  $$('select:not([data-dressed])', root).forEach(dressSelect);
+  $$('input[type=date]:not([data-dressed])', root).forEach(dressDate);
+}
+dress();
+new MutationObserver(ms => { if (ms.some(m => m.addedNodes.length)) dress(); }).observe(document.body, { childList: true, subtree: true });
+}
