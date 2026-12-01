@@ -5,10 +5,15 @@ const CONFIG = {
   registerUrl: '',  // Google Form link for Offr Night sign-ups
   formEndpoint: '', // e.g. a Formspree URL so the coaching forms actually send
   checkoutUrl: '',  // e.g. a Stripe payment link for question packs
+  supabaseUrl: '',  // Supabase project URL. Blank = tracker saved on this device only, no sign-in (see supabase/README.md)
+  supabaseKey: '',  // Supabase anon (public) key. Safe to publish: row-level security decides what each account can read
+  googleSignIn: false, // true shows Continue with Google (turn on the Google provider in Supabase first)
+  fileCheckoutUrl: '', // Stripe payment link for one S$8 firm application file
   libraryLive: false, // true shows the interview-question catalogue and guides; false shows "Launching Soon"
   logoKey: 'pk_Q8NPdZ_FQ1Gtukav5dLFQw' // logo.dev publishable key (pk_...). Blank = letter tiles instead of logos
 };
-const PRICE = { round: 3, firm: 8, pass: 15 };
+const PRICE = { round: 3, firm: 8, pass: 15, file: 8 };
+const AUTH = { sb: null, user: null, unlocks: new Set(), index: {}, files: {} };
 if (!CONFIG.libraryLive) document.documentElement.classList.add('lib-soon');
 
 /* ---------- smooth scroll (Lenis 1.3.29, loaded from unpkg in index.html) ----------
@@ -631,7 +636,7 @@ const stageName = v => STAGES.find(s => s[0] === v)[1];
 // no example applications: the tracker starts empty. Old example entries (ids s0–s5) saved by earlier visits are dropped.
 let apps = (store.get('fs-apps2', null) || []).filter(a => !/^s\d+$/.test(String(a.id)));
 let outs = new Set(store.get('fs-outs', []));
-const saveApps = () => { store.set('fs-apps2', apps); store.set('fs-outs', [...outs]); };
+const saveApps = () => { store.set('fs-apps2', apps); store.set('fs-outs', [...outs]); pushTracker(); };
 const jf = { q: '', sec: new Set(), tier: new Set(), type: new Set(), loc: new Set(), showOut: false, sort: 'new' };
 let jtView = 'browse', layout = 'list', editing = null;
 
@@ -715,9 +720,9 @@ function renderMine() {
     $('#mine').innerHTML = `<div class="tscroll"><table class="apps"><thead><tr><th>Firm</th><th>Role</th><th>Stage</th><th>Deadline</th><th>Applied</th><th>Notes</th><th></th></tr></thead><tbody>${sorted.map(a => `<tr data-id="${esc(a.id)}">
 <td class="firmcell"><div class="fc">${logo(a.firm)}${esc(a.firm)}</div></td><td class="rolecell">${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.role)} <i class="ic ic-ext" aria-hidden="true"></i></a>` : esc(a.role)}</td><td>${stageSel(a)}</td>
 <td data-l="Deadline">${dueText(a)}</td><td data-l="Applied">${a.applied ? short(a.applied) : '<span class="muted">–</span>'}</td><td class="notecell muted">${esc(a.note || '')}</td>
-<td class="acts"><button type="button" class="linkbtn" data-act="edit">Edit</button><button type="button" class="linkbtn" data-act="del">Delete</button></td></tr>`).join('')}</tbody></table></div>`;
+<td class="acts"><button type="button" class="linkbtn" data-act="file">Open File</button><button type="button" class="linkbtn" data-act="edit">Edit</button><button type="button" class="linkbtn" data-act="del">Delete</button></td></tr>`).join('')}</tbody></table></div>`;
   } else {
-    $('#mine').innerHTML = `<div class="board">${STAGES.map(([v, l, col]) => { const list = sorted.filter(a => a.status === v); return `<section class="col" style="--c:${col}"><h3>${l}<span>${list.length}</span></h3>${list.map(a => `<article class="card" data-id="${esc(a.id)}"><h4>${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.role)}</a>` : esc(a.role)}</h4><p>${esc(a.firm)}</p>${a.due ? `<p>${dueText(a)}</p>` : ''}${stageSel(a)}<div><button type="button" class="linkbtn" data-act="edit">Edit</button><button type="button" class="linkbtn" data-act="del">Delete</button></div></article>`).join('')}</section>`; }).join('')}</div>`;
+    $('#mine').innerHTML = `<div class="board">${STAGES.map(([v, l, col]) => { const list = sorted.filter(a => a.status === v); return `<section class="col" style="--c:${col}"><h3>${l}<span>${list.length}</span></h3>${list.map(a => `<article class="card" data-id="${esc(a.id)}"><h4>${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.role)}</a>` : esc(a.role)}</h4><p>${esc(a.firm)}</p>${a.due ? `<p>${dueText(a)}</p>` : ''}${stageSel(a)}<div><button type="button" class="linkbtn" data-act="file">Open File</button><button type="button" class="linkbtn" data-act="edit">Edit</button><button type="button" class="linkbtn" data-act="del">Delete</button></div></article>`).join('')}</section>`; }).join('')}</div>`;
   }
 }
 function renderAll() { renderJobs(); renderMine(); }
@@ -730,6 +735,7 @@ $('#mine').addEventListener('change', e => {
 $('#mine').addEventListener('click', e => {
   const b = e.target.closest('button[data-act]'); if (!b) return;
   const id = b.closest('[data-id]').dataset.id, i = apps.findIndex(x => x.id === id), a = apps[i];
+  if (b.dataset.act === 'file') { openFile(id); return; }
   if (b.dataset.act === 'edit') { openForm(a); $('#appForm').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   else { apps.splice(i, 1); saveApps(); renderAll(); toast(`Deleted ${a.firm}`, 'Undo', () => { apps.splice(i, 0, a); saveApps(); renderAll(); }); }
 });
@@ -754,9 +760,10 @@ $('#appForm').onsubmit = e => {
   saveApps(); $('#appForm').hidden = true; editing = null; renderAll();
 };
 function setJt(v) {
+  if (v === 'mine') { location.hash = '#account'; return; }   // My Applications lives in My Account
   jtView = v;
   $$('[data-jt]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.jt === v)));
-  $('#jtBrowse').hidden = v !== 'browse'; $('#jtMine').hidden = v !== 'mine'; $('#jtDir').hidden = v !== 'dir';
+  $('#jtBrowse').hidden = v !== 'browse'; $('#jtDir').hidden = v !== 'dir';
   if (v === 'dir') renderDir();
 }
 $$('[data-jt]').forEach(b => b.onclick = () => setJt(b.dataset.jt));
@@ -782,13 +789,13 @@ $('#dirCount').textContent = DIRECTORY.length;
 
 /* ---------- career quiz ---------- */
 const QUESTIONS = [
-  { q: 'Which part of a group project do you end up doing?', o: [['The model and the numbers', { IB: 2, PE: 2 }], ['The pitch and the story', { VC: 2, PB: 1 }], ['The research and the write-up', { ER: 2, PE: 1 }], ['Chasing the deadline and making quick calls', { ST: 2, IB: 1 }]] },
-  { q: 'How do you feel about a 2am deadline?', o: [['Fine, if the deal is real', { IB: 2, PE: 1 }], ['I can push hard in bursts, then recover', { VC: 2, PE: 1 }], ['I want a hard stop when the market closes', { ST: 2, ER: 1 }], ['I\'d rather have steady hours', { PB: 2, ER: 1 }]] },
-  { q: 'Which question would you rather spend a week on?', o: [['What would a buyer pay for this company?', { IB: 2, PE: 1 }], ['Should we own this business for five years?', { PE: 2, IB: 1 }], ['Could this ten-person startup become huge?', { VC: 2 }], ['Is this listed stock priced wrong?', { ER: 2, ST: 1 }]] },
-  { q: 'How would you like to be judged?', o: [['Did the deal close?', { IB: 2 }], ['Did the investment pay off years later?', { PE: 2, VC: 2 }], ['Was my call on the stock right?', { ER: 2, ST: 1 }], ['Did my clients stay and trust me?', { PB: 2, ST: 1 }]] },
-  { q: 'What\'s your relationship with Excel?', o: [['Keyboard only, and I enjoy it', { IB: 2, PE: 1 }], ['A tool to test an idea, then move on', { VC: 2, ER: 1 }], ['Fast mental maths matters more to me', { ST: 2 }], ['Useful, but people matter more', { PB: 2, VC: 1 }]] },
-  { q: 'Pick a place to work.', o: [['A small team where I see every part of the deal', { IB: 2, PE: 1 }], ['A loud floor where things move by the second', { ST: 2 }], ['A quiet desk and a stack of annual reports', { ER: 2 }], ['Out of the office, meeting founders or clients', { VC: 2, PB: 2 }]] },
-  { q: 'Five years from now, you want to be…', o: [['Running deals for companies', { IB: 2, PE: 1 }], ['Backing companies with real money', { PE: 2, VC: 2 }], ['Known for good calls on markets', { ER: 2, ST: 2 }], ['Looking after a book of clients', { PB: 2 }]] }
+  { q: 'A free Saturday. What are you most likely doing?', o: [['Planning the group trip down to the last booking', { IB: 2, PE: 1 }], ['Trying the new place everyone’s talking about', { VC: 2, PB: 1 }], ['Going deep on one topic, a book, a documentary, a rabbit hole', { ER: 2, PE: 1 }], ['Playing something competitive, like chess, poker or sport', { ST: 2, IB: 1 }]] },
+  { q: 'What do your friends come to you for?', o: [['Getting it done, and done properly', { IB: 2, PE: 1 }], ['An honest view before a big decision', { PE: 2, ER: 1 }], ['Knowing someone for everything', { PB: 2, VC: 1 }], ['A quick answer, right now', { ST: 2, VC: 1 }]] },
+  { q: 'Which compliment would mean the most to you?', o: [['You never drop the ball', { IB: 2, PB: 1 }], ['You saw that coming before anyone else', { ER: 2, VC: 1 }], ['You make people feel looked after', { PB: 2 }], ['You stay calm when everything moves fast', { ST: 2, PE: 1 }]] },
+  { q: 'Two days before a group project is due, you…', o: [['Make the timeline and chase everyone', { IB: 2, ST: 1 }], ['Fix the core idea so it actually holds up', { PE: 2, ER: 1 }], ['Polish the pitch so it lands', { VC: 2, PB: 1 }], ['Check the one part nobody else looked at', { ER: 2, PE: 1 }]] },
+  { q: 'Which would you most like to win?', o: [['A hackathon, with a brand new idea', { VC: 2, ER: 1 }], ['A trading game, against the clock', { ST: 2 }], ['A case competition', { IB: 2, PE: 2 }], ['A vote to lead the club', { PB: 2, VC: 1 }]] },
+  { q: 'How do you like your days?', o: [['Different every day, with lots of new people', { VC: 2, PB: 2 }], ['Intense for weeks, then a proper break', { IB: 2, PE: 1 }], ['Quiet and focused, one problem at a time', { ER: 2, PE: 1 }], ['Fast, with a clear result by the end of the day', { ST: 2, IB: 1 }]] },
+  { q: 'When you buy something expensive, you…', o: [['Read every review and compare for weeks', { ER: 2, IB: 1 }], ['Ask if it’ll still be worth it in five years', { PE: 2, PB: 1 }], ['Go with your gut once it feels right', { ST: 2, VC: 2 }], ['Ask the people you trust what they’d do', { PB: 2, PE: 1 }]] }
 ];
 const N = QUESTIONS.length, quiz = { i: 0, a: [] };
 function renderQuiz(focus) {
@@ -960,11 +967,181 @@ document.addEventListener('click', e => {
 fetch('reviews.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.reviews)) { REVIEWS = j.reviews; renderReviews(); } }).catch(() => {});
 renderReviews();
 
+/* ---------- my account: sign-in (Supabase) and the personal tracker ----------
+   With CONFIG.supabaseUrl/supabaseKey blank, the tracker is kept on this device only and nobody can sign in.
+   Set both (see supabase/README.md) and students sign in with an emailed link; their tracker is saved to
+   the `trackers` table and follows them across devices. */
+const authOn = () => !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
+const fkey = n => String(n || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+async function initAuth() {
+  renderWho();
+  if (!authOn()) return;
+  try { await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'); } catch (e) { return; }
+  AUTH.sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey, { auth: { flowType: 'pkce' } });
+  AUTH.sb.auth.onAuthStateChange((ev, session) => {
+    const u = session?.user || null;
+    if ((u && u.id) === (AUTH.user && AUTH.user.id)) return;
+    AUTH.user = u;
+    setTimeout(afterAuth);   // Supabase asks that its own calls wait until this callback has returned
+  });
+  AUTH.sb.from('firm_file_index').select('*').then(({ data }) => {
+    (data || []).forEach(r => { AUTH.index[r.firm_key] = r; });
+    if (fileId) renderAccount();
+  });
+  renderWho();
+}
+async function afterAuth() {
+  renderWho();
+  if (!AUTH.user) { renderAll(); renderAccount(); return; }
+  const [{ data: t }, { data: u }] = await Promise.all([
+    AUTH.sb.from('trackers').select('apps').eq('user_id', AUTH.user.id).maybeSingle(),
+    AUTH.sb.from('unlocks').select('firm_key').eq('user_id', AUTH.user.id)
+  ]);
+  const remote = Array.isArray(t?.apps) ? t.apps : [], ids = new Set(remote.map(a => a.id));
+  apps = [...remote, ...apps.filter(a => !ids.has(a.id))];   // anything tracked before signing in joins the account
+  AUTH.unlocks = new Set((u || []).map(x => x.firm_key));
+  saveApps(); renderAll(); renderAccount();
+}
+let pushT = null;
+function pushTracker() {
+  if (!AUTH.user) return;
+  clearTimeout(pushT);
+  pushT = setTimeout(() => AUTH.sb.from('trackers').upsert({ user_id: AUTH.user.id, apps, updated_at: new Date().toISOString() })
+    .then(({ error }) => { if (error) toast('Couldn’t reach your account. Saved on this device for now.'); }), 600);
+}
+function renderWho() {
+  const who = $('#acctWho'), on = authOn() && AUTH.sb;
+  if (AUTH.user) who.innerHTML = `<span>Signed in as ${esc(AUTH.user.email || 'you')}</span><button type="button" class="linkbtn" id="signOut">Sign Out</button>`;
+  else if (on) who.innerHTML = '';
+  else who.innerHTML = '';
+  $('#signIn').hidden = !on || !!AUTH.user;
+  $('#siGoogle').hidden = !CONFIG.googleSignIn;
+  $('#saveNote').textContent = AUTH.user ? 'Saved to your Offr account.' : on ? 'Saved on this device. Sign in to keep it across devices.' : 'Saved on this device.';
+}
+$('#signIn').onsubmit = async e => {
+  e.preventDefault();
+  const email = $('#siEmail').value.trim(), msg = $('#siMsg');
+  if (!/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'Enter your email address first.'; $('#siEmail').focus(); return; }
+  msg.textContent = 'Sending…';
+  const { error } = await AUTH.sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname + '#account' } });
+  msg.textContent = error ? 'That didn’t send. Check the address and try again.' : `Check ${email} for your sign-in link. Open it in this browser.`;
+};
+$('#siGoogle').onclick = () => AUTH.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname + '#account' } });
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#signOut')) return;
+  await AUTH.sb.auth.signOut();
+  apps = []; AUTH.unlocks = new Set(); fileId = null;   // a shared laptop keeps nothing of yours
+  saveApps(); renderAll(); renderAccount(); toast('Signed out');
+});
+
+/* ---------- application file: one per tracked role, paywalled per firm ----------
+   A firm's file unlocks for PRICE.file once, for every role tracked at that firm.
+   The questions live in Supabase (`firm_files`) and are only sent to accounts with a row in `unlocks`,
+   which the Stripe webhook adds after payment. Firms with no file yet show "Being Built" instead of a price. */
+const FILE_ROUNDS = [['applied', 'Applied'], ['test', 'Online Test or HireVue'], ['case', 'Case Study'], ['r1', 'Round 1'], ['r2', 'Round 2'], ['final', 'Final Round or Superday']];
+const OUTCOMES = [['', 'Still Going'], ['offer', 'Offer'], ['rejected', 'Rejected'], ['withdrew', 'Withdrew']];
+let fileId = null;
+const notified = new Set(store.get('fs-notify', []));
+function openFile(id) { fileId = id; if (location.hash !== '#account') location.hash = '#account'; else { renderAccount(); toTop(); } }
+function renderAccount() {
+  const a = fileId && apps.find(x => x.id === fileId);
+  if (!a) fileId = null;
+  $('#acctMain').hidden = !!a; $('#appFile').hidden = !a;
+  if (a) renderFile(a);
+}
+const nextRound = a => { const r = FILE_ROUNDS.slice(1).find(([k]) => !(a.rounds && a.rounds[k] && a.rounds[k].done)); return r ? r[1] : null; };
+function syncStatus(a) {
+  const rs = a.rounds || {};
+  if (a.outcome === 'offer') a.status = 'offer';
+  else if (a.outcome) a.status = 'closed';
+  else if (FILE_ROUNDS.slice(1).some(([k]) => rs[k] && rs[k].done)) a.status = 'interview';
+  else if (rs.applied && rs.applied.done) a.status = 'applied';
+  if (rs.applied && rs.applied.done) a.applied = rs.applied.date || a.applied || iso(today);
+}
+const askText = (a, what) => [`${what} for ${a.role} at ${a.firm}.`, nextRound(a) && `Next round: ${nextRound(a)}.`, a.next && `Interview on ${short(a.next)}.`].filter(Boolean).join(' ');
+async function loadFirmFile(k) {
+  const { data } = await AUTH.sb.from('firm_files').select('*').eq('firm_key', k).maybeSingle();
+  AUTH.files[k] = data || { rounds: [] };
+}
+function renderFile(a) {
+  if (!a.rounds) { a.rounds = {}; if (a.applied) a.rounds.applied = { done: true, date: a.applied }; }
+  const k = fkey(a.firm), info = AUTH.index[k], open = AUTH.unlocks.has(k), content = AUTH.files[k];
+  if (open && !content && AUTH.sb) loadFirmFile(k).then(() => { if (fileId === a.id) renderFile(a); });
+  const nx = nextRound(a), n = a.next ? daysTo(a.next) : null, soon = n !== null && n >= 0 && n <= 7;
+  const when = n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `in ${n} Days`;
+  const help = `<section class="file-sec file-help${soon ? ' urgent' : ''}"><h3>${soon ? `Your ${esc(nx || 'Interview')} Is ${when}` : 'Before Your Next Round'}</h3>
+<ul class="file-acts">
+<li><div><b>Speak to a Senior Who Worked at ${esc(a.firm)}</b><span>Ask how their ${esc(a.firm)} rounds went and what the team looks for</span></div><a class="btn" href="#guidance" data-topic="Senior Call for a Specific Firm" data-ask="${esc(askText(a, 'Senior call'))}">Request a Call</a></li>
+<li><div><b>${nx ? `Book a Mock for Your ${esc(nx)}` : 'Book a Mock Interview'}</b><span>Run the round with a senior, then get written notes</span></div><a class="btn ghost" href="#guidance" data-topic="Mock Interview" data-ask="${esc(askText(a, 'Mock interview'))}">Book a Mock</a></li>
+</ul></section>`;
+  const rounds = `<section class="file-sec"><h3>Your Rounds</h3>
+<div class="file-next"><div class="field"><label for="fxNext">Next Interview Date</label><input id="fxNext" type="date" data-fx="next" value="${esc(a.next || '')}"></div>${n !== null && n >= 0 ? `<p class="${soon ? 'soon' : ''}">${n === 0 ? 'Today' : 'In ' + plural(n, 'day')}</p>` : ''}</div>
+<ol class="rounds">${FILE_ROUNDS.map(([rk, l]) => { const r = a.rounds[rk] || {}; return `<li class="${r.done ? 'done' : ''}"><label class="rchk"><input type="checkbox" data-rk="${rk}"${r.done ? ' checked' : ''}><span>${l}</span></label><div class="field"><label class="sr" for="rd-${rk}">${l} Date</label><input id="rd-${rk}" type="date" data-rd="${rk}" value="${esc(r.date || '')}"></div><div class="field"><label class="sr" for="rn-${rk}">${l} Notes</label><input id="rn-${rk}" data-rn="${rk}" value="${esc(r.note || '')}" placeholder="Notes"></div></li>`; }).join('')}</ol>
+<div class="field file-out"><label for="fxOut">Outcome</label><select id="fxOut" data-fx="outcome">${OUTCOMES.map(([v, l]) => `<option value="${v}"${(a.outcome || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div></section>`;
+  const qRounds = open && content ? content.rounds : (info ? info.rounds : FILE_ROUNDS.slice(1).map(([, l]) => ({ name: l })));
+  const qs = `<section class="file-sec"><h3>Past ${esc(a.firm)} Questions</h3>${open && content && !content.rounds.length ? '<p class="muted">Questions for this firm are being added.</p>' : ''}
+${qRounds.map(r => `<details class="fq"${open ? '' : ' open'}><summary>${esc(r.name)}<span>${r.questions ? plural(r.questions.length, 'question') : r.count ? plural(r.count, 'question') : 'From seniors'}</span></summary>${r.questions ? `<ol>${r.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol>` : '<p class="muted">What seniors were asked in this round, with notes on what a strong answer covers.</p>'}</details>`).join('')}
+${open && content && content.seniors ? `<p class="muted">${plural(content.seniors, 'senior')} who worked at ${esc(a.firm)} can take a call.</p>` : ''}</section>`;
+  const body = `${soon ? help : ''}${rounds}${qs}${soon ? '' : help}`;
+  $('#appFile').innerHTML = `<div class="wrap file">
+<button type="button" class="linkbtn file-back" data-file="back"><i class="ic ic-back" aria-hidden="true"></i> My Applications</button>
+<div class="file-head">${logo(a.firm)}<div><p class="lab">Application File</p><h2>${esc(a.firm)}</h2><p class="file-role">${esc(a.role)}${a.link ? ` · <a href="${esc(a.link)}" target="_blank" rel="noopener">See Posting <i class="ic ic-ext" aria-hidden="true"></i></a>` : ''}</p></div></div>
+<div class="file-lock"><div class="file-body${open ? '' : ' locked'}"${open ? '' : ' inert aria-hidden="true"'}>${body}</div>
+${open ? '' : paywall(a, k, info)}</div></div>`;
+  if (!open) $('#appFile .paywall .btn, #appFile .paywall .linkbtn')?.focus({ preventScroll: true });
+}
+function paywall(a, k, info) {
+  const F = esc(a.firm);
+  const list = `<ul class="pw-list"><li>Track every round with dates and notes</li><li>Questions seniors were asked at ${F}, round by round</li><li>Calls and mocks with seniors who worked at ${F}</li></ul>`;
+  let act;
+  if (!info) act = `<p class="pw-p">We’re collecting ${F} questions from seniors who’ve been through it. The file unlocks for ${S$(PRICE.file)} once it’s ready.</p>
+<div class="pw-btns">${notified.has(k) ? '<p class="pw-done">We’ll Let You Know</p>' : `<button type="button" class="btn" data-file="notify">Notify Me When It’s Ready</button>`}<a class="btn ghost" href="#guidance" data-topic="Senior Call for a Specific Firm" data-ask="${esc(askText(a, 'Senior call'))}">Speak to a Senior Now</a></div>`;
+  else if (!AUTH.user) act = `<p class="pw-price">${S$(PRICE.file)}<small>One-off, for every role you track at ${F}</small></p><div class="pw-btns"><button type="button" class="btn" data-file="signin">Sign In to Unlock</button></div>`;
+  else if (CONFIG.fileCheckoutUrl) {
+    const u = new URL(CONFIG.fileCheckoutUrl);
+    u.searchParams.set('client_reference_id', `${AUTH.user.id}__${k}`);
+    if (AUTH.user.email) u.searchParams.set('prefilled_email', AUTH.user.email);
+    act = `<p class="pw-price">${S$(PRICE.file)}<small>One-off, for every role you track at ${F}</small></p><div class="pw-btns"><a class="btn" href="${esc(u.href)}">Unlock for ${S$(PRICE.file)} <i class="ic ic-go" aria-hidden="true"></i></a></div>`;
+  } else act = `<p class="pw-price">${S$(PRICE.file)}<small>One-off, for every role you track at ${F}</small></p><p class="pw-p">Online payment isn’t switched on yet. Email <a href="mailto:${CONFIG.email}?subject=${encodeURIComponent(`Unlock my ${a.firm} application file`)}">${CONFIG.email}</a> and we’ll unlock it for you.</p>`;
+  return `<div class="paywall" role="dialog" aria-labelledby="pwT"><p class="lab">Application File</p><h3 id="pwT">${info ? `Unlock Your ${F} File` : `Your ${F} File Is Being Built`}</h3>${list}${act}
+<button type="button" class="linkbtn" data-file="back">Back to My Applications</button></div>`;
+}
+$('#appFile').addEventListener('click', async e => {
+  const b = e.target.closest('[data-file]'); if (!b) return;
+  const a = apps.find(x => x.id === fileId); if (!a) return;
+  const v = b.dataset.file, k = fkey(a.firm);
+  if (v === 'back') { fileId = null; renderAccount(); toTop(); return; }
+  if (v === 'signin') { fileId = null; renderAccount(); toTop(); $('#siEmail').focus(); return; }
+  if (v === 'notify') {
+    if (AUTH.user) {
+      const { error } = await AUTH.sb.from('file_requests').insert({ user_id: AUTH.user.id, firm_key: k, firm: a.firm });
+      if (error && error.code !== '23505') { toast('That didn’t go through. Try again.'); return; }
+    } else if (authOn() && AUTH.sb) { toast('Sign in so we know who to tell', 'Sign In', () => { fileId = null; renderAccount(); $('#siEmail').focus(); }); return; }
+    else location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`Notify me: ${a.firm} application file`)}&body=${encodeURIComponent(`Please tell me when the ${a.firm} file is ready. I applied for ${a.role}.`)}`;
+    notified.add(k); store.set('fs-notify', [...notified]); renderFile(a);
+    toast(`We’ll tell you when the ${a.firm} file is ready`);
+  }
+});
+$('#appFile').addEventListener('change', e => {
+  const a = apps.find(x => x.id === fileId); if (!a) return;
+  const t = e.target, d = t.dataset, rs = a.rounds;
+  if (d.rk) { const r = rs[d.rk] = rs[d.rk] || {}; r.done = t.checked; if (t.checked && !r.date) r.date = iso(today); }
+  else if (d.rd) { (rs[d.rd] = rs[d.rd] || {}).date = t.value; }
+  else if (d.rn) { (rs[d.rn] = rs[d.rn] || {}).note = t.value.trim(); }
+  else if (d.fx === 'next') a.next = t.value;
+  else if (d.fx === 'outcome') a.outcome = t.value;
+  else return;
+  syncStatus(a); saveApps(); renderAll();
+  if (d.rk || d.fx) renderFile(a);   // notes and dates save quietly so typing isn't interrupted
+});
+
 /* ---------- routing ---------- */
-const NAMES = { home: 'Offr', events: 'Event calendar', library: 'Resource library', tracker: 'Job tracker', quiz: 'Career quiz', guidance: 'Personal guidance', hiring: 'Hire through Offr', reviews: 'Internship reviews' };
+const NAMES = { home: 'Offr', events: 'Event calendar', library: 'Resource library', tracker: 'Job tracker', quiz: 'Career quiz', guidance: 'Personal guidance', hiring: 'Hire through Offr', reviews: 'Internship reviews', account: 'My account' };
 let pending = null;
 function applyPending() {
   if (!pending) return;
+  if (pending.ask) $('#sMsg').value = pending.ask;
   if (pending.topic) { const sel = $('#sSession'); if ([...sel.options].some(o => o.value === pending.topic)) sel.value = pending.topic; }
   pending = null;
 }
@@ -985,6 +1162,7 @@ function swapView() {
   $$('.view').forEach(v => v.hidden = v.dataset.view !== h);
   $$('.nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = h === 'home' ? 'Offr | Unlock Your Next Offr' : `${NAMES[h]} | Offr`;
+  $('#acctLink').toggleAttribute('aria-current', h === 'account'); if (h === 'account') { $('#acctLink').setAttribute('aria-current', 'page'); renderAccount(); }
   if (h === 'guidance') applyPending();
   if (h !== 'library') $('#cart').hidden = true;
   toTop();
@@ -995,7 +1173,8 @@ document.addEventListener('click', e => {
   if (d.lib) setLibTab(d.lib);
   if (d.banksec) { bank.sec = d.banksec; bank.open = null; renderBank(); }
   if (d.sector) { lib.sector = d.sector; lib.type = 'all'; lib.q = ''; $('#libQ').value = ''; renderRes(); }
-  if (d.topic || d.tab) pending = { topic: d.topic, tab: d.tab };
+  if (d.topic || d.tab || d.ask) pending = { topic: d.topic, tab: d.tab, ask: d.ask };
+  if (a.getAttribute('href') === '#account' && !a.closest('#appFile')) fileId = null;
   if (d.scroll) setTimeout(() => { const el = document.getElementById(d.scroll); if (!el) return; el.scrollIntoView({ block: 'center' }); el.querySelector('input')?.focus({ preventScroll: true }); }, 150);
   if (a.getAttribute('href') === location.hash || (a.getAttribute('href') === '#home' && !location.hash)) { e.preventDefault(); route(); }
 });
@@ -1020,7 +1199,7 @@ fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then
   j.roles.map(r => ({ ...r, firm: firmName(r.firm), title: roleTitle(r.title), url: cleanUrl(r.url) })).filter(isFinanceRole).map(r => ({ ...r, tier: tierOf(r), sec: PB_ROLE.test(r.title) ? 'PB' : r.firm === 'Point72' ? (/trad|quant/i.test(r.title) ? 'ST' : /research|analyst/i.test(r.title) ? 'ER' : null) : r.sec })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
   buildFilters(); renderAll(); heroRoles();
 }).catch(() => {});
-saveCart(); buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); renderQuiz(false); route();
+saveCart(); buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); renderQuiz(false); route(); initAuth();
 
 /* ---------- dropdowns and date pickers, drawn by us instead of the browser (Zouk style) ---------- */
 // The native <select> / <input type=date> stays in the page, hidden, and keeps the value.

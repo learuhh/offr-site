@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css">
-<link rel="stylesheet" href="styles.css?v=2d437a42">
+<link rel="stylesheet" href="styles.css?v=7f7fd2f3">
 </head>
 <body>
 
@@ -31,7 +31,10 @@
       <a href="#guidance">Personal Guidance</a>
       <a href="#hiring">For Firms</a>
     </nav>
-    <a class="btn" href="#guidance">Book a Trial Consult <i class="ic ic-go" aria-hidden="true"></i></a>
+    <div class="top-act">
+      <a class="acct" href="#account" id="acctLink">My Account</a>
+      <a class="btn" href="#guidance">Book a Trial Consult <i class="ic ic-go" aria-hidden="true"></i></a>
+    </div>
   </div>
 </header>
 
@@ -392,8 +395,33 @@
     </div>
   </div>
 
-  <div class="band tight" id="jtMine" role="tabpanel" aria-labelledby="jt-mine" hidden>
+</section>
+
+<!-- MY ACCOUNT: personal tracker, and one application file per role -->
+<section class="view" data-view="account" hidden>
+  <div class="band phead slim">
     <div class="wrap">
+      <div class="jt-head">
+        <h1>My Account</h1>
+        <div class="acct-who" id="acctWho"></div>
+      </div>
+      <p class="lede">Every role you track, from the day you apply through each interview round to the offer.</p>
+    </div>
+  </div>
+
+  <div class="band tight" id="acctMain">
+    <div class="wrap">
+      <form class="signin" id="signIn" hidden novalidate>
+        <h2>Sign In to Keep Your Tracker</h2>
+        <p>We email you a sign-in link, so there's no password to remember. Your applications follow you to any device.</p>
+        <div class="signin-row">
+          <div class="field"><label for="siEmail">Email</label><input id="siEmail" type="email" required autocomplete="email" placeholder="Your email"></div>
+          <button class="btn" type="submit">Email Me a Sign-In Link</button>
+        </div>
+        <button type="button" class="btn ghost" id="siGoogle" hidden>Continue with Google</button>
+        <p class="note" id="siMsg" role="status"></p>
+      </form>
+
       <div class="kpis" id="kpis"></div>
       <div class="mybar">
         <div class="seg small" role="group" aria-label="Layout">
@@ -415,9 +443,11 @@
         </div>
       </form>
       <div id="mine"></div>
-      <p class="note">Saved in this browser only.</p>
+      <p class="note" id="saveNote">Saved on this device.</p>
     </div>
   </div>
+
+  <div class="band tight" id="appFile" hidden></div>
 </section>
 
 <!-- QUIZ -->
@@ -425,7 +455,7 @@
   <div class="evhero">
     <div class="wrap">
       <h1>Which Part of Finance Fits You?</h1>
-      <p class="lede">Seven questions about how you like to work. About two minutes.</p>
+      <p class="lede">Seven questions about you, not the jobs, for when you’re not sure yet. About two minutes.</p>
     </div>
   </div>
   <div class="band">
@@ -472,7 +502,7 @@
             <fieldset class="field"><legend>Interested In</legend><div class="checks" id="sInterest"></div></fieldset>
             <div class="two">
               <div class="field"><label for="sYear">Year</label><select id="sYear" name="year"><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Graduated</option><option>Other</option></select></div>
-              <div class="field"><label for="sSession">What Would You Like?</label><select id="sSession" name="session"><option>Career Direction Call</option><option>CV and Cover Letter Review</option><option>Mock Interview</option><option>Superday Prep</option><option>Structured Programme</option><option>Contribute Interview Questions</option><option>Contribute a Review</option><option>Something Else</option></select></div>
+              <div class="field"><label for="sSession">What Would You Like?</label><select id="sSession" name="session"><option>Career Direction Call</option><option>CV and Cover Letter Review</option><option>Senior Call for a Specific Firm</option><option>Mock Interview</option><option>Superday Prep</option><option>Structured Programme</option><option>Contribute Interview Questions</option><option>Contribute a Review</option><option>Something Else</option></select></div>
             </div>
             <div class="field"><label for="sTimes">Good Times for You</label><input id="sTimes" name="times" placeholder="e.g. weekday evenings after 7pm"></div>
             <div class="field"><label for="sMsg">Anything We Should Know?</label><textarea id="sMsg" name="message" rows="4" placeholder="e.g. Superday at a boutique next Thursday"></textarea></div>
@@ -556,6 +586,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
 <script src="directory.js?v=0989a8f7"></script>
-<script src="app.js?v=b2bf7a6c"></script>
+<script src="app.js?v=75ecf9bc"></script>
 </body>
 </html>
