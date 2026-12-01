@@ -9,11 +9,12 @@ const CONFIG = {
   supabaseKey: 'sb_publishable_ScnaHw75gdmcwBIJ8fzxwQ_T2iCnqnc',  // Supabase publishable (public) key. Safe to publish: row-level security decides what each account can read
   googleSignIn: false, // true shows Continue with Google (turn on the Google provider in Supabase first)
   fileCheckoutUrl: '', // Stripe payment link for one S$8 firm application file
+  passCheckoutUrl: '', // Stripe payment link for the S$15 library pass (every firm file)
   libraryLive: false, // true shows the interview-question catalogue and guides; false shows "Launching Soon"
   logoKey: 'pk_Q8NPdZ_FQ1Gtukav5dLFQw' // logo.dev publishable key (pk_...). Blank = letter tiles instead of logos
 };
 const PRICE = { round: 3, firm: 8, pass: 15, file: 8 };
-const AUTH = { sb: null, user: null, unlocks: new Set(), index: {}, files: {} };
+const AUTH = { sb: null, user: null, unlocks: new Set(), pass: false, index: {}, files: {} };
 if (!CONFIG.libraryLive) document.documentElement.classList.add('lib-soon');
 
 /* ---------- smooth scroll (Lenis 1.3.29, loaded from unpkg in index.html) ----------
@@ -998,6 +999,8 @@ async function afterAuth() {
     AUTH.sb.from('trackers').select('apps').eq('user_id', AUTH.user.id).maybeSingle(),
     AUTH.sb.from('unlocks').select('firm_key').eq('user_id', AUTH.user.id)
   ]);
+  const { data: pass } = await AUTH.sb.from('passes').select('user_id').eq('user_id', AUTH.user.id).maybeSingle();
+  AUTH.pass = !!pass;
   const remote = Array.isArray(t?.apps) ? t.apps : [], ids = new Set(remote.map(a => a.id));
   apps = [...remote, ...apps.filter(a => !ids.has(a.id))];   // anything tracked before signing in joins the account
   AUTH.unlocks = new Set((u || []).map(x => x.firm_key));
@@ -1031,7 +1034,7 @@ $('#siGoogle').onclick = () => AUTH.sb.auth.signInWithOAuth({ provider: 'google'
 document.addEventListener('click', async e => {
   if (!e.target.closest('#signOut')) return;
   await AUTH.sb.auth.signOut();
-  apps = []; AUTH.unlocks = new Set(); fileId = null;   // a shared laptop keeps nothing of yours
+  apps = []; AUTH.unlocks = new Set(); AUTH.pass = false; fileId = null;   // a shared laptop keeps nothing of yours
   saveApps(); renderAll(); renderAccount(); toast('Signed out');
 });
 
@@ -1066,7 +1069,7 @@ async function loadFirmFile(k) {
 }
 function renderFile(a) {
   if (!a.rounds) { a.rounds = {}; if (a.applied) a.rounds.applied = { done: true, date: a.applied }; }
-  const k = fkey(a.firm), info = AUTH.index[k], open = AUTH.unlocks.has(k), content = AUTH.files[k];
+  const k = fkey(a.firm), info = AUTH.index[k], open = AUTH.unlocks.has(k) || (AUTH.pass && !!info), content = AUTH.files[k];
   if (open && !content && AUTH.sb) loadFirmFile(k).then(() => { if (fileId === a.id) renderFile(a); });
   const nx = nextRound(a), n = a.next ? daysTo(a.next) : null, soon = n !== null && n >= 0 && n <= 7;
   const when = n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `in ${n} Days`;
@@ -1092,18 +1095,20 @@ ${open ? '' : paywall(a, k, info)}</div></div>`;
   if (!open) $('#appFile .paywall .btn, #appFile .paywall .linkbtn')?.focus({ preventScroll: true });
 }
 function paywall(a, k, info) {
-  const F = esc(a.firm);
+  const F = esc(a.firm), anyFiles = Object.keys(AUTH.index).length > 0;
   const list = `<ul class="pw-list"><li>Track every round with dates and notes</li><li>Questions seniors were asked at ${F}, round by round</li><li>Calls and mocks with seniors who worked at ${F}</li></ul>`;
+  const link = (url, ref) => { const u = new URL(url); u.searchParams.set('client_reference_id', `${AUTH.user.id}__${ref}`); if (AUTH.user.email) u.searchParams.set('prefilled_email', AUTH.user.email); return u.href; };
+  const buy = (url, ref, label, ghost, subject) => !AUTH.user
+    ? `<button type="button" class="btn${ghost ? ' ghost' : ''}" data-file="signin">Sign In to Unlock</button>`
+    : url ? `<a class="btn${ghost ? ' ghost' : ''}" href="${esc(link(url, ref))}">${label}</a>`
+    : `<a class="btn${ghost ? ' ghost' : ''}" href="mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}">Email Us to Unlock</a>`;
+  const firmOpt = `<div class="pw-opt"><p class="pw-k">This Firm</p><p class="pw-price">${S$(PRICE.file)}</p><p class="pw-s">One-off, for every role you track at ${F}</p>${buy(CONFIG.fileCheckoutUrl, k, `Unlock ${F}`, false, `Unlock my ${a.firm} application file`)}</div>`;
+  const passOpt = `<div class="pw-opt"><p class="pw-k">Library Pass</p><p class="pw-price">${S$(PRICE.pass)}</p><p class="pw-s">One-off, for every firm file, including new ones</p>${buy(CONFIG.passCheckoutUrl, 'pass', 'Get the Pass', !!info, 'Offr Library Pass')}</div>`;
   let act;
-  if (!info) act = `<p class="pw-p">We’re collecting ${F} questions from seniors who’ve been through it. The file unlocks for ${S$(PRICE.file)} once it’s ready.</p>
-<div class="pw-btns">${notified.has(k) ? '<p class="pw-done">We’ll Let You Know</p>' : `<button type="button" class="btn" data-file="notify">Notify Me When It’s Ready</button>`}<a class="btn ghost" href="#guidance" data-topic="Senior Call for a Specific Firm" data-ask="${esc(askText(a, 'Senior call'))}">Speak to a Senior Now</a></div>`;
-  else if (!AUTH.user) act = `<p class="pw-price">${S$(PRICE.file)}<small>One-off, for every role you track at ${F}</small></p><div class="pw-btns"><button type="button" class="btn" data-file="signin">Sign In to Unlock</button></div>`;
-  else if (CONFIG.fileCheckoutUrl) {
-    const u = new URL(CONFIG.fileCheckoutUrl);
-    u.searchParams.set('client_reference_id', `${AUTH.user.id}__${k}`);
-    if (AUTH.user.email) u.searchParams.set('prefilled_email', AUTH.user.email);
-    act = `<p class="pw-price">${S$(PRICE.file)}<small>One-off, for every role you track at ${F}</small></p><div class="pw-btns"><a class="btn" href="${esc(u.href)}">Unlock for ${S$(PRICE.file)} <i class="ic ic-go" aria-hidden="true"></i></a></div>`;
-  } else act = `<p class="pw-price">${S$(PRICE.file)}<small>One-off, for every role you track at ${F}</small></p><p class="pw-p">Online payment isn’t switched on yet. Email <a href="mailto:${CONFIG.email}?subject=${encodeURIComponent(`Unlock my ${a.firm} application file`)}">${CONFIG.email}</a> and we’ll unlock it for you.</p>`;
+  if (!info) act = `<p class="pw-p">We’re collecting ${F} questions from seniors who’ve been through it. It unlocks for ${S$(PRICE.file)}, or with the ${S$(PRICE.pass)} Library Pass, once it’s ready.</p>
+<div class="pw-btns">${notified.has(k) ? '<p class="pw-done">We’ll Let You Know</p>' : `<button type="button" class="btn" data-file="notify">Notify Me When It’s Ready</button>`}<a class="btn ghost" href="#guidance" data-topic="Senior Call for a Specific Firm" data-ask="${esc(askText(a, 'Senior call'))}">Speak to a Senior Now</a></div>
+${anyFiles ? `<div class="pw-opts one">${passOpt}</div>` : ''}`;
+  else act = `<div class="pw-opts">${firmOpt}${passOpt}</div>${AUTH.user && !CONFIG.fileCheckoutUrl ? '<p class="pw-p">Online payment isn’t switched on yet, so we unlock it by email.</p>' : ''}`;
   return `<div class="paywall" role="dialog" aria-labelledby="pwT"><p class="lab">Application File</p><h3 id="pwT">${info ? `Unlock Your ${F} File` : `Your ${F} File Is Being Built`}</h3>${list}${act}
 <button type="button" class="linkbtn" data-file="back">Back to My Applications</button></div>`;
 }
