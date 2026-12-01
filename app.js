@@ -906,12 +906,12 @@ const TESTIMONIALS = [
   { name: 'L*** ****', firms: ['Oakwood & Drehem Capital', 'Dymon Asia Private Equity', 'ICG Asset Management', 'Sumitomo Mitsui Banking Corporation', 'Amundi Asset Management', 'MFS Investment Management'] },
   { name: 'I***** G****', firms: ['TNB Aura', 'Schroders Private Equity'] }
 ];
-const tstTile = t => `<article class="tst" tabindex="0" aria-label="${t.firms.length} offers. Press Enter to see the firms">
+const tstTile = t => `<article class="tst" tabindex="0" aria-label="${esc(t.name)}, ${t.firms.length} offers. Press Enter to see the firms">
 <p class="tst-k">Accepted By</p>
 <div class="flip"><div class="flip-in">
 <div class="flip-face flip-front">${t.quote
   ? `<blockquote class="tst-q">“${esc(t.quote)}”</blockquote>`
-  : `<p class="tst-reveal">See Where They Landed</p><p class="tst-hint">Hover or tap to reveal</p>`}
+  : `<p class="tst-reveal">${esc(t.name)}</p><p class="tst-hint">Hover or tap to see where they landed</p>`}
 <a class="btn" href="#guidance">Get Guidance Like This <i class="ic ic-go" aria-hidden="true"></i></a></div>
 <div class="flip-face flip-back" aria-hidden="true"><ul class="tst-firms">${t.firms.map(f => `<li>${logo(f)}<span>${esc(f)}</span></li>`).join('')}</ul></div>
 </div></div></article>`;
