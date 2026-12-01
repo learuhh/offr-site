@@ -116,7 +116,7 @@ const readers = {
 const tidy = n => n.replace(/\(?\b(pte\.?|private|ltd\.?|limited|llp|llc|inc\.?|p\.?j\.?s\.?c)\b\)?\.?/gi, '').replace(/[.,\s]+$/, '').replace(/\s+/g, ' ').trim()
   .toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()).replace(/\b(Uob|Dbs|Ocbc|Gic|Kgi|Cgs|Hl|Ifast|Nbd|Ubs|Hsbc|Cimb)\b/g, w => w.toUpperCase());
 // sector from the title, for feeds that mix every kind of finance role
-const secOf = t => /m&a|investment bank|corporate finance|capital markets|\becm\b|\bdcm\b|advisory/i.test(t) ? 'IB' : /private equity|private credit|buyout|\bpe\b/i.test(t) ? 'PE' : /venture/i.test(t) ? 'VC' : /research|equity analyst/i.test(t) ? 'ER' : /trad|quant|markets|treasury|sales/i.test(t) ? 'ST' : /wealth|private bank|family office/i.test(t) ? 'PB' : 'ER';
+const secOf = t => /m&a|investment bank|corporate finance|capital markets|\becm\b|\bdcm\b|advisory/i.test(t) ? 'IB' : /private equity|private credit|buyout|\bpe\b/i.test(t) ? 'PE' : /venture/i.test(t) ? 'VC' : /research|equity analyst/i.test(t) ? 'ER' : /trad|quant|markets|treasury|sales/i.test(t) ? 'ST' : /wealth|private bank|family office/i.test(t) ? 'PB' : null;
 const isGrad = t => /graduate|new grad|\b20\d\d grads?\b|analyst|program|trainee|management associate/i.test(t) && !/\bintern|attachment|placement/i.test(t);
 // a role is kept only when its link opens that exact posting, not a firm's careers or home page
 const cleanUrl = u => String(u || '').replace(/&amp;/g, '&').replace(/&amp;/g, '&').trim();
@@ -132,6 +132,16 @@ const isPosting = u => {
 // the firm's own website, when the posting lives on it (not on a job board), so the site can show its logo
 const ATS = /greenhouse|lever\.co|ashbyhq|smartrecruiters|oraclecloud|myworkdayjobs|linkedin|mycareersfuture|careers\.gov|yello\.co|brassring|avature|csod\.com|darwinbox|talentview|forms\.|successfactors|taleo|icims|jobvite|workable|bamboohr|t\.me/i;
 const siteOf = u => { try { const h = new URL(u).hostname; return ATS.test(h) ? undefined : h.replace(/^(www|jobs|careers|career|recruitment|job|join|apply)\./, ''); } catch (e) { return undefined; } };
+
+// Title Case for labels and headings; acronyms (IB, DCF, NUS) stay as they are
+const SMALL = /^(a|an|and|as|at|but|by|for|in|into|of|on|or|the|to|vs|via|with|from|per)$/i;
+const tc = s => String(s).replace(/[A-Za-z][\w'’&.-]*/g, (w, i) => (i > 0 && SMALL.test(w)) ? w.toLowerCase() : (w.length > 1 && w === w.toUpperCase()) ? w : w[0].toUpperCase() + w.slice(1));
+// tidy names and titles from job feeds: no shouting, no "PTE. LTD.", no [tags]
+const tidyName = s => {
+  let t = String(s || '').replace(/^\s*\[[^\]]*\]\s*/, '').replace(/[\s,]*\b(pte\.?\s*ltd\.?|private limited|limited|ltd\.?)\s*$/i, '').trim();
+  if (t.length > 4 && t === t.toUpperCase()) t = t.toLowerCase().replace(/[a-z][a-z'&.-]*/g, w => /[aeiouy]/.test(w) || w.length > 4 ? w[0].toUpperCase() + w.slice(1) : w.toUpperCase());
+  return t.replace(/ Of /g, ' of ').replace(/ And /g, ' and ').replace(/ The /g, ' the ');
+};
 const dec = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
 const ALIAS = { 'JP Morgan': 'J.P. Morgan', 'JPMorgan': 'J.P. Morgan', 'JPM': 'J.P. Morgan', 'Deutsche': 'Deutsche Bank', 'GS': 'Goldman Sachs', 'MS': 'Morgan Stanley', 'StanChart': 'Standard Chartered', 'SCB': 'Standard Chartered', 'BofA': 'Bank of America', 'BAML': 'Bank of America', 'Citigroup': 'Citi', 'Macquarie': 'Macquarie Capital', 'Rothschild': 'Rothschild & Co', 'Moelis': 'Moelis & Company' };
 const alias = n => ALIAS[n] || n;
@@ -154,7 +164,7 @@ for (const s of sources) {
     const raw = await readers[s.ats](s);
     if (process.env.DEBUG) console.log(s.firm, 'raw', raw.length, JSON.stringify(raw.slice(0, 3)));
     const jobs = raw.filter(j => where.test(j.loc) && t.test(j.title) && !x.test(j.title) && !skip.test(j.title));
-    for (const j of jobs) if (isPosting(cleanUrl(j.url))) out.push({ id: `live-${slug(j.firm || s.firm)}-${slug(j.url).slice(-24)}`, firm: j.firm || s.firm, title: j.title.trim(), sec: s.sec || secOf(j.title), tier: s.tier, type: typeOf(j.title), loc: locOf(j.loc), url: cleanUrl(j.url), domain: siteOf(cleanUrl(j.url)), posted: (j.posted || '').slice(0, 10) });
+    for (const j of jobs) if (isPosting(cleanUrl(j.url))) out.push({ id: `live-${slug(j.firm || s.firm)}-${slug(j.url).slice(-24)}`, firm: tidyName(j.firm || s.firm), title: tidyName(j.title.trim()), sec: s.sec || secOf(j.title), tier: s.tier, type: typeOf(j.title), loc: locOf(j.loc), url: cleanUrl(j.url), domain: siteOf(cleanUrl(j.url)), posted: (j.posted || '').slice(0, 10) });
     console.log(`${s.firm}: ${jobs.length}`);
   } catch (e) {
     console.log(`${s.firm}: skipped (${e.message})`);

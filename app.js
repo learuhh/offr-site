@@ -13,6 +13,15 @@ const PRICE = { round: 3, firm: 8, pass: 15 };
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* Title Case for labels and headings; acronyms (IB, DCF, NUS) stay as they are */
+const SMALL = /^(a|an|and|as|at|but|by|for|in|into|of|on|or|the|to|vs|via|with|from|per)$/i;
+const tc = s => { const str = String(s), last = str.search(/[A-Za-z][\w'’&.]*[^A-Za-z]*$/); return str.replace(/[A-Za-z][\w'’&.]*/g, (w, i) => (i > 0 && i !== last && SMALL.test(w)) ? w.toLowerCase() : (w.length > 1 && w === w.toUpperCase()) ? w : w[0].toUpperCase() + w.slice(1)); };
+/* tidy names and titles from job feeds: no shouting, no "PTE. LTD.", no [tags] */
+const tidyName = s => {
+  let t = String(s || '').replace(/^\s*\[[^\]]*\]\s*/, '').replace(/[\s,]*\b(pte\.?\s*ltd\.?|private limited|limited|ltd\.?)\s*$/i, '').trim();
+  if (t.length > 4 && t === t.toUpperCase()) t = t.toLowerCase().replace(/[a-z][a-z'&.-]*/g, w => /[aeiouy]/.test(w) || w.length > 4 ? w[0].toUpperCase() + w.slice(1) : w.toUpperCase());
+  return t.replace(/ Of /g, ' of ').replace(/ And /g, ' and ').replace(/ The /g, ' the ');
+};
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -320,13 +329,14 @@ const EVENTS = [
 ];
 const ev = { from: iso(today), type: 'all', view: 'agenda', shown: 6, weeks: 6 };
 const byType = () => EVENTS.filter(e => ev.type === 'all' || e.kind === ev.type).sort((a, b) => a.date.localeCompare(b.date));
-const dayLabel = s => `${fmt(s, { weekday: 'short' })}, ${fmt(s, { month: 'short' })} ${parse(s).getDate()}`;
-const tagLabel = d => `<span class="dt-m${d.getDate() === 1 ? ' first' : ''}">${d.toLocaleDateString('en-SG', { month: 'short' })} </span>${d.getDate()}`;
+const dayLabel = s => `${fmt(s, { weekday: 'short' })} ${parse(s).getDate()} ${fmt(s, { month: 'short' })}`;
+const fullDate = s => `${dayLabel(s)} ${parse(s).getFullYear()}`;
+const tagLabel = d => `${d.getDate()}<span class="dt-m${d.getDate() === 1 ? ' first' : ''}"> ${d.toLocaleDateString('en-SG', { month: 'short' })}</span>`;
 // event photos: black and white, pixelating toward the top-right corner (made by make-photos.py)
 const PHOTOS = { panel: "photos/panel.jpg", fair: "photos/fair.jpg" };
 const photoOf = e => PHOTOS[e.photo || (e.kind === 'clinic' ? 'fair' : 'panel')];
 // poster: the event photo with the day set large
-const poster = e => `<span class="poster" style="background-image:url(${photoOf(e)})" aria-hidden="true"><span class="po-k">${esc(KINDS[e.kind])}</span><span class="po-n">${parse(e.date).getDate()}<small>${fmt(e.date, { month: 'short' })}</small></span></span>`;
+const poster = e => `<span class="poster" style="background-image:url(${photoOf(e)})" aria-hidden="true"><span class="po-n">${parse(e.date).getDate()}<small>${fmt(e.date, { month: 'short' })}</small></span></span>`;
 function bookBtn(e, full) {
   const w = full ? ' wide' : '';
   if (daysTo(e.date) < 0) return `<button type="button" class="btn ghost${w}" disabled>Past Event</button>`;
@@ -341,7 +351,7 @@ function renderAgenda() {
   if (!list.length) { box.innerHTML = '<p class="empty">There are no events after this date.</p>'; return; }
   box.innerHTML = `<ol class="evgrid">${list.slice(0, ev.shown).map(e => `<li class="evc" id="ev-${e.id}">
 <button type="button" class="evc-art" data-open="${e.id}" aria-label="${esc(e.title)}, ${dayLabel(e.date)}. Details">${poster(e)}
-<span class="evc-cap"><span class="evc-d">${dayLabel(e.date)}</span><span class="evc-t">${esc(e.short)}</span></span></button>
+<span class="evc-cap"><span class="evc-d">${esc(e.time)}</span><span class="evc-t">${esc(e.short)}</span></span></button>
 <p class="evc-meta"><span class="nw">${esc(e.time)}</span>, ${esc(e.place)}</p>
 ${bookBtn(e, true)}</li>`).join('')}</ol>
 ${ev.shown < list.length ? '<div class="more"><button type="button" class="btn ghost" id="evMore">Load More</button></div>' : '<p class="more-end">No More Events To Show</p>'}`;
@@ -364,7 +374,7 @@ function openEvent(id) {
   const mail = e.confirmed && !CONFIG.registerUrl && daysTo(e.date) >= 0 ? `<span class="mail">or email ${CONFIG.email}</span>` : '';
   $('#evDlgBody').innerHTML = `${poster(e)}<div class="evdlg-txt">
 <button type="button" class="iconbtn evdlg-x" data-close aria-label="Close"><i class="ic ic-close" aria-hidden="true"></i></button>
-<p class="ag-date">${fmt(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
+<p class="ag-date">${fullDate(e.date)}</p>
 <h2 id="evDlgT">${esc(e.title)}</h2>
 <dl class="www"><div><dt>When</dt><dd>${esc(e.time)}</dd></div><div><dt>Where</dt><dd>${esc(e.place)}</dd></div><div><dt>Who</dt><dd>${esc(e.who)}</dd></div></dl>
 <p class="evdlg-desc">${esc(e.desc)}</p>
@@ -389,7 +399,7 @@ function renderFeature() {
   const e = EVENTS.filter(x => x.confirmed && daysTo(x.date) >= 0).sort((a, b) => a.date.localeCompare(b.date))[0];
   if (!e) { $('#feature').hidden = true; return; }
   $('#feature .f-title').textContent = e.title;
-  $('#feature .f-when').textContent = `${fmt(e.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}, ${e.time}`;
+  $('#feature .f-when').textContent = `${fullDate(e.date)}, ${e.time}`;
   $('#feature .f-where').textContent = e.place;
   $('#featPoster').innerHTML = poster(e);
 }
@@ -454,9 +464,9 @@ const hasPass = () => inCart('pass');
 
 function renderBank() {
   chips($('#bankSec'), BANK_SECS.map(k => [k, SECTORS[k].name]), bank.sec, v => { bank.sec = v; bank.open = null; renderBank(); });
-  $('#bankTier').innerHTML = ['L', 'M', 'S'].map(t => `<button type="button" class="tier" data-t="${t}" aria-pressed="${t === bank.tier}"><b>${TIER_NAMES[t]}</b><span>${esc(TIERS[bank.sec][t])}</span></button>`).join('');
+  $('#bankTier').innerHTML = ['L', 'M', 'S'].map(t => `<button type="button" class="tier" data-t="${t}" aria-pressed="${t === bank.tier}"><b>${TIER_NAMES[t]}</b><span>${esc(tc(TIERS[bank.sec][t]))}</span></button>`).join('');
   const list = FIRMS[bank.sec][bank.tier].filter(f => !bank.q || f.n.toLowerCase().includes(bank.q));
-  $('#firmCount').textContent = `${plural(list.length, 'firm')} in ${TIER_NAMES[bank.tier].toLowerCase()} ${SECTORS[bank.sec].short}`;
+  $('#firmCount').textContent = `${plural(list.length, 'Firm')} in ${TIER_NAMES[bank.tier]} ${SECTORS[bank.sec].short}`;
   $('#firmGrid').after($('#firmDetail'));
   $('#firmGrid').innerHTML = list.length ? `<div class="firm-h" aria-hidden="true"><span></span><span>Firm</span><span>Rounds</span><span>Questions</span><span>From</span><span></span></div>` + list.map(f => {
     const rs = roundsFor(bank.sec, bank.tier), total = rs.reduce((t, r) => t + qCount(bank.sec, bank.tier, f.n, r.code), 0);
@@ -552,7 +562,7 @@ function renderRes() {
   chips($('#libChips'), SECTOR_CHIPS, lib.sector, v => { lib.sector = v; renderRes(); });
   const items = LIB.filter(it => (lib.sector === 'all' || it.s.includes(lib.sector) || it.s.includes('ALL')) && (lib.type === 'all' || it.type === lib.type) && (!lib.q || (it.t + ' ' + it.b).toLowerCase().includes(lib.q)));
   $('#libCount').textContent = `Showing ${items.length} of ${LIB.length}`;
-  $('#libGrid').innerHTML = items.map(it => `<article class="res"><div class="res-k"><span>${TYPES[it.type]}</span><span>Free</span></div><h3>${esc(it.t)}</h3><p>${esc(it.b)}</p><div class="res-f"><span>${it.s.map(k => k === 'ALL' ? 'All sectors' : SECTORS[k].short).join(', ')}</span><span>${esc(it.len)}</span></div></article>`).join('')
+  $('#libGrid').innerHTML = items.map(it => `<article class="res"><div class="res-k"><span>${TYPES[it.type]}</span></div><h3>${esc(it.t)}</h3><p>${esc(it.b)}</p><div class="res-f"><span>${it.s.map(k => k === 'ALL' ? 'All Sectors' : SECTORS[k].short).join(', ')}</span><span>${esc(it.len)}</span></div></article>`).join('')
     || `<p class="empty">Nothing matches that yet. <a href="#guidance" data-topic="Something Else">Tell us what you'd like to see.</a></p>`;
 }
 function setLibTab(t) {
@@ -576,7 +586,7 @@ const isPosting = u => {
 };
 /* every role on the board is a live posting from jobs.json (fetch-jobs.mjs) */
 const ROLES = [];
-const STAGES = [['saved', 'Saved', '#CFC6BB'], ['applied', 'Applied', '#8A827A'], ['interview', 'Interviewing', '#2B2724'], ['offer', 'Offer', '#1F6B4A'], ['closed', 'Closed', '#E2DAD0']];
+const STAGES = [['saved', 'Saved', '#B7BEBA'], ['applied', 'Applied', '#8A827A'], ['interview', 'Interviewing', '#2B2724'], ['offer', 'Offer', '#1F6B4A'], ['closed', 'Closed', '#626A66']];
 const stageName = v => STAGES.find(s => s[0] === v)[1];
 // no example applications: the tracker starts empty. Old example entries (ids s0–s5) saved by earlier visits are dropped.
 let apps = (store.get('fs-apps2', null) || []).filter(a => !/^s\d+$/.test(String(a.id)));
@@ -610,8 +620,8 @@ function renderJobs() {
   $('#jobs').innerHTML = list.map(r => {
     const isIn = apps.some(a => a.src === r.id), isOut = outs.has(r.id), n = r.due ? daysTo(r.due) : null;
     return `<li class="${isIn ? 'in' : ''}" style="${isOut ? 'opacity:.5' : ''}">${logo(r.firm)}
-<div><h3>${esc(r.title)}</h3><div class="jmeta"><span class="firmname">${esc(r.firm)}</span><span>${TIER_NAMES[r.tier]} ${SECTORS[r.sec].short}</span><span>${esc(r.loc)}</span><span>${esc(r.type)}</span><span>${posted(r.posted)}</span></div></div>
-<div class="jside">${r.due ? `<p class="jdue${n <= 7 ? ' soon' : ''}">Closes ${short(r.due)}<small>${n === 0 ? 'today' : 'in ' + plural(n, 'day')}</small></p>` : `<p class="jdue">Open Now</p>`}
+<div><h3>${esc(r.title)}</h3><div class="jmeta"><span class="firmname">${esc(r.firm)}</span><span>${[TIER_NAMES[r.tier], r.sec && SECTORS[r.sec] ? SECTORS[r.sec].short : ''].filter(Boolean).join(' ')}</span><span>${esc(r.loc)}</span><span>${esc(r.type)}</span><span>${posted(r.posted)}</span></div></div>
+<div class="jside">${r.due ? `<p class="jdue${n <= 7 ? ' soon' : ''}">Closes ${short(r.due)}<small>${n === 0 ? 'today' : 'in ' + plural(n, 'day')}</small></p>` : ''}
 ${r.url ? `<a class="btn sm" href="${esc(r.url)}" target="_blank" rel="noopener" data-apply="${esc(r.id)}">Apply <i class="ic ic-ext" aria-hidden="true"></i></a>` : ''}
 <div class="io" role="group" aria-label="Interested in ${esc(r.title)} at ${esc(r.firm)}?"><button type="button" class="out-b" data-io="out" data-id="${r.id}" aria-pressed="${isOut}">Out</button><button type="button" class="in-b" data-io="in" data-id="${r.id}" aria-pressed="${isIn}"><span class="swap"><i class="ic ic-plus" aria-hidden="true"></i><i class="ic ic-check" aria-hidden="true"></i></span>In</button></div></div></li>`;
   }).join('') || '<li class="empty" style="display:block">No roles match these filters.</li>';
@@ -647,7 +657,7 @@ document.addEventListener('click', e => {
 });
 
 function dueText(a) {
-  if (!a.due) return '<span class="muted">None</span>';
+  if (!a.due) return '<span class="muted">–</span>';
   const n = daysTo(a.due);
   if (a.status === 'closed') return `<span class="due gone">${short(a.due)}</span>`;
   return `<span class="due${n >= 0 && n <= 3 ? ' soon' : n < 0 ? ' gone' : ''}">${short(a.due)}</span> <span class="muted">${n === 0 ? 'today' : n > 0 ? 'in ' + n + 'd' : -n + 'd ago'}</span>`;
@@ -663,11 +673,11 @@ function renderMine() {
   if (!apps.length) { $('#mine').innerHTML = '<p class="empty">Nothing here yet. Tap In on a role, or add one yourself.</p>'; return; }
   if (layout === 'list') {
     $('#mine').innerHTML = `<div class="tscroll"><table class="apps"><thead><tr><th>Firm</th><th>Role</th><th>Stage</th><th>Deadline</th><th>Applied</th><th>Notes</th><th></th></tr></thead><tbody>${sorted.map(a => `<tr data-id="${esc(a.id)}">
-<td class="firmcell">${logo(a.firm)}${esc(a.firm)}</td><td class="rolecell">${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.role)} <i class="ic ic-ext" aria-hidden="true"></i></a>` : esc(a.role)}</td><td>${stageSel(a)}</td>
+<td class="firmcell"><div class="fc">${logo(a.firm)}${esc(a.firm)}</div></td><td class="rolecell">${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.role)} <i class="ic ic-ext" aria-hidden="true"></i></a>` : esc(a.role)}</td><td>${stageSel(a)}</td>
 <td data-l="Deadline">${dueText(a)}</td><td data-l="Applied">${a.applied ? short(a.applied) : '<span class="muted">–</span>'}</td><td class="notecell muted">${esc(a.note || '')}</td>
 <td class="acts"><button type="button" class="linkbtn" data-act="edit">Edit</button><button type="button" class="linkbtn" data-act="del">Delete</button></td></tr>`).join('')}</tbody></table></div>`;
   } else {
-    $('#mine').innerHTML = `<div class="board">${STAGES.map(([v, l, col]) => { const list = sorted.filter(a => a.status === v); return `<section class="col" style="--c:${col}"><h3>${l}<span>${list.length}</span></h3>${list.map(a => `<article class="card" data-id="${esc(a.id)}"><h4>${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.role)}</a>` : esc(a.role)}</h4><p>${esc(a.firm)}</p><p>${dueText(a)}</p>${stageSel(a)}<div><button type="button" class="linkbtn" data-act="edit">Edit</button><button type="button" class="linkbtn" data-act="del">Delete</button></div></article>`).join('')}</section>`; }).join('')}</div>`;
+    $('#mine').innerHTML = `<div class="board">${STAGES.map(([v, l, col]) => { const list = sorted.filter(a => a.status === v); return `<section class="col" style="--c:${col}"><h3>${l}<span>${list.length}</span></h3>${list.map(a => `<article class="card" data-id="${esc(a.id)}"><h4>${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.role)}</a>` : esc(a.role)}</h4><p>${esc(a.firm)}</p>${a.due ? `<p>${dueText(a)}</p>` : ''}${stageSel(a)}<div><button type="button" class="linkbtn" data-act="edit">Edit</button><button type="button" class="linkbtn" data-act="del">Delete</button></div></article>`).join('')}</section>`; }).join('')}</div>`;
   }
 }
 function renderAll() { renderJobs(); renderMine(); }
@@ -719,7 +729,7 @@ function renderDir() {
   const list = DIRECTORY.filter(([n, g]) => (dir.g === 'all' || g === dir.g) && (!dir.q || n.toLowerCase().includes(dir.q)));
   $('#dirList').innerHTML = DIR_GROUPS.filter(g => list.some(f => f[1] === g)).map(g => `<section class="dir-group"><h3>${esc(g)} <span>${list.filter(f => f[1] === g).length}</span></h3><ul class="dir">${list.filter(f => f[1] === g).map(([n, , url, how]) => {
     const roles = openRoles(n);
-    return `<li>${logo(n)}<div><b>${esc(n)}</b><p>${esc(how)}</p></div><div class="dir-act">${roles.length ? `<button type="button" class="linkbtn" data-dirroles="${esc(n)}">${plural(roles.length, 'open role')}</button>` : ''}${url ? `<a class="btn ghost sm" href="${esc(url)}" target="_blank" rel="noopener">Website <i class="ic ic-ext" aria-hidden="true"></i></a>` : '<span class="muted">Email address coming</span>'}</div></li>`;
+    return `<li>${logo(n)}<div><b>${esc(n)}</b><p>${esc(how)}</p></div><div class="dir-act">${roles.length ? `<button type="button" class="linkbtn" data-dirroles="${esc(n)}">${plural(roles.length, 'Open Role')}</button>` : ''}${url ? `<a class="btn ghost sm" href="${esc(url)}" target="_blank" rel="noopener">Website <i class="ic ic-ext" aria-hidden="true"></i></a>` : '<span class="muted">Email address coming</span>'}</div></li>`;
   }).join('')}</ul></section>`).join('') || '<p class="empty">No firms match.</p>';
   $('#dirCount').textContent = DIRECTORY.length;
 }
@@ -746,8 +756,8 @@ function renderQuiz(focus) {
   if (quiz.i >= N) return renderResult(focus);
   const Q = QUESTIONS[quiz.i];
   box.innerHTML = `<div class="qcard"><div class="qprog"><span>Question ${quiz.i + 1} of ${N}</span>${quiz.i > 0 ? '<button type="button" class="linkbtn" data-q="back"><i class="ic ic-back" aria-hidden="true"></i> Back</button>' : ''}</div>
-<div class="qbar"><i style="width:${quiz.i / N * 100}%"></i></div><h2 tabindex="-1">${esc(Q.q)}</h2>
-<div class="opts">${Q.o.map((o, j) => `<button type="button" class="opt" data-q="${j}" aria-pressed="${quiz.a[quiz.i] === j}"><span>${'ABCD'[j]}</span>${esc(o[0])}</button>`).join('')}</div></div>`;
+<div class="qbar"><i style="width:${quiz.i / N * 100}%"></i></div><h2 tabindex="-1">${esc(tc(Q.q))}</h2>
+<div class="opts">${Q.o.map((o, j) => `<button type="button" class="opt" data-q="${j}" aria-pressed="${quiz.a[quiz.i] === j}"><span>${'ABCD'[j]}</span>${esc(tc(o[0]))}</button>`).join('')}</div></div>`;
   if (focus) $('h2', box).focus({ preventScroll: true });
 }
 function renderResult(focus) {
@@ -877,7 +887,7 @@ window.addEventListener('hashchange', route);
   const names = ['J.P. Morgan', 'Goldman Sachs', 'Lazard', 'GIC', 'Evercore', 'DBS', 'Blackstone', 'Rothschild & Co', 'Jungle Ventures', 'Morgan Stanley',
     'Temasek', 'Moelis & Company', 'UOB', 'KKR', 'Antler', 'CLSA'];
   const row = names.map(n => `<span class="mq-item">${logo(n)}${esc(n)}</span>`).join('');
-  $('#mq').innerHTML = `<div style="display:flex">${row}</div><div style="display:flex" aria-hidden="true">${row}</div>`;
+  $('#mq').innerHTML = row;   // one static row, no looping copy
 }
 $$('.js-mail').forEach(a => { a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; });
 /* home hero preview: the newest open roles */
@@ -888,7 +898,7 @@ fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then
   if (!j?.roles?.length) return;
   const have = new Set(ROLES.map(r => r.id));
   j.roles.forEach(r => { if (r.domain && !DOMAINS[r.firm]) DOMAINS[r.firm] = r.domain; });
-  j.roles.map(r => ({ ...r, url: cleanUrl(r.url) })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
+  j.roles.map(r => ({ ...r, firm: tidyName(r.firm), title: tidyName(r.title), url: cleanUrl(r.url) })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
   buildFilters(); renderAll(); heroRoles();
 }).catch(() => {});
 saveCart(); buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); renderQuiz(false); route();
