@@ -1,0 +1,265 @@
+{
+  "keep": {
+    "locations": "singapore|hong kong",
+    "titles": "\\binterns?\\b|internship|summer analyst|summer associate|off[- ]?cycle|placement|industrial attachment|insight|graduate|new grad|\\b20\\d\\d grads?\\b|analyst program|full[- ]time analyst",
+    "exclude": "phd|senior|vice president|director|\\bvp\\b"
+  },
+  "sources": [
+    {
+      "firm": "J.P. Morgan",
+      "ats": "oracle",
+      "host": "jpmc.fa.oraclecloud.com",
+      "site": "CX_1001",
+      "keyword": "singapore",
+      "max": 400,
+      "sec": "IB",
+      "tier": "L"
+    },
+    {
+      "firm": "Lazard",
+      "ats": "oracle",
+      "host": "icbpjb.fa.ocs.oraclecloud.com",
+      "site": "CX_2",
+      "keyword": "",
+      "max": 100,
+      "sec": "IB",
+      "tier": "M"
+    },
+    {
+      "firm": "Point72",
+      "ats": "greenhouse",
+      "board": "point72",
+      "sec": "ER",
+      "tier": "L"
+    },
+    {
+      "firm": "Jane Street",
+      "ats": "greenhouse",
+      "board": "janestreet",
+      "sec": "ST",
+      "tier": "L"
+    },
+    {
+      "firm": "Optiver",
+      "ats": "greenhouse",
+      "board": "optiverus",
+      "sec": "ST",
+      "tier": "L"
+    },
+    {
+      "firm": "IMC Trading",
+      "ats": "greenhouse",
+      "board": "imc",
+      "sec": "ST",
+      "tier": "L"
+    },
+    {
+      "firm": "Flow Traders",
+      "ats": "greenhouse",
+      "board": "flowtraders",
+      "sec": "ST",
+      "tier": "M"
+    },
+    {
+      "firm": "Jump Trading",
+      "ats": "greenhouse",
+      "board": "jumptrading",
+      "sec": "ST",
+      "tier": "L"
+    },
+    {
+      "firm": "DRW",
+      "ats": "greenhouse",
+      "board": "drweng",
+      "sec": "ST",
+      "tier": "L"
+    },
+    {
+      "firm": "Hudson River Trading",
+      "ats": "greenhouse",
+      "board": "wehrtyou",
+      "sec": "ST",
+      "tier": "L"
+    },
+    {
+      "firm": "Tower Research Capital",
+      "ats": "greenhouse",
+      "board": "towerresearchcapital",
+      "sec": "ST",
+      "tier": "M"
+    },
+    {
+      "firm": "Virtu Financial",
+      "ats": "greenhouse",
+      "board": "virtu",
+      "sec": "ST",
+      "tier": "M"
+    },
+    {
+      "firm": "Squarepoint Capital",
+      "ats": "greenhouse",
+      "board": "squarepointcapital",
+      "sec": "ST",
+      "tier": "M"
+    },
+    {
+      "firm": "CGS International",
+      "ats": "mycareersfuture",
+      "search": "cgs international",
+      "company": "CGS INTERNATIONAL",
+      "sec": "ER",
+      "tier": "M"
+    },
+    {
+      "firm": "Lim & Tan Securities",
+      "ats": "mycareersfuture",
+      "search": "lim & tan",
+      "company": "LIM & TAN",
+      "sec": "ER",
+      "tier": "S"
+    },
+    {
+      "firm": "Heliconia Capital",
+      "ats": "mycareersfuture",
+      "search": "heliconia",
+      "company": "HELICONIA",
+      "sec": "PE",
+      "tier": "M"
+    },
+    {
+      "firm": "Maybank Securities",
+      "ats": "mycareersfuture",
+      "search": "maybank",
+      "company": "MAYBANK SECURITIES",
+      "sec": "ER",
+      "tier": "M"
+    },
+    {
+      "firm": "Southern Capital Group",
+      "ats": "mycareersfuture",
+      "search": "southern capital",
+      "company": "SOUTHERN CAPITAL GROUP",
+      "sec": "PE",
+      "tier": "S"
+    },
+    {
+      "firm": "Favour Capital",
+      "ats": "mycareersfuture",
+      "search": "favour capital",
+      "company": "FAVOUR CAPITAL",
+      "sec": "IB",
+      "tier": "S"
+    },
+    {
+      "firm": "TC Capital",
+      "ats": "mycareersfuture",
+      "search": "tc capital",
+      "company": "^TC CAPITAL",
+      "sec": "IB",
+      "tier": "S"
+    },
+    {
+      "firm": "ExodusPoint",
+      "ats": "greenhouse",
+      "board": "exoduspoint",
+      "sec": "ST",
+      "tier": "L"
+    },
+    {
+      "firm": "Schonfeld",
+      "ats": "greenhouse",
+      "board": "schonfeld",
+      "sec": "ST",
+      "tier": "L"
+    },
+    {
+      "firm": "Qube Research & Technologies",
+      "ats": "greenhouse",
+      "board": "quberesearchandtechnologies",
+      "sec": "ST",
+      "tier": "L"
+    },
+    {
+      "firm": "Amber Group",
+      "ats": "lever",
+      "board": "ambergroup",
+      "sec": "ST",
+      "tier": "M"
+    },
+    {
+      "firm": "Akuna Capital",
+      "ats": "greenhouse",
+      "board": "akunacapital",
+      "sec": "ST",
+      "tier": "M"
+    },
+    {
+      "firm": "WorldQuant",
+      "ats": "greenhouse",
+      "board": "worldquant",
+      "sec": "ST",
+      "tier": "L"
+    },
+    {
+      "firm": "Galaxy",
+      "ats": "greenhouse",
+      "board": "galaxydigitalservices",
+      "sec": "ST",
+      "tier": "M"
+    },
+    {
+      "firm": "General Atlantic",
+      "ats": "greenhouse",
+      "board": "generalatlantic",
+      "sec": "PE",
+      "tier": "L"
+    },
+    {
+      "firm": "MyCareersFuture",
+      "ats": "mcfsearch",
+      "tier": "S",
+      "titles": "(?=.*(\\binterns?\\b|internship|attachment))(?=.*(invest|equity|research|trading|trader|m&a|capital markets|fund|wealth|private bank|banking|financial institutions|credit|quant|portfolio|corporate finance|treasury|valuation|deal))",
+      "queries": [
+        "intern finance",
+        "investment intern",
+        "investment banking intern",
+        "private equity intern",
+        "venture capital intern",
+        "equity research intern",
+        "M&A intern",
+        "corporate finance intern",
+        "asset management intern",
+        "fund intern",
+        "trading intern",
+        "treasury intern",
+        "family office intern",
+        "wealth management intern",
+        "credit intern",
+        "risk intern",
+        "capital markets intern"
+      ],
+      "excludeCompanies": "recruit|staffing|manpower|agency|personnel|talent|catalyst|adept business|advisors' bloc|wealth asia|apex wealth|league advisors|prestige corporate|a&b organisation|school|foods|concrete|insurance|prudential|great eastern|aia |income insurance|hr |workforce|outsourc|accounting services|corporate services|secretarial|tuition|education",
+      "exclude": "marketing|it support|compliance|accounting|administrat|\\bhr\\b|planning intern|no experience"
+    },
+    {
+      "firm": "NBS Careers (Telegram)",
+      "ats": "telegram",
+      "channel": "nbscareers",
+      "tier": "M",
+      "days": 60,
+      "pages": 10,
+      "titles": "\\binterns?\\b|internship|analyst|graduate|trainee|program|attachment|placement|off[- ]?cycle",
+      "exclude": "senior|vice president|director|\\bvp\\b|manager|\\bhead\\b|\\blead\\b|principal|partner|executive|officer|specialist|counsel"
+    },
+    {
+      "firm": "Breaking Into Buyside (Telegram)",
+      "ats": "telegram",
+      "channel": "breakingintobuyside",
+      "tier": "M",
+      "days": 60,
+      "pages": 10,
+      "titles": "\\binterns?\\b|internship|analyst|graduate|trainee|program|attachment|placement|off[- ]?cycle",
+      "exclude": "senior|vice president|director|\\bvp\\b|manager|\\bhead\\b|\\blead\\b|principal|partner|executive|officer|specialist|counsel"
+    }
+  ]
+}

@@ -509,15 +509,8 @@ const isPosting = u => {
 const ROLES = [];
 const STAGES = [['saved', 'Saved', '#CFC6BB'], ['applied', 'Applied', '#8A827A'], ['interview', 'Interviewing', '#2B2724'], ['offer', 'Offer', '#1F6B4A'], ['closed', 'Closed', '#E2DAD0']];
 const stageName = v => STAGES.find(s => s[0] === v)[1];
-const sampleApps = () => [
-  { src: 'j1', firm: 'Lazard', role: 'Financial Advisory Summer Analyst 2027', status: 'applied', due: plus(12), applied: plus(-6), note: 'HireVue done' },
-  { src: 'j2', firm: 'TC Capital', role: 'M&A Intern, Jan–Jun 2027', status: 'interview', due: plus(2), applied: plus(-14), note: 'Final round with the MD on Friday' },
-  { src: 'j3', firm: 'J.P. Morgan', role: 'Investment Banking Summer Analyst 2027', status: 'saved', due: plus(5) },
-  { src: 'j5', firm: 'Jungle Ventures', role: 'Investment Intern', status: 'applied', due: plus(14), applied: plus(-3) },
-  { src: 'j6', firm: 'Maybank Securities', role: 'Equity Research Intern', status: 'offer', due: plus(4), applied: plus(-30), note: 'Reply to the offer by this date' },
-  { src: 'j13', firm: 'CGS International', role: 'Research Intern', status: 'closed', applied: plus(-25), note: 'Rejected after first round' }
-].map((a, i) => ({ id: 's' + i, ...a }));
-let apps = store.get('fs-apps2', null) || sampleApps();
+// no example applications: the tracker starts empty. Old example entries (ids s0–s5) saved by earlier visits are dropped.
+let apps = (store.get('fs-apps2', null) || []).filter(a => !/^s\d+$/.test(String(a.id)));
 let outs = new Set(store.get('fs-outs', []));
 const saveApps = () => { store.set('fs-apps2', apps); store.set('fs-outs', [...outs]); };
 const jf = { q: '', sec: new Set(), tier: new Set(), type: new Set(), loc: new Set(), showOut: false, sort: 'new' };
@@ -607,7 +600,6 @@ function renderMine() {
   } else {
     $('#mine').innerHTML = `<div class="board">${STAGES.map(([v, l, col]) => { const list = sorted.filter(a => a.status === v); return `<section class="col" style="--c:${col}"><h3>${l}<span>${list.length}</span></h3>${list.map(a => `<article class="card" data-id="${esc(a.id)}"><h4>${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.role)}</a>` : esc(a.role)}</h4><p>${esc(a.firm)}</p><p>${dueText(a)}</p>${stageSel(a)}<div><button type="button" class="linkbtn" data-act="edit">Edit</button><button type="button" class="linkbtn" data-act="del">Delete</button></div></article>`).join('')}</section>`; }).join('')}</div>`;
   }
-  $('#clearBtn').hidden = !apps.some(a => String(a.id).startsWith('s'));
 }
 function renderAll() { renderJobs(); renderMine(); }
 $('#mine').addEventListener('change', e => {
@@ -641,10 +633,6 @@ $('#appForm').onsubmit = e => {
   if (editing) { const a = apps.find(x => x.id === editing); if (a.applied) d.applied = a.applied; if (d.status === 'saved') delete d.applied; Object.assign(a, d); toast('Saved your changes'); }
   else { apps.push({ id: 'a' + Date.now(), ...d }); toast(`Added to ${stageName(d.status)}`); }
   saveApps(); $('#appForm').hidden = true; editing = null; renderAll();
-};
-$('#clearBtn').onclick = () => {
-  const prev = apps.slice(); apps = apps.filter(a => !String(a.id).startsWith('s')); saveApps(); renderAll();
-  toast('Cleared the examples', 'Undo', () => { apps = prev; saveApps(); renderAll(); });
 };
 function setJt(v) {
   jtView = v;

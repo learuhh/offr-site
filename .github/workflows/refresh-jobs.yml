@@ -1,0 +1,54 @@
+# Refreshes the job board every morning: runs fetch-jobs.mjs, and if the new list looks healthy,
+# commits jobs.json so offr-sg.com shows today's roles. Can also be run by hand from the Actions tab.
+name: Refresh jobs
+
+on:
+  schedule:
+    - cron: '0 23 * * *'   # 23:00 UTC = 7am Singapore
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: refresh-jobs
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch roles
+        run: OUT=jobs.new.json node fetch-jobs.mjs
+
+      - name: Keep the old list if this run came back thin
+        run: |
+          new=$(node -e "console.log(require('./jobs.new.json').roles.length)")
+          old=$(node -e "try{console.log(require('./jobs.json').roles.length)}catch(e){console.log(0)}")
+          echo "roles: $old -> $new"
+          if [ "$new" -lt 60 ] || [ "$new" -lt $((old / 2)) ]; then
+            echo "::warning::Only $new roles fetched (had $old). Keeping yesterday's list."
+            rm jobs.new.json
+          else
+            mv jobs.new.json jobs.json
+          fi
+
+      - name: Publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jobs.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Refresh jobs $(date -u +%F)"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
