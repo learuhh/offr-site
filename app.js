@@ -22,6 +22,12 @@ const tidyName = s => {
   if (t.length > 4 && t === t.toUpperCase()) t = t.toLowerCase().replace(/[a-z][a-z'&.-]*/g, w => /[aeiouy]/.test(w) || w.length > 4 ? w[0].toUpperCase() + w.slice(1) : w.toUpperCase());
   return t.replace(/ Of /g, ' of ').replace(/ And /g, ' and ').replace(/ The /g, ' the ');
 };
+/* the board is for finance roles: drop non-finance employers and roles, fix firm size for the big banks */
+const NOT_FINANCE_FIRM = /^(danone|sinochem|etonhouse|global schools|accountant-general|lvmh|ingredion|ihg|coliwoo|carousell|everise|bitdeer|digital realty|st telemedia|raydian|fast-p|torchcast|luca)/i;
+const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources|\bhr\b|legal|software engineer|data centre)/i;
+const isFinanceRole = r => !NOT_FINANCE_FIRM.test(r.firm || '') && !NOT_FINANCE_ROLE.test(r.title || '');
+const LARGE_FIRMS = /^(hsbc|standard chartered|credit agricole|deutsche bank|kpmg|deloitte|ey|pwc|ubs|bnp paribas|barclays|citi|j\.p\. morgan|goldman sachs|morgan stanley|bank of america|nomura|mizuho|smbc|mufg|dbs|ocbc|uob|macquarie|scotiabank|the bank of nova scotia|bank of china|blackrock|blackstone|kkr|gic|temasek|point72|citadel|jane street|optiver|imc|flow traders|jump trading|hudson river|tower research|squarepoint|exoduspoint|schonfeld|balyasny|fidelity|allianz|nuveen|general atlantic|cvc|bloomberg)/i;
+const tierOf = r => LARGE_FIRMS.test(r.firm || '') ? 'L' : r.tier;
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -351,7 +357,7 @@ function renderAgenda() {
   if (!list.length) { box.innerHTML = '<p class="empty">There are no events after this date.</p>'; return; }
   box.innerHTML = `<ol class="evgrid">${list.slice(0, ev.shown).map(e => `<li class="evc" id="ev-${e.id}">
 <button type="button" class="evc-art" data-open="${e.id}" aria-label="${esc(e.title)}, ${dayLabel(e.date)}. Details">${poster(e)}
-<span class="evc-cap"><span class="evc-d">${esc(e.time)}</span><span class="evc-t">${esc(e.short)}</span></span></button>
+<span class="evc-cap"><span class="evc-t">${esc(e.short)}</span></span></button>
 <p class="evc-meta"><span class="nw">${esc(e.time)}</span>, ${esc(e.place)}</p>
 ${bookBtn(e, true)}</li>`).join('')}</ol>
 ${ev.shown < list.length ? '<div class="more"><button type="button" class="btn ghost" id="evMore">Load More</button></div>' : '<p class="more-end">No More Events To Show</p>'}`;
@@ -504,7 +510,7 @@ function addToCart(item) {
   if (item.id === 'pass') cart = [];
   if (item.id.startsWith('firm:')) cart = cart.filter(c => !c.id.startsWith('round:' + item.id.slice(5) + ':'));
   if (!inCart(item.id)) cart.push(item);
-  saveCart(); renderBank(); toast(`Added ${item.label}`, 'View cart', openCart);
+  saveCart(); renderBank(); toast(`Added ${item.label}`, 'View Cart', openCart);
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-buy]'); if (!b || b.disabled) return;
@@ -596,11 +602,11 @@ const jf = { q: '', sec: new Set(), tier: new Set(), type: new Set(), loc: new S
 let jtView = 'browse', layout = 'list', editing = null;
 
 function fgroup(el, key, opts) {
-  el.innerHTML = opts.map(([v, l]) => `<label><input type="checkbox" value="${esc(v)}"${jf[key].has(v) ? ' checked' : ''}><span>${esc(l)}</span><small>${ROLES.filter(r => r[key === 'sec' ? 'sec' : key] === v).length}</small></label>`).join('');
+  el.innerHTML = opts.map(([v, l]) => `<label><input type="checkbox" value="${esc(v)}"${jf[key].has(v) ? ' checked' : ''}><span>${esc(l)}</span><small>${ROLES.filter(r => (key === 'sec' ? r.sec || 'OTHER' : r[key]) === v).length}</small></label>`).join('');
   el.onchange = e => { const v = e.target.value; e.target.checked ? jf[key].add(v) : jf[key].delete(v); renderJobs(); };
 }
 function buildFilters() {
-  fgroup($('#fSector'), 'sec', BANK_SECS.map(k => [k, SECTORS[k].name]));
+  fgroup($('#fSector'), 'sec', [...BANK_SECS.map(k => [k, SECTORS[k].name]), ['OTHER', 'Other Finance']]);
   fgroup($('#fTier'), 'tier', [['L', 'Large'], ['M', 'Medium'], ['S', 'Small']]);
   fgroup($('#fType'), 'type', [['Summer', 'Summer'], ['Off-Cycle', 'Off-Cycle'], ['Part-Time', 'Part-Time'], ['Graduate', 'Graduate']]);
   fgroup($('#fLoc'), 'loc', [['Singapore', 'Singapore'], ['Hong Kong', 'Hong Kong']]);
@@ -613,7 +619,7 @@ $('#fReset').onclick = () => { ['sec', 'tier', 'type', 'loc'].forEach(k => jf[k]
 const posted = n => n === 0 ? 'Posted today' : n === 1 ? 'Posted yesterday' : `Posted ${n}d ago`;
 function renderJobs() {
   const ok = (set, v) => !set.size || set.has(v);
-  let list = ROLES.filter(r => ok(jf.sec, r.sec) && ok(jf.tier, r.tier) && ok(jf.type, r.type) && ok(jf.loc, r.loc) && (!r.due || daysTo(r.due) >= 0) &&
+  let list = ROLES.filter(r => ok(jf.sec, r.sec || 'OTHER') && ok(jf.tier, r.tier) && ok(jf.type, r.type) && ok(jf.loc, r.loc) && (!r.due || daysTo(r.due) >= 0) &&
     (!jf.q || (r.firm + ' ' + r.title).toLowerCase().includes(jf.q)) && (jf.showOut || !outs.has(r.id)));
   list.sort((a, b) => jf.sort === 'new' ? a.posted - b.posted : (a.due || '9').localeCompare(b.due || '9'));
   $('#rCount').textContent = `${plural(list.length, 'role')}${outs.size && !jf.showOut ? `, ${outs.size} hidden` : ''}`;
@@ -635,8 +641,8 @@ $('#jobs').addEventListener('click', e => {
     b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
     const later = fn => setTimeout(fn, 240);
     const i = apps.findIndex(a => a.src === r.id);
-    if (i >= 0) { const a = apps.splice(i, 1)[0]; saveApps(); later(renderAll); toast('Removed from My applications', 'Undo', () => { apps.splice(i, 0, a); saveApps(); renderAll(); }); }
-    else { outs.delete(r.id); apps.push({ id: 'a' + Date.now(), src: r.id, firm: r.firm, role: r.title, status: 'saved', due: r.due, link: r.url }); saveApps(); later(renderAll); toast('Saved to My applications', 'View', () => setJt('mine')); }
+    if (i >= 0) { const a = apps.splice(i, 1)[0]; saveApps(); later(renderAll); toast('Removed from My Applications', 'Undo', () => { apps.splice(i, 0, a); saveApps(); renderAll(); }); }
+    else { outs.delete(r.id); apps.push({ id: 'a' + Date.now(), src: r.id, firm: r.firm, role: r.title, status: 'saved', due: r.due, link: r.url }); saveApps(); later(renderAll); toast('Saved to My Applications', 'View', () => setJt('mine')); }
   } else {
     if (outs.has(r.id)) { outs.delete(r.id); saveApps(); renderAll(); return; }
     outs.add(r.id); saveApps(); renderAll();
@@ -792,12 +798,12 @@ $('#sInterest').innerHTML = [...KEYS.map(k => SECTORS[k].name), 'Not Sure Yet'].
 let roleN = 0;
 function roleRow(first) {
   const n = ++roleN;
-  return `<div class="role"><div class="role-head"><b>Role</b>${first ? '' : '<button type="button" class="linkbtn" data-rm>Remove</button>'}</div>
+  return `<div class="role"><div class="role-head"><b>Role 1</b>${first ? '' : '<button type="button" class="linkbtn" data-rm>Remove</button>'}</div>
 <div class="role-grid"><div class="field"><label for="rT${n}">Role Title</label><input id="rT${n}" name="role_title" placeholder="e.g. M&amp;A Intern"></div>
 <div class="field"><label for="rS${n}">Number of Spots</label><input id="rS${n}" name="role_spots" type="number" min="1" max="99" inputmode="numeric" placeholder="e.g. 2"></div>
 <div class="field"><label for="rP${n}">Time Period</label><input id="rP${n}" name="role_period" placeholder="e.g. May–Aug 2027"></div></div></div>`;
 }
-function numberRoles() { $$('#roleRows .role-head b').forEach((b, i, all) => { b.textContent = all.length > 1 ? `Role ${i + 1}` : 'Role'; }); }
+function numberRoles() { $$('#roleRows .role-head b').forEach((b, i, all) => { b.textContent = `Role ${i + 1}`; }); }
 function resetRoles() { $('#roleRows').innerHTML = roleRow(true); numberRoles(); }
 function roleLines(form) {
   return $$('.role', form).map(r => {
@@ -898,7 +904,7 @@ fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then
   if (!j?.roles?.length) return;
   const have = new Set(ROLES.map(r => r.id));
   j.roles.forEach(r => { if (r.domain && !DOMAINS[r.firm]) DOMAINS[r.firm] = r.domain; });
-  j.roles.map(r => ({ ...r, firm: tidyName(r.firm), title: tidyName(r.title), url: cleanUrl(r.url) })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
+  j.roles.map(r => ({ ...r, firm: tidyName(r.firm), title: tc(tidyName(r.title)), url: cleanUrl(r.url) })).filter(isFinanceRole).map(r => ({ ...r, tier: tierOf(r) })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
   buildFilters(); renderAll(); heroRoles();
 }).catch(() => {});
 saveCart(); buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); renderQuiz(false); route();

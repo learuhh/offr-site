@@ -885,3 +885,50 @@ h3,.evc-t,.round h4,.jobs h3,.fm-n b,.mq-track .mq-item{letter-spacing:0}
 .mq-track .mq-item{flex:none;padding-right:0}
 .mq-track .mq-item::after{display:none}
 .passline strong{display:block}
+
+/* ================= audit pass 2 ================= */
+/* home photo panels on a phone: the photo on top, the preview card underneath it, so no face is covered */
+.hb[data-hb="1"]{--ph:url(photos/p-roles.jpg);--pp:60% 20%}
+.hb[data-hb="2"]{--ph:url(photos/p-interview.jpg);--pp:70% 20%}
+.hb[data-hb="3"]{--ph:url(photos/p-nights.jpg);--pp:70% 20%}
+.hb[data-hb="4"]{--ph:url(photos/p-coaching.jpg);--pp:50% 0}
+@media(max-width:760px){
+  .feat-art.hb{display:block !important;padding:0;min-height:0;background:none;box-shadow:none}
+  .feat-art.hb::before{content:'';display:block;width:100%;aspect-ratio:4/3;background:#09261C var(--ph) var(--pp)/cover no-repeat}
+  .feat-art.hb .mini{width:100%;max-width:none;margin:12px 0 0}
+}
+
+/* calendar photo cells: a dark band at the top so the date reads */
+.cpo::after{content:'';position:absolute;inset:0 0 auto;height:40%;background:linear-gradient(180deg,rgba(3,6,5,.7),transparent);pointer-events:none}
+.cal .day.one .dt{z-index:3}
+@media(max-width:700px){.cpo-t{font-size:12px;word-break:normal;hyphens:none}}
+
+/* job tracker on a phone: filters button on the left, open filters as a plain ruled block */
+.listbar .ftoggle{margin-right:auto}
+@media(max-width:900px){.filters{border:0;border-bottom:1px solid var(--line);background:none;padding:16px 0;box-shadow:none}}
+
+/* hiring: no leftover gap where the intro paragraph was */
+[data-view=hiring] .sess:first-child,[data-view=hiring] .cgrid>div>.sess:first-child{margin-top:0}
+
+/* library steps: number and label on one baseline, labels in one column */
+.step{align-items:baseline}
+.stepn{display:inline-block;width:16px}
+
+/* nothing under 11px */
+.board3 i.hot small{font-size:11px}
+.po-n small{font-size:max(11px,.3em)}
+
+/* firm strip: label on its own line, names in even columns */
+.marquee{grid-template-columns:minmax(0,1fr);gap:12px}
+.marquee .lab{white-space:normal}
+.mq-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px 24px}
+
+/* disabled buttons ("Coming Soon"): quiet text, not an empty outlined box */
+.btn[disabled],.btn[disabled]:hover{border-color:transparent;background:none;color:var(--muted);justify-content:flex-start;padding-left:0}
+.evc .btn.wide[disabled]{justify-content:flex-start}
+
+/* quiz result on a phone: buttons the same width */
+@media(max-width:600px){.qcard .ctas .btn{width:100%}}
+
+/* header: solid, no glass */
+.top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}

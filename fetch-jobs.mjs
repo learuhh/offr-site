@@ -135,13 +135,20 @@ const siteOf = u => { try { const h = new URL(u).hostname; return ATS.test(h) ? 
 
 // Title Case for labels and headings; acronyms (IB, DCF, NUS) stay as they are
 const SMALL = /^(a|an|and|as|at|but|by|for|in|into|of|on|or|the|to|vs|via|with|from|per)$/i;
-const tc = s => String(s).replace(/[A-Za-z][\w'’&.-]*/g, (w, i) => (i > 0 && SMALL.test(w)) ? w.toLowerCase() : (w.length > 1 && w === w.toUpperCase()) ? w : w[0].toUpperCase() + w.slice(1));
+const tc = s => { const str = String(s), last = str.search(/[A-Za-z][\w'’&.]*[^A-Za-z]*$/); return str.replace(/[A-Za-z][\w'’&.]*/g, (w, i) => (i > 0 && i !== last && SMALL.test(w)) ? w.toLowerCase() : (w.length > 1 && w === w.toUpperCase()) ? w : w[0].toUpperCase() + w.slice(1)); };
 // tidy names and titles from job feeds: no shouting, no "PTE. LTD.", no [tags]
 const tidyName = s => {
   let t = String(s || '').replace(/^\s*\[[^\]]*\]\s*/, '').replace(/[\s,]*\b(pte\.?\s*ltd\.?|private limited|limited|ltd\.?)\s*$/i, '').trim();
   if (t.length > 4 && t === t.toUpperCase()) t = t.toLowerCase().replace(/[a-z][a-z'&.-]*/g, w => /[aeiouy]/.test(w) || w.length > 4 ? w[0].toUpperCase() + w.slice(1) : w.toUpperCase());
   return t.replace(/ Of /g, ' of ').replace(/ And /g, ' and ').replace(/ The /g, ' the ');
 };
+
+// the board is for finance roles: drop non-finance employers and roles, fix firm size for the big banks
+const NOT_FINANCE_FIRM = /^(danone|sinochem|etonhouse|global schools|accountant-general|lvmh|ingredion|ihg|coliwoo|carousell|everise|bitdeer|digital realty|st telemedia|raydian|fast-p|torchcast|luca)/i;
+const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources|\bhr\b|legal|software engineer|data centre)/i;
+const isFinanceRole = r => !NOT_FINANCE_FIRM.test(r.firm || '') && !NOT_FINANCE_ROLE.test(r.title || '');
+const LARGE_FIRMS = /^(hsbc|standard chartered|credit agricole|deutsche bank|kpmg|deloitte|ey|pwc|ubs|bnp paribas|barclays|citi|j\.p\. morgan|goldman sachs|morgan stanley|bank of america|nomura|mizuho|smbc|mufg|dbs|ocbc|uob|macquarie|scotiabank|the bank of nova scotia|bank of china|blackrock|blackstone|kkr|gic|temasek|point72|citadel|jane street|optiver|imc|flow traders|jump trading|hudson river|tower research|squarepoint|exoduspoint|schonfeld|balyasny|fidelity|allianz|nuveen|general atlantic|cvc|bloomberg)/i;
+const tierOf = r => LARGE_FIRMS.test(r.firm || '') ? 'L' : r.tier;
 const dec = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
 const ALIAS = { 'JP Morgan': 'J.P. Morgan', 'JPMorgan': 'J.P. Morgan', 'JPM': 'J.P. Morgan', 'Deutsche': 'Deutsche Bank', 'GS': 'Goldman Sachs', 'MS': 'Morgan Stanley', 'StanChart': 'Standard Chartered', 'SCB': 'Standard Chartered', 'BofA': 'Bank of America', 'BAML': 'Bank of America', 'Citigroup': 'Citi', 'Macquarie': 'Macquarie Capital', 'Rothschild': 'Rothschild & Co', 'Moelis': 'Moelis & Company' };
 const alias = n => ALIAS[n] || n;
@@ -164,7 +171,7 @@ for (const s of sources) {
     const raw = await readers[s.ats](s);
     if (process.env.DEBUG) console.log(s.firm, 'raw', raw.length, JSON.stringify(raw.slice(0, 3)));
     const jobs = raw.filter(j => where.test(j.loc) && t.test(j.title) && !x.test(j.title) && !skip.test(j.title));
-    for (const j of jobs) if (isPosting(cleanUrl(j.url))) out.push({ id: `live-${slug(j.firm || s.firm)}-${slug(j.url).slice(-24)}`, firm: tidyName(j.firm || s.firm), title: tidyName(j.title.trim()), sec: s.sec || secOf(j.title), tier: s.tier, type: typeOf(j.title), loc: locOf(j.loc), url: cleanUrl(j.url), domain: siteOf(cleanUrl(j.url)), posted: (j.posted || '').slice(0, 10) });
+    for (const j of jobs) if (isPosting(cleanUrl(j.url)) && isFinanceRole({ firm: tidyName(j.firm || s.firm), title: j.title })) out.push({ id: `live-${slug(j.firm || s.firm)}-${slug(j.url).slice(-24)}`, firm: tidyName(j.firm || s.firm), title: tc(tidyName(j.title.trim())), sec: s.sec || secOf(j.title), tier: s.tier, type: typeOf(j.title), loc: locOf(j.loc), url: cleanUrl(j.url), domain: siteOf(cleanUrl(j.url)), posted: (j.posted || '').slice(0, 10) });
     console.log(`${s.firm}: ${jobs.length}`);
   } catch (e) {
     console.log(`${s.firm}: skipped (${e.message})`);
