@@ -5,8 +5,8 @@ const CONFIG = {
   registerUrl: '',  // Google Form link for Offr Night sign-ups
   formEndpoint: '', // e.g. a Formspree URL so the coaching forms actually send
   checkoutUrl: '',  // e.g. a Stripe payment link for question packs
-  supabaseUrl: '',  // Supabase project URL. Blank = tracker saved on this device only, no sign-in (see supabase/README.md)
-  supabaseKey: '',  // Supabase anon (public) key. Safe to publish: row-level security decides what each account can read
+  supabaseUrl: 'https://brvmdhgecfulhbkabncb.supabase.co',  // Supabase project URL. Blank = tracker saved on this device only, no sign-in (see supabase/README.md)
+  supabaseKey: 'sb_publishable_ScnaHw75gdmcwBIJ8fzxwQ_T2iCnqnc',  // Supabase publishable (public) key. Safe to publish: row-level security decides what each account can read
   googleSignIn: false, // true shows Continue with Google (turn on the Google provider in Supabase first)
   fileCheckoutUrl: '', // Stripe payment link for one S$8 firm application file
   libraryLive: false, // true shows the interview-question catalogue and guides; false shows "Launching Soon"
