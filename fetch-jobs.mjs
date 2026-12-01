@@ -129,6 +129,9 @@ const isPosting = u => {
     return /\d{4,}|[0-9a-f]{8}-[0-9a-f]{4}|\/job\/|\/jobs\/[^/]+|\/position\/|\/offer\/|\/listing\/|jobdetail|requisition|\/view\/|\/forms\//i.test(path + q);
   } catch (e) { return false; }
 };
+// the firm's own website, when the posting lives on it (not on a job board), so the site can show its logo
+const ATS = /greenhouse|lever\.co|ashbyhq|smartrecruiters|oraclecloud|myworkdayjobs|linkedin|mycareersfuture|careers\.gov|yello\.co|brassring|avature|csod\.com|darwinbox|talentview|forms\.|successfactors|taleo|icims|jobvite|workable|bamboohr|t\.me/i;
+const siteOf = u => { try { const h = new URL(u).hostname; return ATS.test(h) ? undefined : h.replace(/^(www|jobs|careers|career|recruitment|job|join|apply)\./, ''); } catch (e) { return undefined; } };
 const dec = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ');
 const ALIAS = { 'JP Morgan': 'J.P. Morgan', 'JPMorgan': 'J.P. Morgan', 'JPM': 'J.P. Morgan', 'Deutsche': 'Deutsche Bank', 'GS': 'Goldman Sachs', 'MS': 'Morgan Stanley', 'StanChart': 'Standard Chartered', 'SCB': 'Standard Chartered', 'BofA': 'Bank of America', 'BAML': 'Bank of America', 'Citigroup': 'Citi', 'Macquarie': 'Macquarie Capital', 'Rothschild': 'Rothschild & Co', 'Moelis': 'Moelis & Company' };
 const alias = n => ALIAS[n] || n;
@@ -151,7 +154,7 @@ for (const s of sources) {
     const raw = await readers[s.ats](s);
     if (process.env.DEBUG) console.log(s.firm, 'raw', raw.length, JSON.stringify(raw.slice(0, 3)));
     const jobs = raw.filter(j => where.test(j.loc) && t.test(j.title) && !x.test(j.title) && !skip.test(j.title));
-    for (const j of jobs) if (isPosting(cleanUrl(j.url))) out.push({ id: `live-${slug(j.firm || s.firm)}-${slug(j.url).slice(-24)}`, firm: j.firm || s.firm, title: j.title.trim(), sec: s.sec || secOf(j.title), tier: s.tier, type: typeOf(j.title), loc: locOf(j.loc), url: cleanUrl(j.url), posted: (j.posted || '').slice(0, 10) });
+    for (const j of jobs) if (isPosting(cleanUrl(j.url))) out.push({ id: `live-${slug(j.firm || s.firm)}-${slug(j.url).slice(-24)}`, firm: j.firm || s.firm, title: j.title.trim(), sec: s.sec || secOf(j.title), tier: s.tier, type: typeOf(j.title), loc: locOf(j.loc), url: cleanUrl(j.url), domain: siteOf(cleanUrl(j.url)), posted: (j.posted || '').slice(0, 10) });
     console.log(`${s.firm}: ${jobs.length}`);
   } catch (e) {
     console.log(`${s.firm}: skipped (${e.message})`);

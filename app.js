@@ -176,7 +176,76 @@ const DOMAINS = {
   'Point72': 'point72.com', 'Jane Street': 'janestreet.com', 'Jump Trading': 'jumptrading.com', 'DRW': 'drw.com', 'Hudson River Trading': 'hudsonrivertrading.com',
   'Tower Research Capital': 'tower-research.com', 'Virtu Financial': 'virtu.com', 'Squarepoint Capital': 'squarepoint-capital.com',
   'Favour Capital': 'favourcapital.com', 'CGS International': 'cgsi.com', 'Heliconia Capital': 'heliconia.com.sg', 'Southern Capital Group': 'southern-capital.com',
-  'Reciprocus International': 'reciprocus.com', 'Visionnaires Capital': 'vision-cap.com', 'Abacus Capital': 'abacuscapital.com', 'Tiro Capital': 'tirocapital.com', 'NTAN Corporate Advisory': 'ntan.com.sg', 'Ivory Capital': 'ivorycapitalasia.com', 'Seabridge Partners': 'seabridgeasia.com', 'Point Hope': 'pointhopegroup.com', 'Vibranium Capital': 'vibranium.sg', 'PrimePartners': 'primepartners.com.sg', 'Solomid Capital': 'solomidcapital.com', 'SAC Capital': 'saccapital.com.sg', 'Pickering Pacific': 'pickeringpacific.com', 'Crossbridge Capital': 'crossbridgecapital.com', 'Oakwood & Drehem Capital': 'oakwoodgrp.com', 'Greenhill': 'greenhill.com', 'PJT Partners': 'pjtpartners.com', 'Redpeak Advisers': 'redpeak.sg', 'Rippledot Capital Advisers': 'rippledot.com', 'Perella Weinberg': 'pwpartners.com', 'Raine Group': 'raine.com', 'Societe Generale': 'societegenerale.com', 'BNP Paribas': 'bnpparibas.com', 'ING': 'ing.com', 'DC Advisory': 'dcadvisory.com', 'RHB': 'rhbgroup.com', 'ICBC': 'icbc.com.sg', 'Bank of China': 'bankofchina.com', 'Scotiabank': 'scotiabank.com', 'PwC': 'pwc.com', 'Deloitte': 'deloitte.com', 'EY': 'ey.com', 'KPMG': 'kpmg.com', 'MUFG': 'mufg.jp', 'Mizuho': 'mizuhogroup.com', 'DNB': 'dnb.no', 'FTI Consulting': 'fticonsulting.com', 'TD Securities': 'tdsecurities.com', 'LBBW': 'lbbw.de', 'Pareto Securities': 'paretosec.com', 'Campbell Lutyens': 'campbell-lutyens.com', "Ontario Teachers' Pension Plan": 'otpp.com', 'CDPQ': 'cdpq.com', 'OMERS': 'omers.com', 'Macquarie Asset Management': 'macquarie.com', 'Dymon Asia': 'dymonasia.com', 'ICG': 'icgam.com', 'I Squared Capital': 'isquaredcapital.com', 'Warburg Pincus': 'warburgpincus.com', 'DigitalBridge': 'digitalbridge.com', 'Seatown': 'seatown.com.sg', '65 Equity Partners': '65equitypartners.com', 'Aquilius Investment Partners': 'aquilius.com', 'Partners Group': 'partnersgroup.com', 'L Catterton': 'lcatterton.com', 'Novo Holdings': 'novoholdings.dk', 'Balyasny Asset Management': 'bamfunds.com', 'Stonepeak': 'stonepeak.com', 'Ardian': 'ardian.com', 'Seraya Partners': 'serayapartners.com', 'CICC': 'cicc.com', 'BlackRock': 'blackrock.com'
+  'Reciprocus International': 'reciprocus.com', 'Visionnaires Capital': 'vision-cap.com', 'Abacus Capital': 'abacuscapital.com', 'Tiro Capital': 'tirocapital.com', 'NTAN Corporate Advisory': 'ntan.com.sg', 'Ivory Capital': 'ivorycapitalasia.com', 'Seabridge Partners': 'seabridgeasia.com', 'Point Hope': 'pointhopegroup.com', 'Vibranium Capital': 'vibranium.sg', 'PrimePartners': 'primepartners.com.sg', 'Solomid Capital': 'solomidcapital.com', 'SAC Capital': 'saccapital.com.sg', 'Pickering Pacific': 'pickeringpacific.com', 'Crossbridge Capital': 'crossbridgecapital.com', 'Oakwood & Drehem Capital': 'oakwoodgrp.com', 'Greenhill': 'greenhill.com', 'PJT Partners': 'pjtpartners.com', 'Redpeak Advisers': 'redpeak.sg', 'Rippledot Capital Advisers': 'rippledot.com', 'Perella Weinberg': 'pwpartners.com', 'Raine Group': 'raine.com', 'Societe Generale': 'societegenerale.com', 'BNP Paribas': 'bnpparibas.com', 'ING': 'ing.com', 'DC Advisory': 'dcadvisory.com', 'RHB': 'rhbgroup.com', 'ICBC': 'icbc.com.sg', 'Bank of China': 'bankofchina.com', 'Scotiabank': 'scotiabank.com', 'PwC': 'pwc.com', 'Deloitte': 'deloitte.com', 'EY': 'ey.com', 'KPMG': 'kpmg.com', 'MUFG': 'mufg.jp', 'Mizuho': 'mizuhogroup.com', 'DNB': 'dnb.no', 'FTI Consulting': 'fticonsulting.com', 'TD Securities': 'tdsecurities.com', 'LBBW': 'lbbw.de', 'Pareto Securities': 'paretosec.com', 'Campbell Lutyens': 'campbell-lutyens.com', "Ontario Teachers' Pension Plan": 'otpp.com', 'CDPQ': 'cdpq.com', 'OMERS': 'omers.com', 'Macquarie Asset Management': 'macquarie.com', 'Dymon Asia': 'dymonasia.com', 'ICG': 'icgam.com', 'I Squared Capital': 'isquaredcapital.com', 'Warburg Pincus': 'warburgpincus.com', 'DigitalBridge': 'digitalbridge.com', 'Seatown': 'seatown.com.sg', '65 Equity Partners': '65equitypartners.com', 'Aquilius Investment Partners': 'aquilius.com', 'Partners Group': 'partnersgroup.com', 'L Catterton': 'lcatterton.com', 'Novo Holdings': 'novoholdings.dk', 'Balyasny Asset Management': 'bamfunds.com', 'Stonepeak': 'stonepeak.com', 'Ardian': 'ardian.com', 'Seraya Partners': 'serayapartners.com', 'CICC': 'cicc.com', 'BlackRock': 'blackrock.com',
+  'ExodusPoint': 'exoduspoint.com',
+  'Schonfeld': 'schonfeld.com',
+  'Qube Research & Technologies': 'qube-rt.com',
+  'Amber Group': 'ambergroup.io',
+  'Cleantech Solar Development Company': 'cleantechsolar.com',
+  'Bank Of China': 'boc.cn',
+  'Crossinvest (Asia)': 'crossinvest.sg',
+  'Swaen Capital': 'swaencapital.com',
+  'Sinochem International Oil (Singapore)': 'sinochem.com',
+  'Ameropa Asia': 'ameropa.com',
+  'The Bank Of Nova Scotia': 'scotiabank.com',
+  'ScotiaBank': 'scotiabank.com',
+  'Emirates NBD Bank': 'emiratesnbd.com',
+  'Great Eastern': 'greateasternlife.com',
+  'Clifford Capital': 'cliffordcapital.sg',
+  'Munich Re': 'munichre.com',
+  'Income Insurance': 'income.com.sg',
+  'Danone': 'danone.com',
+  'CGS International Securities': 'cgsi.com',
+  'CGS INTERNATIONAL SECURITIES': 'cgsi.com',
+  'Sea Ltd': 'sea.com',
+  'TNB Aura': 'tnbaura.vc',
+  'Credit Agricole': 'ca-cib.com',
+  'LVMH': 'lvmh.com',
+  'Dymon': 'dymonasia.com',
+  "Accountant-General's Department": 'agd.gov.sg',
+  'Stripe': 'stripe.com',
+  'Tikehau Capital': 'tikehaucapital.com',
+  'B Capital': 'b.capital',
+  'Salesforce': 'salesforce.com',
+  'Eurazeo': 'eurazeo.com',
+  'ETONHOUSE PRE-SCHOOL PTE LTD': 'etonhouse.com.sg',
+  'Bloomberg': 'bloomberg.com',
+  'Insignia Ventures Partners': 'insignia.vc',
+  'Axiom Asia Private Capital': 'axiomasia.com',
+  'Caisse de dépôt et placement du Québec (CDPQ)': 'cdpq.com',
+  'CapitaLand': 'capitaland.com',
+  'CapitaLand Investment Limited (CLI)': 'capitaland.com',
+  'BlueOrchard': 'blueorchard.com',
+  'Carousell': 'carousell.com',
+  'CITIC CLSA': 'clsa.com',
+  'ESR Group': 'esr.com',
+  'Everise': 'weareeverise.com',
+  'Vertex Holdings': 'vertexholdings.com',
+  'Nuveen': 'nuveen.com',
+  'Cambridge Associates': 'cambridgeassociates.com',
+  'Guotai Junan International': 'gtjai.com',
+  'Allianz Global Investors': 'allianzgi.com',
+  'Macquarie Group': 'macquarie.com',
+  'ST Telemedia Global Data Centres (STT GDC)': 'sttelemediagdc.com',
+  'Saison International': 'saison-international.com',
+  'Hongkong Land': 'hkland.com',
+  'IHG Hotels & Resorts': 'ihg.com',
+  'Mapletree': 'mapletree.com.sg',
+  'Bitdeer': 'bitdeer.com',
+  'Digital Realty': 'digitalrealty.com',
+  'General Atlantic': 'generalatlantic.com',
+  'Koru Partners': 'korupartners.com',
+  'SWC Global': 'swcglobal.com',
+  'Ingredion': 'ingredion.com',
+  'Banyan Group': 'banyangroup.com',
+  'Softbank Investment Advisers': 'visionfund.com',
+  'CVC Capital Partners': 'cvc.com',
+  'Velocity Ventures': 'velocityventures.vc',
+  'Openspace Capital': 'openspace.vc',
+  'JSW': 'jsw.in',
+  'Fullerton Fund Management': 'fullertonfund.com',
+  'Coliwoo': 'coliwoo.com',
+  'Fidelity': 'fidelityinternational.com'
 };
 const logoSrc = n => LOGO_FILES[n] || (CONFIG.logoKey && DOMAINS[n] ? `https://img.logo.dev/${DOMAINS[n]}?token=${encodeURIComponent(CONFIG.logoKey)}&size=96&format=png&retina=true` : '');
 const tile = n => `<span class="logo" style="background:${LOGO_COLS[hash(n) % LOGO_COLS.length]}" aria-hidden="true">${esc(initials(n))}</span>`;
@@ -484,7 +553,7 @@ function renderRes() {
   const items = LIB.filter(it => (lib.sector === 'all' || it.s.includes(lib.sector) || it.s.includes('ALL')) && (lib.type === 'all' || it.type === lib.type) && (!lib.q || (it.t + ' ' + it.b).toLowerCase().includes(lib.q)));
   $('#libCount').textContent = `Showing ${items.length} of ${LIB.length}`;
   $('#libGrid').innerHTML = items.map(it => `<article class="res"><div class="res-k"><span>${TYPES[it.type]}</span><span>Free</span></div><h3>${esc(it.t)}</h3><p>${esc(it.b)}</p><div class="res-f"><span>${it.s.map(k => k === 'ALL' ? 'All sectors' : SECTORS[k].short).join(', ')}</span><span>${esc(it.len)}</span></div></article>`).join('')
-    || `<p class="empty">Nothing matches that yet. <a href="#coaching" data-topic="Something Else">Tell us what you'd like to see.</a></p>`;
+    || `<p class="empty">Nothing matches that yet. <a href="#guidance" data-topic="Something Else">Tell us what you'd like to see.</a></p>`;
 }
 function setLibTab(t) {
   lib.tab = t;
@@ -693,7 +762,7 @@ function renderResult(focus) {
 <h2 tabindex="-1">${esc(S.name)}</h2><p class="rdesc">${esc(S.desc)}</p>
 <h3 class="rh">A Normal Week Might Include</h3><ul class="week">${S.week.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
 <h3 class="rh">How You Matched</h3>${order.map(k => `<div class="mrow"><span>${esc(SECTORS[k].name)}</span><span class="mbar"><i style="--c:${k === top ? '#1F6B4A' : '#C3CAC6'};width:${Math.max(3, Math.round(s[k] / max * 100))}%"></i></span></div>`).join('')}
-<div class="ctas">${next}<a class="btn ghost" href="#coaching" data-topic="Career Direction Call">Talk It Through with a Coach</a></div>
+<div class="ctas">${next}<a class="btn ghost" href="#guidance" data-topic="Career Direction Call">Talk It Through with a Coach</a></div>
 <p class="note">A starting point, not a verdict. Most people try two or three areas before they're sure.</p></div>`;
   if (focus) $('#quizBox h2').focus({ preventScroll: true });
 }
@@ -706,14 +775,9 @@ $('#quizBox').addEventListener('click', e => {
   renderQuiz(true);
 });
 
-/* ---------- coaching forms ---------- */
+/* ---------- personal guidance and hiring forms ---------- */
 const LABELS = { name: 'Name', email: 'Email', telegram: 'Telegram', school: 'School', year: 'Year', interest: 'Interested in', session: 'Request', times: 'Good times', message: 'Message', firm: 'Firm', roles: 'Roles', timing: 'Timing', help: 'Interested in' };
 $('#sInterest').innerHTML = [...KEYS.map(k => SECTORS[k].name), 'Not Sure Yet'].map(n => `<label><input type="checkbox" name="interest" value="${esc(n)}"><span>${esc(n)}</span></label>`).join('');
-function setTab(t) {
-  $$('[data-tab][role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
-  $('#p-student').hidden = t !== 'student'; $('#p-firm').hidden = t !== 'firm';
-}
-$$('[data-tab][role=tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 /* hiring form: one block per role, + adds another */
 let roleN = 0;
 function roleRow(first) {
@@ -771,15 +835,14 @@ function wireForm(form, subject) {
     };
   });
 }
-wireForm($('#studentForm'), fd => `Coaching request: ${fd.get('session')} (${fd.get('name')})`);
+wireForm($('#studentForm'), fd => `Personal guidance request: ${fd.get('session')} (${fd.get('name')})`);
 wireForm($('#firmForm'), fd => `Hiring enquiry: ${fd.get('firm')}`);
 
 /* ---------- routing ---------- */
-const NAMES = { home: 'Offr', events: 'Event calendar', library: 'Resource library', tracker: 'Job tracker', quiz: 'Career quiz', coaching: 'Coaching' };
+const NAMES = { home: 'Offr', events: 'Event calendar', library: 'Resource library', tracker: 'Job tracker', quiz: 'Career quiz', guidance: 'Personal guidance', hiring: 'Hire through Offr' };
 let pending = null;
 function applyPending() {
   if (!pending) return;
-  setTab(pending.tab || 'student');
   if (pending.topic) { const sel = $('#sSession'); if ([...sel.options].some(o => o.value === pending.topic)) sel.value = pending.topic; }
   pending = null;
 }
@@ -789,11 +852,12 @@ function route() {
 }
 function swapView() {
   let h = location.hash.slice(1);
+  if (h === 'coaching') h = 'guidance';   // old links
   if (!NAMES[h]) h = 'home';
   $$('.view').forEach(v => v.hidden = v.dataset.view !== h);
   $$('.nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = h === 'home' ? 'Offr | Unlock Your Next Offr' : `${NAMES[h]} | Offr`;
-  if (h === 'coaching') applyPending();
+  if (h === 'guidance') applyPending();
   if (h !== 'library') $('#cart').hidden = true;
   window.scrollTo(0, 0);
 }
@@ -823,6 +887,7 @@ heroRoles();
 fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
   if (!j?.roles?.length) return;
   const have = new Set(ROLES.map(r => r.id));
+  j.roles.forEach(r => { if (r.domain && !DOMAINS[r.firm]) DOMAINS[r.firm] = r.domain; });
   j.roles.map(r => ({ ...r, url: cleanUrl(r.url) })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
   buildFilters(); renderAll(); heroRoles();
 }).catch(() => {});
