@@ -1,7 +1,7 @@
 {
 /* ---------- settings: edit before going live ---------- */
 const CONFIG = {
-  email: 'hello@fireside-sg.com', // switch to the Offr address once the domain is bought
+  email: 'offr-sg@gmail.com', // every on-page address and mailto link reads from this
   registerUrl: '',  // Google Form link for Offr Night sign-ups
   formEndpoint: '', // e.g. a Formspree URL so the coaching forms actually send
   checkoutUrl: '',  // e.g. a Stripe payment link for question packs
@@ -494,48 +494,19 @@ function setLibTab(t) {
 $$('[data-lt]').forEach(b => b.onclick = () => setLibTab(b.dataset.lt));
 
 /* ---------- job tracker ---------- */
-/* where each hand-picked firm takes applications (its student or careers page). Firms without a
-   checked page show no Apply button. Live roles from jobs.json carry their own posting link. */
-const APPLY = {
-  'Lazard': 'https://icbpjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LazardStudentCareers/jobs',
-  'J.P. Morgan': 'https://www.jpmorganchase.com/careers/explore-opportunities/programs',
-  'Morgan Stanley': 'https://www.morganstanley.com/people-opportunities/students-graduates',
-  'Rothschild & Co': 'https://www.rothschildandco.com/en/careers/',
-  'DBS': 'https://www.dbs.com/careers/default.page',
-  'UOB': 'https://www.uobgroup.com/careers/',
-  'CGS International': 'https://www.cgsi.com/careers',
-  'Antler': 'https://www.antler.co/careers',
-  'Iterative': 'https://www.iterative.vc/careers',
-  'Jungle Ventures': 'https://www.jungle.vc/',
-  'Favour Capital': 'https://favourcapital.com/',
-  'Lim & Tan Securities': 'https://www.limtan.com.sg/',
-  'GIC': 'https://gic.careers/programmes/gic-internship-programme/',
-  'Maybank Securities': 'https://www.maybank.com/investment-banking/sg/careers/career.page',
-  'Southern Capital Group': 'https://www.southerncapitalgroup.com/careers.html',
-  'TC Capital': 'https://www.tccapital.com/',
-  'Heliconia Capital': 'https://heliconiacapital.com/contact/'
+/* a role is listed only when its link opens that exact posting, not a firm's careers or home page */
+const cleanUrl = u => String(u || '').replace(/&amp;/g, '&').replace(/&amp;/g, '&').trim();
+const isPosting = u => {
+  try {
+    const x = new URL(u), path = x.pathname.replace(/\/+$/, ''), q = x.search + x.hash;
+    if (/\/go\//i.test(path)) return false;                                   // category pages, e.g. /go/Students/123
+    if (!path && !/gh_jid|jobid|jobId|job_id|requisition/i.test(q)) return false; // bare domain
+    if (/^\/(careers?|jobs?|students?|graduates?|opportunities|open-positions|join-us|programmes?|programs?)$/i.test(path) && !/gh_jid|jobid|jobId|id=\d/i.test(q)) return false;
+    return /\d{4,}|[0-9a-f]{8}-[0-9a-f]{4}|\/job\/|\/jobs\/[^/]+|\/position\/|\/offer\/|\/listing\/|jobdetail|requisition|\/view\/|\/forms\//i.test(path + q);
+  } catch (e) { return false; }
 };
-const ROLES = [
-  ['j1', 'Lazard', 'Financial Advisory Summer Analyst 2027', 'IB', 'M', 'Summer', 'Singapore', 0, 12],
-  ['j2', 'TC Capital', 'M&A Intern, Jan–Jun 2027', 'IB', 'S', 'Off-Cycle', 'Singapore', 1, 9],
-  ['j3', 'J.P. Morgan', 'Investment Banking Summer Analyst 2027', 'IB', 'L', 'Summer', 'Singapore', 2, 5],
-  ['j4', 'Southern Capital Group', 'Private Equity Intern', 'PE', 'S', 'Off-Cycle', 'Singapore', 3, 20],
-  ['j5', 'Jungle Ventures', 'Investment Intern', 'VC', 'M', 'Part-Time', 'Singapore', 1, 14],
-  ['j6', 'Maybank Securities', 'Equity Research Intern', 'ER', 'M', 'Off-Cycle', 'Singapore', 4, 11],
-  ['j7', 'DBS', 'Treasury & Markets Intern', 'ST', 'M', 'Summer', 'Singapore', 5, 17],
-  ['j8', 'Favour Capital', 'Investment Banking Analyst Intern', 'IB', 'S', 'Off-Cycle', 'Singapore', 2, 7],
-  ['j9', 'Heliconia Capital', 'Investment Intern', 'PE', 'M', 'Off-Cycle', 'Singapore', 5, 18],
-  ['j10', 'Iterative', 'Venture Fellow', 'VC', 'S', 'Part-Time', 'Singapore', 0, 16],
-  ['j11', 'Morgan Stanley', 'Investment Banking Summer Analyst 2027', 'IB', 'L', 'Summer', 'Hong Kong', 7, 3],
-  ['j12', 'Rothschild & Co', 'Global Advisory Spring Intern', 'IB', 'M', 'Off-Cycle', 'Singapore', 3, 22],
-  ['j13', 'CGS International', 'Research Intern', 'ER', 'M', 'Off-Cycle', 'Singapore', 8, 6],
-  ['j14', 'GIC', 'Investment Internship 2027', 'PE', 'L', 'Summer', 'Singapore', 10, 2],
-  ['j15', 'Lim & Tan Securities', 'Research Intern', 'ER', 'S', 'Part-Time', 'Singapore', 2, 30],
-  ['j16', 'Evercrest', 'Corporate Finance Intern', 'IB', 'S', 'Off-Cycle', 'Singapore', 1, 13],
-  ['j17', 'UOB', 'Global Markets Intern', 'ST', 'M', 'Summer', 'Singapore', 4, 19],
-  ['j18', 'Antler', 'Venture Intern', 'VC', 'M', 'Off-Cycle', 'Singapore', 3, 10]
-].map(([id, firm, title, sec, tier, type, loc, posted, closes]) => ({ id, firm, title, sec, tier, type, loc, posted, due: plus(closes), url: APPLY[firm] || '' }));
-ROLES.push({ id: 'j19', firm: 'Oakwood & Drehem Capital', title: 'Private Credit & M&A 2027 Internship', sec: 'IB', tier: 'S', type: 'Off-Cycle', loc: 'Singapore', posted: 7, due: null, url: 'https://oakwoodgrp.com/careers/' });
+/* every role on the board is a live posting from jobs.json (fetch-jobs.mjs) */
+const ROLES = [];
 const STAGES = [['saved', 'Saved', '#CFC6BB'], ['applied', 'Applied', '#8A827A'], ['interview', 'Interviewing', '#2B2724'], ['offer', 'Offer', '#1F6B4A'], ['closed', 'Closed', '#E2DAD0']];
 const stageName = v => STAGES.find(s => s[0] === v)[1];
 const sampleApps = () => [
@@ -864,7 +835,7 @@ heroRoles();
 fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
   if (!j?.roles?.length) return;
   const have = new Set(ROLES.map(r => r.id));
-  j.roles.filter(r => !have.has(r.id)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
+  j.roles.map(r => ({ ...r, url: cleanUrl(r.url) })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
   buildFilters(); renderAll(); heroRoles();
 }).catch(() => {});
 saveCart(); buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); renderQuiz(false); route();
