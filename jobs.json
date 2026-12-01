@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T04:21:56.078Z",
+ "updated": "2026-12-01T04:27:46.745Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -27,7 +27,7 @@
    "id": "live-point72-709002-gh-jid-8959709002",
    "firm": "Point72",
    "title": "2027 Asia Economist Intern",
-   "sec": "ER",
+   "sec": null,
    "tier": "L",
    "type": "Summer",
    "loc": "Singapore",
@@ -38,7 +38,7 @@
    "id": "live-point72-689002-gh-jid-8931689002",
    "firm": "Point72",
    "title": "2027 Asia Summer Internship – Investment Services",
-   "sec": "ER",
+   "sec": null,
    "tier": "L",
    "type": "Summer",
    "loc": "Singapore",
@@ -49,7 +49,7 @@
    "id": "live-point72-491002-gh-jid-8932491002",
    "firm": "Point72",
    "title": "2027 Economist Intern",
-   "sec": "ER",
+   "sec": null,
    "tier": "L",
    "type": "Summer",
    "loc": "Singapore",
@@ -71,7 +71,7 @@
    "id": "live-point72-943002-gh-jid-8932943002",
    "firm": "Point72",
    "title": "2027 Trader Intern (12-Week Program)",
-   "sec": "ER",
+   "sec": "ST",
    "tier": "L",
    "type": "Summer",
    "loc": "Hong Kong",
@@ -82,7 +82,7 @@
    "id": "live-point72-966002-gh-jid-8878966002",
    "firm": "Point72",
    "title": "Corporate Access Intern",
-   "sec": "ER",
+   "sec": null,
    "tier": "L",
    "type": "Summer",
    "loc": "Hong Kong",
@@ -99,17 +99,6 @@
    "loc": "Hong Kong",
    "url": "https://boards.greenhouse.io/point72/jobs/8899750002?gh_jid=8899750002",
    "posted": "2026-11-06"
-  },
-  {
-   "id": "live-point72-470002-gh-jid-8875470002",
-   "firm": "Point72",
-   "title": "Point72 Academy Investment Analyst Program for Experienced Professionals — Greater China",
-   "sec": "ER",
-   "tier": "L",
-   "type": "Graduate",
-   "loc": "Hong Kong",
-   "url": "https://boards.greenhouse.io/point72/jobs/8875470002?gh_jid=8875470002",
-   "posted": "2026-10-21"
   },
   {
    "id": "live-point72-657002-gh-jid-7297657002",
@@ -216,16 +205,16 @@
    "posted": "2026-08-25"
   },
   {
-   "id": "live-jump-trading-om-hr-job-gh-jid-8027941",
+   "id": "live-jump-trading-om-hr-job-gh-jid-8027922",
    "firm": "Jump Trading",
    "title": "Campus Quantitative Trader (Intern)",
    "sec": "ST",
    "tier": "L",
    "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027941",
+   "loc": "Hong Kong",
+   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027922",
    "domain": "jumptrading.com",
-   "posted": "2026-08-03"
+   "posted": "2026-08-24"
   },
   {
    "id": "live-drw-e-io-drweng-jobs-8014915",
@@ -274,18 +263,6 @@
    "posted": "2021-04-16"
   },
   {
-   "id": "live-squarepoint-capital-6100081andgh-jid-6100081",
-   "firm": "Squarepoint Capital",
-   "title": "Graduate Trading Applications Specialist",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Hong Kong",
-   "url": "https://www.squarepoint-capital.com/open-opportunities?id=6100081&gh_jid=6100081",
-   "domain": "squarepoint-capital.com",
-   "posted": "2024-08-08"
-  },
-  {
    "id": "live-squarepoint-capital-d-243853andgh-jid-243853",
    "firm": "Squarepoint Capital",
    "title": "Intern Quant Researcher",
@@ -296,18 +273,6 @@
    "url": "https://www.squarepoint-capital.com/open-opportunities?id=243853&gh_jid=243853",
    "domain": "squarepoint-capital.com",
    "posted": "2023-07-06"
-  },
-  {
-   "id": "live-squarepoint-capital-7757021andgh-jid-7757021",
-   "firm": "Squarepoint Capital",
-   "title": "Trading Infrastructure Specialist – Graduate Program",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Hong Kong",
-   "url": "https://www.squarepoint-capital.com/open-opportunities?id=7757021&gh_jid=7757021",
-   "domain": "squarepoint-capital.com",
-   "posted": "2026-05-05"
   },
   {
    "id": "live-exoduspoint-duspoint-jobs-8943351002",
@@ -329,17 +294,6 @@
    "type": "Summer",
    "loc": "Hong Kong",
    "url": "https://job-boards.greenhouse.io/exoduspoint/jobs/8938482002",
-   "posted": "2026-11-11"
-  },
-  {
-   "id": "live-schonfeld-o-schonfeld-jobs-8356741",
-   "firm": "Schonfeld",
-   "title": "2027 Enterprise Data Intern",
-   "sec": "ST",
-   "tier": "L",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://job-boards.greenhouse.io/schonfeld/jobs/8356741",
    "posted": "2026-11-11"
   },
   {
@@ -520,18 +474,6 @@
    "posted": "2026-12-01"
   },
   {
-   "id": "live-partners-group-vestment-team-1461289333",
-   "firm": "Partners Group",
-   "title": "Intern (6-Months, Private Infrastructure Investment Team)",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://jobs.partnersgroup.com/job/Singapore-Intern-(6-months,-Private-Infrastructure-Investment-Team)/1461289333/",
-   "domain": "partnersgroup.com",
-   "posted": "2026-12-01"
-  },
-  {
    "id": "live-clifford-capital-rtal-name-a6964a47799a4b",
    "firm": "Clifford Capital",
    "title": "Project Intern, Treasury Asset and Liability Management (Dec 2026 to May 2027)",
@@ -646,7 +588,7 @@
   {
    "id": "live-sea-ltd-a-com-position-j02216622",
    "firm": "Sea",
-   "title": "Intern, Finance (Jan-Jun 2027)",
+   "title": "Intern, Finance (Jan–Jun 2027)",
    "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
@@ -757,17 +699,6 @@
    "posted": "2026-11-17"
   },
   {
-   "id": "live-ey-id-c1rit-b2o-kysgywszo1q",
-   "firm": "EY",
-   "title": "Business Consulting (Financial Services), Business Transformation (2026 Graduates)",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://eyglobal.yello.co/jobs/4SvMP8RANVbHlv6zH_X4Tg?job_board_id=c1riT--B2O-KySgYWsZO1Q",
-   "posted": "2026-11-17"
-  },
-  {
    "id": "live-tikehau-capital-alentview-io-jobs-4gq6zb",
    "firm": "Tikehau Capital",
    "title": "Internship – Finance and Transformation – Singapore – Spring 2027",
@@ -817,24 +748,12 @@
   {
    "id": "live-mizuho--jobdetails-1440896-5812",
    "firm": "Mizuho",
-   "title": "Intern, Financial Institutions Coverage (Jan-Jun 2027)",
+   "title": "Intern, Financial Institutions Coverage (Jan–Jun 2027)",
    "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://xjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=26255&siteid=5812&PageType=JobDetails&jobid=1440896#jobDetails=1440896_5812",
-   "posted": "2026-11-10"
-  },
-  {
-   "id": "live-partners-group-oup-com-job-x-1455845933",
-   "firm": "Partners Group",
-   "title": "Internship – Private Infrastructure Portfolio Management Team (Singapore, 6 Months)",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://jobs.partnersgroup.com/job/x/1455845933/",
-   "domain": "partnersgroup.com",
    "posted": "2026-11-10"
   },
   {
@@ -1096,17 +1015,6 @@
    "type": "Summer",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4494092661/",
-   "posted": "2026-11-24"
-  },
-  {
-   "id": "live-uob-com-jobs-view-4477500271",
-   "firm": "UOB",
-   "title": "Infrastructure & Project Finance Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4477500271/",
    "posted": "2026-11-24"
   },
   {
