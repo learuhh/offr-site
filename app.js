@@ -5,9 +5,11 @@ const CONFIG = {
   registerUrl: '',  // Google Form link for Offr Night sign-ups
   formEndpoint: '', // e.g. a Formspree URL so the coaching forms actually send
   checkoutUrl: '',  // e.g. a Stripe payment link for question packs
+  libraryLive: false, // true shows the interview-question catalogue and guides; false shows "Launching Soon"
   logoKey: 'pk_Q8NPdZ_FQ1Gtukav5dLFQw' // logo.dev publishable key (pk_...). Blank = letter tiles instead of logos
 };
 const PRICE = { round: 3, firm: 8, pass: 15 };
+if (!CONFIG.libraryLive) document.documentElement.classList.add('lib-soon');
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -784,7 +786,9 @@ function renderResult(focus) {
   const s = Object.fromEntries(KEYS.map(k => [k, 0]));
   quiz.a.forEach((j, i) => { const w = QUESTIONS[i].o[j][1]; for (const k in w) s[k] += w[k]; });
   const order = KEYS.slice().sort((a, b) => s[b] - s[a]), top = order[0], S = SECTORS[top], max = s[top] || 1;
-  const next = BANK_SECS.includes(top)
+  const next = !CONFIG.libraryLive
+    ? `<a class="btn" href="#tracker">Browse Open Roles <i class="ic ic-go" aria-hidden="true"></i></a>`
+    : BANK_SECS.includes(top)
     ? `<a class="btn" href="#library" data-lib="bank" data-banksec="${top}">See ${esc(S.short)} Interview Questions <i class="ic ic-go" aria-hidden="true"></i></a>`
     : `<a class="btn" href="#library" data-lib="res" data-sector="${top}">Read the ${esc(S.short)} Guides <i class="ic ic-go" aria-hidden="true"></i></a>`;
   $('#quizBox').innerHTML = `<div class="qcard result">

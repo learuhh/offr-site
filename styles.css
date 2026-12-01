@@ -968,3 +968,13 @@ h3,.evc-t,.round h4,.jobs h3,.fm-n b,.mq-track .mq-item{letter-spacing:0}
 .card .linkbtn:first-child,.apps .acts .linkbtn:first-child{padding-left:0;margin-left:0}
 .apps td:first-child,.apps th:first-child{padding-left:0}
 @media(max-width:600px){.mq-track .mq-item:nth-child(n+11){display:none}}
+
+/* ================= library "Launching Soon" (CONFIG.libraryLive = false) ================= */
+.libsoon{display:none}
+.lib-soon .libsoon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.lib-soon .libbar,.lib-soon #libBank,.lib-soon #libRes,.lib-soon #cart,.lib-soon .marquee{display:none !important}
+.libsoon h2{font-size:clamp(28px,3vw,40px)}
+.libsoon .body{max-width:34em}
+.libsoon .sess{margin-top:0}
+.soon-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:760px){.lib-soon .libsoon{grid-template-columns:minmax(0,1fr)}.soon-cta .btn{width:100%}}
