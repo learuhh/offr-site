@@ -89,6 +89,14 @@ const LOGO_FILES = {
   "DBS": "logos/dbs.png",
   "CLSA": "logos/clsa.png",
   "SMBC": "logos/smbc.png",
+  "Sumitomo Mitsui Banking Corporation": "logos/smbc.png",
+  "Zico Capital": "logos/zico-capital.png",
+  "TNB Aura": "logos/tnb-aura.png",
+  "Schroders Private Equity": "logos/schroders.png",
+  "Amundi Asset Management": "logos/amundi.png",
+  "MFS Investment Management": "logos/mfs-investment-management.png",
+  "Dymon Asia Private Equity": "logos/dymon-asia.png",
+  "ICG Asset Management": "logos/icg.png",
   "OCBC": "logos/ocbc.png",
   "UOB": "logos/uob.png",
   "Maybank": "logos/maybank.png",
@@ -817,7 +825,7 @@ $('#quizBox').addEventListener('click', e => {
 });
 
 /* ---------- personal guidance and hiring forms ---------- */
-const LABELS = { name: 'Name', email: 'Email', telegram: 'Telegram', school: 'School', year: 'Year', interest: 'Interested in', session: 'Request', times: 'Good times', message: 'Message', firm: 'Firm', roles: 'Roles', timing: 'Timing', help: 'Interested in' };
+const LABELS = { rv_firm: 'Firm', rv_role: 'Role', rv_when: 'When', rv_type: 'Type', rv_overall: 'Overall', rv_learning: 'Learning', rv_mentorship: 'Mentorship', rv_culture: 'Culture', rv_balance: 'Work-life balance', rv_offer: 'Return offer', rv_interview: 'Interview difficulty', rv_pros: 'Pros', rv_cons: 'Cons', rv_advice: 'Advice', name: 'Name', email: 'Email', telegram: 'Telegram', school: 'School', year: 'Year', interest: 'Interested in', session: 'Request', times: 'Good times', message: 'Message', firm: 'Firm', roles: 'Roles', timing: 'Timing', help: 'Interested in' };
 $('#sInterest').innerHTML = [...KEYS.map(k => SECTORS[k].name), 'Not Sure Yet'].map(n => `<label><input type="checkbox" name="interest" value="${esc(n)}"><span>${esc(n)}</span></label>`).join('');
 /* hiring form: one block per role, + adds another */
 let roleN = 0;
@@ -878,9 +886,71 @@ function wireForm(form, subject) {
 }
 wireForm($('#studentForm'), fd => `Personal guidance request: ${fd.get('session')} (${fd.get('name')})`);
 wireForm($('#firmForm'), fd => `Hiring enquiry: ${fd.get('firm')}`);
+wireForm($('#reviewForm'), fd => `Internship review: ${fd.get('rv_firm')} (${fd.get('rv_role')})`);
+
+/* ---------- social proof: offers our students landed ---------- */
+// Add a quote later with quote: '...'. Names are masked on purpose.
+const TESTIMONIALS = [
+  { name: 'And*** T**', firms: ['Zico Capital', 'Reciprocus International'] },
+  { name: 'L*** ****', firms: ['Oakwood & Drehem Capital', 'Dymon Asia Private Equity', 'ICG Asset Management', 'Sumitomo Mitsui Banking Corporation', 'Amundi Asset Management', 'MFS Investment Management'] },
+  { name: 'I***** G****', firms: ['TNB Aura', 'Schroders Private Equity'] }
+];
+const tstTile = t => `<article class="tst"><p class="tst-k">Accepted By</p>
+<ul class="tst-firms">${t.firms.map(f => `<li>${logo(f)}<span>${esc(f)}</span></li>`).join('')}</ul>
+${t.quote ? `<blockquote class="tst-q">${esc(t.quote)}</blockquote>` : ''}
+<dl class="tst-who"><div><dt>Name</dt><dd>${esc(t.name)}</dd></div><div><dt>Offers</dt><dd>${t.firms.length}</dd></div></dl></article>`;
+['#tstHome', '#tstGuide'].forEach(sel => { const el = $(sel); if (el) el.innerHTML = TESTIMONIALS.map(tstTile).join(''); });
+
+/* ---------- internship reviews (Glassdoor-style) ---------- */
+// Approved reviews live in reviews.json: { "reviews": [ { firm, role, when, type, overall, learning, mentorship,
+// culture, balance, offer, interview, pros, cons, advice, date } ] }. New submissions come in through the form for checking.
+let REVIEWS = [];
+const rv = { q: '', firm: null };
+const RV_PARTS = [['learning', 'Learning'], ['mentorship', 'Mentorship'], ['culture', 'Culture'], ['balance', 'Work-Life Balance']];
+const avg = xs => { const v = xs.filter(x => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
+const squares = (n, label) => `<span class="sq" role="img" aria-label="${label || 'Rated'} ${n.toFixed(1)} out of 5">${[1, 2, 3, 4, 5].map(i => `<i class="${n >= i - .25 ? 'on' : n >= i - .75 ? 'half' : ''}"></i>`).join('')}</span>`;
+function renderReviews() {
+  const box = $('#rvList'), firmBox = $('#rvFirm'), writing = !$('#rvWriteBox').hidden;
+  box.hidden = writing || !!rv.firm; firmBox.hidden = writing || !rv.firm;
+  const byFirm = {};
+  REVIEWS.forEach(r => (byFirm[r.firm] ||= []).push(r));
+  if (rv.firm) {
+    const list = byFirm[rv.firm] || [], o = avg(list.map(r => r.overall)), offers = list.filter(r => r.offer === 'Yes').length;
+    firmBox.innerHTML = `<button type="button" class="linkbtn" data-rvback><i class="ic ic-back" aria-hidden="true"></i> All Firms</button>
+<div class="rv-head">${logo(rv.firm)}<div><h2>${esc(rv.firm)}</h2><p>${plural(list.length, 'Review')}</p></div><div class="rv-score"><b>${o.toFixed(1)}</b>${squares(o, 'Overall')}</div></div>
+<div class="rv-break">${RV_PARTS.map(([k, l]) => { const a = avg(list.map(r => r[k])); return `<div><span>${l}</span><span class="bar"><i style="width:${a / 5 * 100}%"></i></span><b>${a ? a.toFixed(1) : '–'}</b></div>`; }).join('')}
+<div><span>Return Offer</span><span class="bar"><i style="width:${list.length ? offers / list.length * 100 : 0}%"></i></span><b>${list.length ? Math.round(offers / list.length * 100) + '%' : '–'}</b></div></div>
+<ol class="rv-items">${list.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map(r => `<li><div class="rv-meta"><b>${esc(r.role)}</b><span>${esc([r.when && r.type && String(r.when).toLowerCase().includes(String(r.type).toLowerCase()) ? '' : r.type, r.when].filter(Boolean).join(', '))}</span>${squares(r.overall || 0, 'Overall')}</div>
+<dl><div><dt>Pros</dt><dd>${esc(r.pros)}</dd></div><div><dt>Cons</dt><dd>${esc(r.cons)}</dd></div>${r.advice ? `<div><dt>Advice</dt><dd>${esc(r.advice)}</dd></div>` : ''}</dl>
+<p class="rv-foot">${r.interview ? `Interview: ${esc(r.interview)}` : ''}${r.offer ? ` · Return offer: ${esc(r.offer)}` : ''}</p></li>`).join('')}</ol>`;
+    return;
+  }
+  const firms = Object.keys(byFirm).filter(f => !rv.q || f.toLowerCase().includes(rv.q)).sort((a, b) => byFirm[b].length - byFirm[a].length || a.localeCompare(b));
+  box.innerHTML = firms.length
+    ? `<div class="firm-h rv-h" aria-hidden="true"><span></span><span>Firm</span><span>Rating</span><span>Reviews</span><span></span></div>` + firms.map(f => { const o = avg(byFirm[f].map(r => r.overall)); return `<button type="button" class="firm rv-row" data-rvfirm="${esc(f)}">${logo(f)}<span class="fm-n"><b>${esc(f)}</b></span><span class="fm-c">${o.toFixed(1)} ${squares(o)}</span><span class="fm-c">${byFirm[f].length}</span><i class="ic ic-go" aria-hidden="true"></i></button>`; }).join('')
+    : `<div class="rv-empty"><h2>${rv.q ? 'No Reviews for That Firm Yet' : 'No Reviews Yet'}</h2><p class="body">${rv.q ? 'Did you intern there? Your review would be the first.' : 'The first reviews go live once they’re checked. Interned somewhere? Be the first to write one.'}</p><button type="button" class="btn" data-rvwrite>Write a Review <i class="ic ic-go" aria-hidden="true"></i></button></div>`;
+}
+function openReviewForm(open) {
+  $('#rvWriteBox').hidden = !open; rv.firm = open ? null : rv.firm; renderReviews();
+  if (open) setTimeout(() => { $('#rvWriteBox').scrollIntoView({ block: 'start' }); $('#rvFirmIn').focus({ preventScroll: true }); }, 60);
+}
+// rating pickers: five square buttons per question (radio inputs underneath)
+$$('#reviewForm .rate').forEach(el => {
+  const n = el.dataset.name;
+  el.innerHTML = [1, 2, 3, 4, 5].map(i => `<label><input type="radio" name="${n}" value="${i}"${el.dataset.required !== undefined && i === 1 ? ' required' : ''}><span>${i}</span></label>`).join('') + '<small>1 Poor · 5 Excellent</small>';
+});
+$('#rvQ').oninput = e => { rv.q = e.target.value.trim().toLowerCase(); rv.firm = null; renderReviews(); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-rvwrite]')) { openReviewForm(true); return; }
+  if (e.target.closest('[data-rvclose]')) { openReviewForm(false); return; }
+  if (e.target.closest('[data-rvback]')) { rv.firm = null; renderReviews(); return; }
+  const f = e.target.closest('[data-rvfirm]'); if (f) { rv.firm = f.dataset.rvfirm; renderReviews(); window.scrollTo(0, 0); }
+});
+fetch('reviews.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.reviews)) { REVIEWS = j.reviews; renderReviews(); } }).catch(() => {});
+renderReviews();
 
 /* ---------- routing ---------- */
-const NAMES = { home: 'Offr', events: 'Event calendar', library: 'Resource library', tracker: 'Job tracker', quiz: 'Career quiz', guidance: 'Personal guidance', hiring: 'Hire through Offr' };
+const NAMES = { home: 'Offr', events: 'Event calendar', library: 'Resource library', tracker: 'Job tracker', quiz: 'Career quiz', guidance: 'Personal guidance', hiring: 'Hire through Offr', reviews: 'Internship reviews' };
 let pending = null;
 function applyPending() {
   if (!pending) return;
@@ -909,6 +979,7 @@ document.addEventListener('click', e => {
   if (d.banksec) { bank.sec = d.banksec; bank.open = null; renderBank(); }
   if (d.sector) { lib.sector = d.sector; lib.type = 'all'; lib.q = ''; $('#libQ').value = ''; renderRes(); }
   if (d.topic || d.tab) pending = { topic: d.topic, tab: d.tab };
+  if (d.scroll) setTimeout(() => { const el = document.getElementById(d.scroll); if (!el) return; el.scrollIntoView({ block: 'center' }); el.querySelector('input')?.focus({ preventScroll: true }); }, 150);
   if (a.getAttribute('href') === location.hash || (a.getAttribute('href') === '#home' && !location.hash)) { e.preventDefault(); route(); }
 });
 window.addEventListener('hashchange', route);
