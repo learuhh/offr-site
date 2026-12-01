@@ -1053,3 +1053,44 @@ h3,.evc-t,.round h4,.jobs h3,.fm-n b,.mq-track .mq-item{letter-spacing:0}
 
 /* no browser suggestion arrow on fields with a suggestion list */
 input::-webkit-calendar-picker-indicator{display:none !important}
+
+/* ================= hover flips (Crimson-style), no rounded corners ================= */
+:root{--flip-dur:.6s;--flip-ease:cubic-bezier(.2,.7,.2,1)}
+.flip{perspective:1400px}
+.flip-in{display:grid;transition:transform var(--flip-dur) var(--flip-ease);transform-style:preserve-3d}
+.flip-face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.flip-back{transform:rotateY(180deg)}
+@media(hover:hover){
+  .tst:hover .flip-in,.evc-art.flip:hover .flip-in{transform:rotateY(180deg)}
+}
+.tst:focus-visible .flip-in,.tst.is-flipped .flip-in,.evc-art.flip:focus-visible .flip-in{transform:rotateY(180deg)}
+.tst{cursor:pointer}
+.tst:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+
+/* testimonial back */
+.tst .flip-back{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;border-top:1px solid var(--ink);padding:24px 0}
+.tst-q{font-size:19px;line-height:1.45}
+.tst-big{font-size:clamp(56px,6vw,80px);font-weight:600;line-height:.9;color:var(--hi);font-variant-numeric:tabular-nums}
+.tst-big-l{font-size:15px;color:var(--muted)}
+.tst-sig{font-weight:600;font-size:17px}
+.tst .flip-back .btn{margin-top:8px}
+
+/* event poster back */
+.evc-art.flip{display:block;width:100%}
+.evc-art .flip-front{display:block;position:relative}
+.evc-back{display:flex;flex-direction:column;gap:8px;justify-content:flex-start;padding:24px;background:var(--hb-dark,#09261C) ;background:#09261C url(photos/g-2.jpg) center/cover;color:#fff;text-align:left;aspect-ratio:1}
+.evc-bk{font-size:14px;color:rgba(255,255,255,.75)}
+.evc-bt{font-size:clamp(20px,2vw,26px);font-weight:600;line-height:1.15;margin-bottom:8px}
+.evc-bl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;font-size:15px;padding:8px 0;border-top:1px solid rgba(255,255,255,.18)}
+.evc-bl b{font-weight:500;color:rgba(255,255,255,.75)}
+.evc-more{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.evc-art:hover .poster{transform:none}
+
+/* reduced motion: a quick fade instead of a flip */
+@media(prefers-reduced-motion:reduce){
+  .flip-in{transition:none;transform:none !important}
+  .flip-face{-webkit-backface-visibility:visible;backface-visibility:visible;transition:opacity .2s}
+  .flip-back{transform:none;opacity:0}
+  .tst:hover .flip-back,.tst:focus-visible .flip-back,.tst.is-flipped .flip-back,.evc-art.flip:hover .flip-back,.evc-art.flip:focus-visible .flip-back{opacity:1}
+  .tst:hover .flip-front,.tst:focus-visible .flip-front,.tst.is-flipped .flip-front,.evc-art.flip:hover .flip-front,.evc-art.flip:focus-visible .flip-front{opacity:0}
+}

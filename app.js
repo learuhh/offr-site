@@ -387,8 +387,11 @@ function renderAgenda() {
   const box = $('#evAgenda');
   if (!list.length) { box.innerHTML = '<p class="empty">There are no events after this date.</p>'; return; }
   box.innerHTML = `<ol class="evgrid">${list.slice(0, ev.shown).map(e => `<li class="evc" id="ev-${e.id}">
-<button type="button" class="evc-art" data-open="${e.id}" aria-label="${esc(e.title)}, ${dayLabel(e.date)}. Details">${poster(e)}
-<span class="evc-cap"><span class="evc-t">${esc(e.short)}</span></span></button>
+<button type="button" class="evc-art flip" data-open="${e.id}" aria-label="${esc(e.title)}, ${dayLabel(e.date)}. Details"><span class="flip-in">
+<span class="flip-face flip-front">${poster(e)}<span class="evc-cap"><span class="evc-t">${esc(e.short)}</span></span></span>
+<span class="flip-face flip-back evc-back" aria-hidden="true"><span class="evc-bk">${esc(KINDS[e.kind])}</span><span class="evc-bt">${esc(e.title)}</span>
+<span class="evc-bl"><b>When</b>${esc(fullDate(e.date))}, ${esc(e.time)}</span><span class="evc-bl"><b>Where</b>${esc(e.place)}</span><span class="evc-bl"><b>Who</b>${esc(e.who)}</span>
+<span class="evc-more">View Details <i class="ic ic-go" aria-hidden="true"></i></span></span></span></button>
 <p class="evc-meta"><span class="nw">${esc(e.time)}</span>, ${esc(e.place)}</p>
 ${bookBtn(e, true)}</li>`).join('')}</ol>
 ${ev.shown < list.length ? '<div class="more"><button type="button" class="btn ghost" id="evMore">Load More</button></div>' : '<p class="more-end">No More Events To Show</p>'}`;
@@ -895,10 +898,18 @@ const TESTIMONIALS = [
   { name: 'L*** ****', firms: ['Oakwood & Drehem Capital', 'Dymon Asia Private Equity', 'ICG Asset Management', 'Sumitomo Mitsui Banking Corporation', 'Amundi Asset Management', 'MFS Investment Management'] },
   { name: 'I***** G****', firms: ['TNB Aura', 'Schroders Private Equity'] }
 ];
-const tstTile = t => `<article class="tst"><p class="tst-k">Accepted By</p>
-<ul class="tst-firms">${t.firms.map(f => `<li>${logo(f)}<span>${esc(f)}</span></li>`).join('')}</ul>
-${t.quote ? `<blockquote class="tst-q">${esc(t.quote)}</blockquote>` : ''}
-<dl class="tst-who"><div><dt>Name</dt><dd>${esc(t.name)}</dd></div><div><dt>Offers</dt><dd>${t.firms.length}</dd></div></dl></article>`;
+const tstTile = t => `<article class="tst" tabindex="0" aria-label="${esc(t.name)}, ${t.firms.length} offers. Press Enter to flip">
+<p class="tst-k">Accepted By</p>
+<div class="flip"><div class="flip-in">
+<div class="flip-face flip-front"><ul class="tst-firms">${t.firms.map(f => `<li>${logo(f)}<span>${esc(f)}</span></li>`).join('')}</ul>
+<dl class="tst-who"><div><dt>Name</dt><dd>${esc(t.name)}</dd></div><div><dt>Offers</dt><dd>${t.firms.length}</dd></div></dl></div>
+<div class="flip-face flip-back" aria-hidden="true">${t.quote
+  ? `<blockquote class="tst-q">“${esc(t.quote)}”</blockquote><p class="tst-sig">${esc(t.name)}</p>`
+  : `<p class="tst-big">${t.firms.length}</p><p class="tst-big-l">Offers in Hand</p><p class="tst-sig">${esc(t.name)}</p><a class="btn" href="#guidance" tabindex="-1">Get Guidance Like This <i class="ic ic-go" aria-hidden="true"></i></a>`}</div>
+</div></div></article>`;
+// flip on tap (touch screens have no hover) and with Enter/Space from the keyboard
+document.addEventListener('click', e => { const t = e.target.closest('.tst'); if (!t || e.target.closest('a')) return; if (matchMedia('(hover: none)').matches) t.classList.toggle('is-flipped'); });
+document.addEventListener('keydown', e => { const t = e.target.closest && e.target.closest('.tst'); if (!t || e.target !== t || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); t.classList.toggle('is-flipped'); const back = t.querySelector('.flip-back'); back.setAttribute('aria-hidden', String(!t.classList.contains('is-flipped'))); });
 ['#tstHome', '#tstGuide'].forEach(sel => { const el = $(sel); if (el) el.innerHTML = TESTIMONIALS.map(tstTile).join(''); });
 
 /* ---------- internship reviews (Glassdoor-style) ---------- */
