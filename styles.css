@@ -964,3 +964,7 @@ h3,.evc-t,.round h4,.jobs h3,.fm-n b,.mq-track .mq-item{letter-spacing:0}
   .apps .acts,.apps td.acts{padding-left:0;text-align:left}
   .apps .acts .linkbtn:first-child{margin-left:0;padding-left:0}
 }
+/* ================= audit pass 5 (optional polish) ================= */
+.card .linkbtn:first-child,.apps .acts .linkbtn:first-child{padding-left:0;margin-left:0}
+.apps td:first-child,.apps th:first-child{padding-left:0}
+@media(max-width:600px){.mq-track .mq-item:nth-child(n+11){display:none}}
