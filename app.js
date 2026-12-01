@@ -972,22 +972,6 @@ function route() {
   const go = () => swapView();
   go();
 }
-/* header: the open tab's name sits under the logo; it travels there from the tab you clicked */
-let hereFrom = null;
-document.addEventListener('click', e => { const a = e.target.closest('.nav a'); if (a) hereFrom = a.getBoundingClientRect(); }, true);
-function setHere(h) {
-  const el = $('#here'), link = $(`.nav a[href="#${h}"]`);
-  const name = link ? link.textContent.trim() : '';
-  if (el.textContent === name) { hereFrom = null; return; }
-  el.textContent = name;
-  const from = hereFrom; hereFrom = null;
-  if (!name || !from || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const to = el.getBoundingClientRect();
-  el.animate([
-    { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)`, opacity: .6 },
-    { transform: 'none', opacity: 1 }
-  ], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
-}
 function swapView() {
   let h = location.hash.slice(1);
   if (h === 'coaching') h = 'guidance';   // old links
@@ -995,7 +979,6 @@ function swapView() {
   $$('.view').forEach(v => v.hidden = v.dataset.view !== h);
   $$('.nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = h === 'home' ? 'Offr | Unlock Your Next Offr' : `${NAMES[h]} | Offr`;
-  setHere(h);
   if (h === 'guidance') applyPending();
   if (h !== 'library') $('#cart').hidden = true;
   toTop();
