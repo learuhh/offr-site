@@ -1107,3 +1107,18 @@ input::-webkit-calendar-picker-indicator{display:none !important}
 .tsts{align-items:stretch}
 .tst .flip{flex:1;display:grid}
 .tst .flip-in{height:100%}
+
+/* ================= header v2: taller, tabs top right, open tab's name under the logo ================= */
+.top-in{grid-template-columns:auto minmax(0,1fr);align-items:start;min-height:104px;padding:20px 0 16px;gap:8px 32px}
+.brand{display:grid;gap:8px;align-content:start}
+.here{margin:0;min-height:32px;font-size:clamp(22px,2vw,28px);font-weight:600;line-height:1.15;color:var(--ink);transform-origin:left top;white-space:nowrap}
+.top-r{display:flex;align-items:center;justify-content:flex-end;gap:8px 20px;min-width:0}
+.top-r .nav{justify-content:flex-end;min-width:0}
+@media(max-width:1180px){
+  .top-in{grid-template-columns:minmax(0,1fr) auto;padding-top:16px}
+  .top-r{display:contents}
+  .top-r .btn{grid-column:2;grid-row:1;align-self:start}
+  .top-r .nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;margin:0 -12px}
+  .brand{grid-column:1;grid-row:1}
+}
+@media(max-width:700px){.here{font-size:20px;min-height:24px}.top-in{min-height:0;padding:12px 0 4px}}
