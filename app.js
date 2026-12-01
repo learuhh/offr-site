@@ -977,14 +977,14 @@ let hereFrom = null;
 document.addEventListener('click', e => { const a = e.target.closest('.nav a'); if (a) hereFrom = a.getBoundingClientRect(); }, true);
 function setHere(h) {
   const el = $('#here'), link = $(`.nav a[href="#${h}"]`);
-  const name = h === 'home' || !link ? '' : link.textContent.trim();
+  const name = link ? link.textContent.trim() : '';
   if (el.textContent === name) { hereFrom = null; return; }
   el.textContent = name;
   const from = hereFrom; hereFrom = null;
   if (!name || !from || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const to = el.getBoundingClientRect(), sx = from.width / Math.max(1, to.width);
+  const to = el.getBoundingClientRect();
   el.animate([
-    { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${sx})`, opacity: .4 },
+    { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)`, opacity: .6 },
     { transform: 'none', opacity: 1 }
   ], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
 }
