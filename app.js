@@ -911,8 +911,7 @@ const tstTile = t => `<article class="tst" tabindex="0" aria-label="${esc(t.name
 <div class="flip"><div class="flip-in">
 <div class="flip-face flip-front">${t.quote
   ? `<blockquote class="tst-q">“${esc(t.quote)}”</blockquote>`
-  : `<p class="tst-reveal">${esc(t.name)}</p><p class="tst-hint">Hover or tap to see where they landed</p>`}
-<a class="btn" href="#guidance">Get Guidance Like This <i class="ic ic-go" aria-hidden="true"></i></a></div>
+  : `<p class="tst-reveal">${esc(t.name)}</p>`}</div>
 <div class="flip-face flip-back" aria-hidden="true"><ul class="tst-firms">${t.firms.map(f => `<li>${logo(f)}<span>${esc(f)}</span></li>`).join('')}</ul></div>
 </div></div></article>`;
 // flip on tap (touch screens have no hover) and with Enter/Space from the keyboard
