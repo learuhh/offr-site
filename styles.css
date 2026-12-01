@@ -932,3 +932,22 @@ h3,.evc-t,.round h4,.jobs h3,.fm-n b,.mq-track .mq-item{letter-spacing:0}
 
 /* header: solid, no glass */
 .top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ================= audit pass 3 ================= */
+#rCount{display:none}
+/* What We Do 01 on desktop: a taller panel so the card sits below the face */
+@media(min-width:761px){.feat-art.hb[data-hb="1"]{min-height:clamp(440px,44vw,560px)}.hb[data-hb="1"]{background-position:60% 25%}}
+/* calendar on a phone: short labels that fit the cell */
+.cpo-t .cl-mini{display:none}
+@media(max-width:700px){.cpo-t .cl-full{display:none}.cpo-t .cl-mini{display:inline}.cpo-t{font-size:12px;line-height:1.15;overflow-wrap:normal}}
+/* firm strip lines up with the page column */
+.marquee{padding-inline:max(max(4vw,16px),calc((100% - 1280px) / 2))}
+/* My Applications on a phone */
+@media(max-width:600px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi,.kpi+.kpi{padding:16px 16px 12px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .kpi:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .board{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);overflow:visible;-webkit-mask:none;mask:none}
+  .dir-tools .field{flex:1 1 100%}
+}
+@media(max-width:700px){.cpo-t{font-size:11px;letter-spacing:0}}

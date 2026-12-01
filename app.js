@@ -19,13 +19,24 @@ const tc = s => { const str = String(s), last = str.search(/[A-Za-z][\w'’&.]*[
 /* tidy names and titles from job feeds: no shouting, no "PTE. LTD.", no [tags] */
 const tidyName = s => {
   let t = String(s || '').replace(/^\s*\[[^\]]*\]\s*/, '').replace(/[\s,]*\b(pte\.?\s*ltd\.?|private limited|limited|ltd\.?)\s*$/i, '').trim();
-  if (t.length > 4 && t === t.toUpperCase()) t = t.toLowerCase().replace(/[a-z][a-z'&.-]*/g, w => /[aeiouy]/.test(w) || w.length > 4 ? w[0].toUpperCase() + w.slice(1) : w.toUpperCase());
+  if (t.length > 4 && t === t.toUpperCase()) t = t.toLowerCase().replace(/[a-z][a-z'&.-]*/g, w => ACRONYMS.test(w) || !(/[aeiouy]/.test(w) || w.length > 4) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1));
   return t.replace(/ Of /g, ' of ').replace(/ And /g, ' and ').replace(/ The /g, ' the ');
 };
+/* one display name per firm, and acronyms that must stay in capitals */
+const FIRM_ALIAS = { 'Eza Hill Property Management': 'EZA Hill', 'Eza Hill': 'EZA Hill', 'The Bank of Nova Scotia': 'Scotiabank', 'ScotiaBank': 'Scotiabank', 'CapitaLand Investment Limited (CLI)': 'CapitaLand', 'Macquarie Group': 'Macquarie Capital', 'Citic Clsa': 'CLSA', 'CITIC CLSA': 'CLSA', 'CGS International Securities': 'CGS International', 'Bank Of China': 'Bank of China' };
+const ACRONYMS = /^(citic|clsa|kpmg|hsbc|ubs|dbs|ocbc|uob|gic|kkr|tpg|cvc|eqt|ey|pwc|bnp|smbc|mufg|cdpq|icbc|abn|ing|jsw|sgx|mas|esr|stt|gdc)$/i;
+const firmName = s => { const t = tidyName(s); return FIRM_ALIAS[t] || FIRM_ALIAS[s] || t; };
+/* feed titles like "2026 | APEJ | Singapore | FICC Sales | Off-Cycle Internship": keep the role parts */
+const roleTitle = s => {
+  let t = String(s || '');
+  if (t.includes('|')) t = t.split('|').map(x => x.trim()).filter(x => x && !/^(\d{4}|apej|apac|asia|emea|singapore|hong kong|sg|hk)$/i.test(x)).join(' – ');
+  return tc(tidyName(t.replace(/\boff-?cycle\b/ig, 'Off-Cycle').replace(/\s*\/\s*/g, '/').replace(/\s+-\s+/g, ' – ')));
+};
 /* the board is for finance roles: drop non-finance employers and roles, fix firm size for the big banks */
-const NOT_FINANCE_FIRM = /^(danone|sinochem|etonhouse|global schools|accountant-general|lvmh|ingredion|ihg|coliwoo|carousell|everise|bitdeer|digital realty|st telemedia|raydian|fast-p|torchcast|luca)/i;
-const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources|\bhr\b|legal|software engineer|data centre)/i;
-const isFinanceRole = r => !NOT_FINANCE_FIRM.test(r.firm || '') && !NOT_FINANCE_ROLE.test(r.title || '');
+const NOT_FINANCE_FIRM = /^(salesforce|stripe|danone|sinochem|etonhouse|global schools|accountant-general|lvmh|ingredion|ihg|coliwoo|carousell|everise|bitdeer|digital realty|st telemedia|raydian|fast-p|torchcast|luca)/i;
+const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources|\bhr\b|legal|software|developer|engineer|collections|technical operations|data centre)/i;
+const BAD_TITLE = /(\breq|^\d{4} internship)\s*$/i;   // truncated feed titles
+const isFinanceRole = r => !NOT_FINANCE_FIRM.test(r.firm || '') && !NOT_FINANCE_ROLE.test(r.title || '') && !BAD_TITLE.test(String(r.title || '').trim());
 const LARGE_FIRMS = /^(hsbc|standard chartered|credit agricole|deutsche bank|kpmg|deloitte|ey|pwc|ubs|bnp paribas|barclays|citi|j\.p\. morgan|goldman sachs|morgan stanley|bank of america|nomura|mizuho|smbc|mufg|dbs|ocbc|uob|macquarie|scotiabank|the bank of nova scotia|bank of china|blackrock|blackstone|kkr|gic|temasek|point72|citadel|jane street|optiver|imc|flow traders|jump trading|hudson river|tower research|squarepoint|exoduspoint|schonfeld|balyasny|fidelity|allianz|nuveen|general atlantic|cvc|bloomberg)/i;
 const tierOf = r => LARGE_FIRMS.test(r.firm || '') ? 'L' : r.tier;
 const store = {
@@ -204,6 +215,8 @@ const DOMAINS = {
   'Ameropa Asia': 'ameropa.com',
   'The Bank Of Nova Scotia': 'scotiabank.com',
   'ScotiaBank': 'scotiabank.com',
+  'Scotiabank': 'scotiabank.com',
+  'Bank of China': 'boc.cn',
   'Emirates NBD Bank': 'emiratesnbd.com',
   'Great Eastern': 'greateasternlife.com',
   'Clifford Capital': 'cliffordcapital.sg',
@@ -369,7 +382,7 @@ function renderCal() {
   for (let i = 0; i < ev.weeks * 7; i++) {
     const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), k = iso(d), es = byDay[k] || [];
     let inner = '';
-    if (es.length === 1) inner = `<button type="button" class="cpo" style="background-image:url(${photoOf(es[0])})" data-open="${es[0].id}" aria-label="${esc(es[0].title)}, details"><span class="cpo-t">${esc(es[0].short)}</span></button>`;
+    if (es.length === 1) inner = `<button type="button" class="cpo" style="background-image:url(${photoOf(es[0])})" data-open="${es[0].id}" aria-label="${esc(es[0].title)}, details"><span class="cpo-t"><span class="cl-full">${esc(es[0].short)}</span><span class="cl-mini">${esc(es[0].short.replace(/^Offr /, '').replace(/ Workshop$/, '').replace(/ Day$/, ''))}</span></span></button>`;
     else if (es.length > 1) inner = `<ul class="clist">${es.map(e => `<li><button type="button" data-open="${e.id}">${esc(e.short)}</button></li>`).join('')}</ul>`;
     html += `<div class="day${k < iso(today) ? ' past' : ''}${k === iso(today) ? ' today' : ''}${es.length === 1 ? ' one' : ''}"><span class="dt">${tagLabel(d)}</span>${inner}</div>`;
   }
@@ -904,7 +917,7 @@ fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then
   if (!j?.roles?.length) return;
   const have = new Set(ROLES.map(r => r.id));
   j.roles.forEach(r => { if (r.domain && !DOMAINS[r.firm]) DOMAINS[r.firm] = r.domain; });
-  j.roles.map(r => ({ ...r, firm: tidyName(r.firm), title: tc(tidyName(r.title)), url: cleanUrl(r.url) })).filter(isFinanceRole).map(r => ({ ...r, tier: tierOf(r) })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
+  j.roles.map(r => ({ ...r, firm: firmName(r.firm), title: roleTitle(r.title), url: cleanUrl(r.url) })).filter(isFinanceRole).map(r => ({ ...r, tier: tierOf(r) })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
   buildFilters(); renderAll(); heroRoles();
 }).catch(() => {});
 saveCart(); buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); renderQuiz(false); route();
