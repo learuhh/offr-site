@@ -907,12 +907,11 @@ const TESTIMONIALS = [
   { name: 'I***** G****', firms: ['TNB Aura', 'Schroders Private Equity'] }
 ];
 const tstTile = t => `<article class="tst" tabindex="0" aria-label="${esc(t.name)}, ${t.firms.length} offers. Press Enter to see the firms">
-<p class="tst-k">Accepted By</p>
 <div class="flip"><div class="flip-in">
 <div class="flip-face flip-front">${t.quote
   ? `<blockquote class="tst-q">“${esc(t.quote)}”</blockquote>`
   : `<p class="tst-reveal">${esc(t.name)}</p>`}</div>
-<div class="flip-face flip-back" aria-hidden="true"><ul class="tst-firms">${t.firms.map(f => `<li>${logo(f)}<span>${esc(f)}</span></li>`).join('')}</ul></div>
+<div class="flip-face flip-back" aria-hidden="true"><p class="tst-k">Accepted By</p><ul class="tst-firms">${t.firms.map(f => `<li>${logo(f)}<span>${esc(f)}</span></li>`).join('')}</ul></div>
 </div></div></article>`;
 // flip on tap (touch screens have no hover) and with Enter/Space from the keyboard
 document.addEventListener('click', e => { const t = e.target.closest('.tst'); if (!t || e.target.closest('a')) return; if (matchMedia('(hover: none)').matches) t.classList.toggle('is-flipped'); });

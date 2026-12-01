@@ -1195,3 +1195,17 @@ input::-webkit-calendar-picker-indicator{display:none !important}
   .paywall{top:24px;padding:24px}
 }
 .file .muted{color:var(--muted)}
+
+/* ================= black type, plain logos (1 Dec) ================= */
+:root{--ink:#000;--muted:#333936;--faint:#5C6460}
+.logo{border-radius:6px;box-shadow:none}
+.logo.img{background:none;padding:0;box-shadow:none;border-radius:6px;overflow:hidden}
+.logo.img img{border-radius:6px}
+.mq-item .logo,.apps .logo,.firm .logo{border-radius:6px}
+.mq-item .logo{filter:none;opacity:1}
+.mq-item .logo.img{padding:0}
+.mq-track .mq-item{color:var(--ink)}
+.tst-firms li{color:var(--ink)}
+/* testimonial tiles: the name alone on the front, "Accepted By" and the firms on the back */
+.tst .flip-front{border-top:0;justify-content:center;min-height:100%}
+.tst .flip-back .tst-k{margin-bottom:12px}
