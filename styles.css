@@ -1108,3 +1108,13 @@ input::-webkit-calendar-picker-indicator{display:none !important}
 .tst .flip{flex:1;display:grid}
 .tst .flip-in{height:100%}
 
+
+/* ================= tab changes: the old page fades out fast, the new one fades in and rises 8px ================= */
+::view-transition-old(root){animation:vt-out .16s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .3s cubic-bezier(.2,.7,.2,1) both}
+::view-transition-group(top){animation:none}
+::view-transition-old(top),::view-transition-new(top){animation:none}
+::view-transition-old(top){display:none}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}

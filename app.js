@@ -968,9 +968,15 @@ function applyPending() {
   if (pending.topic) { const sel = $('#sSession'); if ([...sel.options].some(o => o.value === pending.topic)) sel.value = pending.topic; }
   pending = null;
 }
+// tab changes fade and rise (browser View Transitions); instant on first load, in older browsers and with reduced motion
+let firstRoute = true;
 function route() {
   const go = () => swapView();
-  go();
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (firstRoute || calm || !document.startViewTransition) { firstRoute = false; go(); return; }
+  const cur = $('.view:not([hidden])'), next = location.hash.slice(1) === 'coaching' ? 'guidance' : (location.hash.slice(1) || 'home');
+  if (cur && cur.dataset.view === next) { go(); return; }   // same tab: no animation
+  document.startViewTransition(go);
 }
 function swapView() {
   let h = location.hash.slice(1);
