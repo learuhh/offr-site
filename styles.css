@@ -1094,3 +1094,16 @@ input::-webkit-calendar-picker-indicator{display:none !important}
   .tst:hover .flip-back,.tst:focus-visible .flip-back,.tst.is-flipped .flip-back,.evc-art.flip:hover .flip-back,.evc-art.flip:focus-visible .flip-back{opacity:1}
   .tst:hover .flip-front,.tst:focus-visible .flip-front,.tst.is-flipped .flip-front,.evc-art.flip:hover .flip-front,.evc-art.flip:focus-visible .flip-front{opacity:0}
 }
+
+/* testimonial tiles v2: the reveal side first, the firms on the flip side; no grey rules between firms */
+.tst .flip-front{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;border-top:1px solid var(--ink);padding:24px 0}
+.tst .flip-back{display:block;border-top:0;padding:0}
+.tst-firms li{border-bottom:0;padding:8px 0}
+.tst-firms{border-top:1px solid var(--ink);padding-top:8px}
+.tst-reveal{font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.15;color:var(--ink)}
+.tst-hint{font-size:14px;color:var(--muted)}
+.tst .flip-front .btn{margin-top:12px}
+.tst-who,.tst-big,.tst-big-l,.tst-sig{display:none}
+.tsts{align-items:stretch}
+.tst .flip{flex:1;display:grid}
+.tst .flip-in{height:100%}

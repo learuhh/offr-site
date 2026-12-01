@@ -898,14 +898,14 @@ const TESTIMONIALS = [
   { name: 'L*** ****', firms: ['Oakwood & Drehem Capital', 'Dymon Asia Private Equity', 'ICG Asset Management', 'Sumitomo Mitsui Banking Corporation', 'Amundi Asset Management', 'MFS Investment Management'] },
   { name: 'I***** G****', firms: ['TNB Aura', 'Schroders Private Equity'] }
 ];
-const tstTile = t => `<article class="tst" tabindex="0" aria-label="${esc(t.name)}, ${t.firms.length} offers. Press Enter to flip">
+const tstTile = t => `<article class="tst" tabindex="0" aria-label="${t.firms.length} offers. Press Enter to see the firms">
 <p class="tst-k">Accepted By</p>
 <div class="flip"><div class="flip-in">
-<div class="flip-face flip-front"><ul class="tst-firms">${t.firms.map(f => `<li>${logo(f)}<span>${esc(f)}</span></li>`).join('')}</ul>
-<dl class="tst-who"><div><dt>Name</dt><dd>${esc(t.name)}</dd></div><div><dt>Offers</dt><dd>${t.firms.length}</dd></div></dl></div>
-<div class="flip-face flip-back" aria-hidden="true">${t.quote
-  ? `<blockquote class="tst-q">“${esc(t.quote)}”</blockquote><p class="tst-sig">${esc(t.name)}</p>`
-  : `<p class="tst-big">${t.firms.length}</p><p class="tst-big-l">Offers in Hand</p><p class="tst-sig">${esc(t.name)}</p><a class="btn" href="#guidance" tabindex="-1">Get Guidance Like This <i class="ic ic-go" aria-hidden="true"></i></a>`}</div>
+<div class="flip-face flip-front">${t.quote
+  ? `<blockquote class="tst-q">“${esc(t.quote)}”</blockquote>`
+  : `<p class="tst-reveal">See Where They Landed</p><p class="tst-hint">Hover or tap to reveal</p>`}
+<a class="btn" href="#guidance">Get Guidance Like This <i class="ic ic-go" aria-hidden="true"></i></a></div>
+<div class="flip-face flip-back" aria-hidden="true"><ul class="tst-firms">${t.firms.map(f => `<li>${logo(f)}<span>${esc(f)}</span></li>`).join('')}</ul></div>
 </div></div></article>`;
 // flip on tap (touch screens have no hover) and with Enter/Space from the keyboard
 document.addEventListener('click', e => { const t = e.target.closest('.tst'); if (!t || e.target.closest('a')) return; if (matchMedia('(hover: none)').matches) t.classList.toggle('is-flipped'); });
