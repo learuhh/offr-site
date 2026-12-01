@@ -611,7 +611,7 @@ function renderJobs() {
     const isIn = apps.some(a => a.src === r.id), isOut = outs.has(r.id), n = r.due ? daysTo(r.due) : null;
     return `<li class="${isIn ? 'in' : ''}" style="${isOut ? 'opacity:.5' : ''}">${logo(r.firm)}
 <div><h3>${esc(r.title)}</h3><div class="jmeta"><span class="firmname">${esc(r.firm)}</span><span>${TIER_NAMES[r.tier]} ${SECTORS[r.sec].short}</span><span>${esc(r.loc)}</span><span>${esc(r.type)}</span><span>${posted(r.posted)}</span></div></div>
-<div class="jside">${r.due ? `<p class="jdue${n <= 7 ? ' soon' : ''}">Closes ${short(r.due)}<small>${n === 0 ? 'today' : 'in ' + plural(n, 'day')}</small></p>` : `<p class="jdue">Open Now<small>Live from ${esc(r.firm)}</small></p>`}
+<div class="jside">${r.due ? `<p class="jdue${n <= 7 ? ' soon' : ''}">Closes ${short(r.due)}<small>${n === 0 ? 'today' : 'in ' + plural(n, 'day')}</small></p>` : `<p class="jdue">Open Now</p>`}
 ${r.url ? `<a class="btn sm" href="${esc(r.url)}" target="_blank" rel="noopener" data-apply="${esc(r.id)}">Apply <i class="ic ic-ext" aria-hidden="true"></i></a>` : ''}
 <div class="io" role="group" aria-label="Interested in ${esc(r.title)} at ${esc(r.firm)}?"><button type="button" class="out-b" data-io="out" data-id="${r.id}" aria-pressed="${isOut}">Out</button><button type="button" class="in-b" data-io="in" data-id="${r.id}" aria-pressed="${isIn}"><span class="swap"><i class="ic ic-plus" aria-hidden="true"></i><i class="ic ic-check" aria-hidden="true"></i></span>In</button></div></div></li>`;
   }).join('') || '<li class="empty" style="display:block">No roles match these filters.</li>';
