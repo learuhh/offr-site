@@ -30,14 +30,15 @@ const firmName = s => { const t = tidyName(s); return FIRM_ALIAS[t] || FIRM_ALIA
 const roleTitle = s => {
   let t = String(s || '');
   if (t.includes('|')) t = t.split('|').map(x => x.trim()).filter(x => x && !/^(\d{4}|apej|apac|asia|emea|singapore|hong kong|sg|hk)$/i.test(x)).join(' – ');
-  return tc(tidyName(t.replace(/\boff-?cycle\b/ig, 'Off-Cycle').replace(/\s*\/\s*/g, '/').replace(/\s+-\s+/g, ' – ')));
+  return tc(tidyName(t.replace(/\boff-?cycle\b/ig, 'Off-Cycle').replace(/\s*\/\s*/g, '/').replace(/\s+[-—]\s+/g, ' – ').replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s*-\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, '$1–$2')));
 };
 /* the board is for finance roles: drop non-finance employers and roles, fix firm size for the big banks */
 const NOT_FINANCE_FIRM = /^(salesforce|stripe|danone|sinochem|etonhouse|global schools|accountant-general|lvmh|ingredion|ihg|coliwoo|carousell|everise|bitdeer|digital realty|st telemedia|raydian|fast-p|torchcast|luca)/i;
-const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources|\bhr\b|legal|software|developer|engineer|collections|technical operations|data centre)/i;
-const BAD_TITLE = /(\breq|^\d{4} internship)\s*$/i;   // truncated feed titles
+const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources|\bhr\b|legal|software|developer|engineer|collections|technical operations|infrastructure|applications specialist|enterprise data|data centre|experienced professionals)/i;
+const BAD_TITLE = /(\breq|^\d{4} internship)\s*$|\(2026 graduates\)/i;   // truncated feed titles
 const isFinanceRole = r => !NOT_FINANCE_FIRM.test(r.firm || '') && !NOT_FINANCE_ROLE.test(r.title || '') && !BAD_TITLE.test(String(r.title || '').trim());
 const LARGE_FIRMS = /^(hsbc|standard chartered|credit agricole|deutsche bank|kpmg|deloitte|ey|pwc|ubs|bnp paribas|barclays|citi|j\.p\. morgan|goldman sachs|morgan stanley|bank of america|nomura|mizuho|smbc|mufg|dbs|ocbc|uob|macquarie|scotiabank|the bank of nova scotia|bank of china|blackrock|blackstone|kkr|gic|temasek|point72|citadel|jane street|optiver|imc|flow traders|jump trading|hudson river|tower research|squarepoint|exoduspoint|schonfeld|balyasny|fidelity|allianz|nuveen|general atlantic|cvc|bloomberg)/i;
+const PB_ROLE = /private bank|wealth|family office/i;
 const tierOf = r => LARGE_FIRMS.test(r.firm || '') ? 'L' : r.tier;
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -917,7 +918,7 @@ fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then
   if (!j?.roles?.length) return;
   const have = new Set(ROLES.map(r => r.id));
   j.roles.forEach(r => { if (r.domain && !DOMAINS[r.firm]) DOMAINS[r.firm] = r.domain; });
-  j.roles.map(r => ({ ...r, firm: firmName(r.firm), title: roleTitle(r.title), url: cleanUrl(r.url) })).filter(isFinanceRole).map(r => ({ ...r, tier: tierOf(r) })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
+  j.roles.map(r => ({ ...r, firm: firmName(r.firm), title: roleTitle(r.title), url: cleanUrl(r.url) })).filter(isFinanceRole).map(r => ({ ...r, tier: tierOf(r), sec: PB_ROLE.test(r.title) ? 'PB' : r.firm === 'Point72' ? (/trad|quant/i.test(r.title) ? 'ST' : /research|analyst/i.test(r.title) ? 'ER' : null) : r.sec })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
   buildFilters(); renderAll(); heroRoles();
 }).catch(() => {});
 saveCart(); buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); renderQuiz(false); route();

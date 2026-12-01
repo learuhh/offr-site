@@ -951,3 +951,16 @@ h3,.evc-t,.round h4,.jobs h3,.fm-n b,.mq-track .mq-item{letter-spacing:0}
   .dir-tools .field{flex:1 1 100%}
 }
 @media(max-width:700px){.cpo-t{font-size:11px;letter-spacing:0}}
+
+/* ================= audit pass 4 ================= */
+@media(max-width:600px){
+  .kpi:nth-child(n+4){margin-top:0;border-top:0}
+  .kpi:last-child{grid-column:1/-1;border-left:0;padding-left:0}
+  .col{min-height:0}
+}
+@media(max-width:760px){
+  .apps tr{grid-template-columns:minmax(0,1fr)}
+  .apps td,.apps td[data-l]{grid-column:1/-1}
+  .apps .acts,.apps td.acts{padding-left:0;text-align:left}
+  .apps .acts .linkbtn:first-child{margin-left:0;padding-left:0}
+}

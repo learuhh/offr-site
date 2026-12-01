@@ -116,7 +116,7 @@ const readers = {
 const tidy = n => n.replace(/\(?\b(pte\.?|private|ltd\.?|limited|llp|llc|inc\.?|p\.?j\.?s\.?c)\b\)?\.?/gi, '').replace(/[.,\s]+$/, '').replace(/\s+/g, ' ').trim()
   .toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()).replace(/\b(Uob|Dbs|Ocbc|Gic|Kgi|Cgs|Hl|Ifast|Nbd|Ubs|Hsbc|Cimb)\b/g, w => w.toUpperCase());
 // sector from the title, for feeds that mix every kind of finance role
-const secOf = t => /m&a|investment bank|corporate finance|capital markets|\becm\b|\bdcm\b|advisory/i.test(t) ? 'IB' : /private equity|private credit|buyout|\bpe\b/i.test(t) ? 'PE' : /venture/i.test(t) ? 'VC' : /research|equity analyst/i.test(t) ? 'ER' : /trad|quant|markets|sales|treasury (?:and|&) markets|treasury.*(?:trading|markets)/i.test(t) ? 'ST' : /wealth|private bank|family office/i.test(t) ? 'PB' : null;
+const secOf = t => /private bank|wealth|family office/i.test(t) ? 'PB' : /m&a|investment bank|corporate finance|capital markets|\becm\b|\bdcm\b|advisory/i.test(t) ? 'IB' : /private equity|private credit|buyout|\bpe\b/i.test(t) ? 'PE' : /venture/i.test(t) ? 'VC' : /research|equity analyst/i.test(t) ? 'ER' : /trad|quant|markets|sales|treasury (?:and|&) markets|treasury.*(?:trading|markets)/i.test(t) ? 'ST' : /wealth|private bank|family office/i.test(t) ? 'PB' : null;
 const isGrad = t => /graduate|new grad|\b20\d\d grads?\b|analyst|program|trainee|management associate/i.test(t) && !/\bintern|attachment|placement/i.test(t);
 // a role is kept only when its link opens that exact posting, not a firm's careers or home page
 const cleanUrl = u => String(u || '').replace(/&amp;/g, '&').replace(/&amp;/g, '&').trim();
@@ -151,12 +151,12 @@ const firmName = s => { const t = tidyName(s); return FIRM_ALIAS[t] || FIRM_ALIA
 const roleTitle = s => {
   let t = String(s || '');
   if (t.includes('|')) t = t.split('|').map(x => x.trim()).filter(x => x && !/^(\d{4}|apej|apac|asia|emea|singapore|hong kong|sg|hk)$/i.test(x)).join(' – ');
-  return tc(tidyName(t.replace(/\boff-?cycle\b/ig, 'Off-Cycle').replace(/\s*\/\s*/g, '/').replace(/\s+-\s+/g, ' – ')));
+  return tc(tidyName(t.replace(/\boff-?cycle\b/ig, 'Off-Cycle').replace(/\s*\/\s*/g, '/').replace(/\s+[-—]\s+/g, ' – ').replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s*-\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, '$1–$2')));
 };
 // the board is for finance roles: drop non-finance employers and roles, fix firm size for the big banks
 const NOT_FINANCE_FIRM = /^(salesforce|stripe|danone|sinochem|etonhouse|global schools|accountant-general|lvmh|ingredion|ihg|coliwoo|carousell|everise|bitdeer|digital realty|st telemedia|raydian|fast-p|torchcast|luca)/i;
-const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources|\bhr\b|legal|software|developer|engineer|collections|technical operations|data centre)/i;
-const BAD_TITLE = /(\breq|^\d{4} internship)\s*$/i;   // truncated feed titles
+const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources|\bhr\b|legal|software|developer|engineer|collections|technical operations|infrastructure|applications specialist|enterprise data|data centre|experienced professionals)/i;
+const BAD_TITLE = /(\breq|^\d{4} internship)\s*$|\(2026 graduates\)/i;   // truncated feed titles
 const isFinanceRole = r => !NOT_FINANCE_FIRM.test(r.firm || '') && !NOT_FINANCE_ROLE.test(r.title || '') && !BAD_TITLE.test(String(r.title || '').trim());
 const LARGE_FIRMS = /^(hsbc|standard chartered|credit agricole|deutsche bank|kpmg|deloitte|ey|pwc|ubs|bnp paribas|barclays|citi|j\.p\. morgan|goldman sachs|morgan stanley|bank of america|nomura|mizuho|smbc|mufg|dbs|ocbc|uob|macquarie|scotiabank|the bank of nova scotia|bank of china|blackrock|blackstone|kkr|gic|temasek|point72|citadel|jane street|optiver|imc|flow traders|jump trading|hudson river|tower research|squarepoint|exoduspoint|schonfeld|balyasny|fidelity|allianz|nuveen|general atlantic|cvc|bloomberg)/i;
 const tierOf = r => LARGE_FIRMS.test(r.firm || '') ? 'L' : r.tier;
