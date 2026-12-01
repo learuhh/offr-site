@@ -11,6 +11,13 @@ const CONFIG = {
 const PRICE = { round: 3, firm: 8, pass: 15 };
 if (!CONFIG.libraryLive) document.documentElement.classList.add('lib-soon');
 
+/* ---------- smooth scroll (Lenis 1.3.29, loaded from unpkg in index.html) ----------
+   One driver: autoRaf. Hash links are left to our own router (no `anchors`), so views still swap.
+   allowNestedScroll keeps the cart drawer, event dialog, dropdown menus and wide tables scrolling on their own.
+   Reduced motion: Lenis turns smoothing off by itself (respectReducedMotion default). If the CDN fails, the page scrolls natively. */
+const lenis = window.Lenis ? new Lenis({ autoRaf: true, allowNestedScroll: true, autoToggle: true, stopInertiaOnNavigate: true }) : null;
+const toTop = () => lenis ? lenis.scrollTo(0, { immediate: true, force: true }) : window.scrollTo(0, 0);
+
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -893,7 +900,7 @@ function swapView() {
   document.title = h === 'home' ? 'Offr | Unlock Your Next Offr' : `${NAMES[h]} | Offr`;
   if (h === 'guidance') applyPending();
   if (h !== 'library') $('#cart').hidden = true;
-  window.scrollTo(0, 0);
+  toTop();
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
