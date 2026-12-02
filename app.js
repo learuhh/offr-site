@@ -1169,7 +1169,7 @@ $('#appFile').addEventListener('change', e => {
 });
 
 /* ---------- routing ---------- */
-const NAMES = { privacy: 'Privacy Notice', terms: 'Terms and Refunds', home: 'Offr', events: 'Events', library: 'Resource Library', tracker: 'Job Tracker', quiz: 'Career Quiz', guidance: 'Personal Guidance', hiring: 'Hire Through Offr', reviews: 'Internship Reviews', account: 'My Account' };
+const NAMES = { privacy: 'Privacy Notice', terms: 'Terms and Refunds', home: 'Offr', events: 'Events', library: 'Resource Library', tracker: 'Job Tracker', quiz: 'Career Quiz', guidance: 'Personal Guidance', hiring: 'Hire Through Offr', reviews: 'Internship Reviews', account: 'My Account', forum: 'Forum' };
 let pending = null;
 function applyPending() {
   if (!pending) return;
@@ -1180,10 +1180,12 @@ function applyPending() {
 // tab changes fade and rise (browser View Transitions); instant on first load, in older browsers and with reduced motion
 let firstRoute = true;
 function route() {
+  const fv = $('[data-view=forum]');
+  if (location.hash.startsWith('#forum') && fv && !fv.hidden) { window.forumRender?.(true); return; }   // forum to forum: forum.js draws and animates its own pages
   const go = () => swapView();
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (firstRoute || calm || !document.startViewTransition) { firstRoute = false; go(); return; }
-  const cur = $('.view:not([hidden])'), next = location.hash.slice(1) === 'coaching' ? 'guidance' : (location.hash.slice(1) || 'home');
+  const cur = $('.view:not([hidden])'), next = location.hash.slice(1) === 'coaching' ? 'guidance' : (location.hash.slice(1).split('/')[0] || 'home');
   if (cur && cur.dataset.view === next) { go(); return; }   // same tab: no animation
   document.startViewTransition(go).ready.catch(() => {});   // a second click cancels the first fade; that's fine
 }
@@ -1194,6 +1196,7 @@ function markNav(h) {
 function swapView() {
   let h = location.hash.slice(1);
   if (h === 'coaching') h = 'guidance';   // old links
+  if (h.startsWith('forum/')) h = 'forum';   // forum pages: #forum/b/ib, #forum/t/t1 ...
   if (!NAMES[h]) h = 'home';
   $$('.view').forEach(v => v.hidden = v.dataset.view !== h);
   markNav(h);
@@ -1202,6 +1205,7 @@ function swapView() {
   $('#acctLink').toggleAttribute('aria-current', h === 'account'); if (h === 'account') { $('#acctLink').setAttribute('aria-current', 'page'); renderAccount(); }
   if (h === 'guidance') applyPending();
   toTop();
+  if (h === 'forum') window.forumRender?.(false);
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
@@ -1376,4 +1380,6 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('up-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
   $$('.hero-in > *, .band > .wrap > *:not(.hero-in):not(.feats), .feats > .feat').forEach(el => { el.style.setProperty('--i', [...el.parentNode.children].indexOf(el) % 4); el.classList.add('up'); io.observe(el); });
 }
+/* forum.js (the #forum view) uses these */
+window.OFFR = { logo, toast, ROLES };
 }

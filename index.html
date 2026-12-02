@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css">
-<link rel="stylesheet" href="styles.css?v=fd147e7d">
+<link rel="stylesheet" href="styles.css?v=afdffeaa">
 </head>
 <body>
 
@@ -31,7 +31,7 @@
       <div class="nav-g"><button type="button" class="nav-b" aria-expanded="false" aria-controls="navPrep">Prepare <i class="ic ic-down" aria-hidden="true"></i></button>
         <div class="nav-m" id="navPrep" hidden><a href="#guidance">Personal Guidance</a><a href="#library">Resource Library</a><a href="#reviews">Internship Reviews</a><a href="#quiz">Career Quiz</a></div></div>
       <a href="#events">Events</a>
-      <a href="forum.html#forum">Forum</a>
+      <a href="#forum">Forum</a>
       <a href="#hiring">For Firms</a>
     </nav>
     <div class="top-act">
@@ -563,6 +563,13 @@
 
 
 <!-- PRIVACY -->
+<!-- FORUM (forum.js draws it; #forum/... are its own pages) -->
+<section class="view fx" data-view="forum" id="forum" hidden>
+  <div class="sub" id="fsub"></div>
+  <div id="fmain"></div>
+  <dialog class="dlg" id="dlg" aria-labelledby="dlgT"></dialog>
+</section>
+
 <section class="view" data-view="privacy" hidden>
   <div class="evhero"><div class="wrap"><h1>Privacy Notice</h1><p class="lede">What we collect, why, and how to get it removed. Last updated 2 December 2026.</p></div></div>
   <div class="band"><div class="wrap doc">
@@ -613,7 +620,7 @@
       <a class="btn" href="#guidance">Get in Touch <i class="ic ic-go" aria-hidden="true"></i></a>
     </div>
     <div class="foot-cols">
-      <div><p class="fh">Students</p><a href="#tracker">Job Tracker</a><a href="#library" data-lib="bank">Interview Questions</a><a href="#library" data-lib="res">Guides</a><a href="#reviews">Internship Reviews</a><a href="#quiz">Career Quiz</a></div>
+      <div><p class="fh">Students</p><a href="#tracker">Job Tracker</a><a href="#forum">Forum</a><a href="#library" data-lib="bank">Interview Questions</a><a href="#library" data-lib="res">Guides</a><a href="#reviews">Internship Reviews</a><a href="#quiz">Career Quiz</a></div>
       <div><p class="fh">Meet</p><a href="#events">Event Calendar</a><a href="#guidance">Personal Guidance</a></div>
       <div><p class="fh">Firms</p><a href="#hiring">Hire Through Offr</a><a href="#events">Upcoming Offr Nights</a></div>
       <div><p class="fh">Contact</p><a class="js-mail" href="mailto:offr-sg@gmail.com">offr-sg@gmail.com</a><a href="#privacy">Privacy</a><a href="#terms">Terms and Refunds</a><p>Singapore</p></div>
@@ -637,6 +644,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
 <script src="directory.js?v=0989a8f7"></script>
-<script src="app.js?v=6ae904f9"></script>
+<script src="app.js?v=931199b7"></script>
+<script src="forum.js?v=94a9305e"></script>
 </body>
 </html>
