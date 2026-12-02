@@ -208,6 +208,23 @@ const LOGO_FILES = {
   "Seraya Partners": "logos/seraya-partners.png",
   "CICC": "logos/cicc.png",
   "BlackRock": "logos/blackrock.png",
+  "Sea": "logos/sea.png",
+  "Vertex Ventures": "logos/vertex-ventures.png",
+  "1982 Ventures": "logos/1982-ventures.png",
+  "Northstar Group": "logos/northstar-group.png",
+  "Novo Tellus": "logos/novo-tellus.png",
+  "TC Capital": "logos/tc-capital.png",
+  "Tower Capital Asia": "logos/tower-capital-asia.png",
+  "Evercrest": "logos/evercrest.png",
+  "Trirec": "logos/trirec.png",
+  "SG Growth Capital": "logos/sg-growth-capital.png",
+  "GrandWay Family Office": "logos/grandway-family-office.png",
+  "KMXK Investment": "logos/kmxk-investment.png",
+  "OXZ Capital": "logos/oxz-capital.png",
+  "Kibo Invest": "logos/kibo-invest.png",
+  "ACPG Asset Management": "logos/acpg-asset-management.png",
+  "EZA Hill": "logos/eza-hill.png",
+  "Sun Venture": "logos/sun-venture.png",
 };
 const DOMAINS = {
   'J.P. Morgan': 'jpmorgan.com', 'Goldman Sachs': 'goldmansachs.com', 'Morgan Stanley': 'morganstanley.com', 'Bank of America': 'bankofamerica.com',
@@ -295,7 +312,24 @@ const DOMAINS = {
   'JSW': 'jsw.in',
   'Fullerton Fund Management': 'fullertonfund.com',
   'Coliwoo': 'coliwoo.com',
-  'Fidelity': 'fidelityinternational.com'
+  'Fidelity': 'fidelityinternational.com',
+  'Sea': 'sea.com',
+  'Vertex Ventures': 'vertexventures.sg',
+  '1982 Ventures': '1982.vc',
+  'Northstar Group': 'nsgroup.com',
+  'Novo Tellus': 'novotellus.com',
+  'TC Capital': 'tccapital.com',
+  'Tower Capital Asia': 'towercapitalasia.com',
+  'Evercrest': 'evercrestcapital.org',
+  'Trirec': 'trirec.co',
+  'SG Growth Capital': 'sggc.sg',
+  'GrandWay Family Office': 'grandway.sg',
+  'KMXK Investment': 'kmxkinvestment.com',
+  'OXZ Capital': 'oxz.capital',
+  'Kibo Invest': 'kiboinvest.com',
+  'ACPG Asset Management': 'acpgam.com',
+  'EZA Hill': 'ezahill.com',
+  'Sun Venture': 'sunventure.com',
 };
 const logoSrc = n => LOGO_FILES[n] || (CONFIG.logoKey && DOMAINS[n] ? `https://img.logo.dev/${DOMAINS[n]}?token=${encodeURIComponent(CONFIG.logoKey)}&size=96&format=png&retina=true` : '');
 const tile = n => `<span class="logo" style="background:${LOGO_COLS[hash(n) % LOGO_COLS.length]}" aria-hidden="true">${esc(initials(n))}</span>`;
@@ -342,7 +376,7 @@ const SECTORS = {
   ST: { short: 'S&T', name: 'Sales & Trading', col: '#1F6B4A',
     desc: 'You think fast, like a scoreboard, and want decisions in minutes rather than months. The day starts early and ends when the market closes.',
     week: ['Reading overnight news before the open', 'Pricing products and answering clients live', 'Tracking positions and P&L through the day'] },
-  PB: { short: 'PB', name: 'Private Banking & Wealth', col: '#1F6B4A',
+  PB: { short: 'PB', name: 'Private Banking & Wealth Management', col: '#1F6B4A',
     desc: 'You care about people as much as markets. The work is about earning a client\'s trust over years and looking after their money well.',
     week: ['Preparing portfolio reviews for client meetings', 'Researching products and investment ideas', 'Sitting in on meetings with relationship managers'] }
 };
@@ -590,7 +624,7 @@ const stageName = v => STAGES.find(s => s[0] === v)[1];
 let apps = (store.get('fs-apps2', null) || []).filter(a => !/^s\d+$/.test(String(a.id)));
 let outs = new Set(store.get('fs-outs', []));
 const saveApps = () => { store.set('fs-apps2', apps); store.set('fs-outs', [...outs]); pushTracker(); };
-const jf = { q: '', sec: new Set(), tier: new Set(), type: new Set(), loc: new Set(), showOut: false };
+const jf = { q: '', sec: new Set(), type: new Set(), loc: new Set(), showOut: false };
 let jtView = 'browse', layout = 'list', editing = null;
 
 function fgroup(el, key, opts) {
@@ -598,32 +632,30 @@ function fgroup(el, key, opts) {
   el.onchange = e => { const v = e.target.value; e.target.checked ? jf[key].add(v) : jf[key].delete(v); renderJobs(); };
 }
 function buildFilters() {
-  fgroup($('#fSector'), 'sec', [...BANK_SECS.map(k => [k, SECTORS[k].name]), ['OTHER', 'Other Finance']]);
-  fgroup($('#fTier'), 'tier', [['L', 'Large'], ['M', 'Medium'], ['S', 'Small']]);
+  fgroup($('#fSector'), 'sec', [...[...BANK_SECS, 'PB'].map(k => [k, SECTORS[k].name]), ['OTHER', 'Other Finance']]);
   fgroup($('#fType'), 'type', [['Summer', 'Summer'], ['Off-Cycle', 'Off-Cycle'], ['Part-Time', 'Part-Time'], ['Graduate', 'Graduate']]);
   fgroup($('#fLoc'), 'loc', [['Singapore', 'Singapore'], ['Hong Kong', 'Hong Kong']]);
 }
 $('#rQ').oninput = e => { jf.q = e.target.value.trim().toLowerCase(); renderJobs(); };
 $('#fHideOut').onchange = e => { jf.showOut = e.target.checked; renderJobs(); };
 $('#fToggle').onclick = e => { const f = $('#filters'), on = f.classList.toggle('show'); e.currentTarget.setAttribute('aria-expanded', String(on)); };
-$('#fReset').onclick = () => { ['sec', 'tier', 'type', 'loc'].forEach(k => jf[k].clear()); jf.q = ''; $('#rQ').value = ''; jf.showOut = false; $('#fHideOut').checked = false; buildFilters(); renderJobs(); };
+$('#fReset').onclick = () => { ['sec', 'type', 'loc'].forEach(k => jf[k].clear()); jf.q = ''; $('#rQ').value = ''; jf.showOut = false; $('#fHideOut').checked = false; buildFilters(); renderJobs(); };
 const posted = n => n === 0 ? 'Posted today' : n === 1 ? 'Posted yesterday' : `Posted ${n}d ago`;
 function renderJobs() {
   const ok = (set, v) => !set.size || set.has(v);
-  let list = ROLES.filter(r => ok(jf.sec, r.sec || 'OTHER') && ok(jf.tier, r.tier) && ok(jf.type, r.type) && ok(jf.loc, r.loc) && (!r.due || daysTo(r.due) >= 0) &&
+  let list = ROLES.filter(r => ok(jf.sec, r.sec || 'OTHER') && ok(jf.type, r.type) && ok(jf.loc, r.loc) && (!r.due || daysTo(r.due) >= 0) &&
     (!jf.q || (r.firm + ' ' + r.title).toLowerCase().includes(jf.q)) && (jf.showOut || !outs.has(r.id)));
   list.sort((a, b) => a.posted - b.posted);
   $('#rCount').textContent = `${plural(list.length, 'role')}${outs.size && !jf.showOut ? `, ${outs.size} hidden` : ''}`;
   $('#jobs').innerHTML = list.map(r => {
     const isIn = apps.some(a => a.src === r.id), isOut = outs.has(r.id), n = r.due ? daysTo(r.due) : null;
     return `<li class="${isIn ? 'in' : ''}" style="${isOut ? 'opacity:.5' : ''}">${logo(r.firm)}
-<div><h3>${esc(r.title)}</h3><div class="jmeta"><span class="firmname">${esc(r.firm)}</span><span>${[TIER_NAMES[r.tier], r.sec && SECTORS[r.sec] ? SECTORS[r.sec].short : ''].filter(Boolean).join(' ')}</span><span>${esc(r.loc)}</span><span>${esc(r.type)}</span><span>${posted(r.posted)}</span></div></div>
+<div><h3>${esc(r.title)}</h3><div class="jmeta"><span class="firmname">${esc(r.firm)}</span>${r.sec && SECTORS[r.sec] ? `<span>${SECTORS[r.sec].short}</span>` : ''}<span>${esc(r.loc)}</span><span>${esc(r.type)}</span><span>${posted(r.posted)}</span></div></div>
 <div class="jside">${r.due ? `<p class="jdue${n <= 7 ? ' soon' : ''}">Closes ${short(r.due)}<small>${n === 0 ? 'today' : 'in ' + plural(n, 'day')}</small></p>` : ''}
 ${r.url ? `<a class="btn sm" href="${esc(r.url)}" target="_blank" rel="noopener" data-apply="${esc(r.id)}">Apply <i class="ic ic-ext" aria-hidden="true"></i></a>` : ''}
 <div class="io" role="group" aria-label="Interested in ${esc(r.title)} at ${esc(r.firm)}?"><button type="button" class="out-b" data-io="out" data-id="${r.id}" aria-pressed="${isOut}">Out</button><button type="button" class="in-b" data-io="in" data-id="${r.id}" aria-pressed="${isIn}"><span class="swap"><i class="ic ic-plus" aria-hidden="true"></i><i class="ic ic-check" aria-hidden="true"></i></span>In</button></div></div></li>`;
   }).join('') || '<li class="empty" style="display:block">No roles match these filters.</li>';
   $('#roleCount').textContent = ROLES.filter(r => !outs.has(r.id) && (!r.due || daysTo(r.due) >= 0)).length;
-  $('#mineCount').textContent = apps.length;
 }
 $('#jobs').addEventListener('click', e => {
   const b = e.target.closest('[data-io]'); if (!b) return;
@@ -897,7 +929,7 @@ const TESTIMONIALS = [
 ];
 const tstTile = t => `<article class="tst" tabindex="0" aria-label="${esc(t.name)}, ${t.firms.length} offers. Press Enter to see the firms">
 <div class="flip"><div class="flip-in">
-<div class="flip-face flip-front">${t.quote ? `<blockquote class="tst-q">“${esc(t.quote)}”</blockquote>` : ''}<p class="tst-reveal">${esc(t.name)}</p></div>
+<div class="flip-face flip-front">${t.quote ? `<span class="tst-mark" aria-hidden="true">“</span><blockquote class="tst-q">${esc(t.quote)}</blockquote>` : ''}<dl class="tst-id"><div><dt>Name</dt><dd>${esc(t.name)}</dd></div><div><dt>Offers</dt><dd>${t.firms.length} firms</dd></div></dl></div>
 <div class="flip-face flip-back" aria-hidden="true"><p class="tst-k">Accepted By</p><ul class="tst-firms">${t.firms.map(f => `<li>${logo(f)}<span>${esc(f)}</span></li>`).join('')}</ul></div>
 </div></div></article>`;
 // flip on tap (touch screens have no hover) and with Enter/Space from the keyboard
@@ -1185,8 +1217,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.nav-b[
 
 /* firm strip: the firms behind the newest open roles, two copies so the loop is seamless.
    shortcut: capped at 16 firms, since a much wider strip is too wide for iPhone Safari to draw */
-const firmStrip = () => { const row = [...new Set([...ROLES].sort((a, b) => a.posted - b.posted).map(r => r.firm))].slice(0, 16).map(n => `<span class="mq-item">${logo(n)}${esc(n)}</span>`).join('');
-  $('#mq').innerHTML = `<div class="mq-row">${row}</div><div class="mq-row" aria-hidden="true">${row}</div>`; };
+const firmStrip = () => { const fs = [...new Set([...ROLES].sort((a, b) => a.posted - b.posted).map(r => r.firm))].slice(0, 32), half = Math.ceil(fs.length / 2);
+  const track = (list, cls) => { const row = list.map(n => `<span class="mq-item">${logo(n)}${esc(n)}</span>`).join(''); return `<div class="mq-track${cls}"><div class="mq-row">${row}</div><div class="mq-row" aria-hidden="true">${row}</div></div>`; };
+  $('#mq').innerHTML = track(fs.slice(0, half), '') + track(fs.slice(half), ' rev'); };
 $$('.js-mail').forEach(a => { a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; });
 /* home hero preview: the newest open roles */
 const heroRoles = () => { $('#heroRoles').innerHTML = [...ROLES].sort((a, b) => a.posted - b.posted).slice(0, 5).map(r => `<li>${logo(r.firm)}<div><b>${esc(r.title)}</b><span>${esc(r.firm)} · ${esc(r.type)} · ${esc(r.loc)}</span></div><em class="${r.due && daysTo(r.due) <= 10 ? 'soon' : ''}">${r.due ? 'Closes ' + short(r.due) : posted(r.posted)}</em><span class="aw-in">${r.url ? 'Apply' : 'In'}</span></li>`).join(''); };
