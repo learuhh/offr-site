@@ -266,5 +266,11 @@ const norm = u => u.replace(/([?&])(?:utm_[^&#]*|source=[^&#]*|event=[^&#]*)/gi,
 const seenUrl = new Set(), seenName = new Set();
 const unique = out.filter(r => { const a = norm(r.url), b = (r.firm + '|' + r.title).toLowerCase(); if (seenUrl.has(a) || seenName.has(b)) return false; seenUrl.add(a); seenName.add(b); return true; });
 out.length = 0; out.push(...unique);
+// an id is the link's last 24 characters, but some sites (Standard Chartered, EY, Clifford Capital) end every link with the same
+// tracking code. Roles whose ids collide take theirs from the link's path instead; the rest keep theirs, so saved tracker entries stay put.
+const idCount = {}; out.forEach(r => { idCount[r.id] = (idCount[r.id] || 0) + 1; });
+out.forEach(r => { if (idCount[r.id] > 1) r.id = `live-${slug(r.firm)}-${slug(r.url.split('?')[0]).slice(-24)}`; });
+const dupIds = out.map(r => r.id).filter((id, i, a) => a.indexOf(id) !== i);
+if (dupIds.length) console.warn('Roles still sharing an id (one In/Out button would tick them all):', [...new Set(dupIds)]);
 writeFileSync(process.env.OUT || here('./jobs.json'), JSON.stringify({ updated: new Date().toISOString(), roles: out }, null, 1));
 console.log(`\nWrote ${out.length} live roles to jobs.json`);
