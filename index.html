@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css">
-<link rel="stylesheet" href="styles.css?v=1a17218f">
+<link rel="stylesheet" href="styles.css?v=65348093">
 </head>
 <body>
 
@@ -43,11 +43,10 @@
 <!-- HOME -->
 <section class="view" data-view="home">
   <div class="band hero">
-    <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <p class="lab">For Students in Singapore, Any School</p>
       <h1>Unlock Your Next Offr</h1>
-      <p class="lede">Internships at the boutiques, funds and family offices your career fair never invites. Interview questions sorted by firm and round. And seniors who've been through it, in person.</p>
+      <p class="lede">Internships at the boutiques, funds and family offices your career fair never invites. A tracker that follows every interview round to the offer. And seniors who've been through it, in person.</p>
       <div class="hero-cta">
         <a class="btn big" href="#tracker">Browse Open Roles <i class="ic ic-go" aria-hidden="true"></i></a>
         <a class="btn ghost big" href="#events">See Upcoming Events</a>
@@ -127,11 +126,11 @@
           </div>
         </div>
         <div class="feat flip">
-          <div class="feat-txt"><span class="num">04</span><h3>Personal Guidance</h3><p>CV fixes, mock interviews and superday prep with students who've done the internship. S$5 per 30 minutes.</p><a class="btn" href="#guidance">Book a Trial Consult <i class="ic ic-go" aria-hidden="true"></i></a></div>
+          <div class="feat-txt"><span class="num">04</span><h3>Personal Guidance</h3><p>CV fixes, mock interviews and superday prep with seniors who've done the internship. Mocks are <span class="js-mock">S$30</span> for 30 minutes.</p><a class="btn" href="#guidance">Book a Trial Consult <i class="ic ic-go" aria-hidden="true"></i></a></div>
           <div class="feat-art hb" data-hb="4" aria-hidden="true">
             <div class="mini coachm">
-              <p class="cm-rate"><b>S$5</b> per 30 min</p>
-              <ul><li>CV and Cover Letter Review<span>30 min</span></li><li>Mock Interview<span>60 min</span></li><li>Superday Prep<span>60 min</span></li></ul>
+              <p class="cm-rate"><b class="js-mock">S$30</b> per 30 min</p>
+              <ul><li>CV and Cover Letter Review<span>30 min</span></li><li>Mock Interview<span>30 min</span></li><li>Superday Prep<span>60 min</span></li></ul>
             </div>
           </div>
         </div>
@@ -141,7 +140,7 @@
 
   <div class="band proof">
     <div class="wrap">
-      <div class="shead"><p class="lab">Results</p><h2>Offers Our Students Landed</h2></div>
+      <div class="shead"><p class="lab">Who Coaches You</p><h2>Offers Our Seniors Landed</h2></div>
       <div class="tsts" id="tstHome"></div>
       <div class="proof-cta"><a class="btn" href="#guidance">Book a Trial Consult <i class="ic ic-go" aria-hidden="true"></i></a><a class="btn ghost" href="#reviews">Read Internship Reviews</a></div>
     </div>
@@ -190,8 +189,8 @@
       <div class="shead"><p class="lab">FAQ</p><h2>Common Questions</h2></div>
       <div class="faq">
         <details><summary><span class="num">01</span>Is This Only for NUS Students?<i class="ic ic-plus" aria-hidden="true"></i></summary><p>No. Offr is open to students from every university and polytechnic in Singapore, and to Singaporeans studying overseas.</p></details>
-        <details><summary><span class="num">02</span>What's Free and What's Paid?<i class="ic ic-plus" aria-hidden="true"></i></summary><p>Browsing roles, the job tracker and the career quiz are free. Interview question packs launch soon: S$3 per round, S$8 per firm, or S$15 for the library pass. Coaching is S$5 per 30 minutes.</p></details>
-        <details><summary><span class="num">03</span>Where Do the Interview Questions Come From?<i class="ic ic-plus" aria-hidden="true"></i></summary><p>From students who sat the interviews and write down what they were asked, round by round. Each pack will list the questions and notes on what the interviewer was looking for.</p></details>
+        <details><summary><span class="num">02</span>What's Free and What's Paid?<i class="ic ic-plus" aria-hidden="true"></i></summary><p>Browsing roles, the job tracker and the career quiz are free. Firm Files, each firm’s interview questions round by round, will be S$6, or S$15 for any 3 firms. Mocks with a senior are <span class="js-mock">S$30</span> for 30 minutes.</p></details>
+        <details><summary><span class="num">03</span>Where Do the Interview Questions Come From?<i class="ic ic-plus" aria-hidden="true"></i></summary><p>From students who sat the interviews and write down what they were asked, round by round. Each Firm File will list the questions and notes on what the interviewer was looking for.</p></details>
         <details><summary><span class="num">04</span>Who Are the Coaches?<i class="ic ic-plus" aria-hidden="true"></i></summary><p>Students who've already done finance internships at banks, boutiques, funds and research houses. Not career consultants.</p></details>
         <details><summary><span class="num">05</span>I'm at a Firm and Want to Hire. How Does It Work?<i class="ic ic-plus" aria-hidden="true"></i></summary><p>Tell us the roles and timing. You can list internships, take a table at an Offr Night, or ask us for a shortlist. Before each night we send a one-page summary of who's coming.</p></details>
       </div>
@@ -255,11 +254,9 @@
           <button type="button" role="tab" id="lt-bank" data-lt="bank" aria-selected="true">Interview Questions</button>
           <button type="button" role="tab" id="lt-res" data-lt="res" aria-selected="false">Guides</button>
         </div>
-        <button type="button" class="btn ghost" id="cartBtn"><i class="ic ic-cart" aria-hidden="true"></i>Cart <span class="badge" id="cartCount">0</span></button>
       </div>
 
       <div id="libBank" role="tabpanel" aria-labelledby="lt-bank">
-        <div class="passline"><p><strong>Library Pass, S$15</strong> Every round at every firm, plus all future packs.</p><button type="button" class="btn dark" data-buy="pass">Add the Pass</button></div>
         <div class="steps">
           <div class="step"><span class="stepn">1</span><span>Sector</span></div>
           <div class="chips" id="bankSec" role="group" aria-label="Sector"></div>
@@ -270,7 +267,7 @@
         <div class="firmtools"><div class="field"><label class="sr" for="firmQ">Search Firms</label><input id="firmQ" type="search" placeholder="Search firms"></div><p class="count" id="firmCount"></p></div>
         <div class="firms" id="firmGrid"></div>
         <div class="firmdetail" id="firmDetail" hidden></div>
-        <p class="note">Sample catalogue. Firm list follows our tier guide; question counts and prices are placeholders until packs are uploaded.</p>
+        <p class="note">Sample catalogue. Firm list follows our tier guide; question counts are placeholders until Firm Files are uploaded.</p>
       </div>
 
       <div id="libRes" role="tabpanel" aria-labelledby="lt-res" hidden>
@@ -290,12 +287,6 @@
     </div>
   </div>
 
-  <aside class="drawer" id="cart" hidden aria-label="Cart">
-    <div class="drawer-in">
-      <div class="drawer-head"><h2>Cart</h2><button type="button" class="iconbtn" id="cartClose" aria-label="Close cart"><i class="ic ic-close" aria-hidden="true"></i></button></div>
-      <div id="cartBody"></div>
-    </div>
-  </aside>
 </section>
 
 <!-- INTERNSHIP REVIEWS -->
@@ -341,6 +332,7 @@
           <div class="field"><label for="rvCons">Cons</label><textarea id="rvCons" name="rv_cons" rows="3" required placeholder="What was hard or disappointing?"></textarea></div>
           <div class="field"><label for="rvAdvice">Advice for the Next Intern</label><textarea id="rvAdvice" name="rv_advice" rows="3"></textarea></div>
           <div class="field"><label for="rvEmail">Your Email</label><input id="rvEmail" name="email" type="email" placeholder="Only to check you interned there. Never shown."></div>
+          <div class="field consent"><div class="checks"><label><input type="checkbox" name="consent" value="Yes" required><span>I agree to the <a href="#privacy">Privacy Notice</a></span></label></div></div>
           <button class="btn" type="submit">Submit Review <i class="ic ic-go" aria-hidden="true"></i></button>
         </form>
         <div class="panel done" hidden></div>
@@ -418,6 +410,7 @@
           <div class="field"><label for="siEmail">Email</label><input id="siEmail" type="email" required autocomplete="email" placeholder="Your email"></div>
           <button class="btn" type="submit">Email Me a Sign-In Link</button>
         </div>
+        <div class="field consent"><div class="checks"><label><input type="checkbox" id="siConsent" value="Yes" required><span>I agree to the <a href="#privacy">Privacy Notice</a></span></label></div></div>
         <button type="button" class="btn ghost" id="siGoogle" hidden>Continue with Google</button>
         <p class="note" id="siMsg" role="status"></p>
       </form>
@@ -476,17 +469,17 @@
   <div class="band">
     <div class="wrap">
 
-      <div class="proof-strip"><p class="lab">Offers Our Students Landed</p><div class="tsts" id="tstGuide"></div></div>
+      <div class="proof-strip"><p class="lab">Offers Our Seniors Landed</p><div class="tsts" id="tstGuide"></div></div>
       <div class="cgrid" id="p-student">
         <div>
-          <p class="rate"><b>S$5</b> per 30 minutes, any session</p>
+          <p class="rate"><b class="js-mock">S$30</b> per 30 minutes, any session. <a href="#terms">Refunds</a></p>
           <p class="body">Coaches are students who've already done finance internships at banks, boutiques, funds and research houses.</p>
           <ul class="sess">
             <li><b>Career Direction Call</b><span>30 min</span><p>Work out which part of finance fits and where to start.</p></li>
             <li><b>CV and Cover Letter Review</b><span>30 min</span><p>Line-by-line fixes so your CV survives a quick scan.</p></li>
-            <li><b>Mock Interview</b><span>60 min</span><p>Technical or fit, with written feedback after.</p></li>
+            <li><b>Mock Interview</b><span>30 min</span><p>Technicals, markets and behavioural questions with a senior, then written feedback.</p></li>
             <li><b>Superday Prep</b><span>60 min</span><p>A full run-through of the final round, including a case or paper LBO.</p></li>
-            <li><b>Structured Programme</b><span>4 weeks</span><p>Small cohort: technicals, a mock superday and a firm shortlist at the end. Price on request.</p></li>
+            <li><b>Offr Programme</b><span>Pilot, Aug 2027</span><p>A season of coaching: CV, technicals, 6–10 mocks and application strategy. Join the waitlist with the form.</p></li>
           </ul>
         </div>
         <div>
@@ -502,10 +495,12 @@
             <fieldset class="field"><legend>Interested In</legend><div class="checks" id="sInterest"></div></fieldset>
             <div class="two">
               <div class="field"><label for="sYear">Year</label><select id="sYear" name="year"><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Graduated</option><option>Other</option></select></div>
-              <div class="field"><label for="sSession">What Would You Like?</label><select id="sSession" name="session"><option>Career Direction Call</option><option>CV and Cover Letter Review</option><option>Senior Call for a Specific Firm</option><option>Mock Interview</option><option>Superday Prep</option><option>Structured Programme</option><option>Contribute Interview Questions</option><option>Contribute a Review</option><option>Something Else</option></select></div>
+              <div class="field"><label for="sSession">What Would You Like?</label><select id="sSession" name="session"><option>Career Direction Call</option><option>CV and Cover Letter Review</option><option>Senior Call for a Specific Firm</option><option>Mock Interview</option><option>Superday Prep</option><option>Offr Programme Waitlist</option><option>Contribute Interview Questions</option><option>Contribute a Review</option><option>Something Else</option></select></div>
             </div>
             <div class="field"><label for="sTimes">Good Times for You</label><input id="sTimes" name="times" placeholder="e.g. weekday evenings after 7pm"></div>
             <div class="field"><label for="sMsg">Anything We Should Know?</label><textarea id="sMsg" name="message" rows="4" placeholder="e.g. Superday at a boutique next Thursday"></textarea></div>
+            <input type="hidden" name="price_seen">
+            <div class="field consent"><div class="checks"><label><input type="checkbox" name="consent" value="Yes" required><span>I agree to the <a href="#privacy">Privacy Notice</a></span></label></div></div>
             <button class="btn" type="submit">Send Request <i class="ic ic-go" aria-hidden="true"></i></button>
           </form>
           <div class="panel done" hidden></div>
@@ -555,6 +550,7 @@
               </div>
             </fieldset>
             <div class="field"><label for="cMsg">Anything Else?</label><textarea id="cMsg" name="message" rows="4"></textarea></div>
+            <div class="field consent"><div class="checks"><label><input type="checkbox" name="consent" value="Yes" required><span>I agree to the <a href="#privacy">Privacy Notice</a></span></label></div></div>
             <button class="btn" type="submit">Send Request <i class="ic ic-go" aria-hidden="true"></i></button>
           </form>
           <div class="panel done" hidden></div>
@@ -564,6 +560,58 @@
   </div>
 </section>
 
+
+<!-- ABOUT -->
+<section class="view" data-view="about" hidden>
+  <div class="evhero"><div class="wrap"><h1>About Offr</h1><p class="lede">A Singapore finance-internship platform, built by a student who went through it.</p></div></div>
+  <div class="band"><div class="wrap doc">
+    <p>Offr is run by Lara Wong, a Year 2 NUS student in Business Administration (Finance) and Business Analytics, and a former M&amp;A intern.</p>
+    <p>Recruiting for finance internships in Singapore is opaque. The real interview intel sits in seniors’ chats, so it reaches students who already know someone. Offr puts it in one place: every live role, a tracker that follows each application to the offer, and seniors who have sat the interviews.</p>
+    <p>Questions or ideas? Email <a class="js-mail" href="mailto:offr-sg@gmail.com">offr-sg@gmail.com</a>.</p>
+  </div></div>
+</section>
+
+<!-- PRIVACY -->
+<section class="view" data-view="privacy" hidden>
+  <div class="evhero"><div class="wrap"><h1>Privacy Notice</h1><p class="lede">What we collect, why, and how to get it removed. Last updated 2 December 2026.</p></div></div>
+  <div class="band"><div class="wrap doc">
+    <h2>Who We Are</h2>
+    <p>Offr (offr-sg.com) is run from Singapore. Contact us about your data at <a class="js-mail" href="mailto:offr-sg@gmail.com">offr-sg@gmail.com</a>.</p>
+    <h2>What We Collect</h2>
+    <ul>
+      <li>What you type into our forms: your name, email, Telegram handle, school, year, interests and message.</li>
+      <li>Your job tracker. It stays in your browser unless you sign in, then it is saved to your Offr account.</li>
+      <li>Interview reports and internship reviews you send us. To check a report is real, we may ask for a screenshot of your interview invite with personal details hidden. We delete the screenshot once it is checked.</li>
+      <li>Payments go through Stripe. We never see your card number.</li>
+    </ul>
+    <h2>Why We Use It</h2>
+    <ul>
+      <li>To reply to you, arrange calls and mock interviews, and run your tracker.</li>
+      <li>To publish interview questions and reviews, only with your consent and with anything that identifies you removed.</li>
+    </ul>
+    <h2>Who Sees It</h2>
+    <p>The senior who takes your call or mock sees your name, Telegram handle and request. We use Supabase to store accounts, Stripe for payments and GitHub Pages to host the site. Firm logos load from logo.dev and one script from unpkg.com, so those services see your IP address, as any website does. We do not sell your data.</p>
+    <h2>Your Choices</h2>
+    <p>Email us to see, correct or delete what we hold about you, or to withdraw your consent. We reply within 30 days.</p>
+  </div></div>
+</section>
+
+<!-- TERMS -->
+<section class="view" data-view="terms" hidden>
+  <div class="evhero"><div class="wrap"><h1>Terms and Refunds</h1><p class="lede">The short version of how paid things work. Last updated 2 December 2026.</p></div></div>
+  <div class="band"><div class="wrap doc">
+    <h2>Free</h2>
+    <p>The job board, the tracker, the firm directory, the career quiz and Round 1 of every Firm File are free.</p>
+    <h2>Mock Interviews</h2>
+    <p>Mocks are with seniors who have done finance internships. If your senior does not turn up, we refund you in full. If you need to move a session, tell us at least 24 hours before and we will move it or refund it.</p>
+    <h2>Firm Files</h2>
+    <p>A Firm File is that firm’s past interview questions, round by round, from checked reports by students who sat them. If your file has no questions from the last 12 months, or it does not match what you were asked, email us within 7 days of your interview for a full refund.</p>
+    <p>Your copy is for you. Please do not share it. We publish questions only with the contributor’s consent and remove a firm’s file if the firm asks.</p>
+    <h2>No Guarantees</h2>
+    <p>We help you prepare. We cannot promise an interview or an offer.</p>
+    <p>Questions about a payment? Email <a class="js-mail" href="mailto:offr-sg@gmail.com">offr-sg@gmail.com</a>.</p>
+  </div></div>
+</section>
 
 </main>
 
@@ -577,7 +625,7 @@
       <div><p class="fh">Students</p><a href="#tracker">Job Tracker</a><a href="#library" data-lib="bank">Interview Questions</a><a href="#library" data-lib="res">Guides</a><a href="#reviews">Internship Reviews</a><a href="#quiz">Career Quiz</a></div>
       <div><p class="fh">Meet</p><a href="#events">Event Calendar</a><a href="#guidance">Personal Guidance</a></div>
       <div><p class="fh">Firms</p><a href="#hiring">Hire Through Offr</a><a href="#events">Upcoming Offr Nights</a></div>
-      <div><p class="fh">Contact</p><a class="js-mail" href="mailto:offr-sg@gmail.com">offr-sg@gmail.com</a><p>Singapore</p></div>
+      <div><p class="fh">Contact</p><a class="js-mail" href="mailto:offr-sg@gmail.com">offr-sg@gmail.com</a><a href="#about">About Offr</a><a href="#privacy">Privacy</a><a href="#terms">Terms and Refunds</a><p>Singapore</p></div>
     </div>
     <div class="foot-bottom"><a class="wm" href="#home" aria-label="Offr home"><img src="brand/offr-wordmark-3d-reversed.svg" alt="Offr" width="99" height="34"></a><p>© 2026 Offr · Unlock Your Next Offr</p></div>
   </div>
@@ -586,6 +634,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
 <script src="directory.js?v=0989a8f7"></script>
-<script src="app.js?v=e53d0bf7"></script>
+<script src="app.js?v=2ad9da85"></script>
 </body>
 </html>

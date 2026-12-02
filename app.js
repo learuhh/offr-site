@@ -4,22 +4,20 @@ const CONFIG = {
   email: 'offr-sg@gmail.com', // every on-page address and mailto link reads from this
   registerUrl: '',  // Google Form link for Offr Night sign-ups
   formEndpoint: '', // e.g. a Formspree URL so the coaching forms actually send
-  checkoutUrl: '',  // e.g. a Stripe payment link for question packs
   supabaseUrl: 'https://brvmdhgecfulhbkabncb.supabase.co',  // Supabase project URL. Blank = tracker saved on this device only, no sign-in (see supabase/README.md)
   supabaseKey: 'sb_publishable_ScnaHw75gdmcwBIJ8fzxwQ_T2iCnqnc',  // Supabase publishable (public) key. Safe to publish: row-level security decides what each account can read
   googleSignIn: false, // true shows Continue with Google (turn on the Google provider in Supabase first)
-  fileCheckoutUrl: '', // Stripe payment link for one S$8 firm application file
-  passCheckoutUrl: '', // Stripe payment link for the S$15 library pass (every firm file)
+  fileCheckoutUrl: '', // Stripe payment link for one S$6 firm file. Leave blank until the legal read is in
   libraryLive: false, // true shows the interview-question catalogue and guides; false shows "Launching Soon"
   logoKey: 'pk_Q8NPdZ_FQ1Gtukav5dLFQw' // logo.dev publishable key (pk_...). Blank = letter tiles instead of logos
 };
-const PRICE = { round: 3, firm: 8, pass: 15, file: 8 };
+const PRICE = { file: 6 };
 const AUTH = { sb: null, user: null, unlocks: new Set(), pass: false, index: {}, files: {} };
 if (!CONFIG.libraryLive) document.documentElement.classList.add('lib-soon');
 
 /* ---------- smooth scroll (Lenis 1.3.29, loaded from unpkg in index.html) ----------
    One driver: autoRaf. Hash links are left to our own router (no `anchors`), so views still swap.
-   allowNestedScroll keeps the cart drawer, event dialog, dropdown menus and wide tables scrolling on their own.
+   allowNestedScroll keeps the event dialog, dropdown menus and wide tables scrolling on their own.
    Reduced motion: Lenis turns smoothing off by itself (respectReducedMotion default). If the CDN fails, the page scrolls natively. */
 const lenis = window.Lenis ? new Lenis({ autoRaf: true, allowNestedScroll: true, autoToggle: true, stopInertiaOnNavigate: true }) : null;
 const toTop = () => lenis ? lenis.scrollTo(0, { immediate: true, force: true }) : window.scrollTo(0, 0);
@@ -503,10 +501,6 @@ const ROUNDS = {
 const roundsFor = (sec, tier) => sec === 'IB' ? (tier === 'L' ? ROUNDS.IB_L : ROUNDS.IB_S) : ROUNDS[sec];
 const qCount = (sec, tier, firm, code) => { const span = { L: [16, 26], M: [10, 18], S: [6, 10] }[tier]; return span[0] + hash(sec + firm + code) % span[1]; };
 const bank = { sec: 'IB', tier: 'M', q: '', open: null };
-let cart = store.get('fs-cart', []);
-const saveCart = () => { store.set('fs-cart', cart); $('#cartCount').textContent = cart.length; };
-const inCart = id => cart.some(c => c.id === id);
-const hasPass = () => inCart('pass');
 
 function renderBank() {
   chips($('#bankSec'), BANK_SECS.map(k => [k, SECTORS[k].name]), bank.sec, v => { bank.sec = v; bank.open = null; renderBank(); });
@@ -514,9 +508,9 @@ function renderBank() {
   const list = FIRMS[bank.sec][bank.tier].filter(f => !bank.q || f.n.toLowerCase().includes(bank.q));
   $('#firmCount').textContent = `${plural(list.length, 'Firm')} in ${TIER_NAMES[bank.tier]} ${SECTORS[bank.sec].short}`;
   $('#firmGrid').after($('#firmDetail'));
-  $('#firmGrid').innerHTML = list.length ? `<div class="firm-h" aria-hidden="true"><span></span><span>Firm</span><span>Rounds</span><span>Questions</span><span>From</span><span></span></div>` + list.map(f => {
+  $('#firmGrid').innerHTML = list.length ? `<div class="firm-h" aria-hidden="true"><span></span><span>Firm</span><span>Rounds</span><span>Questions</span><span>Firm File</span><span></span></div>` + list.map(f => {
     const rs = roundsFor(bank.sec, bank.tier), total = rs.reduce((t, r) => t + qCount(bank.sec, bank.tier, f.n, r.code), 0);
-    return `<button type="button" class="firm" data-f="${esc(f.n)}" aria-expanded="${bank.open === f.n}">${logo(f.n)}<span class="fm-n"><b>${esc(f.n)}</b><small>${esc(f.k)}</small></span><span class="fm-c">${rs.length}<small> rounds</small></span><span class="fm-c">${total}<small> questions</small></span><span class="fm-c">${S$(PRICE.round)}</span><i class="ic ic-plus" aria-hidden="true"></i></button>`;
+    return `<button type="button" class="firm" data-f="${esc(f.n)}" aria-expanded="${bank.open === f.n}">${logo(f.n)}<span class="fm-n"><b>${esc(f.n)}</b><small>${esc(f.k)}</small></span><span class="fm-c">${rs.length}<small> rounds</small></span><span class="fm-c">${total}<small> questions</small></span><span class="fm-c">${S$(PRICE.file)}</span><i class="ic ic-plus" aria-hidden="true"></i></button>`;
   }).join('') : '<p class="empty">No firms match that search.</p>';
   renderFirm();
   const row = bank.open && $$('#firmGrid .firm').find(b => b.dataset.f === bank.open);
@@ -527,14 +521,9 @@ function renderFirm() {
   if (!f) { box.hidden = true; return; }
   const rs = roundsFor(bank.sec, bank.tier), base = `${bank.sec}:${f.n}`;
   const total = rs.reduce((t, r) => t + qCount(bank.sec, bank.tier, f.n, r.code), 0);
-  const firmIn = inCart('firm:' + base), pass = hasPass();
-  box.innerHTML = `<div class="fd-head"><p>${esc(f.k)}, ${TIER_NAMES[bank.tier]} ${esc(SECTORS[bank.sec].name)}. ${rs.length} rounds, ${total} questions.</p>
-<div class="buy"><span class="price">${S$(PRICE.firm)} for Every Round</span><button type="button" class="btn" data-buy="firm" ${firmIn || pass ? 'disabled' : ''}>${pass ? 'In Your Pass' : firmIn ? 'In Cart' : 'Add Firm Pack'}</button></div></div>
+  box.innerHTML = `<div class="fd-head"><p>${esc(f.k)}, ${TIER_NAMES[bank.tier]} ${esc(SECTORS[bank.sec].name)}. ${rs.length} rounds, ${total} questions. Every round unlocks with the ${S$(PRICE.file)} Firm File.</p></div>
 <div class="rounds">${rs.map((r, i) => {
-    const id = `round:${base}:${r.code}`, got = inCart(id);
-    const label = pass ? 'In Your Pass' : firmIn ? 'In Firm Pack' : got ? 'In Cart' : 'Add';
-    return `<div class="round"><span class="rn">Rd ${i + 1}</span><div><h4>${esc(r.name)}</h4><p>${esc(r.desc)}. ${qCount(bank.sec, bank.tier, f.n, r.code)} questions.</p><p class="eg"><i>Example:</i> ${esc(r.eg)}</p></div>
-<div class="buy"><span class="price">${S$(PRICE.round)}</span><button type="button" class="btn ghost" data-buy="round" data-r="${r.code}" ${pass || firmIn || got ? 'disabled' : ''}>${label}</button></div></div>`;
+    return `<div class="round"><span class="rn">Rd ${i + 1}</span><div><h4>${esc(r.name)}</h4><p>${esc(r.desc)}. ${qCount(bank.sec, bank.tier, f.n, r.code)} questions.</p><p class="eg"><i>Example:</i> ${esc(r.eg)}</p></div></div>`;
   }).join('')}</div>`;
   box.hidden = false;
 }
@@ -545,42 +534,6 @@ $('#firmGrid').addEventListener('click', e => {
   bank.open = bank.open === b.dataset.f ? null : b.dataset.f; renderBank();
   if (bank.open) $('#firmDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
-function addToCart(item) {
-  if (hasPass() && item.id !== 'pass') { toast('Already covered by your library pass'); return; }
-  if (item.id === 'pass') cart = [];
-  if (item.id.startsWith('firm:')) cart = cart.filter(c => !c.id.startsWith('round:' + item.id.slice(5) + ':'));
-  if (!inCart(item.id)) cart.push(item);
-  saveCart(); renderBank(); toast(`Added ${item.label}`, 'View Cart', openCart);
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-buy]'); if (!b || b.disabled) return;
-  const kind = b.dataset.buy;
-  if (kind === 'pass') return addToCart({ id: 'pass', label: 'Library Pass', sub: 'Every round at every firm', price: PRICE.pass });
-  const f = bank.open, base = `${bank.sec}:${f}`;
-  if (kind === 'firm') return addToCart({ id: 'firm:' + base, label: `${f} Firm Pack`, sub: `${SECTORS[bank.sec].short}, all rounds`, price: PRICE.firm });
-  const r = roundsFor(bank.sec, bank.tier).find(x => x.code === b.dataset.r);
-  addToCart({ id: `round:${base}:${r.code}`, label: `${f}: ${r.name}`, sub: `${SECTORS[bank.sec].short} interview questions`, price: PRICE.round });
-});
-function renderCart() {
-  const total = cart.reduce((t, c) => t + c.price, 0);
-  const order = cart.map(c => `${c.label} (${S$(c.price)})`).join('\n') + `\nTotal: ${S$(total)}`;
-  $('#cartBody').innerHTML = cart.length ? `${cart.map(c => `<div class="citem"><div>${esc(c.label)}<small>${esc(c.sub)}</small></div><b>${S$(c.price)}</b><button type="button" class="iconbtn" data-rm="${esc(c.id)}" aria-label="Remove ${esc(c.label)}"><i class="ic ic-close" aria-hidden="true"></i></button></div>`).join('')}
-<div class="ctotal"><span>Total</span><span>${S$(total)}</span></div>
-${CONFIG.checkoutUrl ? `<a class="btn" href="${esc(CONFIG.checkoutUrl)}" target="_blank" rel="noopener">Checkout <i class="ic ic-ext" aria-hidden="true"></i></a>` :
-  `<p class="body">Online payment isn't switched on yet. Email your order to <strong>${CONFIG.email}</strong> and we'll send payment details and the packs.</p><pre class="msg">${esc(order)}</pre><button type="button" class="btn" id="copyOrder">Copy Order</button>`}`
-    : '<p class="empty">Your cart is empty. Pick a firm and add a round, the whole firm, or the library pass.</p>';
-  const c = $('#copyOrder');
-  if (c) c.onclick = () => navigator.clipboard.writeText(order).then(() => toast('Order copied')).catch(() => toast('Select the order text and copy it'));
-}
-function openCart() { renderCart(); $('#cart').hidden = false; $('#cartClose').focus(); }
-$('#cartBtn').onclick = openCart;
-$('#cartClose').onclick = () => { $('#cart').hidden = true; $('#cartBtn').focus(); };
-$('#cart').addEventListener('click', e => {
-  if (e.target.id === 'cart') { $('#cart').hidden = true; return; }
-  const r = e.target.closest('[data-rm]'); if (!r) return;
-  cart = cart.filter(c => c.id !== r.dataset.rm); saveCart(); renderCart(); renderBank();
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#cart').hidden) $('#cart').hidden = true; });
 
 /* ---------- guides and templates ---------- */
 const LIB = [
@@ -836,7 +789,7 @@ $('#quizBox').addEventListener('click', e => {
 });
 
 /* ---------- personal guidance and hiring forms ---------- */
-const LABELS = { rv_firm: 'Firm', rv_role: 'Role', rv_when: 'When', rv_type: 'Type', rv_overall: 'Overall', rv_learning: 'Learning', rv_mentorship: 'Mentorship', rv_culture: 'Culture', rv_balance: 'Work-life balance', rv_offer: 'Return offer', rv_interview: 'Interview difficulty', rv_pros: 'Pros', rv_cons: 'Cons', rv_advice: 'Advice', name: 'Name', email: 'Email', telegram: 'Telegram', school: 'School', year: 'Year', interest: 'Interested in', session: 'Request', times: 'Good times', message: 'Message', firm: 'Firm', roles: 'Roles', timing: 'Timing', help: 'Interested in' };
+const LABELS = { rv_firm: 'Firm', rv_role: 'Role', rv_when: 'When', rv_type: 'Type', rv_overall: 'Overall', rv_learning: 'Learning', rv_mentorship: 'Mentorship', rv_culture: 'Culture', rv_balance: 'Work-life balance', rv_offer: 'Return offer', rv_interview: 'Interview difficulty', rv_pros: 'Pros', rv_cons: 'Cons', rv_advice: 'Advice', name: 'Name', email: 'Email', telegram: 'Telegram', school: 'School', year: 'Year', interest: 'Interested in', session: 'Request', price_seen: 'Mock price shown', consent: 'Privacy consent', times: 'Good times', message: 'Message', firm: 'Firm', roles: 'Roles', timing: 'Timing', help: 'Interested in' };
 $('#sInterest').innerHTML = [...KEYS.map(k => SECTORS[k].name), 'Not Sure Yet'].map(n => `<label><input type="checkbox" name="interest" value="${esc(n)}"><span>${esc(n)}</span></label>`).join('');
 /* hiring form: one block per role, + adds another */
 let roleN = 0;
@@ -895,12 +848,17 @@ function wireForm(form, subject) {
     };
   });
 }
+// Mock price test (8 Dec to 31 Jan): each browser sees one price, S$30 or S$45, and keeps it.
+// shortcut: no analytics, the price shown rides along in each request email; count those until bookings run through Stripe.
+const MOCK = store.get('fs-mock', 0) || (Math.random() < 0.5 ? 30 : 45); store.set('fs-mock', MOCK);
+$$('.js-mock').forEach(el => { el.textContent = S$(MOCK); });
+$('#studentForm [name=price_seen]').defaultValue = S$(MOCK);
 wireForm($('#studentForm'), fd => `Personal guidance request: ${fd.get('session')} (${fd.get('name')})`);
 wireForm($('#firmForm'), fd => `Hiring enquiry: ${fd.get('firm')}`);
 wireForm($('#reviewForm'), fd => `Internship review: ${fd.get('rv_firm')} (${fd.get('rv_role')})`);
 
-/* ---------- social proof: offers our students landed ---------- */
-// Add a quote later with quote: '...'. Names are masked on purpose.
+/* ---------- social proof: offers our seniors (the coaches) landed ---------- */
+// They are not paying customers, so the section says who they are. Add a quote later with quote: '...'. Names are masked on purpose.
 const TESTIMONIALS = [
   { name: 'And*** T**', firms: ['Zico Capital', 'Reciprocus International'] },
   { name: 'L*** ****', firms: ['Oakwood & Drehem Capital', 'Dymon Asia Private Equity', 'ICG Asset Management', 'Sumitomo Mitsui Banking Corporation', 'Amundi Asset Management', 'MFS Investment Management'] },
@@ -1011,6 +969,8 @@ function pushTracker() {
   pushT = setTimeout(() => AUTH.sb.from('trackers').upsert({ user_id: AUTH.user.id, apps, updated_at: new Date().toISOString() })
     .then(({ error }) => { if (error) toast('Couldn’t reach your account. Saved on this device for now.'); }), 600);
 }
+// a tab left open on a second device would push an old tracker over newer changes: re-read the account on return
+document.addEventListener('visibilitychange', () => { if (!document.hidden && AUTH.user) afterAuth(); });
 function renderWho() {
   const who = $('#acctWho'), on = authOn() && AUTH.sb;
   if (AUTH.user) who.innerHTML = `<span>Signed in as ${esc(AUTH.user.email || 'you')}</span><button type="button" class="linkbtn" id="signOut">Sign Out</button>`;
@@ -1024,11 +984,12 @@ $('#signIn').onsubmit = async e => {
   e.preventDefault();
   const email = $('#siEmail').value.trim(), msg = $('#siMsg');
   if (!/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = 'Enter your email address first.'; $('#siEmail').focus(); return; }
+  if (!$('#siConsent').checked) { msg.textContent = 'Tick the box to agree to the Privacy Notice first.'; return; }
   msg.textContent = 'Sending…';
   const { error } = await AUTH.sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname + '#account' } });
   msg.textContent = error ? 'That didn’t send. Check the address and try again.' : `Check ${email} for your sign-in link. Open it in this browser.`;
 };
-$('#siGoogle').onclick = () => AUTH.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname + '#account' } });
+$('#siGoogle').onclick = () => !$('#siConsent').checked ? ($('#siMsg').textContent = 'Tick the box to agree to the Privacy Notice first.') : AUTH.sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname + '#account' } });
 document.addEventListener('click', async e => {
   if (!e.target.closest('#signOut')) return;
   await AUTH.sb.auth.signOut();
@@ -1088,25 +1049,24 @@ ${open && content && content.seniors ? `<p class="muted">${plural(content.senior
   $('#appFile').innerHTML = `<div class="wrap file">
 <button type="button" class="linkbtn file-back" data-file="back"><i class="ic ic-back" aria-hidden="true"></i> My Applications</button>
 <div class="file-head">${logo(a.firm)}<div><p class="lab">Application File</p><h2>${esc(a.firm)}</h2><p class="file-role">${esc(a.role)}${a.link ? ` · <a href="${esc(a.link)}" target="_blank" rel="noopener">See Posting <i class="ic ic-ext" aria-hidden="true"></i></a>` : ''}</p></div></div>
+${a.next && daysTo(a.next) < 0 ? `<section class="file-sec file-help"><h3>How Did It Go?</h3><ul class="file-acts"><li><div><b>Add the Questions You Were Asked</b><span>It helps the next student, and your next firm file is free</span></div><a class="btn" href="#guidance" data-topic="Contribute Interview Questions" data-ask="${esc(`Questions from my ${a.firm} interview (${a.role}):`)}">Add Your Questions</a></li></ul></section>` : ''}
 <div class="file-lock"><div class="file-body${open ? '' : ' locked'}"${open ? '' : ' inert aria-hidden="true"'}>${body}</div>
 ${open ? '' : paywall(a, k, info)}</div></div>`;
   if (!open) $('#appFile .paywall .btn, #appFile .paywall .linkbtn')?.focus({ preventScroll: true });
 }
 function paywall(a, k, info) {
-  const F = esc(a.firm), anyFiles = Object.keys(AUTH.index).length > 0;
+  const F = esc(a.firm);
   const list = `<ul class="pw-list"><li>Track every round with dates and notes</li><li>Questions seniors were asked at ${F}, round by round</li><li>Calls and mocks with seniors who worked at ${F}</li></ul>`;
   const link = (url, ref) => { const u = new URL(url); u.searchParams.set('client_reference_id', `${AUTH.user.id}__${ref}`); if (AUTH.user.email) u.searchParams.set('prefilled_email', AUTH.user.email); return u.href; };
   const buy = (url, ref, label, ghost, subject) => !AUTH.user
     ? `<button type="button" class="btn${ghost ? ' ghost' : ''}" data-file="signin">Sign In to Unlock</button>`
     : url ? `<a class="btn${ghost ? ' ghost' : ''}" href="${esc(link(url, ref))}">${label}</a>`
     : `<a class="btn${ghost ? ' ghost' : ''}" href="mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}">Email Us to Unlock</a>`;
-  const firmOpt = `<div class="pw-opt"><p class="pw-k">This Firm</p><p class="pw-price">${S$(PRICE.file)}</p><p class="pw-s">One-off, for every role you track at ${F}</p>${buy(CONFIG.fileCheckoutUrl, k, `Unlock ${F}`, false, `Unlock my ${a.firm} application file`)}</div>`;
-  const passOpt = `<div class="pw-opt"><p class="pw-k">Library Pass</p><p class="pw-price">${S$(PRICE.pass)}</p><p class="pw-s">One-off, for every firm file, including new ones</p>${buy(CONFIG.passCheckoutUrl, 'pass', 'Get the Pass', !!info, 'Offr Library Pass')}</div>`;
+  const firmOpt = `<div class="pw-opt"><p class="pw-k">This Firm</p><p class="pw-price">${S$(PRICE.file)}</p><p class="pw-s">One-off, for every role you track at ${F}. Or any 3 firms for S$15.</p>${buy(CONFIG.fileCheckoutUrl, k, `Unlock ${F}`, false, `Unlock my ${a.firm} application file`)}</div>`;
   let act;
-  if (!info) act = `<p class="pw-p">We’re collecting ${F} questions from seniors who’ve been through it. It unlocks for ${S$(PRICE.file)}, or with the ${S$(PRICE.pass)} Library Pass, once it’s ready.</p>
-<div class="pw-btns">${notified.has(k) ? '<p class="pw-done">We’ll Let You Know</p>' : `<button type="button" class="btn" data-file="notify">Notify Me When It’s Ready</button>`}<a class="btn ghost" href="#guidance" data-topic="Senior Call for a Specific Firm" data-ask="${esc(askText(a, 'Senior call'))}">Speak to a Senior Now</a></div>
-${anyFiles ? `<div class="pw-opts one">${passOpt}</div>` : ''}`;
-  else act = `<div class="pw-opts">${firmOpt}${passOpt}</div>${AUTH.user && !CONFIG.fileCheckoutUrl ? '<p class="pw-p">Online payment isn’t switched on yet, so we unlock it by email.</p>' : ''}`;
+  if (!info) act = `<p class="pw-p">We’re collecting ${F} questions from seniors who’ve been through it. It unlocks for ${S$(PRICE.file)}, or S$15 for any 3 firms, once it’s ready.</p>
+<div class="pw-btns">${notified.has(k) ? '<p class="pw-done">We’ll Let You Know</p>' : `<button type="button" class="btn" data-file="notify">Notify Me When It’s Ready</button>`}<a class="btn ghost" href="#guidance" data-topic="Senior Call for a Specific Firm" data-ask="${esc(askText(a, 'Senior call'))}">Speak to a Senior Now</a></div>`;
+  else act = `<div class="pw-opts one">${firmOpt}</div>${AUTH.user && !CONFIG.fileCheckoutUrl ? '<p class="pw-p">Online payment isn’t switched on yet, so we unlock it by email.</p>' : ''}`;
   return `<div class="paywall" role="dialog" aria-labelledby="pwT"><p class="lab">Application File</p><h3 id="pwT">${info ? `Unlock Your ${F} File` : `Your ${F} File Is Being Built`}</h3>${list}${act}
 <button type="button" class="linkbtn" data-file="back">Back to My Applications</button></div>`;
 }
@@ -1140,7 +1100,7 @@ $('#appFile').addEventListener('change', e => {
 });
 
 /* ---------- routing ---------- */
-const NAMES = { home: 'Offr', events: 'Event calendar', library: 'Resource library', tracker: 'Job tracker', quiz: 'Career quiz', guidance: 'Personal guidance', hiring: 'Hire through Offr', reviews: 'Internship reviews', account: 'My account' };
+const NAMES = { about: 'About', privacy: 'Privacy notice', terms: 'Terms and refunds', home: 'Offr', events: 'Event calendar', library: 'Resource library', tracker: 'Job tracker', quiz: 'Career quiz', guidance: 'Personal guidance', hiring: 'Hire through Offr', reviews: 'Internship reviews', account: 'My account' };
 let pending = null;
 function applyPending() {
   if (!pending) return;
@@ -1167,7 +1127,6 @@ function swapView() {
   document.title = h === 'home' ? 'Offr | Unlock Your Next Offr' : `${NAMES[h]} | Offr`;
   $('#acctLink').toggleAttribute('aria-current', h === 'account'); if (h === 'account') { $('#acctLink').setAttribute('aria-current', 'page'); renderAccount(); }
   if (h === 'guidance') applyPending();
-  if (h !== 'library') $('#cart').hidden = true;
   toTop();
 }
 document.addEventListener('click', e => {
@@ -1202,7 +1161,7 @@ fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then
   j.roles.map(r => ({ ...r, firm: firmName(r.firm), title: roleTitle(r.title), url: cleanUrl(r.url) })).filter(isFinanceRole).map(r => ({ ...r, tier: tierOf(r), sec: PB_ROLE.test(r.title) ? 'PB' : r.firm === 'Point72' ? (/trad|quant/i.test(r.title) ? 'ST' : /research|analyst/i.test(r.title) ? 'ER' : null) : r.sec })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
   buildFilters(); renderAll(); heroRoles();
 }).catch(() => {});
-saveCart(); buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); renderQuiz(false); route(); initAuth();
+buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); renderQuiz(false); route(); initAuth();
 
 /* ---------- dropdowns and date pickers, drawn by us instead of the browser (Zouk style) ---------- */
 // The native <select> / <input type=date> stays in the page, hidden, and keeps the value.
