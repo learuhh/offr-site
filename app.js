@@ -384,7 +384,7 @@ function bookBtn(e, full) {
   if (!e.confirmed) return `<button type="button" class="btn ghost${w}" disabled>Coming Soon</button>`;
   return CONFIG.registerUrl
     ? `<a class="btn${w}" href="${esc(CONFIG.registerUrl)}" target="_blank" rel="noopener">Book Now <i class="ic ic-ext" aria-hidden="true"></i></a>`
-    : `<a class="btn${w}" href="mailto:${CONFIG.email}?subject=${encodeURIComponent('Register: ' + e.title)}">Book Now <i class="ic ic-go" aria-hidden="true"></i></a>`;
+    : `<button type="button" class="btn${w}" data-notify="event:${esc(e.id)}" data-n-title="Book ${esc(e.title)}" data-n-text="${esc(fullDate(e.date))}, ${esc(e.time)}, ${esc(e.place)}. We'll email you to confirm your place.">Book Now <i class="ic ic-go" aria-hidden="true"></i></button>`;
 }
 function renderAgenda() {
   const list = byType().filter(e => e.date >= ev.from);
@@ -415,14 +415,13 @@ function renderCal() {
 }
 function openEvent(id) {
   const e = EVENTS.find(x => x.id === id); if (!e) return;
-  const mail = e.confirmed && !CONFIG.registerUrl && daysTo(e.date) >= 0 ? `<span class="mail">or email ${CONFIG.email}</span>` : '';
   $('#evDlgBody').innerHTML = `${poster(e)}<div class="evdlg-txt">
 <button type="button" class="iconbtn evdlg-x" data-close aria-label="Close"><i class="ic ic-close" aria-hidden="true"></i></button>
 <p class="ag-date">${fullDate(e.date)}</p>
 <h2 id="evDlgT">${esc(e.title)}</h2>
 <dl class="www"><div><dt>When</dt><dd>${esc(e.time)}</dd></div><div><dt>Where</dt><dd>${esc(e.place)}</dd></div><div><dt>Who</dt><dd>${esc(e.who)}</dd></div></dl>
 <p class="evdlg-desc">${esc(e.desc)}</p>
-<div class="evdlg-act">${bookBtn(e)}${mail}</div>
+<div class="evdlg-act">${bookBtn(e)}</div>
 ${e.confirmed ? '' : '<p class="note">Draft date. Booking opens once it\'s confirmed.</p>'}</div>`;
   $('#evDlg').showModal();
 }
@@ -788,6 +787,33 @@ $('#quizBox').addEventListener('click', e => {
   renderQuiz(true);
 });
 
+/* ---------- mailing lists and form sign-ups: Supabase table `inbox` (supabase/inbox.sql) ---------- */
+// Anyone can add a row; nobody can read them from the site. 409 means already on that list, which is fine.
+// shortcut: no captcha or rate limit; turn on Supabase's captcha if spam shows up.
+async function toInbox(kind, topic, email, data = {}) {
+  if (!CONFIG.supabaseUrl) return false;
+  try {
+    const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/inbox`, { method: 'POST', headers: { apikey: CONFIG.supabaseKey, Authorization: `Bearer ${CONFIG.supabaseKey}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ kind, topic, email: email || null, data }) });
+    return r.ok || r.status === 409;
+  } catch (e) { return false; }
+}
+// every "email me" button: data-notify="<list>" opens one pop-up that adds the visitor's email to that list
+let notifyTopic = '';
+function openNotify(topic, title, text) {
+  notifyTopic = topic; $('#ndT').textContent = title; $('#ndP').textContent = text; $('#ndMsg').textContent = '';
+  if (AUTH.user?.email && !$('#ndEmail').value) $('#ndEmail').value = AUTH.user.email;
+  $('#notifyDlg').showModal(); $('#ndEmail').focus();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-notify]'); if (b) { e.preventDefault(); openNotify(b.dataset.notify, b.dataset.nTitle, b.dataset.nText); } });
+$('#notifyDlg').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) e.currentTarget.close(); });
+$('#notifyForm').onsubmit = async e => {
+  e.preventDefault(); const f = e.currentTarget, msg = $('#ndMsg');
+  if (!f.reportValidity()) return;
+  msg.textContent = 'Saving…';
+  if (await toInbox('list', notifyTopic, $('#ndEmail').value.trim(), { name: $('#ndName').value.trim(), page: location.hash })) { f.reset(); $('#notifyDlg').close(); toast('You’re on the list. We’ll email you.'); return; }
+  msg.innerHTML = `That didn’t save. Email <a href="mailto:${CONFIG.email}?subject=${encodeURIComponent('Add me: ' + notifyTopic)}">${CONFIG.email}</a> and we’ll add you.`;
+};
+
 /* ---------- personal guidance and hiring forms ---------- */
 const LABELS = { rv_firm: 'Firm', rv_role: 'Role', rv_when: 'When', rv_type: 'Type', rv_overall: 'Overall', rv_learning: 'Learning', rv_mentorship: 'Mentorship', rv_culture: 'Culture', rv_balance: 'Work-life balance', rv_offer: 'Return offer', rv_interview: 'Interview difficulty', rv_pros: 'Pros', rv_cons: 'Cons', rv_advice: 'Advice', name: 'Name', email: 'Email', telegram: 'Telegram', school: 'School', year: 'Year', interest: 'Interested in', session: 'Request', price_seen: 'Mock price shown', consent: 'Privacy consent', times: 'Good times', message: 'Message', firm: 'Firm', roles: 'Roles', timing: 'Timing', help: 'Interested in' };
 $('#sInterest').innerHTML = [...KEYS.map(k => SECTORS[k].name), 'Not Sure Yet'].map(n => `<label><input type="checkbox" name="interest" value="${esc(n)}"><span>${esc(n)}</span></label>`).join('');
@@ -830,13 +856,12 @@ function wireForm(form, subject) {
       if (v) { lines.push(`${LABELS[k] || k}: ${v}`); fields[LABELS[k] || k] = v; }
     }
     const text = lines.join('\n'), subj = subject(fd);
+    let ok = false;
     if (CONFIG.formEndpoint) {
-      try {
-        const r = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: subj, ...fields }) });
-        if (r.ok) { done.innerHTML = '<h3>Thanks, That\'s With Us</h3><p>We\'ll reply by email.</p>'; form.hidden = true; done.hidden = false; form.reset(); if (form.id === 'firmForm') resetRoles(); return; }
-      } catch (err) { /* fall back to email */ }
-    }
-    done.innerHTML = `<h3>Almost There</h3><p>This form isn't connected to an inbox yet, so nothing has been sent. Copy the message and email it to <strong>${CONFIG.email}</strong>.</p>
+      try { ok = (await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: subj, ...fields }) })).ok; } catch (err) { /* fall back below */ }
+    } else ok = await toInbox('form', form.id, fd.get('email'), { subject: subj, ...fields });
+    if (ok) { done.innerHTML = '<h3>Thanks, That\'s With Us</h3><p>We\'ll reply by email.</p>'; form.hidden = true; done.hidden = false; form.reset(); if (form.id === 'firmForm') resetRoles(); return; }
+    done.innerHTML = `<h3>Almost There</h3><p>That didn't send, so nothing has reached us yet. Copy the message and email it to <strong>${CONFIG.email}</strong>.</p>
 <pre class="msg">${esc('Subject: ' + subj + '\n\n' + text)}</pre>
 <div class="ctas"><button type="button" class="btn" data-d="copy">Copy Message</button><a class="btn ghost" href="mailto:${CONFIG.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}">Open Email App</a><button type="button" class="linkbtn" data-d="edit">Edit</button></div>`;
     form.hidden = true; done.hidden = false;
@@ -1061,7 +1086,7 @@ function paywall(a, k, info) {
   const buy = (url, ref, label, ghost, subject) => !AUTH.user
     ? `<button type="button" class="btn${ghost ? ' ghost' : ''}" data-file="signin">Sign In to Unlock</button>`
     : url ? `<a class="btn${ghost ? ' ghost' : ''}" href="${esc(link(url, ref))}">${label}</a>`
-    : `<a class="btn${ghost ? ' ghost' : ''}" href="mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}">Email Us to Unlock</a>`;
+    : `<button type="button" class="btn${ghost ? ' ghost' : ''}" data-notify="unlock:${esc(ref)}" data-n-title="${esc(subject)}" data-n-text="Online payment isn't switched on yet. Leave your email and we'll send you a payment link.">Request to Unlock</button>`;
   const firmOpt = `<div class="pw-opt"><p class="pw-k">This Firm</p><p class="pw-price">${S$(PRICE.file)}</p><p class="pw-s">One-off, for every role you track at ${F}. Or any 3 firms for S$15.</p>${buy(CONFIG.fileCheckoutUrl, k, `Unlock ${F}`, false, `Unlock my ${a.firm} application file`)}</div>`;
   let act;
   if (!info) act = `<p class="pw-p">We’re collecting ${F} questions from seniors who’ve been through it. It unlocks for ${S$(PRICE.file)}, or S$15 for any 3 firms, once it’s ready.</p>
@@ -1080,8 +1105,7 @@ $('#appFile').addEventListener('click', async e => {
     if (AUTH.user) {
       const { error } = await AUTH.sb.from('file_requests').insert({ user_id: AUTH.user.id, firm_key: k, firm: a.firm });
       if (error && error.code !== '23505') { toast('That didn’t go through. Try again.'); return; }
-    } else if (authOn() && AUTH.sb) { toast('Sign in so we know who to tell', 'Sign In', () => { fileId = null; renderAccount(); $('#siEmail').focus(); }); return; }
-    else location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`Notify me: ${a.firm} application file`)}&body=${encodeURIComponent(`Please tell me when the ${a.firm} file is ready. I applied for ${a.role}.`)}`;
+    } else { openNotify(`firm-file:${k}`, `Email Me When the ${a.firm} File Is Ready`, `We'll email you once the ${a.firm} file is checked and live.`); return; }
     notified.add(k); store.set('fs-notify', [...notified]); renderFile(a);
     toast(`We’ll tell you when the ${a.firm} file is ready`);
   }
@@ -1116,7 +1140,7 @@ function route() {
   if (firstRoute || calm || !document.startViewTransition) { firstRoute = false; go(); return; }
   const cur = $('.view:not([hidden])'), next = location.hash.slice(1) === 'coaching' ? 'guidance' : (location.hash.slice(1) || 'home');
   if (cur && cur.dataset.view === next) { go(); return; }   // same tab: no animation
-  document.startViewTransition(go);
+  document.startViewTransition(go).ready.catch(() => {});   // a second click cancels the first fade; that's fine
 }
 function swapView() {
   let h = location.hash.slice(1);
@@ -1126,6 +1150,7 @@ function swapView() {
   $$('.nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = h === 'home' ? 'Offr | Unlock Your Next Offr' : `${NAMES[h]} | Offr`;
   $('#acctLink').toggleAttribute('aria-current', h === 'account'); if (h === 'account') { $('#acctLink').setAttribute('aria-current', 'page'); renderAccount(); }
+  $$('.nav-g').forEach(g => g.classList.toggle('on', !!g.querySelector('a[aria-current]')));
   if (h === 'guidance') applyPending();
   toTop();
 }
@@ -1133,6 +1158,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const d = a.dataset;
   if (d.lib) setLibTab(d.lib);
+  if (d.jtab) setJt(d.jtab);
   if (d.banksec) { bank.sec = d.banksec; bank.open = null; renderBank(); }
   if (d.sector) { lib.sector = d.sector; lib.type = 'all'; lib.q = ''; $('#libQ').value = ''; renderRes(); }
   if (d.topic || d.tab || d.ask) pending = { topic: d.topic, tab: d.tab, ask: d.ask };
@@ -1141,6 +1167,13 @@ document.addEventListener('click', e => {
   if (a.getAttribute('href') === location.hash || (a.getAttribute('href') === '#home' && !location.hash)) { e.preventDefault(); route(); }
 });
 window.addEventListener('hashchange', route);
+const navClose = () => $$('.nav-b[aria-expanded=true]').forEach(b => { b.setAttribute('aria-expanded', 'false'); $('#' + b.getAttribute('aria-controls')).hidden = true; });
+document.addEventListener('click', e => {
+  const b = e.target.closest('.nav-b'), open = b && b.getAttribute('aria-expanded') === 'true';
+  navClose();
+  if (b && !open) { b.setAttribute('aria-expanded', 'true'); $('#' + b.getAttribute('aria-controls')).hidden = false; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.nav-b[aria-expanded=true]')) { const b = $('.nav-b[aria-expanded=true]'); navClose(); b.focus(); } });
 
 {
   /* a short, mixed set: a strip of every firm gets too wide for iPhone Safari to draw */

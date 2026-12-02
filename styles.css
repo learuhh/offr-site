@@ -1185,3 +1185,28 @@ input::-webkit-calendar-picker-indicator{display:none !important}
 .doc{max-width:760px}.doc h2{font-size:24px;margin:40px 0 12px}.doc h2:first-child{margin-top:0}.doc p,.doc li{color:var(--muted);line-height:1.6}.doc p+p{margin-top:12px}.doc ul{padding-left:20px;display:grid;gap:8px}.doc a{color:var(--hi)}
 .consent span a{color:inherit}
 .signin .consent{margin-top:12px}
+
+/* top bar: grouped tabs (Jobs, Prepare) open a short menu, square like the dropdowns (2 Dec) */
+.nav{overflow:visible;-webkit-mask:none;mask:none;align-items:center;flex-wrap:wrap}
+.nav-g{position:relative;flex:none}
+.nav-b{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border:0;border-radius:0;background:none;font:500 15px var(--font);color:var(--muted);cursor:pointer;white-space:nowrap}
+.nav-b:hover,.nav-b[aria-expanded=true]{color:var(--ink)}
+.nav-b .ic{width:14px;height:14px;transition:transform .15s}
+.nav-b[aria-expanded=true] .ic{transform:rotate(180deg)}
+.nav-g.on .nav-b{color:var(--ink);box-shadow:inset 0 -2px 0 var(--hi)}
+.nav-m{position:absolute;top:100%;left:0;z-index:95;min-width:220px;padding:4px 0;background:var(--s2);border:1px solid var(--line);box-shadow:0 12px 32px rgba(3,6,5,.12);display:grid}
+.nav-m[hidden]{display:none}
+.nav .nav-m a{padding:10px 16px;color:var(--ink)}
+.nav .nav-m a:hover{background:var(--soft)}
+.nav .nav-m a[aria-current=page]{box-shadow:none;color:var(--hi);font-weight:600}
+@media(max-width:1080px){.nav{margin:0 -12px;padding:0}}
+@media(prefers-reduced-motion:reduce){.nav-b .ic{transition:none}}
+
+/* "email me" pop-up */
+.ndlg{width:min(480px,calc(100% - 32px))}
+.ndlg-in{position:relative;display:grid;gap:16px;padding:32px}
+.ndlg-in h2{font-size:clamp(24px,3vw,30px);padding-right:48px}
+.ndlg-in .body{margin-top:-8px}
+.ndlg-in .btn{justify-self:start}
+@media(max-width:480px){.nav>a,.nav-b{padding:10px 8px;font-size:14px}}
+@media(max-width:380px){.nav>a,.nav-b{padding:10px 6px}}
