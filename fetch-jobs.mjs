@@ -154,7 +154,7 @@ const roleTitle = s => {
   return tc(tidyName(t.replace(/\boff-?cycle\b/ig, 'Off-Cycle').replace(/\s*\/\s*/g, '/').replace(/\s+[-—]\s+/g, ' – ').replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s*-\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, '$1–$2')));
 };
 // the board is for finance roles: drop non-finance employers and roles, fix firm size for the big banks
-const NOT_FINANCE_FIRM = /^(salesforce|stripe|danone|sinochem|etonhouse|global schools|accountant-general|lvmh|ingredion|ihg|coliwoo|carousell|everise|bitdeer|digital realty|st telemedia|raydian|fast-p|torchcast|luca)/i;
+const NOT_FINANCE_FIRM = /^(broadrick capital|salesforce|stripe|danone|sinochem|etonhouse|global schools|accountant-general|lvmh|ingredion|ihg|coliwoo|carousell|everise|bitdeer|digital realty|st telemedia|raydian|fast-p|torchcast|luca)/i;
 const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources|\bhr\b|legal|software|developer|engineer|collections|technical operations|infrastructure|applications specialist|enterprise data|data centre|experienced professionals)/i;
 const BAD_TITLE = /(\breq|^\d{4} internship)\s*$|\(2026 graduates\)/i;   // truncated feed titles
 const isFinanceRole = r => !NOT_FINANCE_FIRM.test(r.firm || '') && !NOT_FINANCE_ROLE.test(r.title || '') && !BAD_TITLE.test(String(r.title || '').trim());

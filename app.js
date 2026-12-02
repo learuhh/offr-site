@@ -225,6 +225,8 @@ const LOGO_FILES = {
   "ACPG Asset Management": "logos/acpg-asset-management.png",
   "EZA Hill": "logos/eza-hill.png",
   "Sun Venture": "logos/sun-venture.png",
+  "Titan Capital": "logos/titan-capital.png",
+  "Academic Capital Partners": "logos/academic-capital-partners.png",
 };
 const DOMAINS = {
   'J.P. Morgan': 'jpmorgan.com', 'Goldman Sachs': 'goldmansachs.com', 'Morgan Stanley': 'morganstanley.com', 'Bank of America': 'bankofamerica.com',
