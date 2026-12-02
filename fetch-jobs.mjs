@@ -103,7 +103,12 @@ const readers = {
         // style 1: one line per job, "Firm - Role" as the link text
         for (const l of links) {
           const m = l.text.match(/^(.+?)\s+[-–]\s+(.+)$/);
-          if (m && /^https?:/.test(l.url) && !/t\.me\//.test(l.url)) out.push({ firm: firmFrom(alias(m[1].trim()), l.url), title: m[2].trim(), loc, url: l.url, posted: when });
+          if (m && /^https?:/.test(l.url) && !/t\.me\//.test(l.url)) {
+            const name = alias(m[1].trim()), firm = firmFrom(name, l.url);
+            // when the careers site names the firm, the post's first part is a team: keep it in the title ("Markets – Sales and Trading")
+            const team = firm !== name && !/^(associate|intern|analyst|graduate|trainee)$/i.test(name) && !name.toLowerCase().includes(firm.toLowerCase().split(' ')[0]);
+            out.push({ firm, title: team ? `${name} – ${m[2].trim()}` : m[2].trim(), loc, url: l.url, posted: when });
+          }
         }
         // style 2: "Firm (site) is looking for a Role to join ... apply: <link>"
         const m2 = text.match(/^\s*(.+?)\s*\([^)]*\)\s*is (?:still )?(?:hiring|looking for)\s+(?:an?\s+)?(.+?)\s+to join/i);
@@ -156,7 +161,7 @@ const tidyName = s => {
 };
 
 // one display name per firm, and acronyms that must stay in capitals
-const FIRM_ALIAS = { 'Eza Hill Property Management': 'EZA Hill', 'Eza Hill': 'EZA Hill', 'The Bank of Nova Scotia': 'Scotiabank', 'ScotiaBank': 'Scotiabank', 'CapitaLand Investment Limited (CLI)': 'CapitaLand', 'Macquarie Group': 'Macquarie Capital', 'Citic Clsa': 'CLSA', 'CITIC CLSA': 'CLSA', 'CGS International Securities': 'CGS International', 'Bank Of China': 'Bank of China' };
+const FIRM_ALIAS = { 'Citibank': 'Citi', 'Union Bancaire Privee, Ubp Sa': 'Union Bancaire Privée', 'Eza Hill Property Management': 'EZA Hill', 'Eza Hill': 'EZA Hill', 'The Bank of Nova Scotia': 'Scotiabank', 'ScotiaBank': 'Scotiabank', 'CapitaLand Investment Limited (CLI)': 'CapitaLand', 'Macquarie Group': 'Macquarie Capital', 'Citic Clsa': 'CLSA', 'CITIC CLSA': 'CLSA', 'CGS International Securities': 'CGS International', 'Bank Of China': 'Bank of China' };
 const ACRONYMS = /^(citic|clsa|kpmg|hsbc|ubs|dbs|ocbc|uob|gic|kkr|tpg|cvc|eqt|ey|pwc|bnp|smbc|mufg|cdpq|icbc|abn|ing|jsw|sgx|mas|esr|stt|gdc)$/i;
 const firmName = s => { const t = tidyName(s); return FIRM_ALIAS[t] || FIRM_ALIAS[s] || t; };
 // feed titles like "2026 | APEJ | Singapore | FICC Sales | Off-Cycle Internship": keep the role parts
@@ -176,9 +181,13 @@ const dec = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;
 const ALIAS = { 'JP Morgan': 'J.P. Morgan', 'JPMorgan': 'J.P. Morgan', 'JPM': 'J.P. Morgan', 'Deutsche': 'Deutsche Bank', 'GS': 'Goldman Sachs', 'MS': 'Morgan Stanley', 'StanChart': 'Standard Chartered', 'SCB': 'Standard Chartered', 'BofA': 'Bank of America', 'BAML': 'Bank of America', 'Citigroup': 'Citi', 'Macquarie': 'Macquarie Capital', 'Rothschild': 'Rothschild & Co', 'Moelis': 'Moelis & Company' };
 const alias = n => ALIAS[n] || n;
 // when a post leads with the level ("Associate - EY-Parthenon ...") the firm comes from the link instead
-const HOSTS = { eyglobal: 'EY', ey: 'EY', pwc: 'PwC', kpmg: 'KPMG', deloitte: 'Deloitte', bloomberg: 'Bloomberg', ubs: 'UBS', db: 'Deutsche Bank', ocbc: 'OCBC', standardchartered: 'Standard Chartered' };
+const HOSTS = { eyglobal: 'EY', ey: 'EY', pwc: 'PwC', kpmg: 'KPMG', deloitte: 'Deloitte', bloomberg: 'Bloomberg', ubs: 'UBS', db: 'Deutsche Bank', ocbc: 'OCBC', standardchartered: 'Standard Chartered', citi: 'Citi', ms: 'Morgan Stanley', morganstanley: 'Morgan Stanley', goldmansachs: 'Goldman Sachs', jpmc: 'J.P. Morgan', hlb: 'Hong Leong Bank' };
+const GENERIC = /^(associate|intern|analyst|graduate|trainee|risk services|news\b.*|assurance|tax|consulting|advisory|markets|research)$/i;   // a role or team, not a firm
 const firmFrom = (name, url) => {
-  if (!/^(associate|intern|analyst|graduate|trainee|risk services|news\b.*|assurance|tax|consulting|advisory)$/i.test(name)) return name;
+  // a known firm's own careers site wins over the post's wording ("Markets - Sales and Trading" on citi.wd5.myworkdayjobs.com is Citi)
+  const known = new URL(url).hostname.toLowerCase().split('.').find(x => HOSTS[x]);
+  if (known) return HOSTS[known];
+  if (!GENERIC.test(name)) return name;
   const h = new URL(url).hostname.split('.').filter(x => !/^(www|jobs|careers?|fa|wd\d+|myworkdayjobs|com|sg|net|co|avature|yello)$/i.test(x))[0] || name;
   return HOSTS[h.toLowerCase()] || h.replace(/^./, c => c.toUpperCase());
 };

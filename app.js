@@ -227,6 +227,10 @@ const LOGO_FILES = {
   "Sun Venture": "logos/sun-venture.png",
   "Titan Capital": "logos/titan-capital.png",
   "Academic Capital Partners": "logos/academic-capital-partners.png",
+  "RWE": "logos/rwe.png",
+  "Siemens": "logos/siemens.png",
+  "Union Bancaire Privée": "logos/ubp.png",
+  "Hong Leong Bank": "logos/hong-leong-bank.png",
 };
 const DOMAINS = {
   'J.P. Morgan': 'jpmorgan.com', 'Goldman Sachs': 'goldmansachs.com', 'Morgan Stanley': 'morganstanley.com', 'Bank of America': 'bankofamerica.com',
@@ -332,6 +336,10 @@ const DOMAINS = {
   'ACPG Asset Management': 'acpgam.com',
   'EZA Hill': 'ezahill.com',
   'Sun Venture': 'sunventure.com',
+  'RWE': 'rwe.com',
+  'Siemens': 'siemens.com',
+  'Union Bancaire Privée': 'ubp.com',
+  'Hong Leong Bank': 'hlb.com.my',
 };
 const logoSrc = n => LOGO_FILES[n] || (CONFIG.logoKey && DOMAINS[n] ? `https://img.logo.dev/${DOMAINS[n]}?token=${encodeURIComponent(CONFIG.logoKey)}&size=96&format=png&retina=true` : '');
 const tile = n => `<span class="logo" style="background:${LOGO_COLS[hash(n) % LOGO_COLS.length]}" aria-hidden="true">${esc(initials(n))}</span>`;
