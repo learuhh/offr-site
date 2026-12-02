@@ -921,7 +921,7 @@ wireForm($('#studentForm'), fd => `Personal guidance request: ${fd.get('session'
 wireForm($('#firmForm'), fd => `Hiring enquiry: ${fd.get('firm')}`);
 wireForm($('#reviewForm'), fd => `Internship review: ${fd.get('rv_firm')} (${fd.get('rv_role')})`);
 
-/* ---------- social proof: offers our seniors (the coaches) landed ---------- */
+/* ---------- social proof: offers our past clients landed ---------- */
 // They are not paying customers, so the section says who they are. Names are masked on purpose; each senior agreed to the quote written for them.
 const TESTIMONIALS = [
   { name: 'A***** T**', quote: 'I didn’t know boutiques like Zico even took interns until a senior mentioned it. Most of my prep was asking people who’d sat the same interviews what actually came up.', firms: ['Zico Capital', 'Reciprocus International'] },
