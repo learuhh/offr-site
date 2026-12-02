@@ -466,7 +466,7 @@ function openEvent(id) {
 <dl class="www"><div><dt>When</dt><dd>${esc(e.time)}</dd></div><div><dt>Where</dt><dd>${esc(e.place)}</dd></div><div><dt>Who</dt><dd>${esc(e.who)}</dd></div></dl>
 <p class="evdlg-desc">${esc(e.desc)}</p>
 <div class="evdlg-act">${bookBtn(e)}</div>
-${e.confirmed ? '' : '<p class="note">Draft date. Booking opens once it\'s confirmed.</p>'}</div>`;
+</div>`;
   $('#evDlg').showModal();
 }
 function renderEvents() {
@@ -831,8 +831,7 @@ function renderResult(focus) {
 <h2 tabindex="-1">${esc(S.name)}</h2><p class="rdesc">${esc(S.desc)}</p>
 <h3 class="rh">A Normal Week Might Include</h3><ul class="week">${S.week.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
 <h3 class="rh">How You Matched</h3>${order.map(k => `<div class="mrow"><span>${esc(SECTORS[k].name)}</span><span class="mbar"><i style="--c:${k === top ? '#1F6B4A' : '#C3CAC6'};width:${Math.max(3, Math.round(s[k] / max * 100))}%"></i></span></div>`).join('')}
-<div class="ctas">${next}<a class="btn ghost" href="#guidance" data-topic="Career Direction Call">Talk It Through with a Coach</a></div>
-<p class="note">A starting point, not a verdict. Most people try two or three areas before they're sure.</p></div>`;
+<div class="ctas">${next}<a class="btn ghost" href="#guidance" data-topic="Career Direction Call">Talk It Through with a Coach</a></div></div>`;
   if (focus) $('#quizBox h2').focus({ preventScroll: true });
 }
 $('#quizBox').addEventListener('click', e => {
