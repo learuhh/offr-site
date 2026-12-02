@@ -344,7 +344,7 @@ fieldset{border:0;margin:0;padding:0}
 .jb{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .filters{display:grid;gap:22px;position:sticky;top:90px}
 /* the filter column scrolls on its own, so a short screen can still reach Location (2 Dec) */
-@media(min-width:901px){.filters{align-self:start;max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:thin;padding-right:8px;padding-bottom:16px}}
+@media(min-width:901px){.filters{align-self:start;max-height:calc(100vh - 110px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:8px;padding-bottom:16px}}   /* app.js fitFilters() sets the exact height */
 .fchecks{display:grid;gap:2px}
 .fchecks label,.toggle{display:flex;align-items:center;gap:10px;min-height:34px;font-size:15px;cursor:pointer}
 .fchecks input,.toggle input{width:18px;height:18px;accent-color:var(--hi)}

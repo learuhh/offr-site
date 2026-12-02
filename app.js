@@ -654,6 +654,15 @@ $('#rQ').oninput = e => { jf.q = e.target.value.trim().toLowerCase(); renderJobs
 $('#fToggle').onclick = e => { const f = $('#filters'), on = f.classList.toggle('show'); e.currentTarget.setAttribute('aria-expanded', String(on)); };
 $('#fReset').onclick = () => { ['sec', 'type', 'loc'].forEach(k => jf[k].clear()); jf.q = ''; $('#rQ').value = ''; buildFilters(); renderJobs(); };
 const posted = n => n === 0 ? 'Posted today' : n === 1 ? 'Posted yesterday' : `Posted ${n}d ago`;
+/* the filter column scrolls on its own: its height is the space left on screen below its top edge,
+   so the whole column fits whether it sits under the page heading or is stuck under the header (wide screens only) */
+const fitFilters = () => {
+  const f = $('#filters'); if (!f) return;
+  if (!matchMedia('(min-width: 901px)').matches || !f.offsetParent) { f.style.maxHeight = ''; return; }
+  f.style.maxHeight = Math.max(240, innerHeight - Math.max(f.getBoundingClientRect().top, 90) - 20) + 'px';
+};
+addEventListener('scroll', fitFilters, { passive: true });
+addEventListener('resize', fitFilters);
 function renderJobs() {
   const ok = (set, v) => !set.size || set.has(v);
   let list = boardRoles().filter(r => ok(jf.sec, r.sec || 'OTHER') && ok(jf.type, r.type) && ok(jf.loc, r.loc) &&
@@ -1208,6 +1217,7 @@ function swapView() {
   $('#acctLink').toggleAttribute('aria-current', h === 'account'); if (h === 'account') { $('#acctLink').setAttribute('aria-current', 'page'); renderAccount(); }
   if (h === 'guidance') applyPending();
   toTop();
+  fitFilters();
   if (h === 'forum') window.forumRender?.(false);
 }
 document.addEventListener('click', e => {
