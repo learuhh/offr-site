@@ -590,7 +590,7 @@ const stageName = v => STAGES.find(s => s[0] === v)[1];
 let apps = (store.get('fs-apps2', null) || []).filter(a => !/^s\d+$/.test(String(a.id)));
 let outs = new Set(store.get('fs-outs', []));
 const saveApps = () => { store.set('fs-apps2', apps); store.set('fs-outs', [...outs]); pushTracker(); };
-const jf = { q: '', sec: new Set(), tier: new Set(), type: new Set(), loc: new Set(), showOut: false, sort: 'new' };
+const jf = { q: '', sec: new Set(), tier: new Set(), type: new Set(), loc: new Set(), showOut: false };
 let jtView = 'browse', layout = 'list', editing = null;
 
 function fgroup(el, key, opts) {
@@ -604,16 +604,15 @@ function buildFilters() {
   fgroup($('#fLoc'), 'loc', [['Singapore', 'Singapore'], ['Hong Kong', 'Hong Kong']]);
 }
 $('#rQ').oninput = e => { jf.q = e.target.value.trim().toLowerCase(); renderJobs(); };
-$('#rSort').onchange = e => { jf.sort = e.target.value; renderJobs(); };
 $('#fHideOut').onchange = e => { jf.showOut = e.target.checked; renderJobs(); };
 $('#fToggle').onclick = e => { const f = $('#filters'), on = f.classList.toggle('show'); e.currentTarget.setAttribute('aria-expanded', String(on)); };
-$('#fReset').onclick = () => { ['sec', 'tier', 'type', 'loc'].forEach(k => jf[k].clear()); jf.q = ''; $('#rQ').value = ''; buildFilters(); renderJobs(); };
+$('#fReset').onclick = () => { ['sec', 'tier', 'type', 'loc'].forEach(k => jf[k].clear()); jf.q = ''; $('#rQ').value = ''; jf.showOut = false; $('#fHideOut').checked = false; buildFilters(); renderJobs(); };
 const posted = n => n === 0 ? 'Posted today' : n === 1 ? 'Posted yesterday' : `Posted ${n}d ago`;
 function renderJobs() {
   const ok = (set, v) => !set.size || set.has(v);
   let list = ROLES.filter(r => ok(jf.sec, r.sec || 'OTHER') && ok(jf.tier, r.tier) && ok(jf.type, r.type) && ok(jf.loc, r.loc) && (!r.due || daysTo(r.due) >= 0) &&
     (!jf.q || (r.firm + ' ' + r.title).toLowerCase().includes(jf.q)) && (jf.showOut || !outs.has(r.id)));
-  list.sort((a, b) => jf.sort === 'new' ? a.posted - b.posted : (a.due || '9').localeCompare(b.due || '9'));
+  list.sort((a, b) => a.posted - b.posted);
   $('#rCount').textContent = `${plural(list.length, 'role')}${outs.size && !jf.showOut ? `, ${outs.size} hidden` : ''}`;
   $('#jobs').innerHTML = list.map(r => {
     const isIn = apps.some(a => a.src === r.id), isOut = outs.has(r.id), n = r.due ? daysTo(r.due) : null;
@@ -717,6 +716,8 @@ function setJt(v) {
   jtView = v;
   $$('[data-jt]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.jt === v)));
   $('#jtBrowse').hidden = v !== 'browse'; $('#jtDir').hidden = v !== 'dir';
+  $('#jtTitle').textContent = v === 'dir' ? 'Firm Directory' : 'Job Tracker';
+  if (location.hash === '#tracker') { document.title = `${v === 'dir' ? 'Firm Directory' : NAMES.tracker} | Offr`; markNav('tracker'); }
   if (v === 'dir') renderDir();
 }
 $$('[data-jt]').forEach(b => b.onclick = () => setJt(b.dataset.jt));
@@ -736,7 +737,7 @@ function renderDir() {
 $('#dirQ').oninput = e => { dir.q = e.target.value.trim().toLowerCase(); renderDir(); };
 $('#dirList').addEventListener('click', e => {
   const b = e.target.closest('[data-dirroles]'); if (!b) return;
-  jf.q = b.dataset.dirroles.toLowerCase(); $('#rQ').value = b.dataset.dirroles; setJt('browse'); renderJobs();
+  jf.q = b.dataset.dirroles.toLowerCase(); $('#rQ').value = b.dataset.dirroles; setJt('browse'); renderJobs(); toTop();
 });
 $('#dirCount').textContent = DIRECTORY.length;
 
@@ -802,15 +803,19 @@ let notifyTopic = '';
 function openNotify(topic, title, text) {
   notifyTopic = topic; $('#ndT').textContent = title; $('#ndP').textContent = text; $('#ndMsg').textContent = '';
   if (AUTH.user?.email && !$('#ndEmail').value) $('#ndEmail').value = AUTH.user.email;
+  $$('dialog[open]').forEach(d => d.close());
   $('#notifyDlg').showModal(); $('#ndEmail').focus();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-notify]'); if (b) { e.preventDefault(); openNotify(b.dataset.notify, b.dataset.nTitle, b.dataset.nText); } });
-$('#notifyDlg').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) e.currentTarget.close(); });
+$('#notifyDlg').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close], a[href^="#"]')) e.currentTarget.close(); });
 $('#notifyForm').onsubmit = async e => {
   e.preventDefault(); const f = e.currentTarget, msg = $('#ndMsg');
   if (!f.reportValidity()) return;
   msg.textContent = 'Saving…';
-  if (await toInbox('list', notifyTopic, $('#ndEmail').value.trim(), { name: $('#ndName').value.trim(), page: location.hash })) { f.reset(); $('#notifyDlg').close(); toast('You’re on the list. We’ll email you.'); return; }
+  if (await toInbox('list', notifyTopic, $('#ndEmail').value.trim(), { name: $('#ndName').value.trim(), page: location.hash })) {
+    if (notifyTopic.startsWith('firm-file:')) { notified.add(notifyTopic.slice(10)); store.set('fs-notify', [...notified]); if (fileId) renderAccount(); }
+    f.reset(); $('#notifyDlg').close(); toast('You’re on the list. We’ll email you.'); return;
+  }
   msg.innerHTML = `That didn’t save. Email <a href="mailto:${CONFIG.email}?subject=${encodeURIComponent('Add me: ' + notifyTopic)}">${CONFIG.email}</a> and we’ll add you.`;
 };
 
@@ -1037,7 +1042,7 @@ function renderAccount() {
   $('#acctMain').hidden = !!a; $('#appFile').hidden = !a;
   if (a) renderFile(a);
 }
-const nextRound = a => { const r = FILE_ROUNDS.slice(1).find(([k]) => !(a.rounds && a.rounds[k] && a.rounds[k].done)); return r ? r[1] : null; };
+const nextRound = a => { const rs = FILE_ROUNDS.slice(1), last = rs.map(([k]) => !!a.rounds?.[k]?.done).lastIndexOf(true), r = rs[last + 1]; return r ? r[1] : null; };
 function syncStatus(a) {
   const rs = a.rounds || {};
   if (a.outcome === 'offer') a.status = 'offer';
@@ -1070,18 +1075,17 @@ function renderFile(a) {
   const qs = `<section class="file-sec"><h3>Past ${esc(a.firm)} Questions</h3>${open && content && !content.rounds.length ? '<p class="muted">Questions for this firm are being added.</p>' : ''}
 ${qRounds.map(r => `<details class="fq"${open ? '' : ' open'}><summary>${esc(r.name)}<span>${r.questions ? plural(r.questions.length, 'question') : r.count ? plural(r.count, 'question') : 'From seniors'}</span></summary>${r.questions ? `<ol>${r.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol>` : '<p class="muted">What seniors were asked in this round, with notes on what a strong answer covers.</p>'}</details>`).join('')}
 ${open && content && content.seniors ? `<p class="muted">${plural(content.seniors, 'senior')} who worked at ${esc(a.firm)} can take a call.</p>` : ''}</section>`;
-  const body = `${soon ? help : ''}${rounds}${qs}${soon ? '' : help}`;
+  const lockedQs = open ? qs : `<div class="file-lock"><div class="file-body locked" inert aria-hidden="true">${qs}</div>${paywall(a, k, info)}</div>`;
+  const body = `${soon ? help : ''}${rounds}${lockedQs}${soon ? '' : help}`;
   $('#appFile').innerHTML = `<div class="wrap file">
 <button type="button" class="linkbtn file-back" data-file="back"><i class="ic ic-back" aria-hidden="true"></i> My Applications</button>
 <div class="file-head">${logo(a.firm)}<div><p class="lab">Application File</p><h2>${esc(a.firm)}</h2><p class="file-role">${esc(a.role)}${a.link ? ` · <a href="${esc(a.link)}" target="_blank" rel="noopener">See Posting <i class="ic ic-ext" aria-hidden="true"></i></a>` : ''}</p></div></div>
 ${a.next && daysTo(a.next) < 0 ? `<section class="file-sec file-help"><h3>How Did It Go?</h3><ul class="file-acts"><li><div><b>Add the Questions You Were Asked</b><span>It helps the next student, and your next firm file is free</span></div><a class="btn" href="#guidance" data-topic="Contribute Interview Questions" data-ask="${esc(`Questions from my ${a.firm} interview (${a.role}):`)}">Add Your Questions</a></li></ul></section>` : ''}
-<div class="file-lock"><div class="file-body${open ? '' : ' locked'}"${open ? '' : ' inert aria-hidden="true"'}>${body}</div>
-${open ? '' : paywall(a, k, info)}</div></div>`;
-  if (!open) $('#appFile .paywall .btn, #appFile .paywall .linkbtn')?.focus({ preventScroll: true });
+${body}</div>`;
 }
 function paywall(a, k, info) {
   const F = esc(a.firm);
-  const list = `<ul class="pw-list"><li>Track every round with dates and notes</li><li>Questions seniors were asked at ${F}, round by round</li><li>Calls and mocks with seniors who worked at ${F}</li></ul>`;
+  const list = `<ul class="pw-list"><li>Questions seniors were asked at ${F}, round by round</li><li>What each round tests, with notes on strong answers</li></ul>`;
   const link = (url, ref) => { const u = new URL(url); u.searchParams.set('client_reference_id', `${AUTH.user.id}__${ref}`); if (AUTH.user.email) u.searchParams.set('prefilled_email', AUTH.user.email); return u.href; };
   const buy = (url, ref, label, ghost, subject) => !AUTH.user
     ? `<button type="button" class="btn${ghost ? ' ghost' : ''}" data-file="signin">Sign In to Unlock</button>`
@@ -1124,7 +1128,7 @@ $('#appFile').addEventListener('change', e => {
 });
 
 /* ---------- routing ---------- */
-const NAMES = { privacy: 'Privacy notice', terms: 'Terms and refunds', home: 'Offr', events: 'Event calendar', library: 'Resource library', tracker: 'Job tracker', quiz: 'Career quiz', guidance: 'Personal guidance', hiring: 'Hire through Offr', reviews: 'Internship reviews', account: 'My account' };
+const NAMES = { privacy: 'Privacy Notice', terms: 'Terms and Refunds', home: 'Offr', events: 'Events', library: 'Resource Library', tracker: 'Job Tracker', quiz: 'Career Quiz', guidance: 'Personal Guidance', hiring: 'Hire Through Offr', reviews: 'Internship Reviews', account: 'My Account' };
 let pending = null;
 function applyPending() {
   if (!pending) return;
@@ -1142,15 +1146,19 @@ function route() {
   if (cur && cur.dataset.view === next) { go(); return; }   // same tab: no animation
   document.startViewTransition(go).ready.catch(() => {});   // a second click cancels the first fade; that's fine
 }
+function markNav(h) {
+  $$('.nav a').forEach(a => a.getAttribute('href') === '#' + h && h !== 'account' && (!a.dataset.jtab || a.dataset.jtab === jtView) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $$('.nav-g').forEach(g => g.classList.toggle('on', !!g.querySelector('a[aria-current]')));
+}
 function swapView() {
   let h = location.hash.slice(1);
   if (h === 'coaching') h = 'guidance';   // old links
   if (!NAMES[h]) h = 'home';
   $$('.view').forEach(v => v.hidden = v.dataset.view !== h);
-  $$('.nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  document.title = h === 'home' ? 'Offr | Unlock Your Next Offr' : `${NAMES[h]} | Offr`;
+  markNav(h);
+  $$(`[data-view=${h}] form.form[hidden]`).forEach(f => { f.hidden = false; f.nextElementSibling.hidden = true; });
+  document.title = h === 'home' ? 'Offr | Unlock Your Next Offr' : `${h === 'tracker' && jtView === 'dir' ? 'Firm Directory' : NAMES[h]} | Offr`;
   $('#acctLink').toggleAttribute('aria-current', h === 'account'); if (h === 'account') { $('#acctLink').setAttribute('aria-current', 'page'); renderAccount(); }
-  $$('.nav-g').forEach(g => g.classList.toggle('on', !!g.querySelector('a[aria-current]')));
   if (h === 'guidance') applyPending();
   toTop();
 }
@@ -1158,7 +1166,8 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const d = a.dataset;
   if (d.lib) setLibTab(d.lib);
-  if (d.jtab) setJt(d.jtab);
+  if (a.getAttribute('href') === '#tracker') setJt(d.jtab || 'browse');
+  if (a.getAttribute('href') === '#reviews' && d.rvwrite === undefined) openReviewForm(false);
   if (d.banksec) { bank.sec = d.banksec; bank.open = null; renderBank(); }
   if (d.sector) { lib.sector = d.sector; lib.type = 'all'; lib.q = ''; $('#libQ').value = ''; renderRes(); }
   if (d.topic || d.tab || d.ask) pending = { topic: d.topic, tab: d.tab, ask: d.ask };

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css">
-<link rel="stylesheet" href="styles.css?v=3b92a5d9">
+<link rel="stylesheet" href="styles.css?v=363bf74a">
 </head>
 <body>
 
@@ -110,9 +110,9 @@
           <div class="feat-art hb" data-hb="2" aria-hidden="true">
             <div class="mini qcardm">
               <div class="qh"><b>TC Capital</b><span>Boutique Adviser · IB</span></div>
-              <div class="qr"><span>Rd 1</span><p>Call with an analyst<small>"Why a boutique over a bulge bracket?"</small></p><em>S$3</em></div>
-              <div class="qr"><span>Rd 2</span><p>Technicals<small>"Walk me through a DCF."</small></p><em>S$3</em></div>
-              <div class="qf"><span>Whole Firm</span><em>S$8</em></div>
+              <div class="qr"><span>Rd 1</span><p>Call with an analyst<small>"Why a boutique over a bulge bracket?"</small></p><em>Free</em></div>
+              <div class="qr"><span>Rd 2</span><p>Technicals<small>"Walk me through a DCF."</small></p><em>In File</em></div>
+              <div class="qf"><span>Full Firm File</span><em>S$6</em></div>
             </div>
           </div>
         </div>
@@ -157,7 +157,7 @@
           <ul class="links">
             <li><a href="#quiz">Take the Career Quiz <i class="ic ic-go" aria-hidden="true"></i></a></li>
             <li><a href="#library" data-lib="bank">Find Your Firm's Interview Questions <i class="ic ic-go" aria-hidden="true"></i></a></li>
-            <li><a href="#guidance">Book a Mock Interview <i class="ic ic-go" aria-hidden="true"></i></a></li>
+            <li><a href="#guidance" data-topic="Mock Interview">Book a Mock Interview <i class="ic ic-go" aria-hidden="true"></i></a></li>
           </ul>
         </div>
         <div class="path">
@@ -167,7 +167,7 @@
           <ul class="links">
             <li><a href="#reviews" data-rvwrite>Write an Internship Review <i class="ic ic-go" aria-hidden="true"></i></a></li>
             <li><a href="#guidance" data-topic="Contribute Interview Questions">Share Your Interview Questions <i class="ic ic-go" aria-hidden="true"></i></a></li>
-            <li><a href="#guidance" data-topic="Something Else">Become a Coach <i class="ic ic-go" aria-hidden="true"></i></a></li>
+            <li><a href="#guidance" data-topic="Become a Coach">Become a Coach <i class="ic ic-go" aria-hidden="true"></i></a></li>
           </ul>
         </div>
         <div class="path">
@@ -347,7 +347,7 @@
   <div class="band phead slim">
     <div class="wrap">
       <div class="jt-head">
-        <h1>Job Tracker</h1>
+        <h1 id="jtTitle">Job Tracker</h1>
         <div class="seg" role="tablist" aria-label="Job tracker views">
           <button type="button" role="tab" id="jt-browse" data-jt="browse" aria-selected="true">Browse Roles <span class="badge" id="roleCount"></span></button>
           <button type="button" role="tab" id="jt-mine" data-jt="mine" aria-selected="false">My Applications <span class="badge" id="mineCount"></span></button>
@@ -369,7 +369,7 @@
         <button type="button" class="linkbtn" id="fReset">Clear Filters</button>
       </aside>
       <div>
-        <div class="listbar"><p class="count" id="rCount"></p><button type="button" class="btn ghost ftoggle" id="fToggle" aria-expanded="false" aria-controls="filters">Filters</button><div class="field inline"><label for="rSort">Sort</label><select id="rSort"><option value="new">Newest</option><option value="close">Closing Soon</option></select></div></div>
+        <div class="listbar"><p class="count" id="rCount"></p><button type="button" class="btn ghost ftoggle" id="fToggle" aria-expanded="false" aria-controls="filters">Filters</button></div>
         <ul class="jobs" id="jobs"></ul>
         <p class="note">Every role links to its own posting on the firm's job site, MyCareersFuture or LinkedIn. Firms that don't post roles are in the Firm Directory.</p>
       </div>
@@ -495,7 +495,7 @@
             <fieldset class="field"><legend>Interested In</legend><div class="checks" id="sInterest"></div></fieldset>
             <div class="two">
               <div class="field"><label for="sYear">Year</label><select id="sYear" name="year"><option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Graduated</option><option>Other</option></select></div>
-              <div class="field"><label for="sSession">What Would You Like?</label><select id="sSession" name="session"><option>Career Direction Call</option><option>CV and Cover Letter Review</option><option>Senior Call for a Specific Firm</option><option>Mock Interview</option><option>Superday Prep</option><option>Offr Programme Waitlist</option><option>Contribute Interview Questions</option><option>Contribute a Review</option><option>Something Else</option></select></div>
+              <div class="field"><label for="sSession">What Would You Like?</label><select id="sSession" name="session"><option>Career Direction Call</option><option>CV and Cover Letter Review</option><option>Senior Call for a Specific Firm</option><option>Mock Interview</option><option>Superday Prep</option><option>Offr Programme Waitlist</option><option>Contribute Interview Questions</option><option>Contribute a Review</option><option>Become a Coach</option><option>Something Else</option></select></div>
             </div>
             <div class="field"><label for="sTimes">Good Times for You</label><input id="sTimes" name="times" placeholder="e.g. weekday evenings after 7pm"></div>
             <div class="field"><label for="sMsg">Anything We Should Know?</label><textarea id="sMsg" name="message" rows="4" placeholder="e.g. Superday at a boutique next Thursday"></textarea></div>
@@ -580,7 +580,7 @@
       <li>To publish interview questions and reviews, only with your consent and with anything that identifies you removed.</li>
     </ul>
     <h2>Who Sees It</h2>
-    <p>The senior who takes your call or mock sees your name, Telegram handle and request. We use Supabase to store accounts, Stripe for payments and GitHub Pages to host the site. Firm logos load from logo.dev and one script from unpkg.com, so those services see your IP address, as any website does. We do not sell your data.</p>
+    <p>The senior who takes your call or mock sees your name, Telegram handle and request. We use Supabase to store accounts, Stripe for payments and GitHub Pages to host the site. Firm logos load from logo.dev, fonts from Google Fonts, and scripts from unpkg.com and jsdelivr.net, so those services see your IP address, as any website does. We do not sell your data.</p>
     <h2>Your Choices</h2>
     <p>Email us to see, correct or delete what we hold about you, or to withdraw your consent. We reply within 30 days.</p>
   </div></div>
@@ -636,6 +636,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
 <script src="directory.js?v=0989a8f7"></script>
-<script src="app.js?v=770ba886"></script>
+<script src="app.js?v=41cc9dbe"></script>
 </body>
 </html>

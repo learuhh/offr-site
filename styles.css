@@ -843,7 +843,7 @@ h3,.evc-t,.round h4,.jobs h3,.fm-n b,.mq-track .mq-item{letter-spacing:0}
   .hero-cta{width:100%}.hero-cta .btn{width:100%}
   .firmtools .field{flex:1 1 100%}
   .jt-head .seg{flex-wrap:nowrap;overflow-x:auto;gap:0 20px;max-width:100%}
-  .jt-head .seg button{white-space:nowrap}
+  .jt-head .seg button{white-space:nowrap;flex:none}
   .nav{-webkit-mask:linear-gradient(90deg,#000 80%,transparent);mask:linear-gradient(90deg,#000 80%,transparent)}
 }
 
