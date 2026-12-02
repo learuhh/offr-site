@@ -634,29 +634,32 @@ const stageName = v => STAGES.find(s => s[0] === v)[1];
 let apps = (store.get('fs-apps2', null) || []).filter(a => !/^s\d+$/.test(String(a.id)));
 let outs = new Set(store.get('fs-outs', []));
 const saveApps = () => { store.set('fs-apps2', apps); store.set('fs-outs', [...outs]); pushTracker(); };
-const jf = { q: '', sec: new Set(), type: new Set(), loc: new Set(), showOut: false };
+const jf = { q: '', sec: new Set(), type: new Set(), loc: new Set() };
+// every open role, Out ones included: the list, the tab badge and each filter's counts all start from this, so the counts add up to the total
+const boardRoles = () => ROLES.filter(r => !r.due || daysTo(r.due) >= 0);
 let jtView = 'browse', layout = 'list', editing = null;
 
 function fgroup(el, key, opts) {
-  el.innerHTML = opts.map(([v, l]) => `<label><input type="checkbox" value="${esc(v)}"${jf[key].has(v) ? ' checked' : ''}><span>${esc(l)}</span><small>${ROLES.filter(r => (key === 'sec' ? r.sec || 'OTHER' : r[key]) === v).length}</small></label>`).join('');
+  el.innerHTML = opts.map(([v, l]) => `<label><input type="checkbox" value="${esc(v)}"${jf[key].has(v) ? ' checked' : ''}><span>${esc(l)}</span><small>${boardRoles().filter(r => (key === 'sec' ? r.sec || 'OTHER' : r[key]) === v).length}</small></label>`).join('');
   el.onchange = e => { const v = e.target.value; e.target.checked ? jf[key].add(v) : jf[key].delete(v); renderJobs(); };
 }
 function buildFilters() {
   fgroup($('#fSector'), 'sec', [...[...BANK_SECS, 'PB'].map(k => [k, SECTORS[k].name]), ['OTHER', 'Other Finance']]);
   fgroup($('#fType'), 'type', [['Summer', 'Summer'], ['Off-Cycle', 'Off-Cycle'], ['Internship', 'Dates Not Stated'], ['Part-Time', 'Part-Time'], ['Graduate', 'Graduate']]);
-  fgroup($('#fLoc'), 'loc', [['Singapore', 'Singapore'], ['Hong Kong', 'Hong Kong']]);
+  // one option per country in the job list, biggest first, so a new country shows up by itself
+  const locs = {}; boardRoles().forEach(r => { locs[r.loc] = (locs[r.loc] || 0) + 1; });
+  fgroup($('#fLoc'), 'loc', Object.keys(locs).sort((a, b) => locs[b] - locs[a] || a.localeCompare(b)).map(l => [l, l]));
 }
 $('#rQ').oninput = e => { jf.q = e.target.value.trim().toLowerCase(); renderJobs(); };
-$('#fHideOut').onchange = e => { jf.showOut = e.target.checked; renderJobs(); };
 $('#fToggle').onclick = e => { const f = $('#filters'), on = f.classList.toggle('show'); e.currentTarget.setAttribute('aria-expanded', String(on)); };
-$('#fReset').onclick = () => { ['sec', 'type', 'loc'].forEach(k => jf[k].clear()); jf.q = ''; $('#rQ').value = ''; jf.showOut = false; $('#fHideOut').checked = false; buildFilters(); renderJobs(); };
+$('#fReset').onclick = () => { ['sec', 'type', 'loc'].forEach(k => jf[k].clear()); jf.q = ''; $('#rQ').value = ''; buildFilters(); renderJobs(); };
 const posted = n => n === 0 ? 'Posted today' : n === 1 ? 'Posted yesterday' : `Posted ${n}d ago`;
 function renderJobs() {
   const ok = (set, v) => !set.size || set.has(v);
-  let list = ROLES.filter(r => ok(jf.sec, r.sec || 'OTHER') && ok(jf.type, r.type) && ok(jf.loc, r.loc) && (!r.due || daysTo(r.due) >= 0) &&
-    (!jf.q || (r.firm + ' ' + r.title).toLowerCase().includes(jf.q)) && (jf.showOut || !outs.has(r.id)));
+  let list = boardRoles().filter(r => ok(jf.sec, r.sec || 'OTHER') && ok(jf.type, r.type) && ok(jf.loc, r.loc) &&
+    (!jf.q || (r.firm + ' ' + r.title).toLowerCase().includes(jf.q)));
   list.sort((a, b) => a.posted - b.posted);
-  $('#rCount').textContent = `${plural(list.length, 'role')}${outs.size && !jf.showOut ? `, ${outs.size} hidden` : ''}`;
+  $('#rCount').textContent = plural(list.length, 'role');
   $('#jobs').innerHTML = list.map(r => {
     const isIn = apps.some(a => a.src === r.id), isOut = outs.has(r.id), n = r.due ? daysTo(r.due) : null;
     return `<li class="${isIn ? 'in' : ''}" style="${isOut ? 'opacity:.5' : ''}">${logo(r.firm)}
@@ -665,7 +668,7 @@ function renderJobs() {
 ${r.url ? `<a class="btn sm" href="${esc(r.url)}" target="_blank" rel="noopener" data-apply="${esc(r.id)}">Apply <i class="ic ic-ext" aria-hidden="true"></i></a>` : ''}
 <div class="io" role="group" aria-label="Interested in ${esc(r.title)} at ${esc(r.firm)}?"><button type="button" class="out-b" data-io="out" data-id="${r.id}" aria-pressed="${isOut}">Out</button><button type="button" class="in-b" data-io="in" data-id="${r.id}" aria-pressed="${isIn}"><span class="swap"><i class="ic ic-plus" aria-hidden="true"></i><i class="ic ic-check" aria-hidden="true"></i></span>In</button></div></div></li>`;
   }).join('') || '<li class="empty" style="display:block">No roles match these filters.</li>';
-  $('#roleCount').textContent = ROLES.filter(r => !outs.has(r.id) && (!r.due || daysTo(r.due) >= 0)).length;
+  $('#roleCount').textContent = boardRoles().length;
 }
 $('#jobs').addEventListener('click', e => {
   const b = e.target.closest('[data-io]'); if (!b) return;
