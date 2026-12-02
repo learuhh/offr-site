@@ -890,9 +890,10 @@ wireForm($('#reviewForm'), fd => `Internship review: ${fd.get('rv_firm')} (${fd.
 /* ---------- social proof: offers our seniors (the coaches) landed ---------- */
 // They are not paying customers, so the section says who they are. Names are masked on purpose; each senior agreed to the quote written for them.
 const TESTIMONIALS = [
-  { name: 'And*** T**', quote: 'I didn’t know boutiques like Zico even took interns until a senior mentioned it. Most of my prep was asking people who’d sat the same interviews what actually came up.', firms: ['Zico Capital', 'Reciprocus International'] },
+  { name: 'A***** T**', quote: 'I didn’t know boutiques like Zico even took interns until a senior mentioned it. Most of my prep was asking people who’d sat the same interviews what actually came up.', firms: ['Zico Capital', 'Reciprocus International'] },
   { name: 'L*** ****', quote: 'I applied to a lot of places and lost track of half of them by October. Writing down every round as it happened is the only reason I didn’t miss a deadline.', firms: ['Oakwood & Drehem Capital', 'Dymon Asia Private Equity', 'ICG Asset Management', 'Sumitomo Mitsui Banking Corporation', 'Amundi Asset Management', 'MFS Investment Management'] },
-  { name: 'I***** G****', quote: 'The technicals I could learn from guides. What helped was a mock with someone who’d done the PE interview the year before and told me exactly where I was rambling.', firms: ['TNB Aura', 'Schroders Private Equity'] }
+  { name: 'I***** G****', quote: 'The technicals I could learn from guides. What helped was a mock with someone who’d done the PE interview the year before and told me exactly where I was rambling.', firms: ['TNB Aura', 'Schroders Private Equity'] },
+  { name: 'J******* L**', quote: 'I spent weeks on modelling and almost no time on the firms themselves. A senior who’d sat the Dymon rounds told me they’d ask why this fund, and that turned out to be most of the interview.', firms: ['Titan Capital', 'Dymon Asia Private Equity'] }
 ];
 const tstTile = t => `<article class="tst" tabindex="0" aria-label="${esc(t.name)}, ${t.firms.length} offers. Press Enter to see the firms">
 <div class="flip"><div class="flip-in">

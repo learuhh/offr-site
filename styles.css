@@ -953,7 +953,7 @@ h3,.evc-t,.round h4,.jobs h3,.fm-n b,.mq-track .mq-item{letter-spacing:0}
 /* ================= social proof: offers our students landed ================= */
 :root{--proof-bg:var(--s2);--proof-rule:var(--line);--rate-on:var(--hi);--rate-off:color-mix(in oklch,var(--ink) 14%,transparent)}
 .proof .shead{margin-bottom:24px}
-.tsts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px;align-items:start}
+.tsts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px;align-items:start}
 .tst{background:var(--proof-bg);border:1px solid var(--proof-rule);padding:24px;display:flex;flex-direction:column;gap:16px}
 .tst-k{font-size:14px;font-weight:500;color:var(--muted)}
 .tst-firms{display:grid;border-top:1px solid var(--ink)}
