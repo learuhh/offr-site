@@ -1124,7 +1124,7 @@ $('#appFile').addEventListener('change', e => {
 });
 
 /* ---------- routing ---------- */
-const NAMES = { about: 'About', privacy: 'Privacy notice', terms: 'Terms and refunds', home: 'Offr', events: 'Event calendar', library: 'Resource library', tracker: 'Job tracker', quiz: 'Career quiz', guidance: 'Personal guidance', hiring: 'Hire through Offr', reviews: 'Internship reviews', account: 'My account' };
+const NAMES = { privacy: 'Privacy notice', terms: 'Terms and refunds', home: 'Offr', events: 'Event calendar', library: 'Resource library', tracker: 'Job tracker', quiz: 'Career quiz', guidance: 'Personal guidance', hiring: 'Hire through Offr', reviews: 'Internship reviews', account: 'My account' };
 let pending = null;
 function applyPending() {
   if (!pending) return;
