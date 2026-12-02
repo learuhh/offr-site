@@ -654,15 +654,16 @@ $('#rQ').oninput = e => { jf.q = e.target.value.trim().toLowerCase(); renderJobs
 $('#fToggle').onclick = e => { const f = $('#filters'), on = f.classList.toggle('show'); e.currentTarget.setAttribute('aria-expanded', String(on)); };
 $('#fReset').onclick = () => { ['sec', 'type', 'loc'].forEach(k => jf[k].clear()); jf.q = ''; $('#rQ').value = ''; buildFilters(); renderJobs(); };
 const posted = n => n === 0 ? 'Posted today' : n === 1 ? 'Posted yesterday' : `Posted ${n}d ago`;
-/* the filter column scrolls on its own: its height is the space left on screen below its top edge,
-   so the whole column fits whether it sits under the page heading or is stuck under the header (wide screens only) */
-const fitFilters = () => {
-  const f = $('#filters'); if (!f) return;
+/* the filter column and the role list each scroll on their own, so the page heading stays put: each one's height is the
+   space left on screen below its top edge, whether it sits under the heading or is stuck under the header (wide screens only) */
+const fitPanes = () => ['#filters', '#jobs'].forEach(s => {
+  const f = $(s); if (!f) return;
   if (!matchMedia('(min-width: 901px)').matches || !f.offsetParent) { f.style.maxHeight = ''; return; }
   f.style.maxHeight = Math.max(240, innerHeight - Math.max(f.getBoundingClientRect().top, 90) - 20) + 'px';
-};
-addEventListener('scroll', fitFilters, { passive: true });
-addEventListener('resize', fitFilters);
+});
+addEventListener('scroll', fitPanes, { passive: true });
+addEventListener('resize', fitPanes);
+if ('ResizeObserver' in window) new ResizeObserver(() => fitPanes()).observe(document.body);   // fonts, the job list arriving, tab switches
 function renderJobs() {
   const ok = (set, v) => !set.size || set.has(v);
   let list = boardRoles().filter(r => ok(jf.sec, r.sec || 'OTHER') && ok(jf.type, r.type) && ok(jf.loc, r.loc) &&
@@ -770,6 +771,7 @@ function setJt(v) {
   jtView = v;
   $$('[data-jt]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.jt === v)));
   $('#jtBrowse').hidden = v !== 'browse'; $('#jtDir').hidden = v !== 'dir';
+  fitPanes();
   $('#jtTitle').textContent = v === 'dir' ? 'Firm Directory' : 'Job Tracker';
   if (location.hash === '#tracker') { document.title = `${v === 'dir' ? 'Firm Directory' : NAMES.tracker} | Offr`; markNav('tracker'); }
   if (v === 'dir') renderDir();
@@ -1217,7 +1219,7 @@ function swapView() {
   $('#acctLink').toggleAttribute('aria-current', h === 'account'); if (h === 'account') { $('#acctLink').setAttribute('aria-current', 'page'); renderAccount(); }
   if (h === 'guidance') applyPending();
   toTop();
-  fitFilters();
+  fitPanes();
   if (h === 'forum') window.forumRender?.(false);
 }
 document.addEventListener('click', e => {
