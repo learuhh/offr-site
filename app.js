@@ -888,17 +888,15 @@ wireForm($('#firmForm'), fd => `Hiring enquiry: ${fd.get('firm')}`);
 wireForm($('#reviewForm'), fd => `Internship review: ${fd.get('rv_firm')} (${fd.get('rv_role')})`);
 
 /* ---------- social proof: offers our seniors (the coaches) landed ---------- */
-// They are not paying customers, so the section says who they are. Add a quote later with quote: '...'. Names are masked on purpose.
+// They are not paying customers, so the section says who they are. Names are masked on purpose; each senior agreed to the quote written for them.
 const TESTIMONIALS = [
-  { name: 'And*** T**', firms: ['Zico Capital', 'Reciprocus International'] },
-  { name: 'L*** ****', firms: ['Oakwood & Drehem Capital', 'Dymon Asia Private Equity', 'ICG Asset Management', 'Sumitomo Mitsui Banking Corporation', 'Amundi Asset Management', 'MFS Investment Management'] },
-  { name: 'I***** G****', firms: ['TNB Aura', 'Schroders Private Equity'] }
+  { name: 'And*** T**', quote: 'I didn’t know boutiques like Zico even took interns until a senior mentioned it. Most of my prep was asking people who’d sat the same interviews what actually came up.', firms: ['Zico Capital', 'Reciprocus International'] },
+  { name: 'L*** ****', quote: 'I applied to a lot of places and lost track of half of them by October. Writing down every round as it happened is the only reason I didn’t miss a deadline.', firms: ['Oakwood & Drehem Capital', 'Dymon Asia Private Equity', 'ICG Asset Management', 'Sumitomo Mitsui Banking Corporation', 'Amundi Asset Management', 'MFS Investment Management'] },
+  { name: 'I***** G****', quote: 'The technicals I could learn from guides. What helped was a mock with someone who’d done the PE interview the year before and told me exactly where I was rambling.', firms: ['TNB Aura', 'Schroders Private Equity'] }
 ];
 const tstTile = t => `<article class="tst" tabindex="0" aria-label="${esc(t.name)}, ${t.firms.length} offers. Press Enter to see the firms">
 <div class="flip"><div class="flip-in">
-<div class="flip-face flip-front">${t.quote
-  ? `<blockquote class="tst-q">“${esc(t.quote)}”</blockquote>`
-  : `<p class="tst-reveal">${esc(t.name)}</p>`}</div>
+<div class="flip-face flip-front">${t.quote ? `<blockquote class="tst-q">“${esc(t.quote)}”</blockquote>` : ''}<p class="tst-reveal">${esc(t.name)}</p></div>
 <div class="flip-face flip-back" aria-hidden="true"><p class="tst-k">Accepted By</p><ul class="tst-firms">${t.firms.map(f => `<li>${logo(f)}<span>${esc(f)}</span></li>`).join('')}</ul></div>
 </div></div></article>`;
 // flip on tap (touch screens have no hover) and with Enter/Space from the keyboard
@@ -1184,24 +1182,21 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.nav-b[aria-expanded=true]')) { const b = $('.nav-b[aria-expanded=true]'); navClose(); b.focus(); } });
 
-{
-  /* a short, mixed set: a strip of every firm gets too wide for iPhone Safari to draw */
-  const names = ['J.P. Morgan', 'Goldman Sachs', 'Lazard', 'GIC', 'Evercore', 'DBS', 'Blackstone', 'Rothschild & Co', 'Jungle Ventures', 'Morgan Stanley',
-    'Temasek', 'Moelis & Company', 'UOB', 'KKR', 'Antler', 'CLSA'];
-  const row = names.map(n => `<span class="mq-item">${logo(n)}${esc(n)}</span>`).join('');
-  $('#mq').innerHTML = row;   // one static row, no looping copy
-}
+/* firm strip: the firms behind the newest open roles, two copies so the loop is seamless.
+   shortcut: capped at 16 firms, since a much wider strip is too wide for iPhone Safari to draw */
+const firmStrip = () => { const row = [...new Set([...ROLES].sort((a, b) => a.posted - b.posted).map(r => r.firm))].slice(0, 16).map(n => `<span class="mq-item">${logo(n)}${esc(n)}</span>`).join('');
+  $('#mq').innerHTML = `<div class="mq-row">${row}</div><div class="mq-row" aria-hidden="true">${row}</div>`; };
 $$('.js-mail').forEach(a => { a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; });
 /* home hero preview: the newest open roles */
 const heroRoles = () => { $('#heroRoles').innerHTML = [...ROLES].sort((a, b) => a.posted - b.posted).slice(0, 5).map(r => `<li>${logo(r.firm)}<div><b>${esc(r.title)}</b><span>${esc(r.firm)} · ${esc(r.type)} · ${esc(r.loc)}</span></div><em class="${r.due && daysTo(r.due) <= 10 ? 'soon' : ''}">${r.due ? 'Closes ' + short(r.due) : posted(r.posted)}</em><span class="aw-in">${r.url ? 'Apply' : 'In'}</span></li>`).join(''); };
-heroRoles();
+heroRoles(); firmStrip();
 /* live roles: jobs.json is written by fetch-jobs.mjs from firms' public job-board feeds */
 fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
   if (!j?.roles?.length) return;
   const have = new Set(ROLES.map(r => r.id));
   j.roles.forEach(r => { if (r.domain && !DOMAINS[r.firm]) DOMAINS[r.firm] = r.domain; });
   j.roles.map(r => ({ ...r, firm: firmName(r.firm), title: roleTitle(r.title), url: cleanUrl(r.url) })).filter(isFinanceRole).map(r => ({ ...r, tier: tierOf(r), sec: PB_ROLE.test(r.title) ? 'PB' : r.firm === 'Point72' ? (/trad|quant/i.test(r.title) ? 'ST' : /research|analyst/i.test(r.title) ? 'ER' : null) : r.sec })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
-  buildFilters(); renderAll(); heroRoles();
+  buildFilters(); renderAll(); heroRoles(); firmStrip();
 }).catch(() => {});
 buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); renderQuiz(false); route(); initAuth();
 
@@ -1332,4 +1327,9 @@ function dress(root = document) {
 }
 dress();
 new MutationObserver(ms => { if (ms.some(m => m.addedNodes.length)) dress(); }).observe(document.body, { childList: true, subtree: true });
+/* Crimson-style entrance: blocks fade up 30px the first time they scroll into view, a short stagger within a group */
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('up-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+  $$('.hero-in > *, .band > .wrap > *:not(.hero-in):not(.feats), .feats > .feat').forEach(el => { el.style.setProperty('--i', [...el.parentNode.children].indexOf(el) % 4); el.classList.add('up'); io.observe(el); });
+}
 }

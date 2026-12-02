@@ -8,17 +8,17 @@
 :root{
   color-scheme:light;   /* light theme only, whatever the device setting */
   /* Offr brand colours: green and charcoal on a light warm ground */
-  --hi:#1F6B4A;          /* Offr green */
-  --hi-dark:#0F3D2A;     /* dark green: hovers, extrusion sides */
-  --hi-light:#4FB287;    /* green for text on dark backgrounds */
-  --char:#1E1B18;        /* charcoal */
-  --bg:#EEF0EF;
-  --s1:#F8F9F9;
+  --hi:#016030;          /* pine green: the one accent */
+  --hi-dark:#00431F;     /* pine green, hover */
+  --hi-light:#6CC08C;    /* green for text on deep black */
+  --char:#060606;        /* deep black */
+  --bg:#FDFDFD;          /* skeleton cream */
+  --s1:#FFFFFF;
   --s2:#FFFFFF;
-  --soft:#E4E8E6;
-  --ink:#151917;
-  --muted:#525A56;
-  --faint:#838B87;
+  --soft:#F3F3F1;
+  --ink:#060606;
+  --muted:#3D3D3A;
+  --faint:#6B6B66;
   --link:var(--hi);
   --on-hi:#FFFFFF;
   --hl:transparent;
@@ -31,7 +31,7 @@
   /* hyperbloom: soft, glowing green blooms */
   /* hyperbloom: glowing blooms of neon, mint and medium green bleeding into dark green and black */
   --mint:#B4F7D2;--neon:#22A565;--mid:#22A565;--deep:#0B3B26;--black:#030605;
-  --font:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font:'Switzer',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:light}
@@ -741,7 +741,6 @@ input:not([type=checkbox]):not([type=radio]),textarea,button,select{-webkit-appe
 input[type=search]::-webkit-search-decoration,input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
 
 /* ================= audit pass 1 (1 Dec): no neon, no glass, no tiles, no pills ================= */
-:root{--faint:#626A66}
 b,strong{font-weight:600}
 
 /* neon and glass gone */
@@ -944,7 +943,7 @@ h3,.evc-t,.round h4,.jobs h3,.fm-n b,.mq-track .mq-item{letter-spacing:0}
 /* ================= library "Launching Soon" (CONFIG.libraryLive = false) ================= */
 .libsoon{display:none}
 .lib-soon .libsoon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
-.lib-soon .libbar,.lib-soon #libBank,.lib-soon #libRes,.lib-soon .marquee{display:none !important}
+.lib-soon .libbar,.lib-soon #libBank,.lib-soon #libRes{display:none !important}
 .libsoon h2{font-size:clamp(28px,3vw,40px)}
 .libsoon .body{max-width:34em}
 .libsoon .sess{margin-top:0}
@@ -1170,7 +1169,6 @@ input::-webkit-calendar-picker-indicator{display:none !important}
 .file .muted{color:var(--muted)}
 
 /* ================= black type, plain logos (1 Dec) ================= */
-:root{--ink:#000;--muted:#333936;--faint:#5C6460}
 .logo{border-radius:6px;box-shadow:none}
 .logo.img{background:none;padding:0;box-shadow:none;border-radius:6px;overflow:hidden}
 .logo.img img{border-radius:6px}
@@ -1212,3 +1210,47 @@ input::-webkit-calendar-picker-indicator{display:none !important}
 .ndlg-in .btn{justify-self:start}
 @media(max-width:480px){.nav>a,.nav-b{padding:10px 8px;font-size:14px}}
 @media(max-width:380px){.nav>a,.nav-b{padding:10px 6px}}
+
+/* ================= editorial pass (3 Dec): cream, deep black, pine green; Garamond headlines; Crimson-style motion ================= */
+.lab{letter-spacing:0}
+/* blocks fade up 30px the first time they scroll into view (app.js adds .up / .up-in) */
+.up{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(0,0,.2,1),transform 1s cubic-bezier(0,0,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
+.up.up-in{opacity:1;transform:none}
+/* colour changes ease over .3s */
+.nav a,.nav-b,.linkbtn,.foot a,.acct,.arrows a{transition:color .3s cubic-bezier(.4,0,.2,1),background-color .3s cubic-bezier(.4,0,.2,1),border-color .3s cubic-bezier(.4,0,.2,1)}
+/* firm strip: an endless, slow loop of the firms hiring now */
+.marquee{grid-template-columns:auto minmax(0,1fr);gap:32px;padding-block:20px}
+.marquee .lab{margin:0;white-space:nowrap}
+.mq{overflow:hidden}
+.mq-track{display:flex;width:max-content;gap:0;animation:mq 75s linear infinite}
+.mq-row{display:flex}
+.mq-track .mq-item{padding-right:56px;font:500 20px/1.2 var(--font);color:var(--ink)}
+.mq:hover .mq-track{animation-play-state:paused}
+@media(max-width:600px){.marquee{grid-template-columns:minmax(0,1fr);gap:12px}.mq-track .mq-item{font-size:19px;padding-right:40px}}
+@media(prefers-reduced-motion:reduce){.up{opacity:1;transform:none;transition:none}.mq-track{animation:none}}
+
+/* ================= lifted pass (3 Dec): no grey hairline boxes; tiles and buttons sit on layered grey shadows ================= */
+:root{
+  --lift:0 1px 2px rgba(6,6,6,.06),0 4px 8px rgba(6,6,6,.05),0 12px 24px rgba(6,6,6,.07),0 24px 48px rgba(6,6,6,.06);
+  --btn-sh:0 1px 1px rgba(6,6,6,.10),0 2px 4px rgba(6,6,6,.10),0 6px 14px rgba(6,6,6,.12);
+  --btn-sh-up:0 1px 1px rgba(6,6,6,.10),0 4px 8px rgba(6,6,6,.12),0 12px 24px rgba(6,6,6,.14);
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+/* tiles: white on cream, lifted by the shadow instead of outlined */
+.appwin,.mini,.firmdetail,.res,.panel:not(form),.card,.role,.nav-m,.dd-menu{border-color:transparent;box-shadow:var(--lift)}
+.appwin{border:0}
+/* flipping tiles: the shadow sits on each face, so it turns with the card */
+.tst{background:none;border:0;padding:0}
+.tst .flip-face{background:#fff;padding:24px;box-shadow:var(--lift)}
+.tst-q{font-size:19px;line-height:1.45}
+.tst-q+.tst-reveal{font-size:16px;font-weight:600;color:var(--muted)}
+/* buttons: raised, with a lit top edge and a darker bottom edge; lift on hover, sink on press */
+.btn{border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.22),var(--btn-sh);
+  transition:background-color .3s var(--ease),color .3s var(--ease),transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn:hover{border-color:transparent;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -2px 0 rgba(0,0,0,.22),var(--btn-sh-up)}
+.btn:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(0,0,0,.25),0 1px 1px rgba(6,6,6,.10)}
+.btn.ghost,.btn.ghost:hover,.hero .btn.ghost{background:#fff;border-color:transparent;box-shadow:inset 0 -2px 0 rgba(6,6,6,.08),var(--btn-sh)}
+.btn.ghost:hover{box-shadow:inset 0 -2px 0 rgba(6,6,6,.08),var(--btn-sh-up)}
+.btn.ghost:active{box-shadow:inset 0 2px 4px rgba(6,6,6,.14),0 1px 1px rgba(6,6,6,.08)}
+.btn[disabled],.btn[disabled]:hover,.btn[disabled]:active{box-shadow:none;transform:none}
+@media(prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transform:none}}
