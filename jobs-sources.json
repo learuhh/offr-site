@@ -1,4 +1,5 @@
 {
+  "_checked": "checked: postings read by hand in a browser (2 Dec 2026). \"closed\" drops the role; a type overrides the label.",
   "keep": {
     "locations": "singapore|hong kong",
     "titles": "\\binterns?\\b|internship|summer analyst|summer associate|off[- ]?cycle|placement|industrial attachment|insight|graduate|new grad|\\b20\\d\\d grads?\\b|analyst program|full[- ]time analyst",
@@ -260,5 +261,14 @@
       "titles": "\\binterns?\\b|internship|analyst|graduate|trainee|program|attachment|placement|off[- ]?cycle",
       "exclude": "senior|vice president|director|\\bvp\\b|manager|\\bhead\\b|\\blead\\b|principal|partner|executive|officer|specialist|counsel"
     }
-  ]
+  ],
+  "checked": {
+    "https://jobs.lever.co/ambergroup/a4df0b48-88f8-4cd9-9084-e211bdb0027e": "closed",
+    "https://jobs.scotiabank.com/job/x/607803517/": "closed",
+    "https://jobs.scotiabank.com/job/Singapore-Intern%2C-FICC-Sales-and-Trading-01-048583/607759717/?feedId=354060": "closed",
+    "https://eurazeo.csod.com/ux/ats/careersite/1/home/requisition/208?c=eurazeo": "closed",
+    "https://forms.monday.com/forms/5d0eef6bd9f9b184b98cf8fb1b87cc72?r=use1": "closed",
+    "https://forms.monday.com/forms/1d551e8ed0dd0101f1e8fbdcd8a27436?r=use1": "closed",
+    "https://careers.point72.com/CSJobDetail?jobName=2027-asia-investment-services-internship&jobCode=IVS-0015521": "Summer"
+  }
 }

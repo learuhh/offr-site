@@ -635,7 +635,7 @@ function fgroup(el, key, opts) {
 }
 function buildFilters() {
   fgroup($('#fSector'), 'sec', [...[...BANK_SECS, 'PB'].map(k => [k, SECTORS[k].name]), ['OTHER', 'Other Finance']]);
-  fgroup($('#fType'), 'type', [['Summer', 'Summer'], ['Off-Cycle', 'Off-Cycle'], ['Part-Time', 'Part-Time'], ['Graduate', 'Graduate']]);
+  fgroup($('#fType'), 'type', [['Summer', 'Summer'], ['Off-Cycle', 'Off-Cycle'], ['Internship', 'Dates Not Stated'], ['Part-Time', 'Part-Time'], ['Graduate', 'Graduate']]);
   fgroup($('#fLoc'), 'loc', [['Singapore', 'Singapore'], ['Hong Kong', 'Hong Kong']]);
 }
 $('#rQ').oninput = e => { jf.q = e.target.value.trim().toLowerCase(); renderJobs(); };

@@ -15,7 +15,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const here = p => new URL(p, import.meta.url);
-const { sources, keep } = JSON.parse(readFileSync(process.env.SOURCES || here('./jobs-sources.json'), 'utf8'));
+const { sources, keep, checked = {} } = JSON.parse(readFileSync(process.env.SOURCES || here('./jobs-sources.json'), 'utf8'));
 const where = new RegExp(keep.locations, 'i');
 const what = new RegExp(keep.titles, 'i');
 const skip = new RegExp(keep.exclude, 'i');
@@ -27,14 +27,26 @@ const get = async url => {
   return r.json();
 };
 
-// each reader returns [{ title, loc, url, posted }]
+// each reader returns [{ title, loc, url, posted, text? }]; text is the posting's own description, when the feed gives it
+const plain = h => dec(dec(String(h || '')).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+// MyCareersFuture search results carry no description: fetched only for the jobs we keep
+const CLOSED = /no longer accepting|not accepting (?:any )?(?:further )?applica|job is (?:no longer|not) available|posting (?:has|might have) (?:been )?closed|might have closed|position has been filled|submissions for this form are now closed|this job has expired|job has been closed/i;
+const page = async url => {
+  try {
+    const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(15000) });
+    if (r.status === 404 || r.status === 410) return { closed: true, text: '' };
+    const text = r.ok ? plain((await r.text()).slice(0, 300000).replace(/<(script|style)(?![^>]*ld\+json)[\s\S]*?<\/\1>/gi, ' ')) : '';
+    return { closed: CLOSED.test(text), text };
+  } catch (e) { return { closed: false, text: '' }; }
+};
+const mcfText = async id => { try { return plain((await get(`https://api.mycareersfuture.gov.sg/v2/jobs/${id}`)).description); } catch (e) { return ''; } };
 const readers = {
-  greenhouse: async s => (await get(`https://boards-api.greenhouse.io/v1/boards/${s.board}/jobs`)).jobs
-    .map(j => ({ title: j.title, loc: j.location?.name || '', url: j.absolute_url, posted: j.first_published || j.updated_at })),
+  greenhouse: async s => (await get(`https://boards-api.greenhouse.io/v1/boards/${s.board}/jobs?content=true`)).jobs
+    .map(j => ({ title: j.title, loc: j.location?.name || '', url: j.absolute_url, posted: j.first_published || j.updated_at, text: plain(j.content) })),
   lever: async s => (await get(`https://api.lever.co/v0/postings/${s.board}?mode=json`))
-    .map(j => ({ title: j.text, loc: j.categories?.location || '', url: j.hostedUrl, posted: new Date(j.createdAt).toISOString() })),
+    .map(j => ({ title: j.text, loc: j.categories?.location || '', url: j.hostedUrl, posted: new Date(j.createdAt).toISOString(), text: [j.descriptionPlain, ...(j.lists || []).map(l => l.text + ' ' + plain(l.content)), j.additionalPlain].join(' ') })),
   ashby: async s => (await get(`https://api.ashbyhq.com/posting-api/job-board/${s.board}`)).jobs
-    .map(j => ({ title: j.title, loc: [j.location, ...(j.secondaryLocations || []).map(l => l.location)].join(' / '), url: j.jobUrl, posted: j.publishedAt })),
+    .map(j => ({ title: j.title, loc: [j.location, ...(j.secondaryLocations || []).map(l => l.location)].join(' / '), url: j.jobUrl, posted: j.publishedAt, text: j.descriptionPlain || '' })),
   // Oracle Recruiting Cloud (J.P. Morgan, Lazard): the same public search the careers site runs, 25 jobs a page
   oracle: async s => {
     const all = [];
@@ -53,7 +65,7 @@ const readers = {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const who = new RegExp(s.company, 'i');
     return (await r.json()).results.filter(j => who.test(j.postedCompany?.name || ''))
-      .map(j => ({ title: j.title, loc: 'Singapore', url: j.metadata.jobDetailsUrl, posted: j.metadata.newPostingDate }));
+      .map(j => ({ title: j.title, loc: 'Singapore', url: j.metadata.jobDetailsUrl, posted: j.metadata.newPostingDate, more: () => mcfText(j.uuid) }));
   },
   // MyCareersFuture across the whole market: every finance internship any Singapore employer posts there
   mcfsearch: async s => {
@@ -68,7 +80,7 @@ const readers = {
         await new Promise(r => setTimeout(r, 600));
       }
     }
-    return [...seen.values()].map(j => ({ firm: tidy(j.postedCompany.name), title: j.title, loc: 'Singapore', url: j.metadata.jobDetailsUrl, posted: j.metadata.newPostingDate }));
+    return [...seen.values()].map(j => ({ firm: tidy(j.postedCompany.name), title: j.title, loc: 'Singapore', url: j.metadata.jobDetailsUrl, posted: j.metadata.newPostingDate, more: () => mcfText(j.uuid) }));
   },
   // Public Telegram job channels, read through Telegram's own web preview (t.me/s/<channel>).
   // We keep the links the posts give; LinkedIn links are passed through as-is and never fetched.
@@ -98,7 +110,7 @@ const readers = {
         if (m2) {
           const real = links.filter(l => /^https?:/.test(l.url) && !/t\.me\//.test(l.url));
           const apply = real.filter(l => !/^https?:\/\/(www\.)?[^/]+\/?$/.test(l.url)).pop() || real.pop();
-          if (apply && !/t\.me\//.test(apply.url)) out.push({ firm: firmFrom(alias(m2[1].trim()), apply.url), title: m2[2].trim(), loc, url: apply.url, posted: when });
+          if (apply && !/t\.me\//.test(apply.url)) out.push({ firm: firmFrom(alias(m2[1].trim()), apply.url), title: m2[2].trim(), loc, url: apply.url, posted: when, text });
         }
       }
       before = (html.match(/data-before="?(\d+)/) || [])[1];
@@ -117,7 +129,7 @@ const tidy = n => n.replace(/\(?\b(pte\.?|private|ltd\.?|limited|llp|llc|inc\.?|
   .toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()).replace(/\b(Uob|Dbs|Ocbc|Gic|Kgi|Cgs|Hl|Ifast|Nbd|Ubs|Hsbc|Cimb)\b/g, w => w.toUpperCase());
 // sector from the title, for feeds that mix every kind of finance role
 const secOf = t => /private bank|wealth|family office/i.test(t) ? 'PB' : /m&a|investment bank|corporate finance|capital markets|\becm\b|\bdcm\b|advisory/i.test(t) ? 'IB' : /private equity|private credit|buyout|\bpe\b/i.test(t) ? 'PE' : /venture/i.test(t) ? 'VC' : /research|equity analyst/i.test(t) ? 'ER' : /trad|quant|markets|sales|treasury (?:and|&) markets|treasury.*(?:trading|markets)/i.test(t) ? 'ST' : /wealth|private bank|family office/i.test(t) ? 'PB' : null;
-const isGrad = t => /graduate|new grad|\b20\d\d grads?\b|analyst|program|trainee|management associate/i.test(t) && !/\bintern|attachment|placement/i.test(t);
+const isGrad = t => /graduate|new grad|\b20\d\d grads?\b|analyst|program|trainee|management associate/i.test(t) && !/\bintern|attachment|placement|summer|off[- ]?cycle/i.test(t);
 // a role is kept only when its link opens that exact posting, not a firm's careers or home page
 const cleanUrl = u => String(u || '').replace(/&amp;/g, '&').replace(/&amp;/g, '&').trim();
 const isPosting = u => {
@@ -170,7 +182,51 @@ const firmFrom = (name, url) => {
   const h = new URL(url).hostname.split('.').filter(x => !/^(www|jobs|careers?|fa|wd\d+|myworkdayjobs|com|sg|net|co|avature|yello)$/i.test(x))[0] || name;
   return HOSTS[h.toLowerCase()] || h.replace(/^./, c => c.toUpperCase());
 };
-const typeOf = t => isGrad(t) ? 'Graduate' : /part[- ]?time/i.test(t) ? 'Part-Time' : /off[- ]?cycle|\d+[- ]month|spring|autumn|winter|(?:jan|feb|mar|jul|aug|sep)\w*\s*[–-]/i.test(t) ? 'Off-Cycle' : 'Summer';
+const MON = 'jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec';
+const SPAN = `\\b(${MON})[a-z]*(?:\\/(?:${MON})[a-z]*)?\\.?(?:\\s+20\\d\\d)?\\s*(?:-|–|to)\\s*(${MON})`;
+const RANGE = new RegExp(SPAN, 'i');
+const TEXT_RANGE = new RegExp(`(?:duration|period|internship|from)[^.\\n]{0,30}?${SPAN}`, 'i');
+const WORDS = { three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+const LEN = /\b(\d{1,2})(?:\s*(?:-|–|to)\s*(\d{1,2}))?[- ]?(months?|weeks?)\b|\b(three|four|five|six|seven|eight|nine|ten|eleven|twelve)[- ](months?|weeks?)\b/gi;
+const nearRole = (text, i) => /intern|duration|period|program|placement|attachment|commit|tenure|contract|start|availab|at least|minimum|preferably/i.test(text.slice(Math.max(0, i - 90), i + 90));
+const lookback = (text, i) => /(last|past|within|previous|recent)\s+$/i.test(text.slice(Math.max(0, i - 20), i));   // "applied within the last 12 months"
+// longest internship length the text gives, in months (weeks count as a quarter-ish month)
+const lengthIn = text => Math.max(0, ...[...text.matchAll(LEN)].filter(m => nearRole(text, m.index) && !lookback(text, m.index))
+  .map(m => { const n = m[4] ? WORDS[m[4].toLowerCase()] : +(m[2] || m[1]); return /week/i.test(m[3] || m[5]) ? n / 4.3 : n; }).filter(n => n > 0 && n <= 12));
+const inSummer = r => /^(may|jun)/i.test(r[1]) && /^(jul|aug)/i.test(r[2]);
+// internship type from the title first, then the posting's own text; when nothing says, "Internship" instead of guessing Summer
+const typeOf = (t, text = '') => {
+  if (isGrad(t)) return 'Graduate';
+  if (/part[- ]?time/i.test(t)) return 'Part-Time';
+  if (/off[- ]?cycle|\d+[- ]month|spring|autumn|winter/i.test(t)) return 'Off-Cycle';
+  const r = t.match(RANGE) || text.match(TEXT_RANGE);   // "(Jan to May 2027)", "Duration: January - June 2027"
+  if (r) return inSummer(r) ? 'Summer' : 'Off-Cycle';
+  if (/summer/i.test(t)) return 'Summer';
+  const m = lengthIn(text);
+  if (/off[- ]?cycle/i.test(text) || m >= 4) return 'Off-Cycle';
+  if (/summer|10[- ]week/i.test(text) || m > 0) return 'Summer';
+  return 'Internship';
+};
+if (process.argv.includes('--test-types')) {   // node fetch-jobs.mjs --test-types
+  const eq = (a, b) => { if (a !== b) { console.error('FAIL', a, '!==', b); process.exitCode = 1; } };
+  eq(typeOf('Project Intern, Markets (Jan to May 2027)'), 'Off-Cycle');
+  eq(typeOf('Project Intern (Dec 2026 to May 2027)'), 'Off-Cycle');
+  eq(typeOf('Summer Analyst (Jun – Aug)'), 'Summer');
+  eq(typeOf('Summer Internship 2027'), 'Summer');
+  eq(typeOf('Investment Intern', 'This is a 6-month internship starting in January.'), 'Off-Cycle');
+  eq(typeOf('Investment Intern', 'Internship duration: 3 to 6 months'), 'Off-Cycle');
+  eq(typeOf('Investment Intern', 'A 10-week summer programme.'), 'Summer');
+  eq(typeOf('Investment Intern', 'You will have 12 months of experience in Excel.'), 'Internship');
+  eq(typeOf('Investment Intern'), 'Internship');
+  eq(typeOf('Graduate Analyst Programme'), 'Graduate');
+  eq(typeOf('Trading Intern', 'This internship will last for 6 weeks. Have you applied for the Trading Intern position within the last 12 months?'), 'Summer');
+  eq(typeOf('Placement', 'Start Date and Duration: May 2027; 12 Weeks'), 'Summer');
+  eq(typeOf('Business Excellence Internship', 'Duration : January - June 2027'), 'Off-Cycle');
+  eq(typeOf('Research Intern', 'Internship period: May/June 2027 to August 2027'), 'Summer');
+  eq(typeOf('Investment Intern', 'Availability to work at least three months, preferably for 6 months.'), 'Off-Cycle');
+  eq(typeOf('Economist Intern', 'commit to an initial three-month internship, with the possibility of extending for a total of up to six months'), 'Off-Cycle');
+  console.log(process.exitCode ? 'type tests failed' : 'type tests passed'); process.exit();
+}
 const locOf = l => (l.match(where) || [l])[0].replace(/^./, c => c.toUpperCase());
 const slug = s => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -182,7 +238,13 @@ for (const s of sources) {
     const raw = await readers[s.ats](s);
     if (process.env.DEBUG) console.log(s.firm, 'raw', raw.length, JSON.stringify(raw.slice(0, 3)));
     const jobs = raw.filter(j => where.test(j.loc) && t.test(j.title) && !x.test(j.title) && !skip.test(j.title));
-    for (const j of jobs) if (isPosting(cleanUrl(j.url)) && isFinanceRole({ firm: firmName(j.firm || s.firm), title: j.title })) out.push({ id: `live-${slug(j.firm || s.firm)}-${slug(j.url).slice(-24)}`, firm: firmName(j.firm || s.firm), title: roleTitle(j.title.trim()), sec: s.sec || secOf(j.title), tier: s.tier, type: typeOf(j.title), loc: locOf(j.loc), url: cleanUrl(j.url), domain: siteOf(cleanUrl(j.url)), posted: (j.posted || '').slice(0, 10) });
+    for (const j of jobs) if (j.more && isPosting(cleanUrl(j.url))) { j.text = await j.more(); await new Promise(r => setTimeout(r, 300)); }
+    // read the posting page itself when the feed gives no dates, or the link came from Telegram and may have gone stale
+    // (never LinkedIn, whose pages we only link to); a page that says the job is closed drops the role
+    for (const j of jobs) if ((s.ats === 'telegram' || typeOf(j.title, j.text || '') === 'Internship') && !/linkedin\.com/i.test(j.url) && isPosting(cleanUrl(j.url))) {
+      const pg = await page(cleanUrl(j.url)); j.closed = pg.closed; j.text = (j.text || '') + ' ' + pg.text; await new Promise(r => setTimeout(r, 300));
+    }
+    for (const j of jobs) if (!j.closed && checked[cleanUrl(j.url)] !== 'closed' && isPosting(cleanUrl(j.url)) && isFinanceRole({ firm: firmName(j.firm || s.firm), title: j.title })) out.push({ id: `live-${slug(j.firm || s.firm)}-${slug(j.url).slice(-24)}`, firm: firmName(j.firm || s.firm), title: roleTitle(j.title.trim()), sec: s.sec || secOf(j.title), tier: s.tier, type: checked[cleanUrl(j.url)] || typeOf(j.title, j.text || ''), loc: locOf(j.loc), url: cleanUrl(j.url), domain: siteOf(cleanUrl(j.url)), posted: (j.posted || '').slice(0, 10) });
     console.log(`${s.firm}: ${jobs.length}`);
   } catch (e) {
     console.log(`${s.firm}: skipped (${e.message})`);
@@ -191,7 +253,7 @@ for (const s of sources) {
 }
 
 // the same job often appears in several feeds: keep the first copy by link, then by firm + title
-const norm = u => u.replace(/([?&])utm_[^&#]*/gi, '$1').replace(/[?&]+$/, '').replace(/\/$/, '').toLowerCase();
+const norm = u => u.replace(/([?&])(?:utm_[^&#]*|source=[^&#]*|event=[^&#]*)/gi, '$1').replace(/[?&]+$/, '').replace(/\/$/, '').toLowerCase();
 const seenUrl = new Set(), seenName = new Set();
 const unique = out.filter(r => { const a = norm(r.url), b = (r.firm + '|' + r.title).toLowerCase(); if (seenUrl.has(a) || seenName.has(b)) return false; seenUrl.add(a); seenName.add(b); return true; });
 out.length = 0; out.push(...unique);
