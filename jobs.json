@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T18:03:09.217Z",
+ "updated": "2026-12-03T22:00:45.371Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -22,17 +22,6 @@
    "loc": "Hong Kong",
    "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210795711",
    "posted": "2026-10-08"
-  },
-  {
-   "id": "live-point72-709002-gh-jid-8959709002",
-   "firm": "Point72",
-   "title": "2027 Asia Economist Intern",
-   "sec": null,
-   "tier": "L",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://boards.greenhouse.io/point72/jobs/8959709002?gh_jid=8959709002",
-   "posted": "2026-11-24"
   },
   {
    "id": "live-point72-689002-gh-jid-8931689002",
@@ -286,6 +275,17 @@
    "posted": "2026-11-11"
   },
   {
+   "id": "live-schonfeld-o-schonfeld-jobs-8346893",
+   "firm": "Schonfeld",
+   "title": "2027 Core Operations Intern",
+   "sec": "ST",
+   "tier": "L",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://job-boards.greenhouse.io/schonfeld/jobs/8346893",
+   "posted": "2026-12-03"
+  },
+  {
    "id": "live-schonfeld-o-schonfeld-jobs-8346895",
    "firm": "Schonfeld",
    "title": "2027 Equity Middle Office Intern",
@@ -295,17 +295,6 @@
    "loc": "Hong Kong",
    "url": "https://job-boards.greenhouse.io/schonfeld/jobs/8346895",
    "posted": "2026-11-19"
-  },
-  {
-   "id": "live-schonfeld-o-schonfeld-jobs-8311597",
-   "firm": "Schonfeld",
-   "title": "2027 Index Rebalancing Quantitative Research Intern",
-   "sec": "ST",
-   "tier": "L",
-   "type": "Summer",
-   "loc": "Hong Kong",
-   "url": "https://job-boards.greenhouse.io/schonfeld/jobs/8311597",
-   "posted": "2026-10-22"
   },
   {
    "id": "live-schonfeld-o-schonfeld-jobs-8244307",
@@ -438,6 +427,51 @@
    "loc": "Singapore",
    "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/intern-bank-china-c95f7983da830737686a3c8aadc169bb",
    "posted": "2026-11-18"
+  },
+  {
+   "id": "live-pinpoint-asset-management-p-event-recommendedjobjd",
+   "firm": "Pinpoint Asset Management",
+   "title": "2027 Summer Analyst Internship (Pathway to 2028 Graduate Program – Analyst, Fundamental Research)",
+   "sec": "ER",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/2027-summer-analyst-internship-pinpoint-asset-management-f552bf41bb5dce5a79bc8887c7291ebf?source=MCF&event=RecommendedJobJD",
+   "posted": "2026-12-03"
+  },
+  {
+   "id": "live-pwc-p-jan-to-jun-27-739116wd",
+   "firm": "PwC",
+   "title": "Deals – Corporate Finance Off-Cycle Internship (Jan – Jun 27)",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Deals---Corporate-Finance-Off-Cycle-Internship--Jan-to-Jun-27-_739116WD",
+   "posted": "2026-12-03"
+  },
+  {
+   "id": "live-income-insurance-hareandamp-src-sns-10000",
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Investment (Private Markets)",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001085?utm_medium=jobshare&src=SNS-10000",
+   "posted": "2026-12-03"
+  },
+  {
+   "id": "live-partners-group-edit-6-months-1462797333",
+   "firm": "Partners Group",
+   "title": "Intern, Private Credit (6 Months)",
+   "sec": "PE",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://jobs.partnersgroup.com/job/Singapore-Intern,-Private-Credit-(6-months)/1462797333",
+   "domain": "partnersgroup.com",
+   "posted": "2026-12-03"
   },
   {
    "id": "live-ey-s-fdqpde5vkjuxrhriunlppg",
@@ -634,17 +668,6 @@
    "posted": "2026-12-01"
   },
   {
-   "id": "live-acpg-asset-management-com-jobs-view-4494784242",
-   "firm": "ACPG Asset Management",
-   "title": "Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494784242/",
-   "posted": "2026-11-25"
-  },
-  {
    "id": "live-sea-ltd-a-com-position-j02216622",
    "firm": "Sea",
    "title": "Intern, Finance (Jan–Jun 2027)",
@@ -777,6 +800,17 @@
    "loc": "Singapore",
    "url": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CampusHiring/job/169558",
    "posted": "2026-11-24"
+  },
+  {
+   "id": "live-acpg-asset-management-com-jobs-view-4494784242",
+   "firm": "ACPG Asset Management",
+   "title": "Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4494784242/",
+   "posted": "2026-11-25"
   },
   {
    "id": "live-standard-chartered-source-lilimitedlistings",
@@ -962,39 +996,6 @@
    "posted": "2026-11-11"
   },
   {
-   "id": "live-oxz-capital-com-jobs-view-4486568150",
-   "firm": "OXZ Capital",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4486568150/",
-   "posted": "2026-11-06"
-  },
-  {
-   "id": "live-caisse-de-d-p-t-et-placement-du-qu-bec-cdpq-com-jobs-view-4469761032",
-   "firm": "Caisse de dépôt et placement du Québec (CDPQ)",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4469761032/",
-   "posted": "2026-11-28"
-  },
-  {
-   "id": "live-capitaland-jan-27-jun-27-jr005111-1",
-   "firm": "CapitaLand",
-   "title": "Intern, Asset and Portfolio Management",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://capitaland.wd3.myworkdayjobs.com/en-US/CapitaLandGroup/job/Singapore-Central-Singapore/Intern--Investment---Asset-Management--CLASML--Jan-27---Jun-27-_JR005111-1",
-   "posted": "2026-11-29"
-  },
-  {
    "id": "live-blueorchard-com-jobs-view-4496319945",
    "firm": "BlueOrchard",
    "title": "Private Equity Intern",
@@ -1039,37 +1040,48 @@
    "posted": "2026-12-02"
   },
   {
-   "id": "live-kkr-com-jobs-view-4430213290",
-   "firm": "KKR",
-   "title": "Private Equity Intern",
+   "id": "live-partners-group-com-jobs-view-4496997789",
+   "firm": "Partners Group",
+   "title": "Private Credit Intern",
    "sec": "PE",
    "tier": "M",
    "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4430213290/",
-   "posted": "2026-11-22"
+   "url": "https://www.linkedin.com/jobs/view/4496997789/",
+   "posted": "2026-12-03"
   },
   {
-   "id": "live-citic-clsa-com-jobs-view-4493715954",
-   "firm": "CLSA",
-   "title": "Investment Analyst/Associate",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Hong Kong",
-   "url": "https://www.linkedin.com/jobs/view/4493715954/",
-   "posted": "2026-11-23"
-  },
-  {
-   "id": "live-esr-group-com-jobs-view-4494092661",
-   "firm": "ESR Group",
-   "title": "Asset Management Intern",
+   "id": "live-capitaland-investment-limited-cli-com-jobs-view-4491573695",
+   "firm": "CapitaLand",
+   "title": "Investment & Asset Management Intern",
    "sec": null,
    "tier": "M",
    "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494092661/",
-   "posted": "2026-11-24"
+   "url": "https://www.linkedin.com/jobs/view/4491573695/",
+   "posted": "2026-12-03"
+  },
+  {
+   "id": "live-b-capital-com-jobs-view-4488682548",
+   "firm": "B Capital",
+   "title": "Investor Relations Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4488682548/",
+   "posted": "2026-12-03"
+  },
+  {
+   "id": "live-euclid-transactional-com-jobs-view-4497302967",
+   "firm": "Euclid Transactional",
+   "title": "M&A Analyst",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4497302967/",
+   "posted": "2026-12-03"
   },
   {
    "id": "live-digitalbridge-com-jobs-view-4487074870",
@@ -1128,26 +1140,26 @@
    "posted": "2026-11-27"
   },
   {
-   "id": "live-allianz-global-investors-com-jobs-view-4491122373",
-   "firm": "Allianz Global Investors",
-   "title": "Private Equity Intern (Funds & Co-Investments)",
-   "sec": "PE",
+   "id": "live-caisse-de-d-p-t-et-placement-du-qu-bec-cdpq-com-jobs-view-4469761032",
+   "firm": "Caisse de dépôt et placement du Québec (CDPQ)",
+   "title": "Investment Intern",
+   "sec": null,
    "tier": "M",
    "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4491122373/",
-   "posted": "2026-11-17"
+   "url": "https://www.linkedin.com/jobs/view/4469761032/",
+   "posted": "2026-11-28"
   },
   {
-   "id": "live-macquarie-group-com-jobs-view-4465278994",
-   "firm": "Macquarie Capital",
-   "title": "Analyst",
+   "id": "live-capitaland-jan-27-jun-27-jr005111-1",
+   "firm": "CapitaLand",
+   "title": "Intern, Asset and Portfolio Management",
    "sec": null,
    "tier": "M",
-   "type": "Graduate",
+   "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4465278994/",
-   "posted": "2026-11-17"
+   "url": "https://capitaland.wd3.myworkdayjobs.com/en-US/CapitaLandGroup/job/Singapore-Central-Singapore/Intern--Investment---Asset-Management--CLASML--Jan-27---Jun-27-_JR005111-1",
+   "posted": "2026-11-29"
   },
   {
    "id": "live-tnb-aura-com-jobs-view-4491807719",
@@ -1205,15 +1217,37 @@
    "posted": "2026-11-21"
   },
   {
-   "id": "live-digitalbridge-com-jobs-view-4455779423",
-   "firm": "DigitalBridge",
+   "id": "live-kkr-com-jobs-view-4430213290",
+   "firm": "KKR",
    "title": "Private Equity Intern",
    "sec": "PE",
    "tier": "M",
    "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4455779423/",
-   "posted": "2026-11-13"
+   "url": "https://www.linkedin.com/jobs/view/4430213290/",
+   "posted": "2026-11-22"
+  },
+  {
+   "id": "live-citic-clsa-com-jobs-view-4493715954",
+   "firm": "CLSA",
+   "title": "Investment Analyst/Associate",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Hong Kong",
+   "url": "https://www.linkedin.com/jobs/view/4493715954/",
+   "posted": "2026-11-23"
+  },
+  {
+   "id": "live-esr-group-com-jobs-view-4494092661",
+   "firm": "ESR Group",
+   "title": "Asset Management Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4494092661/",
+   "posted": "2026-11-24"
   },
   {
    "id": "live-vertex-holdings-com-jobs-view-4490255559",
@@ -1282,15 +1316,26 @@
    "posted": "2026-11-16"
   },
   {
-   "id": "live-eurazeo-com-jobs-view-4487179334",
-   "firm": "Eurazeo",
-   "title": "Investment Intern",
-   "sec": null,
+   "id": "live-allianz-global-investors-com-jobs-view-4491122373",
+   "firm": "Allianz Global Investors",
+   "title": "Private Equity Intern (Funds & Co-Investments)",
+   "sec": "PE",
    "tier": "M",
    "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4487179334/",
-   "posted": "2026-11-10"
+   "url": "https://www.linkedin.com/jobs/view/4491122373/",
+   "posted": "2026-11-17"
+  },
+  {
+   "id": "live-macquarie-group-com-jobs-view-4465278994",
+   "firm": "Macquarie Capital",
+   "title": "Analyst",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4465278994/",
+   "posted": "2026-11-17"
   },
   {
    "id": "live-hongkong-land-com-jobs-view-4478826380",
@@ -1315,26 +1360,15 @@
    "posted": "2026-11-11"
   },
   {
-   "id": "live-b-capital-com-jobs-view-4488682548",
-   "firm": "B Capital",
-   "title": "Investor Relations Intern",
-   "sec": null,
+   "id": "live-digitalbridge-com-jobs-view-4455779423",
+   "firm": "DigitalBridge",
+   "title": "Private Equity Intern",
+   "sec": "PE",
    "tier": "M",
    "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4488682548/",
-   "posted": "2026-11-11"
-  },
-  {
-   "id": "live-cambridge-associates-com-jobs-view-4486051833",
-   "firm": "Cambridge Associates",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4486051833/",
-   "posted": "2026-11-04"
+   "url": "https://www.linkedin.com/jobs/view/4455779423/",
+   "posted": "2026-11-13"
   },
   {
    "id": "live-general-atlantic-com-jobs-view-4468165713",
@@ -1392,6 +1426,17 @@
    "posted": "2026-11-05"
   },
   {
+   "id": "live-eurazeo-com-jobs-view-4487179334",
+   "firm": "Eurazeo",
+   "title": "Investment Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4487179334/",
+   "posted": "2026-11-10"
+  },
+  {
    "id": "live-blueorchard-com-jobs-view-4486151308",
    "firm": "BlueOrchard",
    "title": "Investment Intern",
@@ -1425,15 +1470,15 @@
    "posted": "2026-11-03"
   },
   {
-   "id": "live-trirec-com-jobs-view-4483274929",
-   "firm": "Trirec",
+   "id": "live-cambridge-associates-com-jobs-view-4486051833",
+   "firm": "Cambridge Associates",
    "title": "Investment Intern",
    "sec": null,
    "tier": "M",
    "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4483274929/",
-   "posted": "2026-10-27"
+   "url": "https://www.linkedin.com/jobs/view/4486051833/",
+   "posted": "2026-11-04"
   },
   {
    "id": "live-openspace-capital-com-jobs-view-4484009719",
@@ -1458,17 +1503,6 @@
    "posted": "2026-10-28"
   },
   {
-   "id": "live-sun-venture-com-jobs-view-4478629908",
-   "firm": "Sun Venture",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4478629908/",
-   "posted": "2026-10-20"
-  },
-  {
    "id": "live-softbank-investment-advisers-com-jobs-view-4481635222",
    "firm": "Softbank Investment Advisers",
    "title": "Investment Analyst/Associate",
@@ -1489,6 +1523,17 @@
    "loc": "Singapore",
    "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/investment-executive-sea-team-cvc-asia-pacific-e06d32fdc5350d1a97d2a757f1f3beda?source=MCF&event=Search",
    "posted": "2026-10-24"
+  },
+  {
+   "id": "live-trirec-com-jobs-view-4483274929",
+   "firm": "Trirec",
+   "title": "Investment Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4483274929/",
+   "posted": "2026-10-27"
   },
   {
    "id": "live-kibo-invest-ource-mcfandevent-search",
@@ -1533,6 +1578,17 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4480958405/",
    "posted": "2026-10-19"
+  },
+  {
+   "id": "live-sun-venture-com-jobs-view-4478629908",
+   "firm": "Sun Venture",
+   "title": "Investment Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4478629908/",
+   "posted": "2026-10-20"
   }
  ]
 }
