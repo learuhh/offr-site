@@ -1250,13 +1250,13 @@ const firmStrip = () => { const fs = [...new Set([...ROLES].sort((a, b) => a.pos
   $('#mq').innerHTML = track(fs.slice(0, half), '') + track(fs.slice(half), ' rev'); };
 $$('.js-mail').forEach(a => { a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; });
 /* home hero preview: the newest open roles */
-const heroRoles = () => { $('#heroRoles').innerHTML = [...ROLES].sort((a, b) => a.posted - b.posted).slice(0, 5).map(r => `<li>${logo(r.firm)}<div><b>${esc(r.title)}</b><span>${esc(r.firm)} · ${esc(r.type)} · ${esc(r.loc)}</span></div><em class="${r.due && daysTo(r.due) <= 10 ? 'soon' : ''}">${r.due ? 'Closes ' + short(r.due) : posted(r.posted)}</em><span class="aw-in">${r.url ? 'Apply' : 'In'}</span></li>`).join(''); };
+const heroRoles = () => { $('#heroRoles').innerHTML = [...ROLES].sort((a, b) => a.posted - b.posted).slice(0, 5).map(r => `<li>${logo(r.firm)}<div><b>${esc(r.title)}</b><span>${esc(r.firm)} · ${esc(r.type)} · ${esc(r.loc)}</span></div><em class="${r.due && daysTo(r.due) <= 10 ? 'soon' : ''}">${r.due ? 'Closes ' + short(r.due) : posted(r.posted)}</em>${r.url ? `<a class="aw-in" href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="Apply: ${esc(r.title)} at ${esc(r.firm)}">Apply</a>` : '<a class="aw-in" href="#tracker">View</a>'}</li>`).join(''); };
 heroRoles(); firmStrip();
 /* live roles: jobs.json is written by fetch-jobs.mjs from firms' public job-board feeds */
 fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
   if (!j?.roles?.length) return;
   const have = new Set(ROLES.map(r => r.id));
-  j.roles.forEach(r => { if (r.domain && !DOMAINS[r.firm]) DOMAINS[r.firm] = r.domain; });
+  j.roles.forEach(r => { if (r.domain && !DOMAINS[r.firm]) DOMAINS[r.firm] = r.domain; if (r.logo && !LOGO_FILES[r.firm]) LOGO_FILES[r.firm] = r.logo; });
   j.roles.map(r => ({ ...r, firm: firmName(r.firm), title: roleTitle(r.title), url: cleanUrl(r.url) })).filter(isFinanceRole).map(r => ({ ...r, tier: tierOf(r), sec: PB_ROLE.test(r.title) ? 'PB' : r.firm === 'Point72' ? (/trad|quant/i.test(r.title) ? 'ST' : /research|analyst/i.test(r.title) ? 'ER' : null) : r.sec })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
   buildFilters(); renderAll(); heroRoles(); firmStrip();
 }).catch(() => {});

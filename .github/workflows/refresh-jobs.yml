@@ -1,10 +1,11 @@
-# Refreshes the job board every morning: runs fetch-jobs.mjs, and if the new list looks healthy,
+# Refreshes the job board twice a day (7am and noon Singapore): runs fetch-jobs.mjs, and if the new list looks healthy,
 # commits jobs.json so offr-sg.com shows today's roles. Can also be run by hand from the Actions tab.
 name: Refresh jobs
 
 on:
   schedule:
     - cron: '0 23 * * *'   # 23:00 UTC = 7am Singapore
+    - cron: '0 4 * * *'    # 04:00 UTC = noon Singapore
   workflow_dispatch:
 
 permissions:
@@ -47,8 +48,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add jobs.json
+          git add jobs.json logos
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Refresh jobs $(date -u +%F)"
+          git commit -m "Refresh jobs $(date -u +'%F %H:%M') UTC"
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true

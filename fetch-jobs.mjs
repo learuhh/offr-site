@@ -272,5 +272,40 @@ const idCount = {}; out.forEach(r => { idCount[r.id] = (idCount[r.id] || 0) + 1;
 out.forEach(r => { if (idCount[r.id] > 1) r.id = `live-${slug(r.firm)}-${slug(r.url.split('?')[0]).slice(-24)}`; });
 const dupIds = out.map(r => r.id).filter((id, i, a) => a.indexOf(id) !== i);
 if (dupIds.length) console.warn('Roles still sharing an id (one In/Out button would tick them all):', [...new Set(dupIds)]);
+// logos for firms the site has no picture of yet: find the firm's website (from the posting, app.js, or Clearbit's name lookup),
+// save its logo from logo.dev into logos/, and point the role at it. Firms with no match keep their letter tile.
+// Clearbit's suggest endpoint only gives the name -> domain; the picture itself comes from logo.dev with the site's own key.
+try {
+  const app = readFileSync(here('./app.js'), 'utf8');
+  const obj = re => { const m = app.match(re); return m ? Function(`return ${m[1]}`)() : {}; };
+  const LOGO_FILES = obj(/const LOGO_FILES = (\{[\s\S]*?\});/), DOMAINS = obj(/const DOMAINS = (\{[\s\S]*?\});/);
+  const key = (app.match(/logoKey:\s*'(pk_[^']+)'/) || [])[1];
+  const { existsSync, mkdirSync } = await import('node:fs');
+  mkdirSync(here('./logos/'), { recursive: true });
+  const first = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim().split(/\s+/)[0];
+  const lookup = async name => {
+    for (const q of [name, name.replace(/\s*\(.*?\)\s*/g, ' ').trim()]) {
+      const r = await fetch(`https://autocomplete.clearbit.com/v1/companies/suggest?query=${encodeURIComponent(q)}`).then(r => r.ok ? r.json() : []).catch(() => []);
+      const hit = r.find(c => c.domain && first(c.name) === first(name)); // shortcut: first-word match only, guards against a different company
+      if (hit) return hit.domain;
+    }
+  };
+  const done = {};
+  for (const r of out) {
+    if (LOGO_FILES[r.firm]) continue;
+    if (!(r.firm in done)) {
+      const file = `logos/${slug(r.firm)}.png`;
+      done[r.firm] = existsSync(here(`./${file}`)) ? file : null;
+      const domain = !done[r.firm] && key && (DOMAINS[r.firm] || r.domain || await lookup(r.firm));
+      if (domain) {
+        const res = await fetch(`https://img.logo.dev/${domain}?token=${key}&size=128&format=png&retina=true&fallback=404`).catch(() => null);
+        if (res?.ok) { writeFileSync(here(`./${file}`), Buffer.from(await res.arrayBuffer())); done[r.firm] = file; console.log(`logo: ${r.firm} <- ${domain}`); }
+        else console.log(`logo: ${r.firm} (${domain}) none found, letter tile`);
+      }
+    }
+    if (done[r.firm]) r.logo = done[r.firm];
+  }
+} catch (e) { console.log(`logos skipped (${e.message})`); }
+
 writeFileSync(process.env.OUT || here('./jobs.json'), JSON.stringify({ updated: new Date().toISOString(), roles: out }, null, 1));
 console.log(`\nWrote ${out.length} live roles to jobs.json`);
