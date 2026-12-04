@@ -8,12 +8,14 @@ const CONFIG = {
   supabaseKey: 'sb_publishable_ScnaHw75gdmcwBIJ8fzxwQ_T2iCnqnc',  // Supabase publishable (public) key. Safe to publish: row-level security decides what each account can read
   googleSignIn: false, // true shows Continue with Google (turn on the Google provider in Supabase first)
   fileCheckoutUrl: '', // Stripe payment link for one S$6 firm file. Leave blank until the legal read is in
+  forumLive: false,   // true shows the forum; false shows "Coming Soon" (its posts are still samples)
   libraryLive: false, // true shows the interview-question catalogue and guides; false shows "Launching Soon"
   logoKey: 'pk_Q8NPdZ_FQ1Gtukav5dLFQw' // logo.dev publishable key (pk_...). Blank = letter tiles instead of logos
 };
 const PRICE = { file: 6 };
 const AUTH = { sb: null, user: null, unlocks: new Set(), pass: false, index: {}, files: {} };
 if (!CONFIG.libraryLive) document.documentElement.classList.add('lib-soon');
+if (!CONFIG.forumLive) document.documentElement.classList.add('forum-soon');
 
 /* ---------- smooth scroll (Lenis 1.3.29, loaded from unpkg in index.html) ----------
    One driver: autoRaf. Hash links are left to our own router (no `anchors`), so views still swap.
@@ -396,22 +398,9 @@ const TIER_NAMES = { L: 'Large', M: 'Medium', S: 'Small' };
 
 /* ---------- events ---------- */
 const KINDS = { night: 'Offr Night', workshop: 'Workshop', clinic: 'Clinic' };
-const EVENTS = [
-  { id: 'e1', date: '2026-12-19', time: '7–9pm', kind: 'night', confirmed: true, short: 'Offr Night 01', title: 'Offr Night 01: Off the Record', place: 'NUS i3 Building', who: 'Any school, any year',
-    desc: 'Seniors who interned in IB, PE, VC and equity research talk through how they got in, what the work was really like, and what they\'d do differently. Small groups, with time for your questions.' },
-  { id: 'e2', date: '2027-01-09', time: '10am–1pm', kind: 'workshop', short: 'Technicals Workshop', title: 'Technicals for Boutique M&A Interviews', place: 'Central, venue to be confirmed', who: 'Anyone applying to IB or PE',
-    desc: 'The three statements, enterprise vs equity value, a simple DCF, and the questions small advisory firms actually ask. Bring a laptop.' },
-  { id: 'e3', date: '2027-01-20', time: '7:30–9:30pm', kind: 'clinic', short: 'CV Clinic', title: 'CV Clinic', place: 'Online', who: 'Anyone with a draft CV',
-    desc: 'Fifteen-minute CV reviews, one on one. Come with a draft, leave with a list of fixes.' },
-  { id: 'e4', date: '2027-01-23', time: '2–5pm', kind: 'workshop', short: 'Stock Pitch Workshop', title: 'Writing Your First Stock Pitch', place: 'Central, venue to be confirmed', who: 'ER and AM applicants',
-    desc: 'Pick a listed company, build a simple view and pitch it in five minutes. Feedback from seniors who did research internships.' },
-  { id: 'e5', date: '2027-02-05', time: '6:30–9pm', kind: 'night', photo: 'fair', price: 'S$20', short: 'Offr Night 02', title: 'Offr Night 02: Meet the Firms', place: 'Venue to be confirmed', who: 'Any school, S$20 a ticket',
-    desc: 'Career-fair style, but with boutique advisers, small funds and family offices. MDs and hiring managers on the floor.' },
-  { id: 'e6', date: '2027-02-27', time: '10am–1pm', kind: 'workshop', short: 'Paper LBO Workshop', title: 'Paper LBOs and PE Case Basics', place: 'Central, venue to be confirmed', who: 'PE applicants',
-    desc: 'How a buyout works on one page, then a timed paper LBO in pairs.' },
-  { id: 'e7', date: '2027-03-13', time: '9:30am–5pm', kind: 'clinic', short: 'Mock Interview Day', title: 'Mock Interview Day', place: 'Venue to be confirmed', who: 'Anyone with interviews coming up',
-    desc: 'Back-to-back technical and fit interviews with seniors, with written feedback after each one.' }
-];
+// No event is confirmed yet (4 Dec 2026), so Events, the home panel and What We Do 03 say Coming Soon.
+// To list one: add { id, date, time, kind, confirmed, short, title, place, who, desc } here and restore the home panel's When/Where/Who (see ../offr-site-before-soon).
+const EVENTS = [];
 const ev = { from: iso(today), type: 'all', view: 'agenda', shown: 6, weeks: 6 };
 const byType = () => EVENTS.filter(e => ev.type === 'all' || e.kind === ev.type).sort((a, b) => a.date.localeCompare(b.date));
 const dayLabel = s => `${fmt(s, { weekday: 'short' })} ${parse(s).getDate()} ${fmt(s, { month: 'short' })}`;
@@ -484,7 +473,7 @@ $('[data-view=events]').addEventListener('click', e => { const b = e.target.clos
 $('#evDlg').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close]')) e.currentTarget.close(); });
 function renderFeature() {
   const e = EVENTS.filter(x => x.confirmed && daysTo(x.date) >= 0).sort((a, b) => a.date.localeCompare(b.date))[0];
-  if (!e) { $('#feature').hidden = true; return; }
+  if (!e) return; // no confirmed event: the panel keeps its Coming Soon text
   $('#feature .f-title').textContent = e.title;
   $('#feature .f-when').textContent = `${fullDate(e.date)}, ${e.time}`;
   $('#feature .f-where').textContent = e.place;

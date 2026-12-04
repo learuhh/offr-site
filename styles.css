@@ -2333,3 +2333,14 @@ input::-webkit-calendar-picker-indicator{display:none !important}
 .fx .wrap{max-width:1280px;margin-inline:auto}
 
 /* ================= end forum ================= */
+
+/* ---------- coming soon (4 Dec): Events and the Forum are one big banner until they're real ---------- */
+.evsoon{min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:grid;place-items:center}
+.evsoon h1{font-size:clamp(72px,13vw,200px);line-height:.92;letter-spacing:-.035em}
+.evsoon .soon-k{font-size:clamp(18px,1.6vw,22px);font-weight:500;color:rgba(255,255,255,.72);margin-bottom:12px}
+.evsoon .lede{max-width:40ch;margin:clamp(28px,3vw,44px) auto 0;font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:rgba(255,255,255,.78)}
+.evsoon .btn{margin-top:32px}
+.fsoon{background:linear-gradient(rgba(4,14,10,.3),rgba(4,14,10,.3)),#09261C url(photos/g-2.jpg) center/cover no-repeat}
+.forum-soon #fsub,.forum-soon #fmain{display:none}
+html:not(.forum-soon) .fsoon{display:none}
+.feature .f-soon{margin:16px 0 28px;max-width:36ch;line-height:1.5}
