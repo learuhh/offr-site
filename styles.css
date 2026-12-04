@@ -2344,3 +2344,15 @@ input::-webkit-calendar-picker-indicator{display:none !important}
 .forum-soon #fsub,.forum-soon #fmain{display:none}
 html:not(.forum-soon) .fsoon{display:none}
 .feature .f-soon{margin:16px 0 28px;max-width:36ch;line-height:1.5}
+
+/* ---------- empty tracker tutorial (4 Dec): a faded example with a "how it works" card floating over it ---------- */
+.tut{position:relative;min-height:380px;padding:8px 0 24px}
+.tut-demo{position:relative;opacity:.42;filter:saturate(.6);pointer-events:none;user-select:none}
+.tut-ic{display:inline-grid;place-items:center;width:28px;height:28px;background:var(--ink);color:#fff;font-size:13px;font-weight:600}
+.tut-st{display:inline-block;padding:4px 10px;border:1px solid var(--line);font-size:14px}
+.tut-pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100% - 32px));background:var(--bg);padding:28px 28px 24px;box-shadow:var(--lift,0 1px 2px rgba(6,6,6,.08),0 8px 24px rgba(6,6,6,.12),0 24px 48px rgba(6,6,6,.10))}
+.tut-pop h3{font-size:24px;margin:6px 0 14px}
+.tut-pop ol{margin:0 0 20px;padding-left:1.25em;line-height:1.55;list-style:decimal}
+.tut-pop li+li{margin-top:6px}
+.tut-cta{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.tut-demo{display:none}.tut-pop{position:static;transform:none;width:auto}}

@@ -704,6 +704,11 @@ function dueText(a) {
   return `<span class="due${n >= 0 && n <= 3 ? ' soon' : n < 0 ? ' gone' : ''}">${short(a.due)}</span> <span class="muted">${n === 0 ? 'today' : n > 0 ? 'in ' + n + 'd' : -n + 'd ago'}</span>`;
 }
 const stageSel = a => `<select data-act="stage" aria-label="Stage for ${esc(a.role)}">${STAGES.map(([v, l]) => `<option value="${v}"${v === a.status ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
+// empty tracker: a faded example of a filled-in tracker, with a "how it works" card floating over it (kinds of firm, never real ones)
+const TUT_ROWS = [['Global Bank', 'Summer Analyst, Investment Banking', 'Interviewing', 'Rd 2 on Thu', 'Superday next week, revise DCF'],
+  ['Boutique Adviser', 'M&A Intern', 'Applied', 'Applied 2 Dec', ''], ['Family Office', 'Investment Intern', 'Saved', 'Closes 15 Dec', '']];
+const tutorial = () => `<div class="tut"><div class="tut-demo" aria-hidden="true"><table class="apps"><thead><tr><th>Firm</th><th>Role</th><th>Stage</th><th>Next</th><th>Notes</th></tr></thead><tbody>${TUT_ROWS.map(([f, r, s, d, n]) => `<tr><td class="firmcell"><div class="fc"><span class="tut-ic">${f[0]}</span>${f}</div></td><td>${r}</td><td><span class="tut-st">${s}</span></td><td>${d}</td><td class="muted">${n}</td></tr>`).join('')}</tbody></table></div>
+<div class="tut-pop" role="note"><p class="lab">How It Works</p><h3>Your Applications Will Show Here</h3><ol><li>Tap In on a role in Browse Roles, or add one yourself.</li><li>Move it along as you hear back: Applied, Interviewing, Offer.</li><li>Open its File to log every round, date and note.</li></ol><div class="tut-cta"><a class="btn" href="#tracker">Browse Roles</a><button type="button" class="btn ghost" id="tutAdd">Add an Application</button></div></div></div>`;
 function renderMine() {
   const c = v => apps.filter(a => a.status === v).length;
   const sent = apps.filter(a => a.status !== 'saved').length, heard = c('interview') + c('offer');
@@ -711,7 +716,7 @@ function renderMine() {
     .map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
   $$('[data-lv]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lv === layout)));
   const sorted = apps.slice().sort((a, b) => STAGES.findIndex(s => s[0] === a.status) - STAGES.findIndex(s => s[0] === b.status) || (a.due || '9').localeCompare(b.due || '9'));
-  if (!apps.length) { $('#mine').innerHTML = '<p class="empty">Nothing here yet. Tap In on a role, or add one yourself.</p>'; return; }
+  if (!apps.length) { $('#mine').innerHTML = tutorial(); return; }
   if (layout === 'list') {
     $('#mine').innerHTML = `<div class="tscroll"><table class="apps"><thead><tr><th>Firm</th><th>Role</th><th>Stage</th><th>Deadline</th><th>Applied</th><th>Notes</th><th></th></tr></thead><tbody>${sorted.map(a => `<tr data-id="${esc(a.id)}">
 <td class="firmcell"><div class="fc">${logo(a.firm)}${esc(a.firm)}</div></td><td class="rolecell">${a.link ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.role)} <i class="ic ic-ext" aria-hidden="true"></i></a>` : esc(a.role)}</td><td>${stageSel(a)}</td>
@@ -729,6 +734,7 @@ $('#mine').addEventListener('change', e => {
   saveApps(); renderAll(); toast(`Moved to ${stageName(a.status)}`);
 });
 $('#mine').addEventListener('click', e => {
+  if (e.target.closest('#tutAdd')) { openForm(null); $('#appForm').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   const b = e.target.closest('button[data-act]'); if (!b) return;
   const id = b.closest('[data-id]').dataset.id, i = apps.findIndex(x => x.id === id), a = apps[i];
   if (b.dataset.act === 'file') { openFile(id); return; }
