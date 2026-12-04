@@ -15,8 +15,8 @@ const { roles } = JSON.parse(readFileSync(here('./jobs.json'), 'utf8'));
 const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID, dry = !!process.env.DRY || !token || !chat;
 const MAX = 40;   // most roles in one run; anything over is recorded as posted, so a big day never floods the channel
 
-const SECTORS = [['IB', 'Investment Banking'], ['PE', 'Private Equity'], ['VC', 'Venture Capital'], ['ER', 'Equity Research'],
-  ['ST', 'Sales & Trading'], ['PB', 'Private Banking & Wealth'], ['OTHER', 'Other Finance']];
+const SECTORS = [['IB', 'Investment Banking 🏦'], ['PE', 'Private Equity 💼'], ['VC', 'Venture Capital 🚀'], ['ER', 'Equity Research 📊'],
+  ['ST', 'Sales & Trading 📈'], ['PB', 'Private Banking & Wealth 💎'], ['OTHER', 'Other Finance 🗂️']];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const today = new Date().toISOString().slice(0, 10);
 const open = r => !r.due || r.due >= today;
@@ -38,15 +38,16 @@ if (!post.length) { console.log('No new roles.'); save(live.map(r => r.id)); pro
 // one line per role: firm, the role (linked to its application page), and its type and place when they add something
 const line = r => {
   const bits = [r.type && r.type !== 'Internship' ? r.type : '', r.loc && r.loc !== 'Singapore' ? r.loc : ''].filter(Boolean).join(' · ');
-  return `• <b>${esc(r.firm)}</b> – <a href="${esc(r.url)}">${esc(r.title)}</a>${bits ? ` <i>(${esc(bits)})</i>` : ''}`;
+  return `- <b>${esc(r.firm)}</b> – <a href="${esc(r.url)}">${esc(r.title)}</a>${bits ? ` <i>(${esc(bits)})</i>` : ''}`;
 };
 const blocks = SECTORS.map(([k, name]) => {
   const list = post.filter(r => (SECTORS.some(([s]) => s === r.sec) ? r.sec : 'OTHER') === k).sort((a, b) => a.firm.localeCompare(b.firm));
-  return list.length ? `<b>${name}</b> (${list.length})\n${list.map(line).join('\n')}` : '';
+  return list.length ? `<b>${esc(name)}:</b>\n${list.map(line).join('\n')}` : '';
 }).filter(Boolean);
 
-const date = new Date().toLocaleDateString('en-SG', { timeZone: 'Asia/Singapore', weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
-const head = `<b>New finance roles, ${date}</b>`;
+// 4/12/2026 Job Scrape, in Singapore time
+const [{ value: dd }, , { value: mm }, , { value: yyyy }] = new Intl.DateTimeFormat('en-SG', { timeZone: 'Asia/Singapore', day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(new Date());
+const head = `<b>${+dd}/${+mm}/${yyyy} Job Scrape 🔎</b>`;
 const foot = 'Track every application free: offr-sg.com';
 // Telegram caps a message at 4096 characters: split between sectors (or between lines in a huge sector)
 const messages = [];
