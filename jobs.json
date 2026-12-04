@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T04:09:23.251Z",
+ "updated": "2026-12-04T11:28:21.251Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -1020,18 +1020,6 @@
    "posted": "2026-11-11"
   },
   {
-   "id": "live-blueorchard-com-jobs-view-4496319945",
-   "firm": "BlueOrchard",
-   "title": "Private Equity Intern",
-   "sec": "PE",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4496319945/",
-   "posted": "2026-11-30",
-   "logo": "logos/blueorchard.png"
-  },
-  {
    "id": "live-siemens-com-jobs-view-4486060983",
    "firm": "Siemens",
    "title": "Investment Intern",
@@ -1113,15 +1101,27 @@
    "logo": "logos/euclid-transactional.png"
   },
   {
-   "id": "live-digitalbridge-com-jobs-view-4487074870",
-   "firm": "DigitalBridge",
-   "title": "Investor Relations Analyst",
+   "id": "live-evolution-data-centres-ource-mcfandevent-search",
+   "firm": "Evolution Data Centres",
+   "title": "Analyst, Investment & Strategy",
    "sec": null,
    "tier": "M",
    "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4487074870/",
-   "posted": "2026-11-25"
+   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/analyst-investment-strategy-evolution-dc-capital-d6500e97b6107413d275eed2bc535583?source=MCF&event=Search",
+   "posted": "2026-12-04",
+   "logo": "logos/evolution-data-centres.png"
+  },
+  {
+   "id": "live-oneteam-com-jobs-view-4497509362",
+   "firm": "Oneteam",
+   "title": "Corporate Development & Investments Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4497509362/",
+   "posted": "2026-12-04"
   },
   {
    "id": "live-insignia-ventures-partners-insignia-vc-position-103",
@@ -1195,38 +1195,16 @@
    "logo": "logos/capitaland.png"
   },
   {
-   "id": "live-tnb-aura-com-jobs-view-4491807719",
-   "firm": "TNB Aura",
-   "title": "Investment Intern",
-   "sec": null,
+   "id": "live-blueorchard-com-jobs-view-4496319945",
+   "firm": "BlueOrchard",
+   "title": "Private Equity Intern",
+   "sec": "PE",
    "tier": "M",
    "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4491807719/",
-   "posted": "2026-11-18"
-  },
-  {
-   "id": "live-partners-group-com-jobs-view-4491860297",
-   "firm": "Partners Group",
-   "title": "Private Real Estate Investments Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4491860297/",
-   "posted": "2026-11-18"
-  },
-  {
-   "id": "live-saison-international-com-jobs-view-4491487061",
-   "firm": "Saison International",
-   "title": "Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4491487061/",
-   "posted": "2026-11-18",
-   "logo": "logos/saison-international.png"
+   "url": "https://www.linkedin.com/jobs/view/4496319945/",
+   "posted": "2026-11-30",
+   "logo": "logos/blueorchard.png"
   },
   {
    "id": "live-sg-growth-capital-com-jobs-view-4457449157",
@@ -1283,6 +1261,17 @@
    "url": "https://www.linkedin.com/jobs/view/4494092661/",
    "posted": "2026-11-24",
    "logo": "logos/esr-group.png"
+  },
+  {
+   "id": "live-digitalbridge-com-jobs-view-4487074870",
+   "firm": "DigitalBridge",
+   "title": "Investor Relations Analyst",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4487074870/",
+   "posted": "2026-11-25"
   },
   {
    "id": "live-vertex-holdings-com-jobs-view-4490255559",
@@ -1378,6 +1367,40 @@
    "posted": "2026-11-17"
   },
   {
+   "id": "live-tnb-aura-com-jobs-view-4491807719",
+   "firm": "TNB Aura",
+   "title": "Investment Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4491807719/",
+   "posted": "2026-11-18"
+  },
+  {
+   "id": "live-partners-group-com-jobs-view-4491860297",
+   "firm": "Partners Group",
+   "title": "Private Real Estate Investments Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4491860297/",
+   "posted": "2026-11-18"
+  },
+  {
+   "id": "live-saison-international-com-jobs-view-4491487061",
+   "firm": "Saison International",
+   "title": "Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4491487061/",
+   "posted": "2026-11-18",
+   "logo": "logos/saison-international.png"
+  },
+  {
    "id": "live-hongkong-land-com-jobs-view-4478826380",
    "firm": "Hongkong Land",
    "title": "Asset Management Intern",
@@ -1410,18 +1433,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4455779423/",
    "posted": "2026-11-13"
-  },
-  {
-   "id": "live-general-atlantic-com-jobs-view-4468165713",
-   "firm": "General Atlantic",
-   "title": "Investment Analyst",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4468165713/",
-   "posted": "2026-11-05",
-   "logo": "logos/general-atlantic.png"
   },
   {
    "id": "live-koru-partners-ource-mcfandevent-search",
@@ -1484,18 +1495,6 @@
    "logo": "logos/eurazeo.png"
   },
   {
-   "id": "live-blueorchard-com-jobs-view-4486151308",
-   "firm": "BlueOrchard",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4486151308/",
-   "posted": "2026-11-02",
-   "logo": "logos/blueorchard.png"
-  },
-  {
    "id": "live-banyan-group-com-jobs-view-4484633777",
    "firm": "Banyan Group",
    "title": "Analyst",
@@ -1532,16 +1531,16 @@
    "logo": "logos/cambridge-associates.png"
   },
   {
-   "id": "live-openspace-capital-com-jobs-view-4484009719",
-   "firm": "Openspace Capital",
-   "title": "Investment Intern",
+   "id": "live-general-atlantic-com-jobs-view-4468165713",
+   "firm": "General Atlantic",
+   "title": "Investment Analyst",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4484009719/",
-   "posted": "2026-10-27",
-   "logo": "logos/openspace-capital.png"
+   "url": "https://www.linkedin.com/jobs/view/4468165713/",
+   "posted": "2026-11-05",
+   "logo": "logos/general-atlantic.png"
   },
   {
    "id": "live-swc-global-com-jobs-view-4479973588",
@@ -1554,6 +1553,18 @@
    "url": "https://www.linkedin.com/jobs/view/4479973588/",
    "posted": "2026-10-28",
    "logo": "logos/swc-global.png"
+  },
+  {
+   "id": "live-blueorchard-com-jobs-view-4486151308",
+   "firm": "BlueOrchard",
+   "title": "Investment Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4486151308/",
+   "posted": "2026-11-02",
+   "logo": "logos/blueorchard.png"
   },
   {
    "id": "live-softbank-investment-advisers-com-jobs-view-4481635222",
@@ -1591,15 +1602,16 @@
    "posted": "2026-10-27"
   },
   {
-   "id": "live-kibo-invest-ource-mcfandevent-search",
-   "firm": "Kibo Invest",
-   "title": "Investment Analyst",
+   "id": "live-openspace-capital-com-jobs-view-4484009719",
+   "firm": "Openspace Capital",
+   "title": "Investment Intern",
    "sec": null,
    "tier": "M",
-   "type": "Graduate",
+   "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/investment-analyst-kibo-invest-86c2946ac12dcbb1c3e218f7b06f3d2e?source=MCF&event=Search",
-   "posted": "2026-10-17"
+   "url": "https://www.linkedin.com/jobs/view/4484009719/",
+   "posted": "2026-10-27",
+   "logo": "logos/openspace-capital.png"
   },
   {
    "id": "live-jsw-com-jobs-view-4477797582",
