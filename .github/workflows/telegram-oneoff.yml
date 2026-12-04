@@ -1,0 +1,41 @@
+# One-off Telegram post: the newest N roles in each sector from any saved job list, without touching the daily bot's memory.
+# Run by hand: Actions tab → "Telegram one-off post" → Run workflow (or: gh workflow run telegram-oneoff.yml -f ref=<commit> -f top=5).
+name: Telegram one-off post
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit whose jobs.json to post from (blank = the latest list)
+        required: false
+        default: ''
+      top:
+        description: Roles per sector
+        required: false
+        default: '5'
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Post
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          REF: ${{ inputs.ref }}
+          TOP: ${{ inputs.top }}
+        run: |
+          if [ -n "$REF" ]; then git show "$REF:jobs.json" > "$RUNNER_TEMP/jobs.json"; else cp jobs.json "$RUNNER_TEMP/jobs.json"; fi
+          JOBS="$RUNNER_TEMP/jobs.json" node post-telegram.mjs
