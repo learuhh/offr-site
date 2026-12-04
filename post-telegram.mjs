@@ -76,4 +76,4 @@ for (const text of messages) {
   await new Promise(res => setTimeout(res, 1500));
 }
 if (!TOP) save(new Set([...live.map(r => r.id), ...fresh.map(r => r.id)]));
-console.log(`Posted ${post.length} new roles in ${messages.length} message(s)${fresh.length > MAX ? `; ${fresh.length - MAX} more recorded without posting` : ''}.`);
+console.log(TOP ? `Posted the newest ${TOP} per sector: ${post.length} roles in ${messages.length} message(s).` : `Posted ${post.length} new roles in ${messages.length} message(s)${fresh.length > MAX ? `; ${fresh.length - MAX} more recorded without posting` : ''}.`);
