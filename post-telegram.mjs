@@ -39,9 +39,11 @@ const fresh = live.filter(r => !seen.has(r.id)).sort(newest);
 const post = TOP ? SECTORS.flatMap(([k]) => fresh.filter(r => secOf(r) === k).slice(0, TOP)) : fresh.slice(0, MAX);
 if (!post.length) { console.log('No new roles.'); if (!TOP) save(live.map(r => r.id)); process.exit(0); }
 
+// a date as d/m in Singapore time (4/12), or '' when it can't be read
+const dm = v => { const d = new Date(v); if (isNaN(d)) return ''; const [{ value: a }, , { value: b }] = new Intl.DateTimeFormat('en-SG', { timeZone: 'Asia/Singapore', day: 'numeric', month: 'numeric' }).formatToParts(d); return `${+a}/${+b}`; };
 // one line per role: firm, the role (linked to its application page), and its type and place when they add something
 const line = r => {
-  const bits = [r.type && r.type !== 'Internship' ? r.type : '', r.loc && r.loc !== 'Singapore' ? r.loc : ''].filter(Boolean).join(' · ');
+  const bits = [r.type && r.type !== 'Internship' ? r.type : '', r.loc && r.loc !== 'Singapore' ? r.loc : '', r.posted ? `posted ${dm(r.posted)}` : ''].filter(Boolean).join(' · ');
   return `- <b>${esc(r.firm)}</b> – <a href="${esc(r.url)}">${esc(r.title)}</a>${bits ? ` <i>(${esc(bits)})</i>` : ''}`;
 };
 const blocks = SECTORS.map(([k, name]) => {
@@ -49,9 +51,9 @@ const blocks = SECTORS.map(([k, name]) => {
   return list.length ? `<b>${esc(name)}:</b>\n${list.map(line).join('\n')}` : '';
 }).filter(Boolean);
 
-// 4/12/2026 Job Scrape, in Singapore time
+// 4/12/2026 Job Postings, in Singapore time
 const [{ value: dd }, , { value: mm }, , { value: yyyy }] = new Intl.DateTimeFormat('en-SG', { timeZone: 'Asia/Singapore', day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(new Date());
-const head = `<b>${+dd}/${+mm}/${yyyy} Job Scrape 🔎</b>`;
+const head = `<b>${+dd}/${+mm}/${yyyy} Job Postings 🔎</b>`;
 const foot = 'Track every application free: offr-sg.com';
 // Telegram caps a message at 4096 characters: split between sectors (or between lines in a huge sector)
 const messages = [];
