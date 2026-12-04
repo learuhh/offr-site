@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T11:28:21.251Z",
+ "updated": "2026-12-04T13:52:57.850Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -172,16 +172,16 @@
    "posted": "2026-08-25"
   },
   {
-   "id": "live-jump-trading-om-hr-job-gh-jid-8027922",
+   "id": "live-jump-trading-om-hr-job-gh-jid-8027941",
    "firm": "Jump Trading",
    "title": "Campus Quantitative Trader (Intern)",
    "sec": "ST",
    "tier": "L",
    "type": "Summer",
-   "loc": "Hong Kong",
-   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027922",
+   "loc": "Singapore",
+   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027941",
    "domain": "jumptrading.com",
-   "posted": "2026-08-24"
+   "posted": "2026-08-03"
   },
   {
    "id": "live-drw-e-io-drweng-jobs-8014915",
@@ -440,6 +440,89 @@
    "posted": "2026-11-18"
   },
   {
+   "id": "live-partners-group-edit-6-months-1462797333",
+   "firm": "Partners Group",
+   "title": "Intern, Private Credit (6 Months)",
+   "sec": "PE",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://jobs.partnersgroup.com/job/Singapore-Intern,-Private-Credit-(6-months)/1462797333",
+   "domain": "partnersgroup.com",
+   "posted": "2026-12-03"
+  },
+  {
+   "id": "live-blackrock-m-job-45831-104122693280",
+   "firm": "Blackrock",
+   "title": "Client Onboarding Analyst – SMA",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://careers.blackrock.com/job/-/-/45831/104122693280",
+   "domain": "blackrock.com",
+   "posted": "2026-12-04",
+   "logo": "logos/blackrock.png"
+  },
+  {
+   "id": "live-j-p-morgan-es-cx-1001-job-210803745",
+   "firm": "J.P. Morgan",
+   "title": "Global Payments Screening Operations (Japanese & Mandarin Speaker) – Analyst",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210803745",
+   "posted": "2026-12-04"
+  },
+  {
+   "id": "live-deutsche-bank-p-professional-job-75605",
+   "firm": "Deutsche Bank",
+   "title": "2027 DWS Graduate Program (P.A.C.E.) – Client Coverage Division – Singapore",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://careers.db.com/professionals/search-roles/?test.html%3Fkid%3D=linkedinjobwrap#/professional/job/75605",
+   "domain": "db.com",
+   "posted": "2026-12-04"
+  },
+  {
+   "id": "live-rwe-1460913533-feedid-323001",
+   "firm": "RWE",
+   "title": "Business Excellence Internship",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://jobs.rwe.com/RWE/job/Singapore-Business-Excellence-Internship-01-48619/1460913533/?feedId=323001",
+   "domain": "rwe.com",
+   "posted": "2026-12-02"
+  },
+  {
+   "id": "live-income-insurance-tes-cx-2001-job-23001062",
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Business Finance",
+   "sec": null,
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001062",
+   "posted": "2026-12-02",
+   "logo": "logos/income-insurance.png"
+  },
+  {
+   "id": "live-pwc-ip-jan-jun-27-724686wd-1",
+   "firm": "PwC",
+   "title": "One Deals Off-Cycle Internship (Jan – Jun 27)",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore---Marina-One/One-Deals-Off-Cycle-Internship--Jan---Jun-27-_724686WD-1",
+   "posted": "2026-12-02"
+  },
+  {
    "id": "live-pinpoint-asset-management-p-event-recommendedjobjd",
    "firm": "Pinpoint Asset Management",
    "title": "2027 Summer Analyst Internship (Pathway to 2028 Graduate Program – Analyst, Fundamental Research)",
@@ -475,16 +558,60 @@
    "logo": "logos/income-insurance.png"
   },
   {
-   "id": "live-partners-group-edit-6-months-1462797333",
-   "firm": "Partners Group",
-   "title": "Intern, Private Credit (6 Months)",
-   "sec": "PE",
+   "id": "live-pwc--may-jul-aug-27-777098wd",
+   "firm": "PwC",
+   "title": "General Assurance – Mid-Year Internship (May – Jul/Aug 27)",
+   "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Summer",
    "loc": "Singapore",
-   "url": "https://jobs.partnersgroup.com/job/Singapore-Intern,-Private-Credit-(6-months)/1462797333",
-   "domain": "partnersgroup.com",
-   "posted": "2026-12-03"
+   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/General-Assurance---Mid-Year-Internship--May---Jul-Aug-27-_777098WD",
+   "posted": "2026-12-01"
+  },
+  {
+   "id": "live-pwc--may-jul-aug-27-777218wd",
+   "firm": "PwC",
+   "title": "Risk Services – Regulatory Risk & Compliance Mid-Year Internship (May – Jul/Aug 27)",
+   "sec": null,
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Risk-Services---Regulatory-Risk---Compliance-Mid-Year-Internship--May---Jul-Aug-27-_777218WD",
+   "posted": "2026-12-01"
+  },
+  {
+   "id": "live-pwc--may-jul-aug-27-777321wd",
+   "firm": "PwC",
+   "title": "Financial Services Assurance – Mid-Year Internship (May – Jul/Aug 27)",
+   "sec": null,
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Financial-Services-Assurance---Mid-Year-Internship--May---Jul-Aug-27-_777321WD",
+   "posted": "2026-12-01"
+  },
+  {
+   "id": "live-citi--singapore-2027-26978295",
+   "firm": "Citi",
+   "title": "Markets – Sales and Trading, Full Time Analyst, Singapore – 2027",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://citi.wd5.myworkdayjobs.com/2/job/Singapore--Singapore/Markets---Sales-and-Trading--Full-Time-Analyst--Singapore---2027_26978295",
+   "posted": "2026-12-01"
+  },
+  {
+   "id": "live-citi-ampaign-apac-experienced",
+   "firm": "Citi",
+   "title": "APAC Rates Trading Middle Office Analyst",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://jobs.citi.com/job/-/-/287/100339354240?source=APPLICANT_SOURCE-3-354&utm_medium=job_posting&utm_campaign=apac_experienced",
+   "domain": "citi.com",
+   "posted": "2026-12-01"
   },
   {
    "id": "live-ey-s-fdqpde5vkjuxrhriunlppg",
@@ -545,39 +672,40 @@
    "posted": "2026-12-02"
   },
   {
-   "id": "live-rwe-1460913533-feedid-323001",
-   "firm": "RWE",
-   "title": "Business Excellence Internship",
+   "id": "live-deutsche-bank-s-professional-job-75723",
+   "firm": "Deutsche Bank",
+   "title": "IB – GEM (Global Emerging Market) Trader – Analyst",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://careers.db.com/professionals/search-roles/#/professional/job/75723",
+   "domain": "db.com",
+   "posted": "2026-11-25"
+  },
+  {
+   "id": "live-clifford-capital-obdetails-a6ad07905ca937",
+   "firm": "Clifford Capital",
+   "title": "Project Intern, Markets & Investor Services (MIS) Group (Jan to May 2027)",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://cliffordcapital.darwinbox.com/ms/candidatev2/main/careers/jobDetails/a6ad07905ca937?job_portal_name=a6964a47799a4b",
+   "posted": "2026-12-01",
+   "logo": "logos/clifford-capital.png"
+  },
+  {
+   "id": "live-clifford-capital-obdetails-a6abf53ac7ad8e",
+   "firm": "Clifford Capital",
+   "title": "Project Intern, Treasury Asset and Liability Management (Dec 2026 to May 2027)",
    "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://jobs.rwe.com/RWE/job/Singapore-Business-Excellence-Internship-01-48619/1460913533/?feedId=323001",
-   "domain": "rwe.com",
-   "posted": "2026-12-02"
-  },
-  {
-   "id": "live-income-insurance-tes-cx-2001-job-23001062",
-   "firm": "Income Insurance",
-   "title": "Summer Internship 2027 – Business Finance",
-   "sec": null,
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001062",
-   "posted": "2026-12-02",
-   "logo": "logos/income-insurance.png"
-  },
-  {
-   "id": "live-pwc-ip-jan-jun-27-724686wd-1",
-   "firm": "PwC",
-   "title": "One Deals Off-Cycle Internship (Jan – Jun 27)",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore---Marina-One/One-Deals-Off-Cycle-Internship--Jan---Jun-27-_724686WD-1",
-   "posted": "2026-12-02"
+   "url": "https://cliffordcapital.darwinbox.com/ms/candidatev2/main/careers/jobDetails/a6abf53ac7ad8e?job_portal_name=a6964a47799a4b",
+   "posted": "2026-12-01",
+   "logo": "logos/clifford-capital.png"
   },
   {
    "id": "live-hsbc-gtalent-job-x-1378767157",
@@ -626,144 +754,6 @@
    "loc": "Singapore",
    "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/investment-analyst-kmxk-investment-16bd0ddb3e4705b20f69aa2b452f7734?source=MCF&event=Search",
    "posted": "2026-12-01"
-  },
-  {
-   "id": "live-pwc--may-jul-aug-27-777098wd",
-   "firm": "PwC",
-   "title": "General Assurance – Mid-Year Internship (May – Jul/Aug 27)",
-   "sec": null,
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/General-Assurance---Mid-Year-Internship--May---Jul-Aug-27-_777098WD",
-   "posted": "2026-12-01"
-  },
-  {
-   "id": "live-pwc--may-jul-aug-27-777218wd",
-   "firm": "PwC",
-   "title": "Risk Services – Regulatory Risk & Compliance Mid-Year Internship (May – Jul/Aug 27)",
-   "sec": null,
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Risk-Services---Regulatory-Risk---Compliance-Mid-Year-Internship--May---Jul-Aug-27-_777218WD",
-   "posted": "2026-12-01"
-  },
-  {
-   "id": "live-pwc--may-jul-aug-27-777321wd",
-   "firm": "PwC",
-   "title": "Financial Services Assurance – Mid-Year Internship (May – Jul/Aug 27)",
-   "sec": null,
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Financial-Services-Assurance---Mid-Year-Internship--May---Jul-Aug-27-_777321WD",
-   "posted": "2026-12-01"
-  },
-  {
-   "id": "live-citi--singapore-2027-26978295",
-   "firm": "Citi",
-   "title": "Markets – Sales and Trading, Full Time Analyst, Singapore – 2027",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://citi.wd5.myworkdayjobs.com/2/job/Singapore--Singapore/Markets---Sales-and-Trading--Full-Time-Analyst--Singapore---2027_26978295",
-   "posted": "2026-12-01"
-  },
-  {
-   "id": "live-citi-ampaign-apac-experienced",
-   "firm": "Citi",
-   "title": "APAC Rates Trading Middle Office Analyst",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://jobs.citi.com/job/-/-/287/100339354240?source=APPLICANT_SOURCE-3-354&utm_medium=job_posting&utm_campaign=apac_experienced",
-   "domain": "citi.com",
-   "posted": "2026-12-01"
-  },
-  {
-   "id": "live-sea-ltd-a-com-position-j02216622",
-   "firm": "Sea",
-   "title": "Intern, Finance (Jan–Jun 2027)",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://career.sea.com/position/J02216622",
-   "domain": "sea.com",
-   "posted": "2026-11-25"
-  },
-  {
-   "id": "live-tnb-aura-com-jobs-view-4494909006",
-   "firm": "TNB Aura",
-   "title": "Corporate Development Analyst (Communication)",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494909006/",
-   "posted": "2026-11-25"
-  },
-  {
-   "id": "live-deutsche-bank-s-professional-job-75723",
-   "firm": "Deutsche Bank",
-   "title": "IB – GEM (Global Emerging Market) Trader – Analyst",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://careers.db.com/professionals/search-roles/#/professional/job/75723",
-   "domain": "db.com",
-   "posted": "2026-11-25"
-  },
-  {
-   "id": "live-clifford-capital-obdetails-a6ad07905ca937",
-   "firm": "Clifford Capital",
-   "title": "Project Intern, Markets & Investor Services (MIS) Group (Jan to May 2027)",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://cliffordcapital.darwinbox.com/ms/candidatev2/main/careers/jobDetails/a6ad07905ca937?job_portal_name=a6964a47799a4b",
-   "posted": "2026-12-01",
-   "logo": "logos/clifford-capital.png"
-  },
-  {
-   "id": "live-clifford-capital-obdetails-a6abf53ac7ad8e",
-   "firm": "Clifford Capital",
-   "title": "Project Intern, Treasury Asset and Liability Management (Dec 2026 to May 2027)",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://cliffordcapital.darwinbox.com/ms/candidatev2/main/careers/jobDetails/a6abf53ac7ad8e?job_portal_name=a6964a47799a4b",
-   "posted": "2026-12-01",
-   "logo": "logos/clifford-capital.png"
-  },
-  {
-   "id": "live-ocbc-kets-division-jr00012699",
-   "firm": "OCBC",
-   "title": "XVA Analyst – Global Markets Division",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://ocbc.wd102.myworkdayjobs.com/External/job/OCBC-Singapore/XVA-Analyst---Global-Markets-Division_JR00012699",
-   "posted": "2026-11-20"
-  },
-  {
-   "id": "live-clifford-capital-nuary-20to-20june-202027",
-   "firm": "Clifford Capital",
-   "title": "Project Intern, ESG and Operational Risk (January to June 2027)",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://cliffordcapital.darwinbox.com/ms/candidatev2/main/careers/jobDetails/a6aec32ff92d7f?custom_source=a698d752040a76&private=1&id=a6aec470ae360c&custom_type=a6982e3db5ab33&title=Project%20Intern,%20Operational%20Risk%20(January%20to%20June%202027)",
-   "posted": "2026-11-23",
-   "logo": "logos/clifford-capital.png"
   },
   {
    "id": "live-ey-s-ne87x6eyxycrjtkmaqdvma",
@@ -832,16 +822,27 @@
    "posted": "2026-11-25"
   },
   {
-   "id": "live-standard-chartered-source-lilimitedlistings",
-   "firm": "Standard Chartered",
-   "title": "2027 Treasury Intern (Summer) Singapore",
+   "id": "live-sea-ltd-a-com-position-j02216622",
+   "firm": "Sea",
+   "title": "Intern, Finance (Jan–Jun 2027)",
    "sec": null,
    "tier": "M",
-   "type": "Summer",
+   "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://jobs.standardchartered.com/job/2027-Treasury-Intern-Singapore/65460-en_GB?utm_source=lilimitedlistings",
-   "domain": "standardchartered.com",
-   "posted": "2026-11-19"
+   "url": "https://career.sea.com/position/J02216622",
+   "domain": "sea.com",
+   "posted": "2026-11-25"
+  },
+  {
+   "id": "live-tnb-aura-com-jobs-view-4494909006",
+   "firm": "TNB Aura",
+   "title": "Corporate Development Analyst (Communication)",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4494909006/",
+   "posted": "2026-11-25"
   },
   {
    "id": "live-partners-group-tern-6-months-1458359633",
@@ -868,28 +869,27 @@
    "logo": "logos/credit-agricole.png"
   },
   {
-   "id": "live-tikehau-capital-alentview-io-jobs-4gq6zb",
-   "firm": "Tikehau Capital",
-   "title": "Internship – Finance and Transformation – Singapore – Spring 2027",
+   "id": "live-ocbc-kets-division-jr00012699",
+   "firm": "OCBC",
+   "title": "XVA Analyst – Global Markets Division",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://ocbc.wd102.myworkdayjobs.com/External/job/OCBC-Singapore/XVA-Analyst---Global-Markets-Division_JR00012699",
+   "posted": "2026-11-20"
+  },
+  {
+   "id": "live-clifford-capital-nuary-20to-20june-202027",
+   "firm": "Clifford Capital",
+   "title": "Project Intern, ESG and Operational Risk (January to June 2027)",
    "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://tikehau-capital-career.talentview.io/jobs/4gq6zb",
-   "posted": "2026-11-18",
-   "logo": "logos/tikehau-capital.png"
-  },
-  {
-   "id": "live-point72-damp-jobcode-ivs-0015521",
-   "firm": "Point72",
-   "title": "2027 Asia Investment Services Internship",
-   "sec": null,
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://careers.point72.com/CSJobDetail?jobName=2027-asia-investment-services-internship&jobCode=IVS-0015521",
-   "domain": "point72.com",
-   "posted": "2026-11-18"
+   "url": "https://cliffordcapital.darwinbox.com/ms/candidatev2/main/careers/jobDetails/a6aec32ff92d7f?custom_source=a698d752040a76&private=1&id=a6aec470ae360c&custom_type=a6982e3db5ab33&title=Project%20Intern,%20Operational%20Risk%20(January%20to%20June%202027)",
+   "posted": "2026-11-23",
+   "logo": "logos/clifford-capital.png"
   },
   {
    "id": "live-income-insurance-tes-cx-2001-job-23001079",
@@ -916,16 +916,16 @@
    "logo": "logos/dymon.png"
   },
   {
-   "id": "live-macquarie-capital-rs-jobdetail-jobid-23692",
-   "firm": "Macquarie Capital",
-   "title": "Intern – Energy Sales",
-   "sec": "ST",
+   "id": "live-standard-chartered-source-lilimitedlistings",
+   "firm": "Standard Chartered",
+   "title": "2027 Treasury Intern (Summer) Singapore",
+   "sec": null,
    "tier": "M",
    "type": "Summer",
    "loc": "Singapore",
-   "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=23692",
-   "domain": "macquarie.com",
-   "posted": "2026-11-15"
+   "url": "https://jobs.standardchartered.com/job/2027-Treasury-Intern-Singapore/65460-en_GB?utm_source=lilimitedlistings",
+   "domain": "standardchartered.com",
+   "posted": "2026-11-19"
   },
   {
    "id": "live-academic-capital-partners-com-jobs-view-4490655309",
@@ -939,15 +939,28 @@
    "posted": "2026-11-17"
   },
   {
-   "id": "live-ocbc-7-to-jun-2027-jr00011434",
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Equities – Institutional Dealing [Jan 2027 to Jun 2027]",
-   "sec": "ST",
+   "id": "live-tikehau-capital-alentview-io-jobs-4gq6zb",
+   "firm": "Tikehau Capital",
+   "title": "Internship – Finance and Transformation – Singapore – Spring 2027",
+   "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://ocbc.wd102.myworkdayjobs.com/External/job/OCBC-Singapore/Internship--Global-Markets--Equities---Institutional-Dealing--Jan-2027-to-Jun-2027-_JR00011434",
-   "posted": "2026-11-11"
+   "url": "https://tikehau-capital-career.talentview.io/jobs/4gq6zb",
+   "posted": "2026-11-18",
+   "logo": "logos/tikehau-capital.png"
+  },
+  {
+   "id": "live-point72-damp-jobcode-ivs-0015521",
+   "firm": "Point72",
+   "title": "2027 Asia Investment Services Internship",
+   "sec": null,
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://careers.point72.com/CSJobDetail?jobName=2027-asia-investment-services-internship&jobCode=IVS-0015521",
+   "domain": "point72.com",
+   "posted": "2026-11-18"
   },
   {
    "id": "live-ocbc-6-to-jun-2027-jr00012518",
@@ -974,16 +987,16 @@
    "logo": "logos/b-capital.png"
   },
   {
-   "id": "live-ubs-9-jobdetails-353029-5012",
-   "firm": "UBS",
-   "title": "HOLT Production & Model Research Analyst",
-   "sec": "ER",
+   "id": "live-macquarie-capital-rs-jobdetail-jobid-23692",
+   "firm": "Macquarie Capital",
+   "title": "Intern – Energy Sales",
+   "sec": "ST",
    "tier": "M",
-   "type": "Graduate",
+   "type": "Summer",
    "loc": "Singapore",
-   "url": "https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?PageType=JobDetails&partnerid=25008&siteid=5012&jobId=353029#jobDetails=353029_5012",
-   "domain": "ubs.com",
-   "posted": "2026-11-10"
+   "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=23692",
+   "domain": "macquarie.com",
+   "posted": "2026-11-15"
   },
   {
    "id": "live-mizuho--jobdetails-1440896-5812",
@@ -1017,6 +1030,17 @@
    "type": "Graduate",
    "loc": "Singapore",
    "url": "https://www.mycareersfuture.gov.sg/job/risk-management/risk-analyst-cgs-international-securities-singapore-620322f36d65c829690957868232a2cb",
+   "posted": "2026-11-11"
+  },
+  {
+   "id": "live-ocbc-7-to-jun-2027-jr00011434",
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Equities – Institutional Dealing [Jan 2027 to Jun 2027]",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://ocbc.wd102.myworkdayjobs.com/External/job/OCBC-Singapore/Internship--Global-Markets--Equities---Institutional-Dealing--Jan-2027-to-Jun-2027-_JR00011434",
    "posted": "2026-11-11"
   },
   {
