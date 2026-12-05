@@ -1,11 +1,13 @@
-# Refreshes the job board twice a day (7am and noon Singapore): runs fetch-jobs.mjs, and if the new list looks healthy,
+# Refreshes the job board twice a day (7am and 11:45am Singapore): runs fetch-jobs.mjs, and if the new list looks healthy,
 # commits jobs.json so offr-sg.com shows today's roles. Can also be run by hand from the Actions tab.
+# The late-morning run then waits until 12:05pm and posts the day's new roles to Telegram (once a day; see post-telegram.mjs).
+# It starts at 11:45, not 12:00, because GitHub often starts scheduled runs several minutes late.
 name: Refresh jobs
 
 on:
   schedule:
     - cron: '0 23 * * *'   # 23:00 UTC = 7am Singapore
-    - cron: '0 4 * * *'    # 04:00 UTC = noon Singapore
+    - cron: '45 3 * * *'   # 03:45 UTC = 11:45am Singapore; this run posts to Telegram at 12:05
   workflow_dispatch:
 
 permissions:
@@ -19,7 +21,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
 
@@ -42,21 +44,29 @@ jobs:
             mv jobs.new.json jobs.json
           fi
 
-      - name: Post new roles to the Telegram channel
-        # grouped by sector; prints instead of posting until the two secrets are set (see post-telegram.mjs)
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: node post-telegram.mjs || echo "::warning::Telegram post failed; the roles will go out next run"
-
       - name: Publish if anything changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add jobs.json logos telegram-posted.json
+          git add jobs.json logos
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Refresh jobs $(date -u +'%F %H:%M') UTC"
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
+
+      - name: Wait until 12:05pm Singapore, then post the day's new roles to Telegram
+        # late-morning run only; if GitHub started it so late that 12:05 has passed, it posts straight away
+        if: github.event.schedule == '45 3 * * *'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          wait=$(( $(date -u -d 'today 04:05' +%s) - $(date -u +%s) ))
+          if [ "$wait" -gt 0 ]; then echo "Waiting ${wait}s for 12:05"; sleep "$wait"; fi
+          DAILY=1 node post-telegram.mjs || echo "::warning::Telegram post failed; these roles will go out tomorrow"
+          git add telegram-posted.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Telegram post $(date -u +'%F') (Singapore $(TZ=Asia/Singapore date +'%-d/%-m'))"
+          git pull --rebase && git push

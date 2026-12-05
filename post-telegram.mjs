@@ -1,5 +1,8 @@
-// Posts the roles that are new since the last run to the Offr Telegram channel, grouped by sector (IB, PE, S&T...).
-// Runs in the daily refresh (.github/workflows/refresh-jobs.yml) right after jobs.json is updated.
+// Posts the day's new roles to the Offr Telegram channel once a day at 12:05pm Singapore, grouped by sector (IB, PE, S&T...).
+// "New" = not in the previous day's post, so it covers both the 7am and the noon scrape.
+// Other Finance roles stay on the website but are never posted here.
+// Runs at the end of the noon refresh (.github/workflows/refresh-jobs.yml), which waits until 12:05 before calling it.
+// DAILY=1 (set by that workflow) posts at most once per Singapore day, so a re-run can't post twice.
 //
 // Needs two GitHub secrets: TELEGRAM_BOT_TOKEN (from @BotFather) and TELEGRAM_CHAT_ID (the channel, e.g. @offrsg).
 // Without them it prints what it would post and exits, so the refresh never fails over Telegram.
@@ -15,19 +18,21 @@ const STATE = here('./telegram-posted.json');
 const { roles } = JSON.parse(readFileSync(process.env.JOBS || here('./jobs.json'), 'utf8'));
 const TOP = +process.env.TOP || 0;
 const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID, dry = !!process.env.DRY || !token || !chat;
-const MAX = 40;   // most roles in one run; anything over is recorded as posted, so a big day never floods the channel
 
 const SECTORS = [['IB', 'Investment Banking 🏦'], ['PE', 'Private Equity 💼'], ['VC', 'Venture Capital 🚀'], ['ER', 'Equity Research 📊'],
-  ['ST', 'Sales & Trading 📈'], ['PB', 'Private Banking & Wealth 💎'], ['OTHER', 'Other Finance 🗂️']];
+  ['ST', 'Sales & Trading 📈'], ['PB', 'Private Banking & Wealth 💎']];   // Other Finance: website only, never posted
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const today = new Date().toISOString().slice(0, 10);
+const sgDay = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });   // 2026-12-05
 const open = r => !r.due || r.due >= today;
 
 const live = roles.filter(open);
 const newest = (a, b) => String(b.posted || '').localeCompare(String(a.posted || ''));
 const secOf = r => SECTORS.some(([s]) => s === r.sec) ? r.sec : 'OTHER';
-const seen = TOP ? new Set() : existsSync(STATE) ? new Set(JSON.parse(readFileSync(STATE, 'utf8')).ids) : null;
-const save = ids => writeFileSync(STATE, JSON.stringify({ updated: new Date().toISOString(), ids: [...ids] }, null, 1) + '\n');
+const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : null;
+const seen = TOP ? new Set() : state ? new Set(state.ids) : null;
+const save = ids => writeFileSync(STATE, JSON.stringify({ updated: new Date().toISOString(), day: sgDay, ids: [...ids] }, null, 1) + '\n');
+if (process.env.DAILY && !TOP && state?.day === sgDay) { console.log(`Already posted today (${sgDay}).`); process.exit(0); }
 
 if (!seen) {
   save(live.map(r => r.id));
@@ -35,9 +40,9 @@ if (!seen) {
   process.exit(0);
 }
 
-const fresh = live.filter(r => !seen.has(r.id)).sort(newest);
-const post = TOP ? SECTORS.flatMap(([k]) => fresh.filter(r => secOf(r) === k).slice(0, TOP)) : fresh.slice(0, MAX);
-if (!post.length) { console.log('No new roles.'); if (!TOP) save(live.map(r => r.id)); process.exit(0); }
+const fresh = live.filter(r => !seen.has(r.id) && secOf(r) !== 'OTHER').sort(newest);
+const post = TOP ? SECTORS.flatMap(([k]) => fresh.filter(r => secOf(r) === k).slice(0, TOP)) : fresh;
+if (!post.length) { console.log('No new roles.'); if (!TOP && !dry) save(live.map(r => r.id)); process.exit(0); }
 
 // a date as d/m in Singapore time (4/12), or '' when it can't be read
 const dm = v => { const d = new Date(v); if (isNaN(d)) return ''; const [{ value: a }, , { value: b }] = new Intl.DateTimeFormat('en-SG', { timeZone: 'Asia/Singapore', day: 'numeric', month: 'numeric' }).formatToParts(d); return `${+a}/${+b}`; };
@@ -78,4 +83,4 @@ for (const text of messages) {
   await new Promise(res => setTimeout(res, 1500));
 }
 if (!TOP) save(new Set([...live.map(r => r.id), ...fresh.map(r => r.id)]));
-console.log(TOP ? `Posted the newest ${TOP} per sector: ${post.length} roles in ${messages.length} message(s).` : `Posted ${post.length} new roles in ${messages.length} message(s)${fresh.length > MAX ? `; ${fresh.length - MAX} more recorded without posting` : ''}.`);
+console.log(TOP ? `Posted the newest ${TOP} per sector: ${post.length} roles in ${messages.length} message(s).` : `Posted ${post.length} new roles in ${messages.length} message(s).`);
