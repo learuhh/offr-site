@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T13:52:57.850Z",
+ "updated": "2026-12-05T04:05:39.088Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -172,16 +172,16 @@
    "posted": "2026-08-25"
   },
   {
-   "id": "live-jump-trading-om-hr-job-gh-jid-8027941",
+   "id": "live-jump-trading-om-hr-job-gh-jid-8027922",
    "firm": "Jump Trading",
    "title": "Campus Quantitative Trader (Intern)",
    "sec": "ST",
    "tier": "L",
    "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027941",
+   "loc": "Hong Kong",
+   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027922",
    "domain": "jumptrading.com",
-   "posted": "2026-08-03"
+   "posted": "2026-08-24"
   },
   {
    "id": "live-drw-e-io-drweng-jobs-8014915",
@@ -1044,17 +1044,6 @@
    "posted": "2026-11-11"
   },
   {
-   "id": "live-siemens-com-jobs-view-4486060983",
-   "firm": "Siemens",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4486060983/",
-   "posted": "2026-12-01"
-  },
-  {
    "id": "live-partners-group-com-jobs-view-4488310273",
    "firm": "Partners Group",
    "title": "Portfolio Management Intern",
@@ -1148,19 +1137,6 @@
    "posted": "2026-12-04"
   },
   {
-   "id": "live-insignia-ventures-partners-insignia-vc-position-103",
-   "firm": "Insignia Ventures Partners",
-   "title": "Investment Analyst",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://career.insignia.vc/position/103",
-   "domain": "insignia.vc",
-   "posted": "2026-11-27",
-   "logo": "logos/insignia-ventures-partners.png"
-  },
-  {
    "id": "live-axiom-asia-private-capital-ource-mcfandevent-search",
    "firm": "Axiom Asia Private Capital",
    "title": "Private Equity Analyst",
@@ -1231,15 +1207,15 @@
    "logo": "logos/blueorchard.png"
   },
   {
-   "id": "live-sg-growth-capital-com-jobs-view-4457449157",
-   "firm": "SG Growth Capital",
+   "id": "live-siemens-com-jobs-view-4486060983",
+   "firm": "Siemens",
    "title": "Investment Intern",
    "sec": null,
    "tier": "M",
    "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4457449157/",
-   "posted": "2026-11-20"
+   "url": "https://www.linkedin.com/jobs/view/4486060983/",
+   "posted": "2026-12-01"
   },
   {
    "id": "live-icg-com-jobs-view-4483485475",
@@ -1298,27 +1274,17 @@
    "posted": "2026-11-25"
   },
   {
-   "id": "live-vertex-holdings-com-jobs-view-4490255559",
-   "firm": "Vertex Holdings",
+   "id": "live-insignia-ventures-partners-insignia-vc-position-103",
+   "firm": "Insignia Ventures Partners",
    "title": "Investment Analyst",
    "sec": null,
    "tier": "M",
    "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4490255559/",
-   "posted": "2026-11-16",
-   "logo": "logos/vertex-holdings.png"
-  },
-  {
-   "id": "live-grandway-family-office-ource-mcfandevent-search",
-   "firm": "GrandWay Family Office",
-   "title": "Investment Analyst",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/investment-analyst-grandway-family-office-7c95126a1353edbc2b06d789e962d30d?source=MCF&event=Search",
-   "posted": "2026-11-16"
+   "url": "https://career.insignia.vc/position/103",
+   "domain": "insignia.vc",
+   "posted": "2026-11-27",
+   "logo": "logos/insignia-ventures-partners.png"
   },
   {
    "id": "live-academic-capital-partners-com-jobs-view-4490662070",
@@ -1425,16 +1391,15 @@
    "logo": "logos/saison-international.png"
   },
   {
-   "id": "live-hongkong-land-com-jobs-view-4478826380",
-   "firm": "Hongkong Land",
-   "title": "Asset Management Intern",
+   "id": "live-sg-growth-capital-com-jobs-view-4457449157",
+   "firm": "SG Growth Capital",
+   "title": "Investment Intern",
    "sec": null,
    "tier": "M",
    "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4478826380/",
-   "posted": "2026-11-11",
-   "logo": "logos/hongkong-land.png"
+   "url": "https://www.linkedin.com/jobs/view/4457449157/",
+   "posted": "2026-11-20"
   },
   {
    "id": "live-sun-venture-com-jobs-view-4488676737",
@@ -1459,40 +1424,27 @@
    "posted": "2026-11-13"
   },
   {
-   "id": "live-koru-partners-ource-mcfandevent-search",
-   "firm": "Koru Partners",
+   "id": "live-vertex-holdings-com-jobs-view-4490255559",
+   "firm": "Vertex Holdings",
    "title": "Investment Analyst",
    "sec": null,
    "tier": "M",
    "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/investment-analyst-koru-partners-f112457ca60416559eeb4f0a4fef05e4?source=MCF&event=Search",
-   "posted": "2026-11-05",
-   "logo": "logos/koru-partners.png"
+   "url": "https://www.linkedin.com/jobs/view/4490255559/",
+   "posted": "2026-11-16",
+   "logo": "logos/vertex-holdings.png"
   },
   {
-   "id": "live-mapletree-com-jobs-view-4486554669",
-   "firm": "Mapletree",
-   "title": "Investor Relations Intern",
+   "id": "live-grandway-family-office-ource-mcfandevent-search",
+   "firm": "GrandWay Family Office",
+   "title": "Investment Analyst",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4486554669/",
-   "posted": "2026-11-05",
-   "logo": "logos/mapletree.png"
-  },
-  {
-   "id": "live-esr-group-com-jobs-view-4486580402",
-   "firm": "ESR Group",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4486580402/",
-   "posted": "2026-11-05",
-   "logo": "logos/esr-group.png"
+   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/investment-analyst-grandway-family-office-7c95126a1353edbc2b06d789e962d30d?source=MCF&event=Search",
+   "posted": "2026-11-16"
   },
   {
    "id": "live-great-eastern-com-jobs-view-4459758501",
@@ -1519,16 +1471,16 @@
    "logo": "logos/eurazeo.png"
   },
   {
-   "id": "live-banyan-group-com-jobs-view-4484633777",
-   "firm": "Banyan Group",
-   "title": "Analyst",
+   "id": "live-hongkong-land-com-jobs-view-4478826380",
+   "firm": "Hongkong Land",
+   "title": "Asset Management Intern",
    "sec": null,
    "tier": "M",
-   "type": "Graduate",
+   "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4484633777/",
-   "posted": "2026-11-03",
-   "logo": "logos/banyan-group.png"
+   "url": "https://www.linkedin.com/jobs/view/4478826380/",
+   "posted": "2026-11-11",
+   "logo": "logos/hongkong-land.png"
   },
   {
    "id": "live-capitaland-investment-limited-cli-com-jobs-view-4478753929",
@@ -1567,16 +1519,40 @@
    "logo": "logos/general-atlantic.png"
   },
   {
-   "id": "live-swc-global-com-jobs-view-4479973588",
-   "firm": "SWC Global",
+   "id": "live-koru-partners-ource-mcfandevent-search",
+   "firm": "Koru Partners",
+   "title": "Investment Analyst",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/investment-analyst-koru-partners-f112457ca60416559eeb4f0a4fef05e4?source=MCF&event=Search",
+   "posted": "2026-11-05",
+   "logo": "logos/koru-partners.png"
+  },
+  {
+   "id": "live-mapletree-com-jobs-view-4486554669",
+   "firm": "Mapletree",
+   "title": "Investor Relations Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4486554669/",
+   "posted": "2026-11-05",
+   "logo": "logos/mapletree.png"
+  },
+  {
+   "id": "live-esr-group-com-jobs-view-4486580402",
+   "firm": "ESR Group",
    "title": "Investment Intern",
    "sec": null,
    "tier": "M",
    "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4479973588/",
-   "posted": "2026-10-28",
-   "logo": "logos/swc-global.png"
+   "url": "https://www.linkedin.com/jobs/view/4486580402/",
+   "posted": "2026-11-05",
+   "logo": "logos/esr-group.png"
   },
   {
    "id": "live-blueorchard-com-jobs-view-4486151308",
@@ -1591,16 +1567,16 @@
    "logo": "logos/blueorchard.png"
   },
   {
-   "id": "live-softbank-investment-advisers-com-jobs-view-4481635222",
-   "firm": "Softbank Investment Advisers",
-   "title": "Investment Analyst/Associate",
+   "id": "live-banyan-group-com-jobs-view-4484633777",
+   "firm": "Banyan Group",
+   "title": "Analyst",
    "sec": null,
    "tier": "M",
    "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4481635222/",
-   "posted": "2026-10-22",
-   "logo": "logos/softbank-investment-advisers.png"
+   "url": "https://www.linkedin.com/jobs/view/4484633777/",
+   "posted": "2026-11-03",
+   "logo": "logos/banyan-group.png"
   },
   {
    "id": "live-cvc-capital-partners-ource-mcfandevent-search",
@@ -1636,6 +1612,18 @@
    "url": "https://www.linkedin.com/jobs/view/4484009719/",
    "posted": "2026-10-27",
    "logo": "logos/openspace-capital.png"
+  },
+  {
+   "id": "live-swc-global-com-jobs-view-4479973588",
+   "firm": "SWC Global",
+   "title": "Investment Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4479973588/",
+   "posted": "2026-10-28",
+   "logo": "logos/swc-global.png"
   },
   {
    "id": "live-jsw-com-jobs-view-4477797582",
@@ -1682,6 +1670,18 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4478629908/",
    "posted": "2026-10-20"
+  },
+  {
+   "id": "live-softbank-investment-advisers-com-jobs-view-4481635222",
+   "firm": "Softbank Investment Advisers",
+   "title": "Investment Analyst/Associate",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4481635222/",
+   "posted": "2026-10-22",
+   "logo": "logos/softbank-investment-advisers.png"
   }
  ]
 }
