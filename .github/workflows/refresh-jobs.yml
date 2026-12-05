@@ -1,15 +1,15 @@
-# Refreshes the job board twice a day (7am and 11:45am Singapore): runs fetch-jobs.mjs, and if the new list looks healthy,
+# Refreshes the job board twice a day (11:45am and 8pm Singapore): runs fetch-jobs.mjs, and if the new list looks healthy,
 # commits jobs.json so offr-sg.com shows today's roles. Can also be run by hand from the Actions tab.
 # The late-morning run then waits until 12:05pm and posts the day's new roles to Telegram (once a day; see post-telegram.mjs).
 # It starts at 11:45, not 12:00, because GitHub often starts scheduled runs several minutes late.
-# On-time starts come from the Cloudflare Worker in cloudflare-cron/, which starts this workflow at 7:00 and 11:45
+# On-time starts come from the Cloudflare Worker in cloudflare-cron/, which starts this workflow at 11:45 and 20:00
 # (post=true on the 11:45 one). The schedule below stays as a backup; the once-a-day lock stops a double post.
 name: Refresh jobs
 
 on:
   schedule:
-    - cron: '0 23 * * *'   # 23:00 UTC = 7am Singapore
     - cron: '45 3 * * *'   # 03:45 UTC = 11:45am Singapore; this run posts to Telegram at 12:05
+    - cron: '0 12 * * *'   # 12:00 UTC = 8pm Singapore, for roles posted in the afternoon
   workflow_dispatch:
     inputs:
       post:

@@ -1,5 +1,5 @@
 // Posts the day's new roles to the Offr Telegram channel once a day at 12:05pm Singapore, grouped by sector (IB, PE, S&T...).
-// "New" = not in the previous day's post, so it covers both the 7am and the noon scrape.
+// "New" = not in the previous day's post, so it covers the previous evening's 8pm scrape and the 11:45am one.
 // Other Finance roles stay on the website but are never posted here.
 // Runs at the end of the noon refresh (.github/workflows/refresh-jobs.yml), which waits until 12:05 before calling it.
 // DAILY=1 (set by that workflow) posts at most once per Singapore day, so a re-run can't post twice.
