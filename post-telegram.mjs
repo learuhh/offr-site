@@ -1,8 +1,7 @@
-// Posts the day's new roles to the Offr Telegram channel once a day at 12:05pm Singapore, grouped by sector (IB, PE, S&T...).
-// "New" = not in the previous day's post, so it covers the previous evening's 8pm scrape and the 11:45am one.
-// Other Finance roles stay on the website but are never posted here.
-// Runs at the end of the noon refresh (.github/workflows/refresh-jobs.yml), which waits until 12:05 before calling it.
-// DAILY=1 (set by that workflow) posts at most once per Singapore day, so a re-run can't post twice.
+// Posts new roles to the Offr Telegram channel twice a day, at 12:05pm and 8:05pm Singapore, grouped by sector (IB, PE, S&T...).
+// "New" = not in the previous post. Other Finance roles stay on the website but are never posted here.
+// Runs at the end of each refresh (.github/workflows/refresh-jobs.yml), which waits until :05 before calling it.
+// DAILY=1 (set by that workflow) posts at most once per slot (noon or evening, Singapore time), so a re-run can't post twice.
 //
 // Needs two GitHub secrets: TELEGRAM_BOT_TOKEN (from @BotFather) and TELEGRAM_CHAT_ID (the channel, e.g. @offrsg).
 // Without them it prints what it would post and exits, so the refresh never fails over Telegram.
@@ -24,6 +23,8 @@ const SECTORS = [['IB', 'Investment Banking 🏦'], ['PE', 'Private Equity 💼'
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const today = new Date().toISOString().slice(0, 10);
 const sgDay = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });   // 2026-12-05
+const sgHour = +new Date().toLocaleString('en-GB', { timeZone: 'Asia/Singapore', hour: '2-digit', hourCycle: 'h23' });
+const slot = `${sgDay} ${sgHour < 16 ? 'noon' : 'evening'}`;
 const open = r => !r.due || r.due >= today;
 
 const live = roles.filter(open);
@@ -31,8 +32,8 @@ const newest = (a, b) => String(b.posted || '').localeCompare(String(a.posted ||
 const secOf = r => SECTORS.some(([s]) => s === r.sec) ? r.sec : 'OTHER';
 const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : null;
 const seen = TOP ? new Set() : state ? new Set(state.ids) : null;
-const save = ids => writeFileSync(STATE, JSON.stringify({ updated: new Date().toISOString(), day: sgDay, ids: [...ids] }, null, 1) + '\n');
-if (process.env.DAILY && !TOP && state?.day === sgDay) { console.log(`Already posted today (${sgDay}).`); process.exit(0); }
+const save = ids => writeFileSync(STATE, JSON.stringify({ updated: new Date().toISOString(), slot, ids: [...ids] }, null, 1) + '\n');
+if (process.env.DAILY && !TOP && state?.slot === slot) { console.log(`Already posted this slot (${slot}).`); process.exit(0); }
 
 if (!seen) {
   save(live.map(r => r.id));

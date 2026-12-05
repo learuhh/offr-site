@@ -1,19 +1,18 @@
 # Refreshes the job board twice a day (11:45am and 8pm Singapore): runs fetch-jobs.mjs, and if the new list looks healthy,
 # commits jobs.json so offr-sg.com shows today's roles. Can also be run by hand from the Actions tab.
-# The late-morning run then waits until 12:05pm and posts the day's new roles to Telegram (once a day; see post-telegram.mjs).
-# It starts at 11:45, not 12:00, because GitHub often starts scheduled runs several minutes late.
+# Each run then waits until 12:05pm or 8:05pm and posts the roles new since the last post to Telegram (see post-telegram.mjs).
 # On-time starts come from the Cloudflare Worker in cloudflare-cron/, which starts this workflow at 11:45 and 20:00
-# (post=true on the 11:45 one). The schedule below stays as a backup; the once-a-day lock stops a double post.
+# with post=true. The schedule below stays as a backup; the once-per-slot lock stops a double post.
 name: Refresh jobs
 
 on:
   schedule:
-    - cron: '45 3 * * *'   # 03:45 UTC = 11:45am Singapore; this run posts to Telegram at 12:05
-    - cron: '0 12 * * *'   # 12:00 UTC = 8pm Singapore, for roles posted in the afternoon
+    - cron: '45 3 * * *'   # 03:45 UTC = 11:45am Singapore; posts to Telegram at 12:05
+    - cron: '0 12 * * *'   # 12:00 UTC = 8pm Singapore; posts at 8:05, catches afternoon postings
   workflow_dispatch:
     inputs:
       post:
-        description: Wait until 12:05pm and post the day's new roles to Telegram (once a day)
+        description: Wait until 12:05pm or 8:05pm and post the new roles to Telegram (once per slot)
         type: boolean
         default: false
 
@@ -63,16 +62,17 @@ jobs:
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
 
-      - name: Wait until 12:05pm Singapore, then post the day's new roles to Telegram
-        # late-morning run only (scheduled, or started with post=true); if 12:05 has already passed it posts straight away
-        if: github.event.schedule == '45 3 * * *' || format('{0}', inputs.post) == 'true'
+      - name: Wait until 12:05pm or 8:05pm Singapore, then post the new roles to Telegram
+        # scheduled runs, or runs started with post=true; if :05 has already passed it posts straight away
+        if: github.event_name == 'schedule' || format('{0}', inputs.post) == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          wait=$(( $(date -u -d 'today 04:05' +%s) - $(date -u +%s) ))
-          if [ "$wait" -gt 0 ]; then echo "Waiting ${wait}s for 12:05"; sleep "$wait"; fi
-          DAILY=1 node post-telegram.mjs || echo "::warning::Telegram post failed; these roles will go out tomorrow"
+          if [ "$(date -u +%H)" -lt 8 ]; then at='04:05'; else at='12:05'; fi   # UTC: 12:05pm / 8:05pm Singapore
+          wait=$(( $(date -u -d "today $at" +%s) - $(date -u +%s) ))
+          if [ "$wait" -gt 0 ]; then echo "Waiting ${wait}s for $at UTC"; sleep "$wait"; fi
+          DAILY=1 node post-telegram.mjs || echo "::warning::Telegram post failed; these roles will go out next post"
           git add telegram-posted.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Telegram post $(date -u +'%F') (Singapore $(TZ=Asia/Singapore date +'%-d/%-m'))"
