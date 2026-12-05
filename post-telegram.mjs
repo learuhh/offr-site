@@ -1,5 +1,6 @@
 // Posts new roles to the Offr Telegram channel twice a day, at 12:05pm and 8:05pm Singapore, grouped by sector (IB, PE, S&T...).
-// "New" = not in the previous post. Other Finance roles stay on the website but are never posted here.
+// "New" = not on the board the day before, so the 8:05pm post repeats the noon roles and adds the afternoon's.
+// Other Finance roles stay on the website but are never posted here.
 // Runs at the end of each refresh (.github/workflows/refresh-jobs.yml), which waits until :05 before calling it.
 // DAILY=1 (set by that workflow) posts at most once per slot (noon or evening, Singapore time), so a re-run can't post twice.
 //
@@ -31,8 +32,10 @@ const live = roles.filter(open);
 const newest = (a, b) => String(b.posted || '').localeCompare(String(a.posted || ''));
 const secOf = r => SECTORS.some(([s]) => s === r.sec) ? r.sec : 'OTHER';
 const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : null;
-const seen = TOP ? new Set() : state ? new Set(state.ids) : null;
-const save = ids => writeFileSync(STATE, JSON.stringify({ updated: new Date().toISOString(), slot, ids: [...ids] }, null, 1) + '\n');
+// base = the board as it stood the day before: on the first post of a new Singapore day, the last list we saw becomes the base
+const base = !state ? null : state.baseDay === sgDay ? state.base : state.ids;
+const seen = TOP ? new Set() : state ? new Set(base) : null;
+const save = ids => writeFileSync(STATE, JSON.stringify({ updated: new Date().toISOString(), slot, baseDay: sgDay, base: base || [...ids], ids: [...ids] }, null, 1) + '\n');
 if (process.env.DAILY && !TOP && state?.slot === slot) { console.log(`Already posted this slot (${slot}).`); process.exit(0); }
 
 if (!seen) {
