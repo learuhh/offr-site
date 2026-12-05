@@ -2,6 +2,8 @@
 # commits jobs.json so offr-sg.com shows today's roles. Can also be run by hand from the Actions tab.
 # The late-morning run then waits until 12:05pm and posts the day's new roles to Telegram (once a day; see post-telegram.mjs).
 # It starts at 11:45, not 12:00, because GitHub often starts scheduled runs several minutes late.
+# On-time starts come from the Cloudflare Worker in cloudflare-cron/, which starts this workflow at 7:00 and 11:45
+# (post=true on the 11:45 one). The schedule below stays as a backup; the once-a-day lock stops a double post.
 name: Refresh jobs
 
 on:
@@ -9,6 +11,11 @@ on:
     - cron: '0 23 * * *'   # 23:00 UTC = 7am Singapore
     - cron: '45 3 * * *'   # 03:45 UTC = 11:45am Singapore; this run posts to Telegram at 12:05
   workflow_dispatch:
+    inputs:
+      post:
+        description: Wait until 12:05pm and post the day's new roles to Telegram (once a day)
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -57,8 +64,8 @@ jobs:
           gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
 
       - name: Wait until 12:05pm Singapore, then post the day's new roles to Telegram
-        # late-morning run only; if GitHub started it so late that 12:05 has passed, it posts straight away
-        if: github.event.schedule == '45 3 * * *'
+        # late-morning run only (scheduled, or started with post=true); if 12:05 has already passed it posts straight away
+        if: github.event.schedule == '45 3 * * *' || format('{0}', inputs.post) == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
