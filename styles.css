@@ -1242,7 +1242,7 @@ input::-webkit-calendar-picker-indicator{display:none !important}
   --ease:cubic-bezier(.4,0,.2,1);
 }
 /* tiles: white on cream, lifted by the shadow instead of outlined */
-.appwin,.mini,.firmdetail,.res,.panel:not(form),.card,.role,.nav-m,.dd-menu{border-color:transparent;box-shadow:var(--lift)}
+.appwin,.mini,.firmdetail,.res,.panel:not(form),.card,.nav-m,.dd-menu{border-color:transparent;box-shadow:var(--lift)}
 .appwin{border:0}
 /* flipping tiles: the shadow sits on each face, so it turns with the card */
 .tst{background:none;border:0;padding:0}
