@@ -2,7 +2,7 @@
 # commits jobs.json so offr-sg.com shows today's roles. Can also be run by hand from the Actions tab.
 # Each run then waits until 12:05pm or 8:05pm and posts the roles new since the last post to Telegram (see post-telegram.mjs).
 # On-time starts come from the Cloudflare Worker in cloudflare-cron/, which starts this workflow at 11:45 and 20:00
-# with post=true. The schedule below stays as a backup; the once-per-slot lock stops a double post.
+# with post=true. The schedule below stays as a backup for the website only: GitHub can fire it hours late, so it never posts.
 name: Refresh jobs
 
 on:
@@ -63,8 +63,8 @@ jobs:
           gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
 
       - name: Wait until 12:05pm or 8:05pm Singapore, then post the new roles to Telegram
-        # scheduled runs, or runs started with post=true; if :05 has already passed it posts straight away
-        if: github.event_name == 'schedule' || format('{0}', inputs.post) == 'true'
+        # only runs started with post=true (the Cloudflare Worker); if :05 has already passed it posts straight away
+        if: format('{0}', inputs.post) == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
