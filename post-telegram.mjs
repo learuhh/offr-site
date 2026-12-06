@@ -1,5 +1,6 @@
 // Posts new roles to the Offr Telegram channel twice a day, at 12:05pm and 8:05pm Singapore, grouped by sector (IB, PE, S&T...).
 // "New" = not on the board the day before, so the 8:05pm post repeats the noon roles and adds the afternoon's.
+// Only roles posted today or yesterday go out, so an old posting the scraper finds late (e.g. posted 3 Aug) is skipped.
 // Other Finance roles stay on the website but are never posted here.
 // Runs at the end of each refresh (.github/workflows/refresh-jobs.yml), which waits until :05 before calling it.
 // DAILY=1 (set by that workflow) posts at most once per slot (noon or evening, Singapore time), so a re-run can't post twice.
@@ -26,6 +27,8 @@ const today = new Date().toISOString().slice(0, 10);
 const sgDay = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });   // 2026-12-05
 const sgHour = +new Date().toLocaleString('en-GB', { timeZone: 'Asia/Singapore', hour: '2-digit', hourCycle: 'h23' });
 const slot = `${sgDay} ${sgHour < 16 ? 'noon' : 'evening'}`;
+const sgYesterday = new Date(Date.parse(sgDay) - 864e5).toISOString().slice(0, 10);
+const recent = r => String(r.posted || '').slice(0, 10) >= sgYesterday;   // posted is YYYY-MM-DD
 const open = r => !r.due || r.due >= today;
 
 const live = roles.filter(open);
@@ -44,7 +47,7 @@ if (!seen) {
   process.exit(0);
 }
 
-const fresh = live.filter(r => !seen.has(r.id) && secOf(r) !== 'OTHER').sort(newest);
+const fresh = live.filter(r => !seen.has(r.id) && secOf(r) !== 'OTHER' && (TOP || recent(r))).sort(newest);
 const post = TOP ? SECTORS.flatMap(([k]) => fresh.filter(r => secOf(r) === k).slice(0, TOP)) : fresh;
 if (!post.length) { console.log('No new roles.'); if (!TOP && !dry) save(live.map(r => r.id)); process.exit(0); }
 
