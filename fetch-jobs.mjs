@@ -220,6 +220,15 @@ const typeOf = (t, text = '') => {
   if (/summer|10[- ]week/i.test(text) || m > 0) return 'Summer';
   return 'Internship';
 };
+// the same job in two feeds, worded differently: same firm, same title words once filler is gone, one title adding at most one word
+// ("Intern, Private Credit (6 Months)" = "Private Credit Intern"); Analyst vs Intern, Singapore vs Hong Kong stay apart
+const FILLER = new Set('the and of a an for in at with to month months year years jan feb mar apr may jun jul aug sep sept oct nov dec january february march april june july august september october november december'.split(' '));
+const roleWords = t => new Set(t.toLowerCase().replace(/internship/g, 'intern').replace(/investments/g, 'investment').replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w && !FILLER.has(w) && !/^\d+$/.test(w)));
+const sameRole = (a, b) => {
+  if (a.firm.toLowerCase().replace(/[^a-z0-9]/g, '') !== b.firm.toLowerCase().replace(/[^a-z0-9]/g, '')) return false;
+  let s = roleWords(a.title), l = roleWords(b.title); if (s.size > l.size) [s, l] = [l, s];
+  return s.size >= 2 && l.size - s.size <= 1 && [...s].every(w => l.has(w));
+};
 if (process.argv.includes('--test-types')) {   // node fetch-jobs.mjs --test-types
   const eq = (a, b) => { if (a !== b) { console.error('FAIL', a, '!==', b); process.exitCode = 1; } };
   eq(typeOf('Project Intern, Markets (Jan to May 2027)'), 'Off-Cycle');
@@ -238,6 +247,16 @@ if (process.argv.includes('--test-types')) {   // node fetch-jobs.mjs --test-typ
   eq(typeOf('Research Intern', 'Internship period: May/June 2027 to August 2027'), 'Summer');
   eq(typeOf('Investment Intern', 'Availability to work at least three months, preferably for 6 months.'), 'Off-Cycle');
   eq(typeOf('Economist Intern', 'commit to an initial three-month internship, with the possibility of extending for a total of up to six months'), 'Off-Cycle');
+  const same = (f, a, b) => sameRole({ firm: f, title: a }, { firm: f, title: b });
+  eq(same('Partners Group', 'Intern, Private Credit (6 Months)', 'Private Credit Intern'), true);
+  eq(same('Partners Group', 'Intern, Private Real Estate (6 Months)', 'Private Real Estate Investments Intern'), true);
+  eq(same('Point72', '2027 Asia Summer Internship – Investment Services', '2027 Asia Investment Services Internship'), true);
+  eq(same('B Capital', 'Investor Relations Operations, Intern', 'Investor Relations Intern'), true);
+  eq(same('Cambridge Associates', 'Investment Analyst', 'Investment Intern'), false);
+  eq(same('J.P. Morgan', '2027 Global Private Bank Advisor Program – Full Time Analyst – Singapore', '2027 Global Private Bank Program – Full Time Analyst – Hong Kong'), false);
+  eq(same('Sun Venture', 'Private Equity Intern (Direct Investments)', 'Private Equity Intern (Fund Investments)'), false);
+  eq(sameRole({ firm: 'CapitaLand', title: 'Investment Intern' }, { firm: 'Capitaland', title: 'Intern, Investment' }), true);
+  eq(sameRole({ firm: 'UOB', title: 'Investment Intern' }, { firm: 'DBS', title: 'Investment Intern' }), false);
   console.log(process.exitCode ? 'type tests failed' : 'type tests passed'); process.exit();
 }
 const locOf = l => (l.match(where) || [l])[0].replace(/^./, c => c.toUpperCase());
@@ -265,15 +284,20 @@ for (const s of sources) {
   await new Promise(r => setTimeout(r, 500)); // be gentle
 }
 
-// the same job often appears in several feeds: keep the first copy by link, then by firm + title
+// the same job often appears in several feeds: keep the first copy (firm feeds come before Telegram) by link, firm + title, or sameRole
 const norm = u => u.replace(/([?&])(?:utm_[^&#]*|source=[^&#]*|event=[^&#]*)/gi, '$1').replace(/[?&]+$/, '').replace(/\/$/, '').toLowerCase();
 const seenUrl = new Set(), seenName = new Set();
-const unique = out.filter(r => { const a = norm(r.url), b = (r.firm + '|' + r.title).toLowerCase(); if (seenUrl.has(a) || seenName.has(b)) return false; seenUrl.add(a); seenName.add(b); return true; });
+const unique = out.filter((r, i) => { const a = norm(r.url), b = (r.firm + '|' + r.title).toLowerCase(); if (seenUrl.has(a) || seenName.has(b) || out.slice(0, i).some(o => o.kept && sameRole(o, r))) return false; seenUrl.add(a); seenName.add(b); return r.kept = true; });
+unique.forEach(r => delete r.kept);
 out.length = 0; out.push(...unique);
 // an id is the link's last 24 characters, but some sites (Standard Chartered, EY, Clifford Capital) end every link with the same
 // tracking code. Roles whose ids collide take theirs from the link's path instead; the rest keep theirs, so saved tracker entries stay put.
 const idCount = {}; out.forEach(r => { idCount[r.id] = (idCount[r.id] || 0) + 1; });
 out.forEach(r => { if (idCount[r.id] > 1) r.id = `live-${slug(r.firm)}-${slug(r.url.split('?')[0]).slice(-24)}`; });
+// links that differ only in the query (BNP: ...JobDetails?jobId=116074) still collide: add a short hash of the whole link
+const idCount2 = {}; out.forEach(r => { idCount2[r.id] = (idCount2[r.id] || 0) + 1; });
+const hash = u => [...u].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7).toString(36);
+out.forEach(r => { if (idCount2[r.id] > 1) r.id += '-' + hash(r.url); });
 const dupIds = out.map(r => r.id).filter((id, i, a) => a.indexOf(id) !== i);
 if (dupIds.length) console.warn('Roles still sharing an id (one In/Out button would tick them all):', [...new Set(dupIds)]);
 // logos for firms the site has no picture of yet: find the firm's website (from the posting, app.js, or Clearbit's name lookup),
