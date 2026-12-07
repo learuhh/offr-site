@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T06:21:15.654Z",
+ "updated": "2026-12-07T07:12:15.659Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -172,16 +172,16 @@
    "posted": "2026-08-25"
   },
   {
-   "id": "live-jump-trading-om-hr-job-gh-jid-8027941",
+   "id": "live-jump-trading-om-hr-job-gh-jid-8027922",
    "firm": "Jump Trading",
    "title": "Campus Quantitative Trader (Intern)",
    "sec": "ST",
    "tier": "L",
    "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027941",
+   "loc": "Hong Kong",
+   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027922",
    "domain": "jumptrading.com",
-   "posted": "2026-08-03"
+   "posted": "2026-08-24"
   },
   {
    "id": "live-drw-e-io-drweng-jobs-8014915",
@@ -544,7 +544,7 @@
    "logo": "logos/fullerton-fund-management.png"
   },
   {
-   "id": "live-bnp-ternalcareers-jobdetails",
+   "id": "live-bnp-ternalcareers-jobdetails-1otkoit",
    "firm": "BNP",
    "title": "Global Trade Reporting Analyst",
    "sec": "ST",
@@ -1318,18 +1318,6 @@
    "logo": "logos/tikehau-capital.png"
   },
   {
-   "id": "live-point72-damp-jobcode-ivs-0015521",
-   "firm": "Point72",
-   "title": "2027 Asia Investment Services Internship",
-   "sec": null,
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://careers.point72.com/CSJobDetail?jobName=2027-asia-investment-services-internship&jobCode=IVS-0015521",
-   "domain": "point72.com",
-   "posted": "2026-11-18"
-  },
-  {
    "id": "live-td-bank-y-to-june-2027-r-1522644",
    "firm": "TD Bank",
    "title": "Internship – Global Markets Credit (January to June 2027)",
@@ -1493,7 +1481,7 @@
    "posted": "2026-11-12"
   },
   {
-   "id": "live-bnp-ternalcareers-jobdetails",
+   "id": "live-bnp-ternalcareers-jobdetails-p70ndg",
    "firm": "BNP",
    "title": "2027 APAC Long Internship Programme – Global Markets, Singapore",
    "sec": "ST",
@@ -1563,29 +1551,6 @@
    "posted": "2026-12-01"
   },
   {
-   "id": "live-income-insurance-limited-com-jobs-view-4497623941",
-   "firm": "Income Insurance",
-   "title": "Investment Intern (Summer 2027)",
-   "sec": null,
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4497623941/",
-   "posted": "2026-12-02",
-   "logo": "logos/income-insurance.png"
-  },
-  {
-   "id": "live-partners-group-com-jobs-view-4496997789",
-   "firm": "Partners Group",
-   "title": "Private Credit Intern",
-   "sec": "PE",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4496997789/",
-   "posted": "2026-12-03"
-  },
-  {
    "id": "live-capitaland-investment-limited-cli-com-jobs-view-4491573695",
    "firm": "CapitaLand",
    "title": "Investment & Asset Management Intern",
@@ -1596,18 +1561,6 @@
    "url": "https://www.linkedin.com/jobs/view/4491573695/",
    "posted": "2026-12-03",
    "logo": "logos/capitaland.png"
-  },
-  {
-   "id": "live-b-capital-com-jobs-view-4488682548",
-   "firm": "B Capital",
-   "title": "Investor Relations Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4488682548/",
-   "posted": "2026-12-03",
-   "logo": "logos/b-capital.png"
   },
   {
    "id": "live-euclid-transactional-com-jobs-view-4497302967",
@@ -1840,17 +1793,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4465278994/",
    "posted": "2026-11-17"
-  },
-  {
-   "id": "live-partners-group-com-jobs-view-4491860297",
-   "firm": "Partners Group",
-   "title": "Private Real Estate Investments Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4491860297/",
-   "posted": "2026-11-18"
   },
   {
    "id": "live-saison-international-com-jobs-view-4491487061",
