@@ -1,0 +1,19 @@
+# Temporary, 7 Dec 2026: reposts today's 12pm post with the missed 1 Dec-7 Dec roles (NBS layout change). Delete after it runs.
+name: Telegram repost (temporary)
+on: workflow_dispatch
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Post (memory file not committed)
+        run: |
+          sed 's/ && recent(r)//' post-telegram.mjs > once.mjs
+          grep -q 'recent(r)' once.mjs && exit 1
+          JOBS=telegram-backlog.json node once.mjs
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
