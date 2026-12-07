@@ -32,8 +32,25 @@ const get = async url => {
 const plain = h => dec(dec(String(h || '')).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
 // MyCareersFuture search results carry no description: fetched only for the jobs we keep
 const CLOSED = /no longer accepting|not accepting (?:any )?(?:further )?applica|job is (?:no longer|not) available|posting (?:has|might have) (?:been )?closed|might have closed|position has been filled|submissions for this form are now closed|this job has expired|job has been closed/i;
+// LinkedIn, logged out only (no account): one request every 6s, and after its first "too many requests" (429) we stop asking for the rest of the run
+let liNext = 0, liBlocked = false;
+const liFetch = async url => {
+  if (liBlocked) return null;
+  await new Promise(r => setTimeout(r, Math.max(0, liNext - Date.now()))); liNext = Date.now() + 6000;
+  const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
+  if (r.status === 429 || r.status === 999) { liBlocked = true; console.log('LinkedIn: rate-limited, no more LinkedIn requests this run'); return null; }
+  return r;
+};
+const liId = u => (String(u).match(/linkedin\.com\/jobs\/view\/(?:[^/?#]*-)?(\d{6,})/) || [])[1];
 const page = async url => {
   try {
+    if (liId(url)) {   // a LinkedIn job: read its public page; unknown (blocked, empty) never counts as closed
+      const r = await liFetch(`https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/${liId(url)}`);
+      if (!r) return { closed: false, text: '' };
+      if (r.status === 404 || r.status === 410) return { closed: true, text: '' };
+      const text = r.ok ? plain((await r.text()).replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')) : '';
+      return { closed: CLOSED.test(text), text };
+    }
     const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(15000) });
     if (r.status === 404 || r.status === 410) return { closed: true, text: '' };
     const text = r.ok ? plain((await r.text()).slice(0, 300000).replace(/<(script|style)(?![^>]*ld\+json)[\s\S]*?<\/\1>/gi, ' ')) : '';
@@ -83,8 +100,26 @@ const readers = {
     }
     return [...seen.values()].map(j => ({ firm: tidy(j.postedCompany.name), title: j.title, loc: 'Singapore', url: j.metadata.jobDetailsUrl, posted: j.metadata.newPostingDate, more: () => mcfText(j.uuid) }));
   },
+  // LinkedIn's logged-out job search (Lara, 7 Dec 2026): Singapore, internship + entry level, last 30 days, s.pages x 25 per query
+  linkedin: async s => {
+    const seen = new Map();
+    const cut = (c, re) => dec(((c.match(re) || [])[1] || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    for (const q of s.queries) for (let start = 0; start < (s.pages || 1) * 25; start += 25) {
+      const r = await liFetch(`https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=${encodeURIComponent(q)}&location=Singapore&f_E=1%2C2&f_TPR=r2592000&start=${start}`);
+      if (!r) { if (!seen.size) throw new Error('rate-limited'); return [...seen.values()]; }
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const cards = (await r.text()).split('<li>').slice(1);
+      for (const c of cards) {
+        const id = (c.match(/jobPosting:(\d+)/) || [])[1];
+        if (id) seen.set(id, { firm: tidy(cut(c, /base-search-card__subtitle[^>]*>([\s\S]*?)<\/h4>/)), title: cut(c, /base-search-card__title[^>]*>([\s\S]*?)<\/h3>/),
+          loc: cut(c, /job-search-card__location[^>]*>([\s\S]*?)<\/span>/), url: `https://www.linkedin.com/jobs/view/${id}/`, posted: (c.match(/datetime="([^"]+)"/) || [])[1] || '' });
+      }
+      if (cards.length < 25) break;
+    }
+    return [...seen.values()];
+  },
   // Public Telegram job channels, read through Telegram's own web preview (t.me/s/<channel>).
-  // We keep the links the posts give; LinkedIn links are passed through as-is and never fetched.
+  // We keep the links the posts give; LinkedIn links are checked through LinkedIn's public job page (see page()).
   telegram: async s => {
     const out = [], since = Date.now() - (s.days || 60) * 864e5;
     let before = '';
@@ -166,7 +201,7 @@ const tidyName = s => {
 };
 
 // one display name per firm, and acronyms that must stay in capitals
-const FIRM_ALIAS = { 'Citibank': 'Citi', 'Union Bancaire Privee, Ubp Sa': 'Union Bancaire Privée', 'Eza Hill Property Management': 'EZA Hill', 'Eza Hill': 'EZA Hill', 'The Bank of Nova Scotia': 'Scotiabank', 'ScotiaBank': 'Scotiabank', 'CapitaLand Investment Limited (CLI)': 'CapitaLand', 'Macquarie Group': 'Macquarie Capital', 'Citic Clsa': 'CLSA', 'CITIC CLSA': 'CLSA', 'CGS International Securities': 'CGS International', 'Bank Of China': 'Bank of China' };
+const FIRM_ALIAS = { 'Citibank': 'Citi', 'Union Bancaire Privee, Ubp Sa': 'Union Bancaire Privée', 'Eza Hill Property Management': 'EZA Hill', 'Eza Hill': 'EZA Hill', 'The Bank of Nova Scotia': 'Scotiabank', 'ScotiaBank': 'Scotiabank', 'CapitaLand Investment Limited (CLI)': 'CapitaLand', 'Macquarie Group': 'Macquarie Capital', 'Citic Clsa': 'CLSA', 'CITIC CLSA': 'CLSA', 'CGS International Securities': 'CGS International', 'Bank Of China': 'Bank of China', 'Pwc Singapore': 'PwC', 'PwC Singapore': 'PwC' };
 const ACRONYMS = /^(citic|clsa|kpmg|hsbc|ubs|dbs|ocbc|uob|gic|kkr|tpg|cvc|eqt|ey|pwc|bnp|smbc|mufg|cdpq|icbc|abn|ing|jsw|sgx|mas|esr|stt|gdc)$/i;
 const firmName = s => { const t = tidyName(s); return FIRM_ALIAS[t] || FIRM_ALIAS[s] || t; };
 // feed titles like "2026 | APEJ | Singapore | FICC Sales | Off-Cycle Internship": keep the role parts
@@ -263,9 +298,9 @@ for (const s of sources) {
     if (process.env.DEBUG) console.log(s.firm, 'raw', raw.length, JSON.stringify(raw.slice(0, 3)));
     const jobs = raw.filter(j => where.test(j.loc) && t.test(j.title) && !x.test(j.title) && !skip.test(j.title));
     for (const j of jobs) if (j.more && isPosting(cleanUrl(j.url))) { j.text = await j.more(); await new Promise(r => setTimeout(r, 300)); }
-    // read the posting page itself when the feed gives no dates, or the link came from Telegram and may have gone stale
-    // (never LinkedIn, whose pages we only link to); a page that says the job is closed drops the role
-    for (const j of jobs) if ((s.ats === 'telegram' || typeOf(j.title, j.text || '') === 'Internship') && !/linkedin\.com/i.test(j.url) && isPosting(cleanUrl(j.url))) {
+    // read the posting page itself when the feed gives no dates, or the link came from Telegram or LinkedIn and may have gone stale;
+    // a page that says the job is closed drops the role
+    for (const j of jobs) if ((s.ats === 'telegram' || s.ats === 'linkedin' || typeOf(j.title, j.text || '') === 'Internship') && isPosting(cleanUrl(j.url))) {
       const pg = await page(cleanUrl(j.url)); j.closed = pg.closed; j.text = (j.text || '') + ' ' + pg.text; await new Promise(r => setTimeout(r, 300));
     }
     for (const j of jobs) if (!j.closed && checked[cleanUrl(j.url)] !== 'closed' && isPosting(cleanUrl(j.url)) && isFinanceRole({ firm: firmName(j.firm || s.firm), title: j.title })) out.push({ id: `live-${slug(j.firm || s.firm)}-${slug(j.url).slice(-24)}`, firm: firmName(j.firm || s.firm), title: roleTitle(j.title.trim()), sec: s.sec || secOf(j.title), tier: s.tier, type: checked[cleanUrl(j.url)] || typeOf(j.title, j.text || ''), loc: locOf(j.loc), url: cleanUrl(j.url), domain: siteOf(cleanUrl(j.url)), posted: (j.posted || '').slice(0, 10) });
@@ -277,7 +312,7 @@ for (const s of sources) {
 }
 
 // the same job often appears in several feeds: keep the first copy (firm feeds come before Telegram) by link, firm + title, or sameRole
-const norm = u => u.replace(/([?&])(?:utm_[^&#]*|source=[^&#]*|event=[^&#]*)/gi, '$1').replace(/[?&]+$/, '').replace(/\/$/, '').toLowerCase();
+const norm = u => liId(u) ? `linkedin:${liId(u)}` : u.replace(/([?&])(?:utm_[^&#]*|source=[^&#]*|event=[^&#]*)/gi, '$1').replace(/[?&]+$/, '').replace(/\/$/, '').toLowerCase();
 const seenUrl = new Set(), seenName = new Set();
 const unique = out.filter((r, i) => { const a = norm(r.url), b = (r.firm + '|' + r.title).toLowerCase(); if (seenUrl.has(a) || seenName.has(b) || out.slice(0, i).some(o => o.kept && sameRole(o, r))) return false; seenUrl.add(a); seenName.add(b); return r.kept = true; });
 unique.forEach(r => delete r.kept);
