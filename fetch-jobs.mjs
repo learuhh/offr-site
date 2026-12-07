@@ -100,8 +100,12 @@ const readers = {
         const links = [...body.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(m => ({ url: dec(m[1]), text: dec(m[2].replace(/<[^>]+>/g, '')).trim() }));
         const text = dec(body.replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, ''));
         const loc = /hong kong/i.test(text) && !/singapore/i.test(text) ? 'Hong Kong' : 'Singapore';
+        // style 3: one job per post (NBS since Dec 2026 splits "Firm - Role" over several links), so read the post's first line
+        const jobUrls = [...new Set(links.filter(l => /^https?:/.test(l.url) && !/t\.me\/|linkedin\.com\/company\//.test(l.url)).map(l => l.url))];
+        const m3 = jobUrls.length === 1 && (text.split('\n').map(t => t.trim()).find(Boolean) || '').match(/^(.+?)\s+[-–]\s+(.+)$/);
+        if (m3) out.push({ firm: firmFrom(alias(m3[1].trim()), jobUrls[0]), title: m3[2].trim(), loc, url: jobUrls[0], posted: when });
         // style 1: one line per job, "Firm - Role" as the link text
-        for (const l of links) {
+        for (const l of m3 ? [] : links) {
           const m = l.text.match(/^(.+?)\s+[-–]\s+(.+)$/);
           if (m && /^https?:/.test(l.url) && !/t\.me\//.test(l.url)) {
             const name = alias(m[1].trim()), firm = firmFrom(name, l.url);
@@ -112,7 +116,7 @@ const readers = {
         }
         // style 2: "Firm (site) is looking for a Role to join ... apply: <link>"
         const m2 = text.match(/^\s*(.+?)\s*\([^)]*\)\s*is (?:still )?(?:hiring|looking for)\s+(?:an?\s+)?(.+?)\s+to join/i);
-        if (m2) {
+        if (m2 && !m3) {
           const real = links.filter(l => /^https?:/.test(l.url) && !/t\.me\//.test(l.url));
           const apply = real.filter(l => !/^https?:\/\/(www\.)?[^/]+\/?$/.test(l.url)).pop() || real.pop();
           if (apply && !/t\.me\//.test(apply.url)) out.push({ firm: firmFrom(alias(m2[1].trim()), apply.url), title: m2[2].trim(), loc, url: apply.url, posted: when, text });
