@@ -118,7 +118,8 @@ const readers = {
       for (const c of cards) {
         const id = (c.match(/jobPosting:(\d+)/) || [])[1];
         if (id) seen.set(id, { firm: tidy(cut(c, /base-search-card__subtitle[^>]*>([\s\S]*?)<\/h4>/)), title: cut(c, /base-search-card__title[^>]*>([\s\S]*?)<\/h3>/),
-          loc: cut(c, /job-search-card__location[^>]*>([\s\S]*?)<\/span>/), url: `https://www.linkedin.com/jobs/view/${id}/`, posted: (c.match(/datetime="([^"]+)"/) || [])[1] || '' });
+          loc: cut(c, /job-search-card__location[^>]*>([\s\S]*?)<\/span>/), url: `https://www.linkedin.com/jobs/view/${id}/`, posted: (c.match(/datetime="([^"]+)"/) || [])[1] || '',
+          pic: ((c.match(/data-delayed-url="(https:\/\/media\.licdn\.com\/[^"]*company-logo[^"]*)"/) || [])[1] || '').replace(/&amp;/g, '&') });
       }
       if (cards.length < 25) break;
     }
@@ -313,7 +314,7 @@ for (const s of sources) {
     for (const j of jobs) if ((s.ats === 'telegram' || s.ats === 'linkedin' || typeOf(j.title, j.text || '') === 'Internship') && isPosting(cleanUrl(j.url))) {
       const pg = await page(cleanUrl(j.url)); j.closed = pg.closed; j.text = (j.text || '') + ' ' + pg.text; await new Promise(r => setTimeout(r, 300));
     }
-    for (const j of jobs) if (!j.closed && checked[cleanUrl(j.url)] !== 'closed' && isPosting(cleanUrl(j.url)) && isFinanceRole({ firm: firmName(j.firm || s.firm), title: j.title })) out.push({ id: `live-${slug(j.firm || s.firm)}-${slug(j.url).slice(-24)}`, firm: firmName(j.firm || s.firm), title: roleTitle(j.title.trim()), sec: s.sec || secOf(j.title), tier: s.tier, type: checked[cleanUrl(j.url)] || typeOf(j.title, j.text || ''), loc: locOf(j.loc), url: cleanUrl(j.url), domain: siteOf(cleanUrl(j.url)), posted: (j.posted || '').slice(0, 10) });
+    for (const j of jobs) if (!j.closed && checked[cleanUrl(j.url)] !== 'closed' && isPosting(cleanUrl(j.url)) && isFinanceRole({ firm: firmName(j.firm || s.firm), title: j.title })) out.push({ id: `live-${slug(j.firm || s.firm)}-${slug(j.url).slice(-24)}`, firm: firmName(j.firm || s.firm), title: roleTitle(j.title.trim()), sec: s.sec || secOf(j.title), tier: s.tier, type: checked[cleanUrl(j.url)] || typeOf(j.title, j.text || ''), loc: locOf(j.loc), url: cleanUrl(j.url), domain: siteOf(cleanUrl(j.url)), pic: j.pic, posted: (j.posted || '').slice(0, 10) });
     console.log(`${s.firm}: ${jobs.length}`);
   } catch (e) {
     console.log(`${s.firm}: skipped (${e.message})`);
@@ -368,12 +369,19 @@ try {
       if (domain) {
         const res = await fetch(`https://img.logo.dev/${domain}?token=${key}&size=128&format=png&retina=true&fallback=404`).catch(() => null);
         if (res?.ok) { writeFileSync(here(`./${file}`), Buffer.from(await res.arrayBuffer())); done[r.firm] = file; console.log(`logo: ${r.firm} <- ${domain}`); }
-        else console.log(`logo: ${r.firm} (${domain}) none found, letter tile`);
+        else console.log(`logo: ${r.firm} (${domain}) none found`);
+      }
+      // no website logo: the company logo from its LinkedIn job card
+      const pic = !done[r.firm] && out.find(o => o.firm === r.firm && o.pic)?.pic;
+      if (pic) {
+        const res = await fetch(pic).catch(() => null);
+        if (res?.ok) { writeFileSync(here(`./${file}`), Buffer.from(await res.arrayBuffer())); done[r.firm] = file; console.log(`logo: ${r.firm} <- LinkedIn`); }
       }
     }
     if (done[r.firm]) r.logo = done[r.firm];
   }
 } catch (e) { console.log(`logos skipped (${e.message})`); }
 
+out.forEach(r => delete r.pic);
 writeFileSync(process.env.OUT || here('./jobs.json'), JSON.stringify({ updated: new Date().toISOString(), roles: out }, null, 1));
 console.log(`\nWrote ${out.length} live roles to jobs.json`);

@@ -74,6 +74,21 @@ const initials = n => n.replace(/&|\./g, ' ').split(/\s+/).filter(w => /^[A-Za-z
 /* Firm logos. With CONFIG.logoKey set, logos load from logo.dev by each firm's web domain.
    A file in logos/ listed in LOGO_FILES wins over that. Anything missing or failing gets a letter tile. */
 const LOGO_FILES = {
+  "Maybank Investment Banking Group": "logos/maybank.png",
+  "Maybank Singapore": "logos/maybank.png",
+  "BNP": "logos/bnp-paribas.png",
+  "BlueOrchard Finance": "logos/blueorchard.png",
+  "Blueorchard Finance": "logos/blueorchard.png",
+  "GXS Bank": "logos/gxs-bank.png",
+  "M-DAQ Global": "logos/m-daq-global.png",
+  "QCP": "logos/qcp.png",
+  "Oneteam": "logos/oneteam.png",
+  "LUCA SGP": "logos/luca-sgp.png",
+  "Luca SGP": "logos/luca-sgp.png",
+  "STT GDC": "logos/stt-gdc.png",
+  "Sttgdc": "logos/stt-gdc.png",
+  "Engie - International Supply & Energy Management": "logos/engie.png",
+  "Victoire Financial": "logos/victoire-financial.png",
   "J.P. Morgan": "logos/j-p-morgan.png",
   "Goldman Sachs": "logos/goldman-sachs.png",
   "Morgan Stanley": "logos/morgan-stanley.png",
