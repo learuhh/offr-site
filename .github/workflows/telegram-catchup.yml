@@ -1,0 +1,24 @@
+# Temporary, 7 Dec 2026: renames the header of channel message 16 to the normal "Job Postings". Delete after it runs.
+name: Telegram header fix (temporary)
+on: workflow_dispatch
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Edit message 16
+        run: |
+          sed 's/ && recent(r)//' post-telegram.mjs > once.mjs
+          DRY=1 JOBS=telegram-backlog.json node once.mjs > out.txt
+          node -e '
+            const t = require("fs").readFileSync("out.txt","utf8").split("\n\n----- next message -----\n\n")[0];
+            if (!t.includes("Job Postings") || t.includes("Sales &amp; Trading")) process.exit(1);
+            fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/editMessageText`, { method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ chat_id: process.env.TELEGRAM_CHAT_ID, message_id: 16, text: t, parse_mode: "HTML", link_preview_options: { is_disabled: true } }) })
+              .then(r => r.json()).then(j => { console.log(j.ok ? "Edited message 16" : "Refused: " + j.description); process.exit(j.ok ? 0 : 1); });'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
