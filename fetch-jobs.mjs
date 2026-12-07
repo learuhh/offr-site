@@ -106,7 +106,13 @@ const readers = {
     const cut = (c, re) => dec(((c.match(re) || [])[1] || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
     for (const q of s.queries) for (let start = 0; start < (s.pages || 1) * 25; start += 25) {
       const r = await liFetch(`https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=${encodeURIComponent(q)}&location=Singapore&f_E=1%2C2&f_TPR=r2592000&start=${start}`);
-      if (!r) { if (!seen.size) throw new Error('rate-limited'); return [...seen.values()]; }
+      if (!r) {   // LinkedIn said no: keep the LinkedIn roles already on the board (last 30 days), so they don't drop off until a run gets through
+        const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+        let prev = []; try { prev = JSON.parse(readFileSync(here('./jobs.json'), 'utf8')).roles.filter(p => liId(p.url) && String(p.posted) >= since); } catch (e) {}
+        for (const p of prev) if (!seen.has(liId(p.url))) seen.set(liId(p.url), { firm: p.firm, title: p.title, loc: p.loc, url: p.url, posted: p.posted });
+        console.log(`LinkedIn: blocked, kept ${prev.length} LinkedIn roles from the last board`);
+        return [...seen.values()];
+      }
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const cards = (await r.text()).split('<li>').slice(1);
       for (const c of cards) {
