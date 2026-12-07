@@ -201,9 +201,10 @@ const tidyName = s => {
 };
 
 // one display name per firm, and acronyms that must stay in capitals
-const FIRM_ALIAS = { 'Citibank': 'Citi', 'Union Bancaire Privee, Ubp Sa': 'Union Bancaire Privée', 'Eza Hill Property Management': 'EZA Hill', 'Eza Hill': 'EZA Hill', 'The Bank of Nova Scotia': 'Scotiabank', 'ScotiaBank': 'Scotiabank', 'CapitaLand Investment Limited (CLI)': 'CapitaLand', 'Macquarie Group': 'Macquarie Capital', 'Citic Clsa': 'CLSA', 'CITIC CLSA': 'CLSA', 'CGS International Securities': 'CGS International', 'Bank Of China': 'Bank of China', 'Pwc Singapore': 'PwC', 'PwC Singapore': 'PwC' };
+const FIRM_ALIAS = { 'Citibank': 'Citi', 'Union Bancaire Privee, Ubp Sa': 'Union Bancaire Privée', 'Eza Hill Property Management': 'EZA Hill', 'Eza Hill': 'EZA Hill', 'The Bank of Nova Scotia': 'Scotiabank', 'ScotiaBank': 'Scotiabank', 'CapitaLand Investment Limited (CLI)': 'CapitaLand', 'Macquarie Group': 'Macquarie Capital', 'Citic Clsa': 'CLSA', 'CITIC CLSA': 'CLSA', 'CGS International Securities': 'CGS International', 'Bank Of China': 'Bank of China', 'Pwc': 'PwC', 'Bnp Paribas': 'BNP', 'BNP Paribas': 'BNP', 'Blueorchard Finance': 'BlueOrchard Finance', 'Sttgdc': 'STT GDC' };
 const ACRONYMS = /^(citic|clsa|kpmg|hsbc|ubs|dbs|ocbc|uob|gic|kkr|tpg|cvc|eqt|ey|pwc|bnp|smbc|mufg|cdpq|icbc|abn|ing|jsw|sgx|mas|esr|stt|gdc)$/i;
-const firmName = s => { const t = tidyName(s); return FIRM_ALIAS[t] || FIRM_ALIAS[s] || t; };
+// LinkedIn adds the country ("Standard Chartered Singapore", "Hongkong Land (Singapore)"): drop it so one firm has one name
+const firmName = s => { const t = tidyName(s).replace(/\s*\(?\bsingapore\)?$/i, '') || tidyName(s); return FIRM_ALIAS[t] || FIRM_ALIAS[s] || t; };
 // feed titles like "2026 | APEJ | Singapore | FICC Sales | Off-Cycle Internship": keep the role parts
 const roleTitle = s => {
   let t = String(s || '');
@@ -284,6 +285,9 @@ if (process.argv.includes('--test-types')) {   // node fetch-jobs.mjs --test-typ
   eq(same('Sun Venture', 'Private Equity Intern (Direct Investments)', 'Private Equity Intern (Fund Investments)'), false);
   eq(sameRole({ firm: 'CapitaLand', title: 'Investment Intern' }, { firm: 'Capitaland', title: 'Intern, Investment' }), true);
   eq(sameRole({ firm: 'UOB', title: 'Investment Intern' }, { firm: 'DBS', title: 'Investment Intern' }), false);
+  eq(sameRole({ firm: 'Allianz Global Investors', title: 'Intern, Private Equity Fund & Co-Investment AP' }, { firm: 'Allianz', title: 'Intern, Private Equity Fund & Co-Investment AP' }), true);
+  eq(sameRole({ firm: 'Maybank Investment Banking Group', title: 'Intern' }, { firm: 'Maybank', title: 'Intern, Client Engagement' }), false);
+  eq(firmName('Standard Chartered Singapore'), 'Standard Chartered'); eq(firmName('Bnp Paribas'), 'BNP'); eq(firmName('PwC Singapore'), 'PwC'); eq(firmName('Hongkong Land (Singapore)'), 'Hongkong Land'); eq(firmName('Singapore'), 'Singapore');
   console.log(process.exitCode ? 'type tests failed' : 'type tests passed'); process.exit();
 }
 const locOf = l => (l.match(where) || [l])[0].replace(/^./, c => c.toUpperCase());
@@ -311,11 +315,14 @@ for (const s of sources) {
   await new Promise(r => setTimeout(r, 500)); // be gentle
 }
 
-// the same job often appears in several feeds: keep the first copy (firm feeds come before Telegram) by link, firm + title, or sameRole
+// the same job often appears in several feeds: keep one copy per link or sameRole; the first wins, except a firm's own link replaces a LinkedIn one
 const norm = u => liId(u) ? `linkedin:${liId(u)}` : u.replace(/([?&])(?:utm_[^&#]*|source=[^&#]*|event=[^&#]*)/gi, '$1').replace(/[?&]+$/, '').replace(/\/$/, '').toLowerCase();
-const seenUrl = new Set(), seenName = new Set();
-const unique = out.filter((r, i) => { const a = norm(r.url), b = (r.firm + '|' + r.title).toLowerCase(); if (seenUrl.has(a) || seenName.has(b) || out.slice(0, i).some(o => o.kept && sameRole(o, r))) return false; seenUrl.add(a); seenName.add(b); return r.kept = true; });
-unique.forEach(r => delete r.kept);
+const unique = [];
+for (const r of out) {
+  const i = unique.findIndex(u => norm(u.url) === norm(r.url) || sameRole(u, r));
+  if (i < 0) unique.push(r);
+  else if (liId(unique[i].url) && !liId(r.url)) unique[i] = r;   // the firm's own link beats a LinkedIn one
+}
 out.length = 0; out.push(...unique);
 // an id is the link's last 24 characters, but some sites (Standard Chartered, EY, Clifford Capital) end every link with the same
 // tracking code. Roles whose ids collide take theirs from the link's path instead; the rest keep theirs, so saved tracker entries stay put.
