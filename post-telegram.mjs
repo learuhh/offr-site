@@ -30,7 +30,10 @@ const sgDay = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });  
 const sgHour = +now.toLocaleString('en-GB', { timeZone: 'Asia/Singapore', hour: '2-digit', hourCycle: 'h23' });
 const noon = sgHour < 16, slot = `${sgDay} ${noon ? 'noon' : 'evening'}`;
 const sgYesterday = new Date(Date.parse(sgDay) - 864e5).toISOString().slice(0, 10);
-const recent = r => String(r.posted || '').slice(0, 10) >= (noon ? sgYesterday : sgDay);   // posted is YYYY-MM-DD
+// shortcut: one-off for 7 Dec 8pm (Lara): the noon post was deleted, so tonight also carries the 6-7 Dec roles it missed,
+// skipping only the roles hand-posted today (sent). Does nothing after 7 Dec; delete then.
+const catchUp = slot === '2026-12-07 evening';
+const recent = r => String(r.posted || '').slice(0, 10) >= (catchUp ? '2026-12-06' : noon ? sgYesterday : sgDay);   // posted is YYYY-MM-DD
 const open = r => !r.due || r.due >= today;
 
 const live = roles.filter(open);
@@ -53,7 +56,8 @@ if (!seen) {
   process.exit(0);
 }
 
-const fresh = live.filter(r => !seen.has(r.id) && recent(r) && !before.some(b => sameRole(b, r))).sort(newest);
+const skip = catchUp ? state.sent || [] : before;
+const fresh = live.filter(r => (catchUp || !seen.has(r.id)) && recent(r) && !skip.some(b => sameRole(b, r))).sort(newest);
 const post = fresh;
 if (!post.length) { console.log('No new roles.'); if (!dry) save(live.map(r => r.id)); process.exit(0); }
 
