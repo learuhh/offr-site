@@ -3,7 +3,7 @@
 // 8:05pm = the 8pm scrape vs the noon one (8h). Postings carry a date, not a time, so the noon post takes roles dated yesterday
 // or today and the 8pm post only today's; an old posting the scraper finds late (e.g. posted 3 Aug) is skipped.
 // A role already posted, or the same role from another source (same-role.mjs), never goes out twice.
-// Other Finance roles stay on the website but are never posted here.
+// Other Finance roles are posted too, in their own section last (Lara, 7 Dec 2026).
 // Runs at the end of each refresh (.github/workflows/refresh-jobs.yml), which waits until :05 before calling it.
 // DAILY=1 (set by that workflow) posts at most once per slot (noon or evening, Singapore time), so a re-run can't post twice.
 //
@@ -22,7 +22,7 @@ const { roles } = JSON.parse(readFileSync(process.env.JOBS || here('./jobs.json'
 const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID, dry = !!process.env.DRY || !token || !chat;
 
 const SECTORS = [['IB', 'Investment Banking 🏦'], ['PE', 'Private Equity 💼'], ['VC', 'Venture Capital 🚀'], ['ER', 'Equity Research 📊'],
-  ['ST', 'Sales & Trading 📈'], ['PB', 'Private Banking & Wealth 💎']];   // Other Finance: website only, never posted
+  ['ST', 'Sales & Trading 📈'], ['PB', 'Private Banking & Wealth 💎'], ['OTHER', 'Other Finance 💰']];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const now = new Date(process.env.NOW || Date.now());   // NOW=2026-12-08T12:05:00+08:00 to test a slot
 const today = now.toISOString().slice(0, 10);
@@ -53,7 +53,7 @@ if (!seen) {
   process.exit(0);
 }
 
-const fresh = live.filter(r => !seen.has(r.id) && secOf(r) !== 'OTHER' && recent(r) && !before.some(b => sameRole(b, r))).sort(newest);
+const fresh = live.filter(r => !seen.has(r.id) && recent(r) && !before.some(b => sameRole(b, r))).sort(newest);
 const post = fresh;
 if (!post.length) { console.log('No new roles.'); if (!dry) save(live.map(r => r.id)); process.exit(0); }
 
