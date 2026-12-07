@@ -1,6 +1,8 @@
 // Posts new roles to the Offr Telegram channel twice a day, at 12:05pm and 8:05pm Singapore, grouped by sector (IB, PE, S&T...).
-// "New" = not on the board the day before, so the 8:05pm post repeats the noon roles and adds the afternoon's.
-// Only roles posted today or yesterday go out, so an old posting the scraper finds late (e.g. posted 3 Aug) is skipped.
+// Each post covers only what its scrape found since the previous post: 12:05pm = the 11:45am scrape vs last night's 8pm one (16h),
+// 8:05pm = the 8pm scrape vs the noon one (8h). Postings carry a date, not a time, so the noon post takes roles dated yesterday
+// or today and the 8pm post only today's; an old posting the scraper finds late (e.g. posted 3 Aug) is skipped.
+// A role already posted, or the same role from another source (same-role.mjs), never goes out twice.
 // Other Finance roles stay on the website but are never posted here.
 // Runs at the end of each refresh (.github/workflows/refresh-jobs.yml), which waits until :05 before calling it.
 // DAILY=1 (set by that workflow) posts at most once per slot (noon or evening, Singapore time), so a re-run can't post twice.
@@ -12,6 +14,7 @@
 //
 // Try it locally without sending:  DRY=1 node post-telegram.mjs
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { sameRole } from './same-role.mjs';
 
 const here = p => new URL(p, import.meta.url);
 const STATE = here('./telegram-posted.json');
@@ -21,22 +24,27 @@ const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_I
 const SECTORS = [['IB', 'Investment Banking 🏦'], ['PE', 'Private Equity 💼'], ['VC', 'Venture Capital 🚀'], ['ER', 'Equity Research 📊'],
   ['ST', 'Sales & Trading 📈'], ['PB', 'Private Banking & Wealth 💎']];   // Other Finance: website only, never posted
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const today = new Date().toISOString().slice(0, 10);
-const sgDay = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });   // 2026-12-05
-const sgHour = +new Date().toLocaleString('en-GB', { timeZone: 'Asia/Singapore', hour: '2-digit', hourCycle: 'h23' });
-const slot = `${sgDay} ${sgHour < 16 ? 'noon' : 'evening'}`;
+const now = new Date(process.env.NOW || Date.now());   // NOW=2026-12-08T12:05:00+08:00 to test a slot
+const today = now.toISOString().slice(0, 10);
+const sgDay = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });   // 2026-12-05
+const sgHour = +now.toLocaleString('en-GB', { timeZone: 'Asia/Singapore', hour: '2-digit', hourCycle: 'h23' });
+const noon = sgHour < 16, slot = `${sgDay} ${noon ? 'noon' : 'evening'}`;
 const sgYesterday = new Date(Date.parse(sgDay) - 864e5).toISOString().slice(0, 10);
-const recent = r => String(r.posted || '').slice(0, 10) >= sgYesterday;   // posted is YYYY-MM-DD
+const recent = r => String(r.posted || '').slice(0, 10) >= (noon ? sgYesterday : sgDay);   // posted is YYYY-MM-DD
 const open = r => !r.due || r.due >= today;
 
 const live = roles.filter(open);
 const newest = (a, b) => String(b.posted || '').localeCompare(String(a.posted || ''));
 const secOf = r => SECTORS.some(([s]) => s === r.sec) ? r.sec : 'OTHER';
 const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : null;
-// base = the board as it stood the day before: on the first post of a new Singapore day, the last list we saw becomes the base
-const base = !state ? null : state.baseDay === sgDay ? state.base : state.ids;
-const seen = state ? new Set(base) : null;
-const save = ids => writeFileSync(STATE, JSON.stringify({ updated: new Date().toISOString(), slot, baseDay: sgDay, base: base || [...ids], ids: [...ids] }, null, 1) + '\n');
+// ids/board = the board at the previous post; sent = roles posted in the last two days (kept to catch one that comes back under a new link)
+const seen = state ? new Set(state.ids) : null;
+const before = [...(state?.board || []), ...(state?.sent || [])];
+const save = (ids, posted = []) => writeFileSync(STATE, JSON.stringify({
+  updated: new Date().toISOString(), slot, ids: [...ids],
+  board: live.map(r => ({ firm: r.firm, title: r.title })),
+  sent: [...(state?.sent || []).filter(s => s.day >= sgYesterday), ...posted.map(r => ({ firm: r.firm, title: r.title, day: sgDay }))]
+}, null, 1) + '\n');
 if (process.env.DAILY && state?.slot === slot) { console.log(`Already posted this slot (${slot}).`); process.exit(0); }
 
 if (!seen) {
@@ -45,7 +53,7 @@ if (!seen) {
   process.exit(0);
 }
 
-const fresh = live.filter(r => !seen.has(r.id) && secOf(r) !== 'OTHER' && recent(r)).sort(newest);
+const fresh = live.filter(r => !seen.has(r.id) && secOf(r) !== 'OTHER' && recent(r) && !before.some(b => sameRole(b, r))).sort(newest);
 const post = fresh;
 if (!post.length) { console.log('No new roles.'); if (!dry) save(live.map(r => r.id)); process.exit(0); }
 
@@ -87,5 +95,5 @@ for (const text of messages) {
   if (!j.ok) { console.error('Telegram refused the message:', j.description); process.exit(1); }   // state not saved: these roles go out next run
   await new Promise(res => setTimeout(res, 1500));
 }
-save(new Set([...live.map(r => r.id), ...fresh.map(r => r.id)]));
+save(new Set([...live.map(r => r.id), ...fresh.map(r => r.id)]), fresh);
 console.log(`Posted ${post.length} new roles in ${messages.length} message(s).`);

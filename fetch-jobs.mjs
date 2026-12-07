@@ -13,6 +13,7 @@
 // Firm Directory (directory.js) with how to apply.
 
 import { readFileSync, writeFileSync } from 'node:fs';
+import { sameRole } from './same-role.mjs';
 
 const here = p => new URL(p, import.meta.url);
 const { sources, keep, checked = {} } = JSON.parse(readFileSync(process.env.SOURCES || here('./jobs-sources.json'), 'utf8'));
@@ -219,15 +220,6 @@ const typeOf = (t, text = '') => {
   if (/off[- ]?cycle/i.test(text) || m >= 4) return 'Off-Cycle';
   if (/summer|10[- ]week/i.test(text) || m > 0) return 'Summer';
   return 'Internship';
-};
-// the same job in two feeds, worded differently: same firm, same title words once filler is gone, one title adding at most one word
-// ("Intern, Private Credit (6 Months)" = "Private Credit Intern"); Analyst vs Intern, Singapore vs Hong Kong stay apart
-const FILLER = new Set('the and of a an for in at with to month months year years jan feb mar apr may jun jul aug sep sept oct nov dec january february march april june july august september october november december'.split(' '));
-const roleWords = t => new Set(t.toLowerCase().replace(/internship/g, 'intern').replace(/investments/g, 'investment').replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w && !FILLER.has(w) && !/^\d+$/.test(w)));
-const sameRole = (a, b) => {
-  if (a.firm.toLowerCase().replace(/[^a-z0-9]/g, '') !== b.firm.toLowerCase().replace(/[^a-z0-9]/g, '')) return false;
-  let s = roleWords(a.title), l = roleWords(b.title); if (s.size > l.size) [s, l] = [l, s];
-  return s.size >= 2 && l.size - s.size <= 1 && [...s].every(w => l.has(w));
 };
 if (process.argv.includes('--test-types')) {   // node fetch-jobs.mjs --test-types
   const eq = (a, b) => { if (a !== b) { console.error('FAIL', a, '!==', b); process.exitCode = 1; } };
