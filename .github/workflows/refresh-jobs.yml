@@ -59,7 +59,8 @@ jobs:
           git add jobs.json logos
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Refresh jobs $(date -u +'%F %H:%M') UTC"
-          git push
+          # a site deploy can land mid-run (8 Dec noon post was lost that way): take it in, then push; this run's jobs.json/logos win
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; [ $i = 3 ] && exit 1; sleep 10; done
           gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
 
       - name: Wait until 12:05pm or 8:05pm Singapore, then post the new roles to Telegram
@@ -76,4 +77,4 @@ jobs:
           git add telegram-posted.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Telegram post $(date -u +'%F') (Singapore $(TZ=Asia/Singapore date +'%-d/%-m'))"
-          git pull --rebase && git push
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; [ $i = 3 ] && exit 1; sleep 10; done
