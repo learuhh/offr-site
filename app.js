@@ -74,6 +74,47 @@ const initials = n => n.replace(/&|\./g, ' ').split(/\s+/).filter(w => /^[A-Za-z
 /* Firm logos. With CONFIG.logoKey set, logos load from logo.dev by each firm's web domain.
    A file in logos/ listed in LOGO_FILES wins over that. Anything missing or failing gets a letter tile. */
 const LOGO_FILES = {
+  "Eastern Epic Capitals": "logos/eastern-epic-capitals.png",
+  "Citadel": "logos/citadel.png",
+  "Citadel Securities": "logos/citadel-securities.png",
+  "Millennium": "logos/millennium.png",
+  "FengHe Fund Management": "logos/fenghe.png",
+  "Susquehanna (SIG)": "logos/susquehanna-sig.png",
+  "Schonfeld": "logos/schonfeld.png",
+  "Acrophyte Hospitality": "logos/acrophyte-hospitality.png",
+  "Atlas Asset Management": "logos/atlas-asset-management.png",
+  "Aurigin Capital Management": "logos/aurigin-capital-management.png",
+  "Azure Capital": "logos/azure-capital.png",
+  "Crest Capital Asia": "logos/crest-capital-asia.jpg",
+  "Franklin Medici Fund Management": "logos/franklin-medici-fund-management.jpg",
+  "Lighthouse Advisors": "logos/lighthouse-advisors.png",
+  "Mirae Asset Securities": "logos/mirae-asset-securities.png",
+  "Modular Asset Management": "logos/modular-asset-management.jpg",
+  "Naga Capital Partners": "logos/naga-capital-partners.jpg",
+  "Nordea Asset Management Singapore": "logos/nordea-asset-management-singapore.png",
+  "OneApex": "logos/oneapex.png",
+  "One Hill Capital": "logos/one-hill-capital.png",
+  "OUE REIT": "logos/oue-reit.png",
+  "OWW Capital Partners": "logos/oww-capital-partners.png",
+  "Polymer Capital Management": "logos/polymer-capital-management.jpg",
+  "Prime Asia Asset Management": "logos/prime-asia-asset-management.png",
+  "PrimeMovers Equity": "logos/primemovers-equity.png",
+  "Q Investment Partners": "logos/q-investment-partners.png",
+  "Red Beacon Asset Management": "logos/red-beacon-asset-management.png",
+  "Regal Funds Management": "logos/regal-funds-management.jpg",
+  "RHT Group of Companies": "logos/rht-group-of-companies.png",
+  "Serenity Capital Management": "logos/serenity-capital-management.jpg",
+  "Singapore Consortium Investment Management": "logos/singapore-consortium-investment-management.jpg",
+  "Spectra FX Solutions": "logos/spectra-fx-solutions.png",
+  "StateSquare Capital": "logos/statesquare-capital.webp",
+  "Sundaram Asset Management Singapore": "logos/sundaram-asset-management-singapore.png",
+  "Sunrate": "logos/sunrate.png",
+  "Swiss-Asia": "logos/swiss-asia.png",
+  "Symphony International Holdings": "logos/symphony-international-holdings.png",
+  "The Rohatyn Group": "logos/the-rohatyn-group.jpg",
+  "TNT Global Capital": "logos/tnt-global-capital.jpg",
+  "Trust Chain Partners": "logos/trust-chain-partners.jpg",
+  "Valverde Investment Partners": "logos/valverde-investment-partners.jpg",
   "BHG Retail REIT": "logos/bhg-retail-reit.jpg",
   "Eu Capital": "logos/eu-capital.jpg",
   "Eureka Investment Group": "logos/eureka-investment-group.jpg",
@@ -1440,7 +1481,9 @@ const brs = f => f[1].split(';');
 const openRoles = n => ROLES.filter(r => r.firm.toLowerCase() === n.toLowerCase() && (!r.due || daysTo(r.due) >= 0));
 function renderDir() {
   chips($('#dirChips'), [['all', 'All'], ...DIR_GROUPS.map(g => [g, g])], dir.g, v => { dir.g = v; dir.t = 'all'; renderDir(); });
-  const tiers = DIR_TIERS.filter(t => DIRECTORY.some(f => f[5] === t && brs(f).includes(dir.g)));
+  // IB is split by bank tier, every other branch by firm size
+  const SIZES = ['Boutique', 'Mid-Market', 'Large'];
+  const tiers = (dir.g === 'Investment Banking' ? DIR_TIERS.filter(t => !SIZES.slice(1).includes(t)) : SIZES).filter(t => DIRECTORY.some(f => f[5] === t && brs(f).includes(dir.g)));
   $('#dirTiers').hidden = !tiers.length;
   chips($('#dirTiers'), [['all', 'All Tiers'], ...tiers.map(t => [t, t])], dir.t, v => { dir.t = v; renderDir(); });
   const list = DIRECTORY.filter(f => (dir.g === 'all' || brs(f).includes(dir.g)) && (dir.t === 'all' || f[5] === dir.t) && (!dir.q || f[0].toLowerCase().includes(dir.q)));
