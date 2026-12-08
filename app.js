@@ -1500,9 +1500,9 @@ function renderDir() {
   const list = DIRECTORY.filter(f => (dir.g === 'all' || brs(f).includes(dir.g)) && (dir.t === 'all' || f[5] === dir.t) && (!dir.q || f[0].toLowerCase().includes(dir.q)));
   // All: each firm once, under its main branch. A chosen branch also lists firms where it is a secondary branch.
   const groups = dir.g === 'all' ? DIR_GROUPS.map(g => [g, list.filter(f => brs(f)[0] === g)]) : [[dir.g, list]];
-  $('#dirList').innerHTML = groups.filter(([, fs]) => fs.length).map(([g, fs]) => `<section class="dir-group"><h3>${esc(g)} <span>${fs.length}</span></h3><ul class="dir">${fs.map(([n, , url, how, email, tier]) => {
+  $('#dirList').innerHTML = groups.filter(([, fs]) => fs.length).map(([g, fs]) => `<section class="dir-group"><h3>${esc(g)} <span>${fs.length}</span></h3><ul class="dir">${fs.map(([n, , url, how, email, tier, apply]) => {
     const roles = openRoles(n);
-    return `<li>${logo(n)}<div><b>${esc(n)}</b>${tier ? ` <span class="dir-tier">${esc(tier)}</span>` : ''}${how ? `<p>${esc(how)}</p>` : ''}</div><div class="dir-act">${roles.length ? `<button type="button" class="linkbtn" data-dirroles="${esc(n)}">${plural(roles.length, 'Open Role')}</button>` : ''}${email ? `<a class="linkbtn" href="mailto:${esc(email)}">${esc(email)}</a>` : ''}${url ? `<a class="btn ghost sm" href="${esc(url)}" target="_blank" rel="noopener">Website <i class="ic ic-ext" aria-hidden="true"></i></a>` : '<span class="muted">Email address coming</span>'}</div></li>`;
+    return `<li>${logo(n)}<div><b>${esc(n)}</b>${tier ? ` <span class="dir-tier">${esc(tier)}</span>` : ''}${apply ? ` <span class="dir-how">${esc(apply)}</span>` : ''}${how ? `<p>${esc(how)}</p>` : ''}</div><div class="dir-act">${roles.length ? `<button type="button" class="linkbtn" data-dirroles="${esc(n)}">${plural(roles.length, 'Open Role')}</button>` : ''}${email ? `<a class="linkbtn" href="mailto:${esc(email)}">${esc(email)}</a>` : ''}${url ? `<a class="btn ghost sm" href="${esc(url)}" target="_blank" rel="noopener">Website <i class="ic ic-ext" aria-hidden="true"></i></a>` : '<span class="muted">Email address coming</span>'}</div></li>`;
   }).join('')}</ul></section>`).join('') || '<p class="empty">No firms match.</p>';
   $('#dirCount').textContent = DIRECTORY.length;
 }
