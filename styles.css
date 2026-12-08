@@ -2362,3 +2362,4 @@ html:not(.forum-soon) .fsoon{display:none}
 .dir-tier{font-size:13px;color:var(--muted);margin-left:6px}
 .dir p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:700px){.dir li{grid-template-columns:44px minmax(0,1fr)}.dir-act{grid-column:2;flex-wrap:wrap;white-space:normal}}
+.dir-act .linkbtn{display:inline-flex;align-items:center}

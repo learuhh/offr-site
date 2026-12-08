@@ -1298,8 +1298,19 @@ function renderRes() {
   $('#libGrid').innerHTML = items.map(it => `<article class="res"><div class="res-k"><span>${TYPES[it.type]}</span></div><h3>${esc(it.t)}</h3><p>${esc(it.b)}</p><div class="res-f"><span>${it.s.map(k => k === 'ALL' ? 'All Sectors' : SECTORS[k].short).join(', ')}</span><span>${esc(it.len)}</span></div></article>`).join('')
     || `<p class="empty">Nothing matches that yet. <a href="#guidance" data-topic="Something Else">Tell us what you'd like to see.</a></p>`;
 }
+// tabs inside a page each have their own address: #directory, #interview-questions, #guides (#tracker and #library still work)
+const SUBS = { directory: ['tracker', 'dir'], 'interview-questions': ['library', 'bank'], guides: ['library', 'res'] };
+const TAB_HASH = { browse: 'tracker', dir: 'directory', bank: 'interview-questions', res: 'guides' };
+const TAB_TITLE = { browse: 'Job Tracker', dir: 'Firm Directory', bank: 'Interview Questions', res: 'Guides' };
+// a tab switch inside the page it belongs to rewrites the address in place (no new history entry)
+function tabAddress(view, t) {
+  const h = location.hash.slice(1);
+  if ((SUBS[h] || [h])[0] !== view) return;
+  if (h !== TAB_HASH[t]) history.replaceState(null, '', '#' + TAB_HASH[t]);
+  document.title = `${TAB_TITLE[t]} | Offr`; markNav(TAB_HASH[t]);
+}
 function setLibTab(t) {
-  lib.tab = t;
+  lib.tab = t; tabAddress('library', t);
   $$('[data-lt]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.lt === t)));
   $('#libBank').hidden = t !== 'bank'; $('#libRes').hidden = t !== 'res';
 }
@@ -1470,7 +1481,7 @@ function setJt(v) {
   $('#jtBrowse').hidden = v !== 'browse'; $('#jtDir').hidden = v !== 'dir';
   fitPanes();
   $('#jtTitle').textContent = v === 'dir' ? 'Firm Directory' : 'Job Tracker';
-  if (location.hash === '#tracker') { document.title = `${v === 'dir' ? 'Firm Directory' : NAMES.tracker} | Offr`; markNav('tracker'); }
+  tabAddress('tracker', v);
   if (v === 'dir') renderDir();
 }
 $$('[data-jt]').forEach(b => b.onclick = () => setJt(b.dataset.jt));
@@ -1529,8 +1540,8 @@ function renderResult(focus) {
   const next = !CONFIG.libraryLive
     ? `<a class="btn" href="#tracker">Browse Open Roles <i class="ic ic-go" aria-hidden="true"></i></a>`
     : BANK_SECS.includes(top)
-    ? `<a class="btn" href="#library" data-lib="bank" data-banksec="${top}">See ${esc(S.short)} Interview Questions <i class="ic ic-go" aria-hidden="true"></i></a>`
-    : `<a class="btn" href="#library" data-lib="res" data-sector="${top}">Read the ${esc(S.short)} Guides <i class="ic ic-go" aria-hidden="true"></i></a>`;
+    ? `<a class="btn" href="#interview-questions" data-banksec="${top}">See ${esc(S.short)} Interview Questions <i class="ic ic-go" aria-hidden="true"></i></a>`
+    : `<a class="btn" href="#guides" data-sector="${top}">Read the ${esc(S.short)} Guides <i class="ic ic-go" aria-hidden="true"></i></a>`;
   $('#quizBox').innerHTML = `<div class="qcard result">
 <div class="qprog"><span>Your Closest Match</span><button type="button" class="linkbtn" data-q="retake">Retake the Quiz</button></div>
 <h2 tabindex="-1">${esc(S.name)}</h2><p class="rdesc">${esc(S.desc)}</p>
@@ -1903,7 +1914,7 @@ function route() {
   const go = () => swapView();
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (firstRoute || calm || !document.startViewTransition) { firstRoute = false; go(); return; }
-  const cur = $('.view:not([hidden])'), next = location.hash.slice(1) === 'coaching' ? 'guidance' : (location.hash.slice(1).split('/')[0] || 'home');
+  const cur = $('.view:not([hidden])'), next = location.hash.slice(1) === 'coaching' ? 'guidance' : ((SUBS[location.hash.slice(1)] || [])[0] || location.hash.slice(1).split('/')[0] || 'home');
   if (cur && cur.dataset.view === next) { go(); return; }   // same tab: no animation
   document.startViewTransition(go).ready.catch(() => {});   // a second click cancels the first fade; that's fine
 }
@@ -1915,9 +1926,10 @@ function swapView() {
   let h = location.hash.slice(1);
   if (h === 'coaching') h = 'guidance';   // old links
   if (h.startsWith('forum/')) h = 'forum';   // forum pages: #forum/b/ib, #forum/t/t1 ...
+  const sub = SUBS[h]; if (sub) h = sub[0];
   if (!NAMES[h]) h = 'home';
   $$('.view').forEach(v => v.hidden = v.dataset.view !== h);
-  markNav(h);
+  markNav(sub ? location.hash.slice(1) : h);
   $$(`[data-view=${h}] form.form[hidden]`).forEach(f => { f.hidden = false; f.nextElementSibling.hidden = true; });
   document.title = h === 'home' ? 'Offr | Unlock Your Next Offr' : `${h === 'tracker' && jtView === 'dir' ? 'Firm Directory' : NAMES[h]} | Offr`;
   $('#acctLink').toggleAttribute('aria-current', h === 'account'); if (h === 'account') { $('#acctLink').setAttribute('aria-current', 'page'); renderAccount(); }
@@ -1925,6 +1937,7 @@ function swapView() {
   toTop();
   fitPanes();
   if (h === 'forum') window.forumRender?.(false);
+  if (sub) (h === 'tracker' ? setJt : setLibTab)(sub[1]);
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
