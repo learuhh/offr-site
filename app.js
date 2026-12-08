@@ -789,14 +789,20 @@ function setJt(v) {
 $$('[data-jt]').forEach(b => b.onclick = () => setJt(b.dataset.jt));
 
 /* ---------- firm directory ---------- */
-const dir = { g: 'all', q: '' };
+const dir = { g: 'all', t: 'all', q: '' };
+const brs = f => f[1].split(';');
 const openRoles = n => ROLES.filter(r => r.firm.toLowerCase() === n.toLowerCase() && (!r.due || daysTo(r.due) >= 0));
 function renderDir() {
-  chips($('#dirChips'), [['all', 'All'], ...DIR_GROUPS.map(g => [g, g])], dir.g, v => { dir.g = v; renderDir(); });
-  const list = DIRECTORY.filter(([n, g]) => (dir.g === 'all' || g === dir.g) && (!dir.q || n.toLowerCase().includes(dir.q)));
-  $('#dirList').innerHTML = DIR_GROUPS.filter(g => list.some(f => f[1] === g)).map(g => `<section class="dir-group"><h3>${esc(g)} <span>${list.filter(f => f[1] === g).length}</span></h3><ul class="dir">${list.filter(f => f[1] === g).map(([n, , url, how]) => {
+  chips($('#dirChips'), [['all', 'All'], ...DIR_GROUPS.map(g => [g, g])], dir.g, v => { dir.g = v; dir.t = 'all'; renderDir(); });
+  const tiers = DIR_TIERS.filter(t => DIRECTORY.some(f => f[5] === t && brs(f).includes(dir.g)));
+  $('#dirTiers').hidden = !tiers.length;
+  chips($('#dirTiers'), [['all', 'All Tiers'], ...tiers.map(t => [t, t])], dir.t, v => { dir.t = v; renderDir(); });
+  const list = DIRECTORY.filter(f => (dir.g === 'all' || brs(f).includes(dir.g)) && (dir.t === 'all' || f[5] === dir.t) && (!dir.q || f[0].toLowerCase().includes(dir.q)));
+  // All: each firm once, under its main branch. A chosen branch also lists firms where it is a secondary branch.
+  const groups = dir.g === 'all' ? DIR_GROUPS.map(g => [g, list.filter(f => brs(f)[0] === g)]) : [[dir.g, list]];
+  $('#dirList').innerHTML = groups.filter(([, fs]) => fs.length).map(([g, fs]) => `<section class="dir-group"><h3>${esc(g)} <span>${fs.length}</span></h3><ul class="dir">${fs.map(([n, , url, how, email, tier]) => {
     const roles = openRoles(n);
-    return `<li>${logo(n)}<div><b>${esc(n)}</b><p>${esc(how)}</p></div><div class="dir-act">${roles.length ? `<button type="button" class="linkbtn" data-dirroles="${esc(n)}">${plural(roles.length, 'Open Role')}</button>` : ''}${url ? `<a class="btn ghost sm" href="${esc(url)}" target="_blank" rel="noopener">Website <i class="ic ic-ext" aria-hidden="true"></i></a>` : '<span class="muted">Email address coming</span>'}</div></li>`;
+    return `<li>${logo(n)}<div><b>${esc(n)}</b>${tier ? ` <span class="dir-tier">${esc(tier)}</span>` : ''}<p>${esc(how)}</p></div><div class="dir-act">${roles.length ? `<button type="button" class="linkbtn" data-dirroles="${esc(n)}">${plural(roles.length, 'Open Role')}</button>` : ''}${email ? `<a class="linkbtn" href="mailto:${esc(email)}">${esc(email)}</a>` : ''}${url ? `<a class="btn ghost sm" href="${esc(url)}" target="_blank" rel="noopener">Website <i class="ic ic-ext" aria-hidden="true"></i></a>` : '<span class="muted">Email address coming</span>'}</div></li>`;
   }).join('')}</ul></section>`).join('') || '<p class="empty">No firms match.</p>';
   $('#dirCount').textContent = DIRECTORY.length;
 }

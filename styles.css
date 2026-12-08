@@ -2356,3 +2356,9 @@ html:not(.forum-soon) .fsoon{display:none}
 .tut-pop li+li{margin-top:6px}
 .tut-cta{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:760px){.tut-demo{display:none}.tut-pop{position:static;transform:none;width:auto}}
+
+/* directory: branch filter + bank tier tag */
+.dir-tools #dirTiers{flex-basis:100%}
+.dir-tier{font-size:13px;color:var(--muted);margin-left:6px}
+.dir p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:700px){.dir li{grid-template-columns:44px minmax(0,1fr)}.dir-act{grid-column:2;flex-wrap:wrap;white-space:normal}}
