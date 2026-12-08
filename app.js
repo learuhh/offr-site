@@ -1491,7 +1491,7 @@ function renderDir() {
   const groups = dir.g === 'all' ? DIR_GROUPS.map(g => [g, list.filter(f => brs(f)[0] === g)]) : [[dir.g, list]];
   $('#dirList').innerHTML = groups.filter(([, fs]) => fs.length).map(([g, fs]) => `<section class="dir-group"><h3>${esc(g)} <span>${fs.length}</span></h3><ul class="dir">${fs.map(([n, , url, how, email, tier]) => {
     const roles = openRoles(n);
-    return `<li>${logo(n)}<div><b>${esc(n)}</b>${tier ? ` <span class="dir-tier">${esc(tier)}</span>` : ''}<p>${how ? esc(how) : email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : ''}</p></div><div class="dir-act">${roles.length ? `<button type="button" class="linkbtn" data-dirroles="${esc(n)}">${plural(roles.length, 'Open Role')}</button>` : ''}${how && email ? `<a class="linkbtn" href="mailto:${esc(email)}">${esc(email)}</a>` : ''}${url ? `<a class="btn ghost sm" href="${esc(url)}" target="_blank" rel="noopener">Website <i class="ic ic-ext" aria-hidden="true"></i></a>` : '<span class="muted">Email address coming</span>'}</div></li>`;
+    return `<li>${logo(n)}<div><b>${esc(n)}</b>${tier ? ` <span class="dir-tier">${esc(tier)}</span>` : ''}${how ? `<p>${esc(how)}</p>` : ''}</div><div class="dir-act">${roles.length ? `<button type="button" class="linkbtn" data-dirroles="${esc(n)}">${plural(roles.length, 'Open Role')}</button>` : ''}${email ? `<a class="linkbtn" href="mailto:${esc(email)}">${esc(email)}</a>` : ''}${url ? `<a class="btn ghost sm" href="${esc(url)}" target="_blank" rel="noopener">Website <i class="ic ic-ext" aria-hidden="true"></i></a>` : '<span class="muted">Email address coming</span>'}</div></li>`;
   }).join('')}</ul></section>`).join('') || '<p class="empty">No firms match.</p>';
   $('#dirCount').textContent = DIRECTORY.length;
 }
