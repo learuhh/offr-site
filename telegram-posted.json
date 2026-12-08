@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-08T05:12:09.832Z",
- "slot": "2026-12-08 noon",
+ "updated": "2026-12-08T12:10:16.790Z",
+ "slot": "2026-12-08 evening",
  "ids": [
   "live-j-p-morgan-es-cx-1001-job-210794830",
   "live-j-p-morgan-es-cx-1001-job-210795711",
@@ -18,7 +18,6 @@
   "live-jump-trading-om-hr-job-gh-jid-8027900",
   "live-jump-trading-om-hr-job-gh-jid-8027898",
   "live-jump-trading-om-hr-job-gh-jid-8027941",
-  "live-drw-e-io-drweng-jobs-8014915",
   "live-hudson-river-trading-reers-job-gh-jid-7964062",
   "live-tower-research-capital-positions-gh-jid-8168750",
   "live-virtu-financial-io-virtu-jobs-5208637002",
@@ -46,10 +45,10 @@
   "live-maybank-investment-banking-group-com-jobs-view-4495478032",
   "live-ocbc-com-jobs-view-4467944265",
   "live-bank-of-america-com-jobs-view-4497183182",
-  "live-uob-n-jan-june-2027-jr102771",
   "live-deutsche-bank-com-jobs-view-4473933311",
   "live-pwc-singapore-com-jobs-view-4497791867",
   "live-pwc-singapore-com-jobs-view-4497798584",
+  "live-pwc-p-jan-to-jun-27-739116wd",
   "live-sun-venture-com-jobs-view-4495804117",
   "live-kkr-com-jobs-view-4430213290",
   "live-digitalbridge-com-jobs-view-4455779423",
@@ -60,6 +59,7 @@
   "live-tnb-aura-com-jobs-view-4491807719",
   "live-b-capital--miwh7oww3us-job-opening",
   "live-ocbc-com-jobs-view-4472025363",
+  "live-allianz-global-investors-com-jobs-view-4499827132",
   "live-keppel-fund-management-and-investment-com-jobs-view-4494284745",
   "live-ocbc-com-jobs-view-4472034151",
   "live-sttgdc-com-jobs-view-4490842295",
@@ -77,8 +77,7 @@
   "live-keppel-fund-management-and-investment-com-jobs-view-4494297102",
   "live-keppel-fund-management-and-investment-com-jobs-view-4411195574",
   "live-keppel-fund-management-and-investment-com-jobs-view-4494298108",
-  "live-the-ascott-com-jobs-view-4487739273",
-  "live-bnp-action-banking-singapore",
+  "live-income-insurance-hareandamp-src-sns-10000",
   "live-mizuho-ures-operations-jr100497",
   "live-ocbc-n-to-jun-2027-jr00013050",
   "live-apollo--intern-acs-asia-r255178",
@@ -87,8 +86,6 @@
   "live-fullerton-fund-management-andamp-isjobsearch-false",
   "live-bnp-ternalcareers-jobdetails-1otkoit",
   "live-addx-com-jobs-view-4498079494",
-  "live-pwc-p-jan-to-jun-27-739116wd",
-  "live-income-insurance-hareandamp-src-sns-10000",
   "live-uob-n-jan-june-2027-jr102814",
   "live-mizuho-ives-operations-jr100498",
   "live-indosuez-wealth-management-com-jobs-view-4497128514",
@@ -103,6 +100,7 @@
   "live-rwe-1460913533-feedid-323001",
   "live-income-insurance-tes-cx-2001-job-23001062",
   "live-pwc-ip-jan-jun-27-724686wd-1",
+  "live-uob-n-jan-june-2027-jr102771",
   "live-pinpoint-asset-management-p-event-recommendedjobjd",
   "live-deloitte-e5ae1747a4be1ba3fa94d35d",
   "live-income-insurance-tes-cx-2001-job-23001074",
@@ -153,6 +151,7 @@
   "live-moody-s-n-job-49841-101088757568",
   "live-academic-capital-partners-com-jobs-view-4490655309",
   "live-m-daq-global-com-jobs-view-4490976895",
+  "live-bnp-action-banking-singapore",
   "live-ocbc-6-to-jun-2027-jr00012518",
   "live-hongkong-land-singapore-pte-ltd-com-jobs-view-4478826380",
   "live-ocbc-mths-contract-jr00012552",
@@ -166,25 +165,25 @@
   "live-oneteam-com-jobs-view-4497509362",
   "live-luca-sgp-com-jobs-view-4457915651",
   "live-berge-bulk-com-jobs-view-4498057908",
-  "live-partners-group-com-jobs-view-4495090367",
+  "live-nuveen-com-jobs-view-4490286632",
   "live-caisse-de-d-p-t-et-placement-du-qu-bec-cdpq-com-jobs-view-4469761032",
   "live-siemens-com-jobs-view-4486060983",
   "live-partners-group-com-jobs-view-4488310273",
-  "live-icg-com-jobs-view-4483485475",
   "live-citic-clsa-com-jobs-view-4493715954",
   "live-esr-group-com-jobs-view-4494092661",
   "live-digitalbridge-com-jobs-view-4487074870",
   "live-insignia-ventures-partners-insignia-vc-position-103",
   "live-axiom-asia-private-capital-ource-mcfandevent-search",
-  "live-cambridge-associates-com-jobs-view-4490643989",
-  "live-guotai-junan-international-com-jobs-view-4491273914",
+  "live-partners-group-com-jobs-view-4495090367",
   "live-allianz-global-investors-com-jobs-view-4491122373",
   "live-macquarie-group-com-jobs-view-4465278994",
   "live-saison-international-com-jobs-view-4491487061",
   "live-sg-growth-capital-com-jobs-view-4457449157",
+  "live-icg-com-jobs-view-4483485475",
   "live-vertex-holdings-com-jobs-view-4490255559",
   "live-grandway-family-office-ource-mcfandevent-search",
-  "live-nuveen-com-jobs-view-4490286632",
+  "live-cambridge-associates-com-jobs-view-4490643989",
+  "live-guotai-junan-international-com-jobs-view-4491273914",
   "live-eurazeo-com-jobs-view-4487179334",
   "live-sun-venture-com-jobs-view-4488676737",
   "live-cambridge-associates-com-jobs-view-4486051833",
@@ -196,14 +195,12 @@
   "live-blueorchard-com-jobs-view-4486151308",
   "live-banyan-group-com-jobs-view-4484633777",
   "live-capitaland-investment-limited-cli-com-jobs-view-4478753929",
-  "live-cvc-capital-partners-ource-mcfandevent-search",
   "live-trirec-com-jobs-view-4483274929",
   "live-openspace-capital-com-jobs-view-4484009719",
   "live-swc-global-com-jobs-view-4479973588",
-  "live-fullerton-fund-management-com-jobs-view-4479978435",
-  "live-sun-venture-com-jobs-view-4480958405",
   "live-sun-venture-com-jobs-view-4478629908",
-  "live-softbank-investment-advisers-com-jobs-view-4481635222"
+  "live-softbank-investment-advisers-com-jobs-view-4481635222",
+  "live-cvc-capital-partners-ource-mcfandevent-search"
  ],
  "board": [
   {
@@ -269,10 +266,6 @@
   {
    "firm": "Jump Trading",
    "title": "Campus Quantitative Trader (Intern)"
-  },
-  {
-   "firm": "DRW",
-   "title": "Quantitative Research Intern"
   },
   {
    "firm": "Hudson River Trading",
@@ -383,10 +376,6 @@
    "title": "Global Investment Banking Summer Analyst – 2027 – Singapore"
   },
   {
-   "firm": "UOB",
-   "title": "Debt Capital Markets Intern (Jan – June 2027)"
-  },
-  {
    "firm": "Deutsche Bank",
    "title": "Investment Banking Intern – YTP Program"
   },
@@ -397,6 +386,10 @@
   {
    "firm": "PwC",
    "title": "Deals – Corporate Finance Summer Internship (May – Aug 27)"
+  },
+  {
+   "firm": "PwC",
+   "title": "Deals – Corporate Finance Off-Cycle Internship (Jan – Jun 27)"
   },
   {
    "firm": "Sun Venture",
@@ -437,6 +430,10 @@
   {
    "firm": "OCBC",
    "title": "Internship: Global Markets, Global Markets Research – Equity Research [Jan – Jun 2027]"
+  },
+  {
+   "firm": "Allianz Global Investors",
+   "title": "Intern, India Equity – Limited to 6 Months"
   },
   {
    "firm": "Keppel (Fund Management & Investment)",
@@ -507,12 +504,8 @@
    "title": "Intern, DC Portfolio Management & Investor Relations (June – Dec 2027)"
   },
   {
-   "firm": "The Ascott",
-   "title": "Intern, Asset and Portfolio Management (Jan 27 – Jun 27)"
-  },
-  {
-   "firm": "BNP",
-   "title": "2027 APAC Graduate Programme – Transaction Banking – Singapore"
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Investment (Private Markets)"
   },
   {
    "firm": "Mizuho",
@@ -545,14 +538,6 @@
   {
    "firm": "ADDX",
    "title": "Intern, Private Capital Market"
-  },
-  {
-   "firm": "PwC",
-   "title": "Deals – Corporate Finance Off-Cycle Internship (Jan – Jun 27)"
-  },
-  {
-   "firm": "Income Insurance",
-   "title": "Summer Internship 2027 – Investment (Private Markets)"
   },
   {
    "firm": "UOB",
@@ -609,6 +594,10 @@
   {
    "firm": "PwC",
    "title": "One Deals Off-Cycle Internship (Jan – Jun 27)"
+  },
+  {
+   "firm": "UOB",
+   "title": "Debt Capital Markets Intern (Jan – June 2027)"
   },
   {
    "firm": "Pinpoint Asset Management",
@@ -811,6 +800,10 @@
    "title": "Finance & Administration Intern"
   },
   {
+   "firm": "BNP",
+   "title": "2027 APAC Graduate Programme – Transaction Banking – Singapore"
+  },
+  {
    "firm": "OCBC",
    "title": "Internship: Global Investment Banking, Debt Capital Markets [Dec 2026 to Jun 2027]"
   },
@@ -863,8 +856,8 @@
    "title": "Investment Analyst, Renewables"
   },
   {
-   "firm": "Partners Group",
-   "title": "Investment Intern"
+   "firm": "Nuveen",
+   "title": "Investment Analyst"
   },
   {
    "firm": "Caisse de dépôt et placement du Québec (CDPQ)",
@@ -877,10 +870,6 @@
   {
    "firm": "Partners Group",
    "title": "Portfolio Management Intern"
-  },
-  {
-   "firm": "ICG",
-   "title": "Investment Intern"
   },
   {
    "firm": "CLSA",
@@ -903,12 +892,8 @@
    "title": "Private Equity Analyst"
   },
   {
-   "firm": "Cambridge Associates",
-   "title": "Investment Analyst"
-  },
-  {
-   "firm": "Guotai Junan International",
-   "title": "Investment Analyst"
+   "firm": "Partners Group",
+   "title": "Investment Intern"
   },
   {
    "firm": "Allianz Global Investors",
@@ -927,6 +912,10 @@
    "title": "Investment Intern"
   },
   {
+   "firm": "ICG",
+   "title": "Investment Intern"
+  },
+  {
    "firm": "Vertex Holdings",
    "title": "Investment Analyst"
   },
@@ -935,7 +924,11 @@
    "title": "Investment Analyst"
   },
   {
-   "firm": "Nuveen",
+   "firm": "Cambridge Associates",
+   "title": "Investment Analyst"
+  },
+  {
+   "firm": "Guotai Junan International",
    "title": "Investment Analyst"
   },
   {
@@ -983,10 +976,6 @@
    "title": "Intern"
   },
   {
-   "firm": "CVC Capital Partners",
-   "title": "Private Equity Analyst"
-  },
-  {
    "firm": "Trirec",
    "title": "Investment Intern"
   },
@@ -999,20 +988,16 @@
    "title": "Investment Intern"
   },
   {
-   "firm": "Fullerton Fund Management",
-   "title": "Investment Analyst/Associate"
-  },
-  {
-   "firm": "Sun Venture",
-   "title": "Private Equity Intern (Fund Investments)"
-  },
-  {
    "firm": "Sun Venture",
    "title": "Investment Intern"
   },
   {
    "firm": "Softbank Investment Advisers",
    "title": "Investment Analyst/Associate"
+  },
+  {
+   "firm": "CVC Capital Partners",
+   "title": "Private Equity Analyst"
   }
  ],
  "sent": [
@@ -1109,6 +1094,11 @@
   {
    "firm": "Qube Research & Technologies",
    "title": "2027 – Internship, Quantitative Research (NLP/Deep Learning)",
+   "day": "2026-12-08"
+  },
+  {
+   "firm": "Allianz Global Investors",
+   "title": "Intern, India Equity – Limited to 6 Months",
    "day": "2026-12-08"
   }
  ]
