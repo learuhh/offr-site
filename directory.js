@@ -2,7 +2,7 @@
    [name, branches (main first, ';'-separated), link, note, email, bank tier].
    First 97 rows are Lara's list; the rest come from 'Singapore Boutique Finance Firms.xlsx', kept only if the site is live and shows an email (checked 8 Dec 2026).
    Loaded before app.js. */
-const DIR_GROUPS = ["Investment Banking", "Private Equity", "Venture Capital", "Private Credit", "Hedge Funds", "Asset Management", "Sovereign and Pension Funds", "Private Wealth", "Real Estate", "Sales and Trading", "Corporate Banking"];
+const DIR_GROUPS = ["Investment Banking", "Private Equity", "Venture Capital", "Private Credit", "Hedge Funds", "Asset Management", "Private Wealth", "Real Estate", "Sales and Trading", "Corporate Banking"];
 const DIR_TIERS = ["Bulge Bracket", "Elite Boutique", "Bulge Equivalent", "Middle Market", "Regional Bank", "Boutique", "Big 4 Corporate Finance", "Other Banks and Advisers", "Mid-Market", "Large"];
 const DIRECTORY = [
   ["Reciprocus International", "Investment Banking", "https://www.reciprocus.com/", "", "info@reciprocus.com", "Boutique"],
@@ -73,11 +73,11 @@ const DIRECTORY = [
   ["LBBW", "Investment Banking", "https://www.lbbw.de/", "Bank website", "", "Other Banks and Advisers"],
   ["Pareto Securities", "Investment Banking", "https://www.paretosec.com/", "Firm website", "", "Other Banks and Advisers"],
   ["Campbell Lutyens", "Investment Banking", "https://www.campbell-lutyens.com/careers", "Careers page", "", "Other Banks and Advisers"],
-  ["Temasek", "Sovereign and Pension Funds", "https://www.temasek.com.sg/en/about-us/careers", "Includes Structuring & Execution", "", "Large"],
-  ["GIC", "Sovereign and Pension Funds", "https://gic.careers/programmes/gic-internship-programme/", "Internship programme", "", "Large"],
-  ["Ontario Teachers' Pension Plan", "Sovereign and Pension Funds", "https://www.otpp.com/en-ca/careers/", "Careers page", "", "Large"],
-  ["CDPQ", "Sovereign and Pension Funds", "https://www.cdpq.com/en/careers", "Careers page", "", "Large"],
-  ["OMERS", "Sovereign and Pension Funds", "https://www.omers.com/careers", "Careers page", "", "Large"],
+  ["Temasek", "Asset Management", "https://www.temasek.com.sg/en/about-us/careers", "Includes Structuring & Execution", "", "Large"],
+  ["GIC", "Asset Management", "https://gic.careers/programmes/gic-internship-programme/", "Internship programme", "", "Large"],
+  ["Ontario Teachers' Pension Plan", "Private Equity", "https://www.otpp.com/en-ca/careers/", "Careers page", "", "Large"],
+  ["CDPQ", "Private Equity", "https://www.cdpq.com/en/careers", "Careers page", "", "Large"],
+  ["OMERS", "Private Equity", "https://www.omers.com/careers", "Careers page", "", "Large"],
   ["Macquarie Asset Management", "Asset Management", "https://www.macquarie.com/sg/en/careers.html", "Careers page", "", "Large"],
   ["Dymon Asia", "Hedge Funds", "https://www.dymonasia.com/", "Firm website", "", "Mid-Market"],
   ["ICG", "Private Equity", "https://www.icgam.com/careers/", "Careers page", "", "Large"],
@@ -91,7 +91,7 @@ const DIRECTORY = [
   ["Navis Capital", "Private Equity", "https://www.naviscapital.com/", "Firm website", "recruitment@naviscapital.com", "Mid-Market"],
   ["Partners Group", "Private Equity", "https://www.partnersgroup.com/en/careers", "Careers page", "", "Large"],
   ["L Catterton", "Private Equity", "https://www.lcatterton.com/", "Firm website", "", "Large"],
-  ["Novo Holdings", "Sovereign and Pension Funds", "https://www.novoholdings.dk/careers/", "Careers page", "", "Large"],
+  ["Novo Holdings", "Private Equity", "https://www.novoholdings.dk/careers/", "Careers page", "", "Large"],
   ["Balyasny Asset Management", "Hedge Funds", "https://www.bamfunds.com/careers", "Careers page", "", "Large"],
   ["Stonepeak", "Private Equity", "https://stonepeak.com/careers", "Careers page", "", "Large"],
   ["TPG", "Private Equity", "https://www.tpg.com/careers", "Careers page", "", "Large"],
