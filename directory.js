@@ -8,7 +8,7 @@ const DIRECTORY = [
   ["Reciprocus International", "Investment Banking", "https://www.reciprocus.com/", "Singapore-based corporate finance boutique advising on cross-border M&A and fundraising.", "info@reciprocus.com", "Boutique"],
   ["Visionnaires Capital", "Investment Banking", "https://www.vision-cap.com/", "Singapore-based boutique advising on M&A and capital raising.", "info@vision-cap.com", "Boutique"],
   ["Abacus Capital", "Investment Banking", "https://www.abacuscapital.com/", "Independent corporate finance and advisory boutique.", "", "Boutique"],
-  ["Titan Capital", "Investment Banking", "", "Singapore-based corporate finance boutique.", "", "Boutique"],
+  ["Titan Capital", "Investment Banking", "https://titancapitalasia.com/", "Singapore-based private equity and corporate finance firm (founded 2003) doing cross-border M&A, fundraising and pre-IPO deals.", "admin@titancapitalasia.com", "Boutique"],
   ["Tiro Capital", "Investment Banking", "https://www.tirocapital.com/", "Singapore-based corporate finance advisory boutique.", "", "Boutique"],
   ["NTAN Corporate Advisory", "Investment Banking", "https://www.ntan.com.sg/", "Singapore corporate finance adviser and SGX Catalist sponsor, working on IPOs, M&A and restructurings.", "info57@ntan.com.sg", "Boutique"],
   ["Ivory Capital", "Investment Banking", "https://www.ivorycapitalasia.com/", "Singapore-based M&A and corporate finance advisory boutique.", "careers@ivorycapitalasia.com", "Boutique"],
