@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T23:05:38.417Z",
+ "updated": "2026-12-09T03:52:28.780Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -229,6 +229,17 @@
    "url": "https://www.squarepoint-capital.com/open-opportunities?id=243853&gh_jid=243853",
    "domain": "squarepoint-capital.com",
    "posted": "2023-07-06"
+  },
+  {
+   "id": "live-cgs-international-514b12161a04697294bf30e8",
+   "firm": "CGS International",
+   "title": "Intern, Electronic Trading Coverage",
+   "sec": "ER",
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/intern-electronic-trading-coverage-cgs-international-securities-singapore-a533a265514b12161a04697294bf30e8",
+   "posted": "2026-12-09"
   },
   {
    "id": "live-cgs-international-2818094fd65622e487b7f39f",
@@ -630,6 +641,18 @@
    "posted": "2026-11-29"
   },
   {
+   "id": "live-mfs-investment-management-com-jobs-view-4500095046",
+   "firm": "Mfs Investment Management",
+   "title": "Equity Research Analyst Intern",
+   "sec": "ER",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4500095046/",
+   "posted": "2026-12-08",
+   "logo": "logos/mfs-investment-management.png"
+  },
+  {
    "id": "live-allianz-uity-limited-to-6-months",
    "firm": "Allianz",
    "title": "Intern, India Equity – Limited to 6 Months",
@@ -682,7 +705,7 @@
    "title": "2027 APAC Long Internship Programme – Global Markets, Singapore",
    "sec": "ST",
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4490088293/",
    "posted": "2026-11-12"
@@ -738,21 +761,10 @@
    "title": "Trading Analyst Intern",
    "sec": "ST",
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4477179013/",
    "posted": "2026-11-20"
-  },
-  {
-   "id": "live-victoire-financial-com-jobs-view-4487662667",
-   "firm": "Victoire Financial",
-   "title": "Wealth Management Intern",
-   "sec": "PB",
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4487662667/",
-   "posted": "2026-11-09"
   },
   {
    "id": "live-maybank-singapore-com-jobs-view-4494983733",
@@ -760,7 +772,7 @@
    "title": "Intern, Wealth Advisory Excellence",
    "sec": "PB",
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4494983733/",
    "posted": "2026-11-26"
@@ -793,10 +805,22 @@
    "title": "Intern, Consumer Banking SG",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4490188431/",
    "posted": "2026-12-08"
+  },
+  {
+   "id": "live-indosuez-wealth-management-com-jobs-view-4497128514",
+   "firm": "Indosuez Wealth Management",
+   "title": "Intern, Advisory Solutions",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4497128514/",
+   "posted": "2026-12-03",
+   "logo": "logos/indosuez-wealth-management.png"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494297102",
@@ -897,7 +921,7 @@
    "title": "Intern – Fullerton Experiential Learning (FUEL) Programme",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4496265921/?trackingId=eSOF6TxG3TJJ2dpJK7wWfg%3D%3D&refId=OqHYD55hBXtj2Vi3FGWkJw%3D%3D&alternateChannel=search&isJobSearch=false",
    "posted": "2026-12-07"
@@ -920,7 +944,7 @@
    "title": "Intern, Private Capital Market",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4498079494/",
    "posted": "2026-12-07",
@@ -969,18 +993,6 @@
    "loc": "Singapore",
    "url": "https://mizuhogroup.wd102.myworkdayjobs.com/External/job/Singapore/Graduate-Analyst-Program-2027--Derivatives-Operations_JR100498",
    "posted": "2026-12-03"
-  },
-  {
-   "id": "live-indosuez-wealth-management-com-jobs-view-4497128514",
-   "firm": "Indosuez Wealth Management",
-   "title": "Intern, Advisory Solutions",
-   "sec": "IB",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4497128514/",
-   "posted": "2026-12-03",
-   "logo": "logos/indosuez-wealth-management.png"
   },
   {
    "id": "live-mizuho-ates-fx-trading-jr100501",
