@@ -1525,52 +1525,6 @@ $('#dirList').addEventListener('click', e => {
 });
 $('#dirCount').textContent = DIRECTORY.length;
 
-/* ---------- career quiz ---------- */
-const QUESTIONS = [
-  { q: 'A free Saturday. What are you most likely doing?', o: [['Planning the group trip down to the last booking', { IB: 2, PE: 1 }], ['Trying the new place everyone’s talking about', { VC: 2, PB: 1 }], ['Going deep on one topic, a book, a documentary, a rabbit hole', { ER: 2, PE: 1 }], ['Playing something competitive, like chess, poker or sport', { ST: 2, IB: 1 }]] },
-  { q: 'What do your friends come to you for?', o: [['Getting it done, and done properly', { IB: 2, PE: 1 }], ['An honest view before a big decision', { PE: 2, ER: 1 }], ['Knowing someone for everything', { PB: 2, VC: 1 }], ['A quick answer, right now', { ST: 2, VC: 1 }]] },
-  { q: 'Which compliment would mean the most to you?', o: [['You never drop the ball', { IB: 2, PB: 1 }], ['You saw that coming before anyone else', { ER: 2, VC: 1 }], ['You make people feel looked after', { PB: 2 }], ['You stay calm when everything moves fast', { ST: 2, PE: 1 }]] },
-  { q: 'Two days before a group project is due, you…', o: [['Make the timeline and chase everyone', { IB: 2, ST: 1 }], ['Fix the core idea so it actually holds up', { PE: 2, ER: 1 }], ['Polish the pitch so it lands', { VC: 2, PB: 1 }], ['Check the one part nobody else looked at', { ER: 2, PE: 1 }]] },
-  { q: 'Which would you most like to win?', o: [['A hackathon, with a brand new idea', { VC: 2, ER: 1 }], ['A trading game, against the clock', { ST: 2 }], ['A case competition', { IB: 2, PE: 2 }], ['A vote to lead the club', { PB: 2, VC: 1 }]] },
-  { q: 'How do you like your days?', o: [['Different every day, with lots of new people', { VC: 2, PB: 2 }], ['Intense for weeks, then a proper break', { IB: 2, PE: 1 }], ['Quiet and focused, one problem at a time', { ER: 2, PE: 1 }], ['Fast, with a clear result by the end of the day', { ST: 2, IB: 1 }]] },
-  { q: 'When you buy something expensive, you…', o: [['Read every review and compare for weeks', { ER: 2, IB: 1 }], ['Ask if it’ll still be worth it in five years', { PE: 2, PB: 1 }], ['Go with your gut once it feels right', { ST: 2, VC: 2 }], ['Ask the people you trust what they’d do', { PB: 2, PE: 1 }]] }
-];
-const N = QUESTIONS.length, quiz = { i: 0, a: [] };
-function renderQuiz(focus) {
-  const box = $('#quizBox');
-  if (quiz.i >= N) return renderResult(focus);
-  const Q = QUESTIONS[quiz.i];
-  box.innerHTML = `<div class="qcard"><div class="qprog"><span>Question ${quiz.i + 1} of ${N}</span>${quiz.i > 0 ? '<button type="button" class="linkbtn" data-q="back"><i class="ic ic-back" aria-hidden="true"></i> Back</button>' : ''}</div>
-<div class="qbar"><i style="width:${quiz.i / N * 100}%"></i></div><h2 tabindex="-1">${esc(tc(Q.q))}</h2>
-<div class="opts">${Q.o.map((o, j) => `<button type="button" class="opt" data-q="${j}" aria-pressed="${quiz.a[quiz.i] === j}"><span>${'ABCD'[j]}</span>${esc(tc(o[0]))}</button>`).join('')}</div></div>`;
-  if (focus) $('h2', box).focus({ preventScroll: true });
-}
-function renderResult(focus) {
-  const s = Object.fromEntries(KEYS.map(k => [k, 0]));
-  quiz.a.forEach((j, i) => { const w = QUESTIONS[i].o[j][1]; for (const k in w) s[k] += w[k]; });
-  const order = KEYS.slice().sort((a, b) => s[b] - s[a]), top = order[0], S = SECTORS[top], max = s[top] || 1;
-  const next = !CONFIG.libraryLive
-    ? `<a class="btn" href="#tracker">Browse Open Roles <i class="ic ic-go" aria-hidden="true"></i></a>`
-    : BANK_SECS.includes(top)
-    ? `<a class="btn" href="#interview-questions" data-banksec="${top}">See ${esc(S.short)} Interview Questions <i class="ic ic-go" aria-hidden="true"></i></a>`
-    : `<a class="btn" href="#guides" data-sector="${top}">Read the ${esc(S.short)} Guides <i class="ic ic-go" aria-hidden="true"></i></a>`;
-  $('#quizBox').innerHTML = `<div class="qcard result">
-<div class="qprog"><span>Your Closest Match</span><button type="button" class="linkbtn" data-q="retake">Retake the Quiz</button></div>
-<h2 tabindex="-1">${esc(S.name)}</h2><p class="rdesc">${esc(S.desc)}</p>
-<h3 class="rh">A Normal Week Might Include</h3><ul class="week">${S.week.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
-<h3 class="rh">How You Matched</h3>${order.map(k => `<div class="mrow"><span>${esc(SECTORS[k].name)}</span><span class="mbar"><i style="--c:${k === top ? '#1F6B4A' : '#C3CAC6'};width:${Math.max(3, Math.round(s[k] / max * 100))}%"></i></span></div>`).join('')}
-<div class="ctas">${next}<a class="btn ghost" href="#guidance" data-topic="Career Direction Call">Talk It Through with a Coach</a></div></div>`;
-  if (focus) $('#quizBox h2').focus({ preventScroll: true });
-}
-$('#quizBox').addEventListener('click', e => {
-  const b = e.target.closest('[data-q]'); if (!b) return;
-  const v = b.dataset.q;
-  if (v === 'back') quiz.i = Math.max(0, quiz.i - 1);
-  else if (v === 'retake') { quiz.i = 0; quiz.a = []; }
-  else { quiz.a[quiz.i] = +v; quiz.i++; }
-  renderQuiz(true);
-});
-
 /* ---------- mailing lists and form sign-ups: Supabase table `inbox` (supabase/inbox.sql) ---------- */
 // Anyone can add a row; nobody can read them from the site. 409 means already on that list, which is fine.
 // shortcut: no captcha or rate limit; turn on Supabase's captcha if spam shows up.
@@ -2003,7 +1957,7 @@ fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then
   j.roles.map(r => ({ ...r, firm: firmName(r.firm), title: roleTitle(r.title), url: cleanUrl(r.url) })).filter(isFinanceRole).map(r => ({ ...r, tier: tierOf(r), sec: PB_ROLE.test(r.title) ? 'PB' : r.firm === 'Point72' ? (/trad|quant/i.test(r.title) ? 'ST' : /research|analyst/i.test(r.title) ? 'ER' : null) : r.sec })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
   buildFilters(); renderAll(); heroRoles(); firmStrip();
 }).catch(() => {});
-buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); renderQuiz(false); route(); initAuth();
+buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); route(); initAuth();
 
 /* ---------- dropdowns and date pickers, drawn by us instead of the browser (Zouk style) ---------- */
 // The native <select> / <input type=date> stays in the page, hidden, and keeps the value.
