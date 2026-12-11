@@ -877,6 +877,8 @@ const LOGO_FILES = {
   "ING": "logos/ing.png",
   "DC Advisory": "logos/dc-advisory.png",
   "RHB": "logos/rhb.png",
+  "RHB Bank": "logos/rhb.png",
+  "Amex": "logos/amex.png",
   "ICBC": "logos/icbc.png",
   "Bank of China": "logos/bank-of-china.png",
   "Scotiabank": "logos/scotiabank.png",
