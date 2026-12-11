@@ -359,26 +359,39 @@ try {
       if (hit) return hit.domain;
     }
   };
-  const done = {};
+  // "RHB Bank", "CGS International Securities Pte Ltd" etc. reuse the logo already saved for "RHB", "CGS International"
+  const STOP = /\b(bank|berhad|bhd|group|holdings?|limited|ltd|pte|plc|inc|llc|corp(oration)?|co|company|singapore|sg|asia|securities)\b/g;
+  const nameKey = n => n.toLowerCase().replace(/\(.*?\)/g, ' ').replace(/&/g, 'and').replace(/[^a-z0-9 ]/g, ' ').replace(STOP, ' ').replace(/\s+/g, ' ').trim();
+  const known = {};
+  for (const [n, f] of Object.entries(LOGO_FILES)) if (nameKey(n).length > 2) known[nameKey(n)] ??= f;
+  const { find } = await import('./logo-find.mjs');
+  const done = {}, missing = [];
   for (const r of out) {
     if (LOGO_FILES[r.firm]) continue;
     if (!(r.firm in done)) {
-      const file = `logos/${slug(r.firm)}.png`;
-      done[r.firm] = existsSync(here(`./${file}`)) ? file : null;
+      const base = `logos/${slug(r.firm)}`;
+      done[r.firm] = known[nameKey(r.firm)] || ['png', 'jpg', 'svg', 'webp'].map(e => `${base}.${e}`).find(f => existsSync(here(`./${f}`))) || null;
       const domain = !done[r.firm] && key && (DOMAINS[r.firm] || r.domain || await lookup(r.firm));
       if (domain) {
-        const res = await fetch(`https://img.logo.dev/${domain}?token=${key}&size=128&format=png&retina=true&fallback=404`).catch(() => null);
-        if (res?.ok) { writeFileSync(here(`./${file}`), Buffer.from(await res.arrayBuffer())); done[r.firm] = file; console.log(`logo: ${r.firm} <- ${domain}`); }
+        // logo.dev, then the firm's own site icon / header logo, then Google's favicon cache
+        const got = await find(`https://${domain}`, key).catch(() => null);
+        if (got) { const file = `${base}.${got[1]}`; writeFileSync(here(`./${file}`), got[0]); done[r.firm] = file; console.log(`logo: ${r.firm} <- ${domain}`); }
         else console.log(`logo: ${r.firm} (${domain}) none found`);
       }
       // no website logo: the company logo from its LinkedIn job card
       const pic = !done[r.firm] && out.find(o => o.firm === r.firm && o.pic)?.pic;
       if (pic) {
         const res = await fetch(pic).catch(() => null);
-        if (res?.ok) { writeFileSync(here(`./${file}`), Buffer.from(await res.arrayBuffer())); done[r.firm] = file; console.log(`logo: ${r.firm} <- LinkedIn`); }
+        if (res?.ok) { const file = `${base}.png`; writeFileSync(here(`./${file}`), Buffer.from(await res.arrayBuffer())); done[r.firm] = file; console.log(`logo: ${r.firm} <- LinkedIn`); }
       }
+      if (!done[r.firm]) missing.push(r.firm);
     }
     if (done[r.firm]) r.logo = done[r.firm];
+  }
+  // firms still on a letter tile: shown as a warning on the Actions run and in its summary
+  if (missing.length) {
+    console.log(`::warning::No logo found for: ${missing.join(', ')}`);
+    if (process.env.GITHUB_STEP_SUMMARY) writeFileSync(process.env.GITHUB_STEP_SUMMARY, `### Firms without a logo\n${missing.map(f => `- ${f}`).join('\n')}\n`, { flag: 'a' });
   }
 } catch (e) { console.log(`logos skipped (${e.message})`); }
 
