@@ -5408,7 +5408,6 @@ window.prepRender = h => {
   if (changed) document.querySelectorAll('.prep').forEach(p => { if (p.id !== 'prep-' + h) p.innerHTML = ''; });
   VIEWS[h](v === h ? rest : [], changed);
 };
-document.getElementById('quizBox')?.remove();   // app.js's old seven-question quiz drew its .opt buttons here; this quiz replaces it
 { const v = document.querySelector('.view:not([hidden])')?.dataset.view; if (v) window.prepRender(v); }   // app.js routed before this file loaded
 
 }
