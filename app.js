@@ -1697,6 +1697,31 @@ renderReviews();
 const authOn = () => !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
 const fkey = n => String(n || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+/* ---------- Prepare pages: free quiz for everyone, paid pages for accounts in prep_access ----------
+   The published prep.js holds only the quiz (make-prep.mjs). CV Review, the Resource Library and Technicals Practice
+   are in prep-full.js in the private Storage bucket "paid", which Supabase sends only to accounts listed in
+   prep_access (supabase/prep-access.sql). That account gets the full file instead, and the paywalls come off. */
+let prepPaid = false, prepFree = false;   // which Prepare file this tab loaded
+async function loadPrep() {
+  let src = 'prep.js?v=8082b34b';
+  if (AUTH.sb) {
+    const { data: { session } } = await AUTH.sb.auth.getSession();
+    if (session) {
+      const paid = AUTH.sb.storage.from('paid');
+      const { data } = await paid.download('prep-full.js');
+      if (data) {
+        const names = ['Offr-CV-Template.docx', 'Offr-DCF-Template-Blank.xlsx', 'Offr-DCF-Template-Worked.xlsx', 'Offr-LBO-Template-Blank.xlsx', 'Offr-LBO-Template-Worked.xlsx'];
+        const { data: links } = await paid.createSignedUrls(names.map(n => 'templates/' + n), 6 * 3600, { download: true });
+        window.OFFR.paidLinks = Object.fromEntries((links || []).filter(l => l.signedUrl).map((l, i) => [names[i], l.signedUrl]));
+        src = URL.createObjectURL(new Blob([await data.text()], { type: 'text/javascript' }));
+        prepPaid = true;
+        $$('.gate').forEach(g => { g.querySelector('.paywall')?.remove(); const p = g.querySelector('.prep'); p.inert = false; p.removeAttribute('aria-hidden'); g.classList.remove('gate', 'file-lock'); });
+      }
+    }
+  }
+  prepFree = !prepPaid;
+  await loadScript(src).catch(() => toast('Couldn’t load this page. Refresh to try again.'));
+}
 async function initAuth() {
   renderWho();
   if (!authOn()) return;
@@ -1727,6 +1752,11 @@ async function afterAuth() {
   apps = [...remote, ...apps.filter(a => !ids.has(a.id))];   // anything tracked before signing in joins the account
   AUTH.unlocks = new Set((u || []).map(x => x.firm_key));
   saveApps(); renderAll(); renderAccount();
+  // just signed in with Prepare access while this tab has the free file: reload once to get the paid pages
+  if (prepFree && !sessionStorage.getItem('prep-reloaded')) {
+    const { data: acc } = await AUTH.sb.from('prep_access').select('user_id').eq('user_id', AUTH.user.id).maybeSingle();
+    if (acc) { sessionStorage.setItem('prep-reloaded', '1'); location.reload(); }
+  }
 }
 let pushT = null;
 function pushTracker() {
@@ -1761,6 +1791,7 @@ document.addEventListener('click', async e => {
   await AUTH.sb.auth.signOut();
   apps = []; AUTH.unlocks = new Set(); AUTH.pass = false; fileId = null;   // a shared laptop keeps nothing of yours
   saveApps(); renderAll(); renderAccount(); toast('Signed out');
+  if (prepPaid) location.reload();   // drop the paid pages from this tab
 });
 
 /* ---------- application file: one per tracked role, paywalled per firm ----------
@@ -1957,7 +1988,12 @@ fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then
   j.roles.map(r => ({ ...r, firm: firmName(r.firm), title: roleTitle(r.title), url: cleanUrl(r.url) })).filter(isFinanceRole).map(r => ({ ...r, tier: tierOf(r), sec: PB_ROLE.test(r.title) ? 'PB' : r.firm === 'Point72' ? (/trad|quant/i.test(r.title) ? 'ST' : /research|analyst/i.test(r.title) ? 'ER' : null) : r.sec })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
   buildFilters(); renderAll(); heroRoles(); firmStrip();
 }).catch(() => {});
-buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); route(); initAuth();
+buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); renderAll(); route();
+{ // no saved sign-in on this browser: the free quiz loads straight away instead of waiting for Supabase
+  const signedIn = Object.keys(localStorage).some(k => /^sb-.+-auth-token/.test(k));
+  if (signedIn) initAuth().finally(loadPrep);
+  else { prepFree = true; initAuth(); loadScript('prep.js?v=8082b34b').catch(() => {}); }
+}
 
 /* ---------- dropdowns and date pickers, drawn by us instead of the browser (Zouk style) ---------- */
 // The native <select> / <input type=date> stays in the page, hidden, and keeps the value.
