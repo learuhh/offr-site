@@ -69,6 +69,8 @@ const DIRECTORY = [
   ["DNB", "Investment Banking", "https://www.dnb.no/en/about-us/careers", "Norway's largest bank, known for shipping, energy and offshore finance.", "", "Other Banks and Advisers", "Apply on website"],
   ["Standard Chartered", "Investment Banking", "https://www.sc.com/en/careers/", "Emerging-markets bank with corporate, investment and transaction banking across Asia.", "", "Other Banks and Advisers", "Structured programme"],
   ["FTI Consulting", "Investment Banking", "https://www.fticonsulting.com/careers", "Advisory firm for restructuring, forensic accounting and economic consulting.", "", "Other Banks and Advisers", "Apply on website"],
+  ["Grant Thornton Singapore", "Investment Banking", "https://www.grantthornton.sg/careers/", "Audit and advisory firm whose corporate finance team works on M&A, valuations and restructuring.", "career@sg.gt.com", "Other Banks and Advisers", "Cold email"],
+  ["BDO Singapore", "Investment Banking", "https://www.bdo.com.sg/en-gb/careers", "Audit and advisory firm with a corporate advisory team covering M&A, valuations and restructuring.", "career@bdo.com.sg", "Other Banks and Advisers", "Cold email"],
   ["TD Securities", "Investment Banking", "https://www.tdsecurities.com/ca/en/careers", "Investment banking and markets arm of Canada's TD Bank Group.", "", "Other Banks and Advisers", "Structured programme"],
   ["LBBW", "Investment Banking", "https://www.lbbw.de/", "German state bank with corporate banking and capital markets.", "", "Other Banks and Advisers", "Apply on website"],
   ["Pareto Securities", "Investment Banking", "https://www.paretosec.com/", "Nordic investment bank known for shipping, energy and high-yield bond deals.", "", "Other Banks and Advisers", "Apply on website"],

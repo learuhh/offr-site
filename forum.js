@@ -1876,7 +1876,7 @@ document.addEventListener('click', e => { if (FX.hidden) return;
   if (t.closest('[data-close]')) return closeDlg();
   const v = t.closest('[data-vote]'); if (v) return vote(v.dataset.vote, +v.dataset.dir, v);
   const so = t.closest('[data-sort]'); if (so) { S.prefs.sort = so.dataset.sort; save(); return render(false); }
-  const vw = t.closest('[data-view]'); if (vw) { S.prefs.view = vw.dataset.view; save(); return render(false); }
+  const vw = t.closest('button[data-view]'); if (vw) { S.prefs.view = vw.dataset.view; save(); return render(false); }
   const nt2 = t.closest('[data-ntab]'); if (nt2) return newsTab(nt2.dataset.ntab);
   const sg = t.closest('[data-nseg]'); if (sg) return ssTo(+sg.dataset.nseg);
   const ql = t.closest('[data-ql]'); if (ql) { e.preventDefault(); return quickLook(ql.dataset.ql); }

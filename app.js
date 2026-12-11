@@ -74,6 +74,8 @@ const initials = n => n.replace(/&|\./g, ' ').split(/\s+/).filter(w => /^[A-Za-z
 /* Firm logos. With CONFIG.logoKey set, logos load from logo.dev by each firm's web domain.
    A file in logos/ listed in LOGO_FILES wins over that. Anything missing or failing gets a letter tile. */
 const LOGO_FILES = {
+  "Grant Thornton Singapore": "logos/grant-thornton-singapore.png",
+  "BDO Singapore": "logos/bdo-singapore.png",
   "Eastern Epic Capitals": "logos/eastern-epic-capitals.png",
   "Citadel": "logos/citadel.png",
   "Citadel Securities": "logos/citadel-securities.png",
@@ -860,6 +862,14 @@ const LOGO_FILES = {
   "Seabridge Partners": "logos/seabridge-partners.png",
   "Point Hope": "logos/point-hope.png",
   "Vibranium Capital": "logos/vibranium-capital.png",
+  // firms on the CV review's tier chart, the quiz and the boutique email list (prep.js), 11 Dec 2026
+  "Forvis Mazars": "logos/forvis-mazars.png", "BDO": "logos/bdo.png", "RSM": "logos/rsm.png", "Grant Thornton": "logos/grant-thornton.png", "Baker Tilly": "logos/baker-tilly.png", "Crowe": "logos/crowe.png",
+  "North Ridge Partners": "logos/north-ridge-partners.png", "Avista Advisory": "logos/avista-advisory.png", "NSQ Advisors": "logos/nsq-advisors.png", "Paloe": "logos/paloe.png", "Seine Pacific Capital Partners": "logos/seine-pacific-capital-partners.png",
+  "Provident Capital Partners": "logos/provident-capital-partners.png", "Equiteq": "logos/equiteq.png", "CMB International": "logos/cmb-international.png", "Natixis": "logos/natixis.png", "Credit Agricole": "logos/credit-agricole.png",
+  "Carlyle": "logos/carlyle.png", "Bain Capital": "logos/bain-capital.png", "EQT": "logos/eqt.png", "Hillhouse": "logos/hillhouse.png", "Ascendent Capital Partners": "logos/ascendent-capital-partners.png",
+  "CVC Capital Partners": "logos/cvc-capital-partners.png", "General Atlantic": "logos/general-atlantic.png", "Insignia Ventures Partners": "logos/insignia-ventures-partners.png", "ExodusPoint": "logos/exoduspoint.png",
+  "Nuveen": "logos/nuveen.png", "Allianz Global Investors": "logos/allianz-global-investors.png", "Fidelity": "logos/fidelity.png", "Tikehau Capital": "logos/tikehau-capital.png", "Eurazeo": "logos/eurazeo.png",
+  "B Capital": "logos/b-capital.png", "Crossinvest (Asia)": "logos/crossinvest-asia.png", "SoftBank Investment Advisers": "logos/softbank-investment-advisers.png", "Softbank Investment Advisers": "logos/softbank-investment-advisers.png",
   "PrimePartners": "logos/primepartners.png",
   "Solomid Capital": "logos/solomid-capital.png",
   "SAC Capital": "logos/sac-capital.png",
@@ -1828,9 +1838,16 @@ async function loadFirmFile(k) {
   const { data } = await AUTH.sb.from('firm_files').select('*').eq('firm_key', k).maybeSingle();
   AUTH.files[k] = data || { rounds: [] };
 }
+/* Firm packs: Lara writes firm-packs/<firm>.json; `node firm-packs/check.mjs` turns them into firm-packs/index.json
+   (public: rounds and question counts, no questions) and firm_files.sql (the questions, for Supabase). */
+const PACKS = {};
+fetch('firm-packs/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.firms) { Object.assign(PACKS, j.firms); if (fileId) renderAccount(); } }).catch(() => {});
+const roundMeta = r => { const m = [['Format', r.format], ['Who', r.who], ['Length', r.duration], ['Tests', r.tests]].filter(x => x[1]); return m.length ? `<dl class="fq-meta">${m.map(([t, d]) => `<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>` : ''; };
+const qItem = q => typeof q === 'string' ? `<li>${esc(q)}</li>`   // older Supabase files hold plain strings
+  : `<li><p>${esc(q.text)}</p><p class="fq-t">${esc(tc(q.type || ''))}${q.reported > 1 ? ` · Reported ${q.reported} Times` : ''}</p>${q.answer ? `<p class="fq-a">${esc(q.answer)}</p>` : ''}</li>`;
 function renderFile(a) {
   if (!a.rounds) { a.rounds = {}; if (a.applied) a.rounds.applied = { done: true, date: a.applied }; }
-  const k = fkey(a.firm), info = AUTH.index[k], open = AUTH.unlocks.has(k) || (AUTH.pass && !!info), content = AUTH.files[k];
+  const k = fkey(a.firm), info = PACKS[k] || AUTH.index[k], open = AUTH.unlocks.has(k) || (AUTH.pass && !!info), content = AUTH.files[k];
   if (open && !content && AUTH.sb) loadFirmFile(k).then(() => { if (fileId === a.id) renderFile(a); });
   const nx = nextRound(a), n = a.next ? daysTo(a.next) : null, soon = n !== null && n >= 0 && n <= 7;
   const when = n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `in ${n} Days`;
@@ -1845,7 +1862,8 @@ function renderFile(a) {
 <div class="field file-out"><label for="fxOut">Outcome</label><select id="fxOut" data-fx="outcome">${OUTCOMES.map(([v, l]) => `<option value="${v}"${(a.outcome || '') === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div></section>`;
   const qRounds = open && content ? content.rounds : (info ? info.rounds : FILE_ROUNDS.slice(1).map(([, l]) => ({ name: l })));
   const qs = `<section class="file-sec"><h3>Past ${esc(a.firm)} Questions</h3>${open && content && !content.rounds.length ? '<p class="muted">Questions for this firm are being added.</p>' : ''}
-${qRounds.map(r => `<details class="fq"${open ? '' : ' open'}><summary>${esc(r.name)}<span>${r.questions ? plural(r.questions.length, 'question') : r.count ? plural(r.count, 'question') : 'From seniors'}</span></summary>${r.questions ? `<ol>${r.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ol>` : '<p class="muted">What seniors were asked in this round, with notes on what a strong answer covers.</p>'}</details>`).join('')}
+${qRounds.map(r => `<details class="fq"${open ? '' : ' open'}><summary>${esc(r.name)}<span>${r.questions ? plural(r.questions.length, 'question') : r.count !== undefined ? plural(r.count, 'question') : 'From seniors'}</span></summary>${roundMeta(r)}${r.questions ? (r.questions.length ? `<ol>${r.questions.map(qItem).join('')}</ol>` : '') : '<p class="muted">What seniors were asked in this round, with notes on what a strong answer covers.</p>'}</details>`).join('')}
+${open && content && content.tips && content.tips.length ? `<div class="fq-tips"><h4>Tips</h4><ul>${content.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
 ${open && content && content.seniors ? `<p class="muted">${plural(content.seniors, 'senior')} who worked at ${esc(a.firm)} can take a call.</p>` : ''}</section>`;
   const lockedQs = open ? qs : `<div class="file-lock"><div class="file-body locked" inert aria-hidden="true">${qs}</div>${paywall(a, k, info)}</div>`;
   const body = `${soon ? help : ''}${rounds}${lockedQs}${soon ? '' : help}`;
@@ -1900,7 +1918,8 @@ $('#appFile').addEventListener('change', e => {
 });
 
 /* ---------- routing ---------- */
-const NAMES = { privacy: 'Privacy Notice', terms: 'Terms and Refunds', home: 'Offr', events: 'Events', library: 'Resource Library', tracker: 'Job Tracker', quiz: 'Career Quiz', guidance: 'Personal Guidance', hiring: 'Hire Through Offr', reviews: 'Internship Reviews', account: 'My Account', forum: 'Forum' };
+const NAMES = { privacy: 'Privacy Notice', terms: 'Terms and Refunds', home: 'Offr', events: 'Events', library: 'Resource Library', tracker: 'Job Tracker', quiz: 'Career Quiz', guidance: 'Personal Guidance', hiring: 'Hire Through Offr', reviews: 'Internship Reviews', account: 'My Account', forum: 'Forum', cv: 'CV Review', tools: 'Technicals Practice' };
+const PREP = /^#?(quiz|library|tools|cv)(\/|$)/;   // views drawn by prep.js, which also draws their sub-pages (#library/guides, #tools/dcf ...)
 let pending = null;
 function applyPending() {
   if (!pending) return;
@@ -1913,6 +1932,8 @@ let firstRoute = true;
 function route() {
   const fv = $('[data-view=forum]');
   if (location.hash.startsWith('#forum') && fv && !fv.hidden) { window.forumRender?.(true); return; }   // forum to forum: forum.js draws and animates its own pages
+  const pv = location.hash.match(PREP)?.[1];
+  if (pv && !$(`[data-view=${pv}]`).hidden) { window.prepRender?.(pv); return; }   // within a prep.js view: it draws its own sub-pages
   const go = () => swapView();
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (firstRoute || calm || !document.startViewTransition) { firstRoute = false; go(); return; }
@@ -1928,6 +1949,7 @@ function swapView() {
   let h = location.hash.slice(1);
   if (h === 'coaching') h = 'guidance';   // old links
   if (h.startsWith('forum/')) h = 'forum';   // forum pages: #forum/b/ib, #forum/t/t1 ...
+  if (PREP.test(h)) h = h.split('/')[0];
   const sub = SUBS[h]; if (sub) h = sub[0];
   if (!NAMES[h]) h = 'home';
   $$('.view').forEach(v => v.hidden = v.dataset.view !== h);
@@ -1939,6 +1961,7 @@ function swapView() {
   toTop();
   fitPanes();
   if (h === 'forum') window.forumRender?.(false);
+  window.prepRender?.(h);
   if (sub) (h === 'tracker' ? setJt : setLibTab)(sub[1]);
 }
 document.addEventListener('click', e => {
@@ -2115,5 +2138,5 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   $$('.hero-in > *, .band > .wrap > *:not(.hero-in):not(.feats), .feats > .feat').forEach(el => { el.style.setProperty('--i', [...el.parentNode.children].indexOf(el) % 4); el.classList.add('up'); io.observe(el); });
 }
 /* forum.js (the #forum view) uses these */
-window.OFFR = { logo, toast, ROLES };
+window.OFFR = { logo, toast, ROLES, lenis, hasLogo: n => !!LOGO_FILES[n] };   // prep.js uses these too
 }

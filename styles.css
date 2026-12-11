@@ -2364,3 +2364,14 @@ html:not(.forum-soon) .fsoon{display:none}
 @media(max-width:700px){.dir li{grid-template-columns:44px minmax(0,1fr)}.dir-act{grid-column:2;flex-wrap:wrap;white-space:normal}}
 .dir-act .linkbtn{display:inline-flex;align-items:center}
 .dir-how{font-size:13px;color:var(--link);margin-left:6px}.dir-how::before{content:"· ";color:var(--muted)}
+
+/* ================= firm packs in the Application File (11 Dec) ================= */
+.fq-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px;margin:0 0 20px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fq-meta dt{font-size:13px;font-weight:600;color:var(--hi)}
+.fq-meta dd{margin:2px 0 0;color:var(--ink)}
+.fq ol>li p{margin:0;color:var(--ink)}
+.fq ol>li .fq-t{font-size:13px;font-weight:600;color:var(--hi);margin-top:2px}
+.fq ol>li .fq-a{margin-top:6px;padding-left:12px;border-left:2px solid var(--hi)}
+.fq-tips{padding-top:24px}
+.fq-tips h4{font-size:18px;margin:0 0 12px}
+.fq-tips ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink)}
