@@ -17,7 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css">
-<link rel="stylesheet" href="styles.css?v=cbb5eb4e">
+<link rel="stylesheet" href="styles.css?v=26d58cbf">
+<link rel="stylesheet" href="prep.css?v=2ae788dd">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8212658653614336"
      crossorigin="anonymous"></script>
   <!-- visitor counts: GoatCounter (no cookies), dashboard at offrsg.goatcounter.com -->
@@ -33,7 +34,7 @@
       <div class="nav-g"><button type="button" class="nav-b" aria-expanded="false" aria-controls="navJobs">Jobs <i class="ic ic-down" aria-hidden="true"></i></button>
         <div class="nav-m" id="navJobs" hidden><a href="#tracker" data-jtab="browse">Browse Roles</a><a href="#directory">Firm Directory</a></div></div>
       <div class="nav-g"><button type="button" class="nav-b" aria-expanded="false" aria-controls="navPrep">Prepare <i class="ic ic-down" aria-hidden="true"></i></button>
-        <div class="nav-m" id="navPrep" hidden><a href="#guidance">Personal Guidance</a><a href="#library">Resource Library</a><a href="#reviews">Internship Reviews</a><a href="#quiz">Career Quiz</a></div></div>
+        <div class="nav-m" id="navPrep" hidden><a href="#guidance">Personal Guidance</a><a href="#cv">CV Review</a><a href="#library">Resource Library</a><a href="#tools">Technicals Practice</a><a href="#reviews">Internship Reviews</a><a href="#quiz">Career Quiz</a></div></div>
       <a href="#events">Events</a>
       <a href="#forum">Forum</a>
       <a href="#hiring">For Firms</a>
@@ -229,17 +230,12 @@
 
 <!-- LIBRARY -->
 <section class="view" data-view="library" hidden>
-  <div class="evhero">
-    <div class="wrap">
-      <h1>Resource Library</h1>
-      <p class="lede">Interview questions by firm and round, plus guides from students who've done the internship.</p>
-    </div>
-  </div>
+  <div class="prep" id="prep-library"></div><!-- learning path, questions, practice, guides, templates (prep.js) -->
   <div class="band">
     <div class="wrap">
       <div class="libsoon" id="libSoon">
         <div>
-          <h2>Launching Soon</h2>
+          <h2>Firm-by-Firm Questions: Launching Soon</h2>
           <p class="body">We're collecting interview questions round by round from students who sat them, and writing guides with seniors who've done the internship. Each pack goes live once it's checked.</p>
           <div class="soon-cta">
             <button type="button" class="btn" data-notify="library-launch" data-n-title="Email Me When the Library Launches" data-n-text="We'll email you once the first Firm Files and guides go live.">Email Me When It Launches <i class="ic ic-go" aria-hidden="true"></i></button>
@@ -248,7 +244,6 @@
         </div>
         <ul class="sess">
           <li><b>Interview Questions</b><p>What each firm asked in each round, sorted by sector and firm size.</p></li>
-          <li><b>Guides and Templates</b><p>CVs, technicals and stock pitches, written with seniors who've been through it.</p></li>
           <li><b>Internship Reviews</b><p>What the work was really like, from the students who did it. <a href="#reviews">Read and write reviews</a></p></li>
         </ul>
       </div>
@@ -442,17 +437,18 @@
 
 <!-- QUIZ -->
 <section class="view" data-view="quiz" hidden>
-  <div class="evhero">
-    <div class="wrap">
-      <h1>Which Part of Finance Fits You?</h1>
-      <p class="lede">Seven questions about you, not the jobs, for when you’re not sure yet. About two minutes.</p>
-    </div>
-  </div>
-  <div class="band">
-    <div class="wrap qwrap">
-      <div id="quizBox" aria-live="polite"></div>
-    </div>
-  </div>
+  <div class="prep" id="prep-quiz"></div><!-- the quiz, drawn by prep.js -->
+  <div id="quizBox" hidden></div><!-- the old seven-question quiz in app.js still draws here, unseen -->
+</section>
+
+<!-- CV REVIEW -->
+<section class="view" data-view="cv" hidden>
+  <div class="prep" id="prep-cv"></div>
+</section>
+
+<!-- TECHNICALS PRACTICE -->
+<section class="view" data-view="tools" hidden>
+  <div class="prep" id="prep-tools"></div>
 </section>
 
 <!-- PERSONAL GUIDANCE -->
@@ -624,7 +620,7 @@
       <a class="btn" href="#guidance">Get in Touch <i class="ic ic-go" aria-hidden="true"></i></a>
     </div>
     <div class="foot-cols">
-      <div><p class="fh">Students</p><a href="#tracker">Job Tracker</a><a href="#forum">Forum</a><a href="#interview-questions">Interview Questions</a><a href="#guides">Guides</a><a href="#reviews">Internship Reviews</a><a href="#quiz">Career Quiz</a></div>
+      <div><p class="fh">Students</p><a href="#tracker">Job Tracker</a><a href="#forum">Forum</a><a href="#library/questions">Interview Questions</a><a href="#guides">Guides</a><a href="#cv">CV Review</a><a href="#tools">Technicals Practice</a><a href="#reviews">Internship Reviews</a><a href="#quiz">Career Quiz</a></div>
       <div><p class="fh">Meet</p><a href="#events">Events</a><a href="#guidance">Personal Guidance</a></div>
       <div><p class="fh">Firms</p><a href="#hiring">Hire Through Offr</a><a href="#events">Offr Nights</a></div>
       <div><p class="fh">Contact</p><a class="js-mail" href="mailto:offr-sg@gmail.com">offr-sg@gmail.com</a><a href="#privacy">Privacy</a><a href="#terms">Terms and Refunds</a><p>Singapore</p></div>
@@ -647,8 +643,9 @@
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
-<script src="directory.js?v=8f143bc7"></script>
-<script src="app.js?v=591b6efb"></script>
-<script src="forum.js?v=94a9305e"></script>
+<script src="directory.js?v=44a3833c"></script>
+<script src="app.js?v=25d7747d"></script>
+<script src="forum.js?v=1e98f709"></script>
+<script src="prep.js?v=e30270f0"></script>
 </body>
 </html>
