@@ -1,7 +1,9 @@
 {
- "updated": "2026-12-12T04:05:00.931Z",
- "slot": "2026-12-12 noon",
+ "updated": "2026-12-12T12:05:13.915Z",
+ "slot": "2026-12-12 evening",
  "ids": [
+  "live-j-p-morgan-es-cx-1001-job-210794830",
+  "live-j-p-morgan-es-cx-1001-job-210795711",
   "live-point72-689002-gh-jid-8931689002",
   "live-point72-491002-gh-jid-8932491002",
   "live-point72-753002-gh-jid-8899753002",
@@ -13,7 +15,7 @@
   "live-optiver-260002-gh-jid-8642260002",
   "live-flow-traders-flowtraders-jobs-8102618",
   "live-jump-trading-om-hr-job-gh-jid-8027938",
-  "live-jump-trading-om-hr-job-gh-jid-8027900",
+  "live-jump-trading-om-hr-job-gh-jid-8027939",
   "live-jump-trading-om-hr-job-gh-jid-8027898",
   "live-jump-trading-om-hr-job-gh-jid-8027922",
   "live-hudson-river-trading-reers-job-gh-jid-7964062",
@@ -50,13 +52,13 @@
   "live-academic-capital-partners-com-jobs-view-4490662070",
   "live-blueorchard-finance-com-jobs-view-4496319945",
   "live-tnb-aura-com-jobs-view-4491807719",
-  "live-keppel-fund-management-and-investment-com-jobs-view-4494284745",
+  "live-keppel-fund-management-and-investment-com-jobs-view-4494299088",
   "live-stt-gdc-com-jobs-view-4490842295",
-  "live-bnp-com-jobs-view-4490088293",
   "live-ocbc-com-jobs-view-4472034152",
   "live-ocbc-com-jobs-view-4472026362",
   "live-ocbc-com-jobs-view-4472021685",
   "live-engie-international-supply-and-energy-management-com-jobs-view-4477179013",
+  "live-gts-consulting-com-jobs-view-4490301668",
   "live-maybank-com-jobs-view-4494983733",
   "live-citi-com-jobs-view-4486916648",
   "live-citi-com-jobs-view-4486905773",
@@ -183,7 +185,6 @@
   "live-evolution-data-centres-ource-mcfandevent-search",
   "live-insignia-ventures-partners-insignia-vc-position-103",
   "live-axiom-asia-private-capital-ource-mcfandevent-search",
-  "live-saison-international-com-jobs-view-4491487061",
   "live-citic-clsa-com-jobs-view-4493715954",
   "live-esr-group-com-jobs-view-4494092661",
   "live-digitalbridge-com-jobs-view-4487074870",
@@ -192,25 +193,34 @@
   "live-cambridge-associates-com-jobs-view-4490643989",
   "live-guotai-junan-international-com-jobs-view-4491273914",
   "live-macquarie-group-com-jobs-view-4465278994",
+  "live-saison-international-com-jobs-view-4491487061",
   "live-hongkong-land-com-jobs-view-4478826380",
   "live-sun-venture-com-jobs-view-4488676737",
-  "live-koru-partners-ource-mcfandevent-search",
   "live-mapletree-com-jobs-view-4486554669",
   "live-esr-group-com-jobs-view-4486580402",
   "live-great-eastern-com-jobs-view-4459758501",
   "live-eurazeo-com-jobs-view-4487179334",
-  "live-banyan-group-com-jobs-view-4484633777",
   "live-capitaland-investment-limited-cli-com-jobs-view-4478753929",
   "live-cambridge-associates-com-jobs-view-4486051833",
   "live-general-atlantic-com-jobs-view-4468165713",
-  "live-openspace-capital-com-jobs-view-4484009719",
+  "live-koru-partners-ource-mcfandevent-search",
   "live-swc-global-com-jobs-view-4479973588",
   "live-blueorchard-com-jobs-view-4486151308",
+  "live-banyan-group-com-jobs-view-4484633777",
   "live-softbank-investment-advisers-com-jobs-view-4481635222",
   "live-cvc-capital-partners-ource-mcfandevent-search",
-  "live-trirec-com-jobs-view-4483274929"
+  "live-trirec-com-jobs-view-4483274929",
+  "live-openspace-capital-com-jobs-view-4484009719"
  ],
  "board": [
+  {
+   "firm": "J.P. Morgan",
+   "title": "2027 Global Private Bank Advisor Program – Full Time Analyst – Singapore"
+  },
+  {
+   "firm": "J.P. Morgan",
+   "title": "2027 Global Private Bank Program – Full Time Analyst – Hong Kong"
+  },
   {
    "firm": "Point72",
    "title": "2027 Asia Summer Internship – Investment Services"
@@ -412,10 +422,6 @@
    "title": "Intern, Asset Management & Investment (Southeast Asia) – 1H 2027"
   },
   {
-   "firm": "BNP",
-   "title": "2027 APAC Long Internship Programme – Global Markets, Singapore"
-  },
-  {
    "firm": "OCBC",
    "title": "Internship: Global Markets, FXD – G7 & SGD [Jan – Jun 2027]"
   },
@@ -430,6 +436,10 @@
   {
    "firm": "Engie - International Supply & Energy Management",
    "title": "Trading Analyst Intern"
+  },
+  {
+   "firm": "Gts Consulting",
+   "title": "Dealer Intern (FX & CFDs)"
   },
   {
    "firm": "Maybank",
@@ -936,10 +946,6 @@
    "title": "Private Equity Analyst"
   },
   {
-   "firm": "Saison International",
-   "title": "Intern"
-  },
-  {
    "firm": "CLSA",
    "title": "Investment Analyst/Associate"
   },
@@ -972,16 +978,16 @@
    "title": "Analyst"
   },
   {
+   "firm": "Saison International",
+   "title": "Intern"
+  },
+  {
    "firm": "Hongkong Land",
    "title": "Asset Management Intern"
   },
   {
    "firm": "Sun Venture",
    "title": "Private Equity Analyst"
-  },
-  {
-   "firm": "Koru Partners",
-   "title": "Investment Analyst"
   },
   {
    "firm": "Mapletree",
@@ -1000,10 +1006,6 @@
    "title": "Investment Intern"
   },
   {
-   "firm": "Banyan Group",
-   "title": "Analyst"
-  },
-  {
    "firm": "CapitaLand",
    "title": "Intern"
   },
@@ -1016,8 +1018,8 @@
    "title": "Investment Analyst"
   },
   {
-   "firm": "Openspace Capital",
-   "title": "Investment Intern"
+   "firm": "Koru Partners",
+   "title": "Investment Analyst"
   },
   {
    "firm": "SWC Global",
@@ -1026,6 +1028,10 @@
   {
    "firm": "BlueOrchard",
    "title": "Investment Intern"
+  },
+  {
+   "firm": "Banyan Group",
+   "title": "Analyst"
   },
   {
    "firm": "Softbank Investment Advisers",
@@ -1037,6 +1043,10 @@
   },
   {
    "firm": "Trirec",
+   "title": "Investment Intern"
+  },
+  {
+   "firm": "Openspace Capital",
    "title": "Investment Intern"
   }
  ],
