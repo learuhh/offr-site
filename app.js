@@ -1,7 +1,7 @@
 {
 /* ---------- settings: edit before going live ---------- */
 const CONFIG = {
-  email: 'offr-sg@gmail.com', // every on-page address and mailto link reads from this
+  email: 'offrsingapore@gmail.com', // every on-page address and mailto link reads from this
   registerUrl: '',  // Google Form link for Offr Night sign-ups
   formEndpoint: '', // e.g. a Formspree URL so the coaching forms actually send
   supabaseUrl: 'https://brvmdhgecfulhbkabncb.supabase.co',  // Supabase project URL. Blank = tracker saved on this device only, no sign-in (see supabase/README.md)
