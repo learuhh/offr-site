@@ -2377,6 +2377,7 @@ html:not(.forum-soon) .fsoon{display:none}
 .fq-tips ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink)}
 /* paid prep pages: the backdrop is a picture blurred before publishing (photos/gate-*.jpg), so there is no paid text behind it */
 .gate{min-height:760px;background:var(--bg) top center/cover no-repeat}
+.gate .pw-p{margin:0;color:var(--ink)}
 .gate.gate-cv{background-image:url(photos/gate-cv.jpg)}
 .gate.gate-tools{background-image:url(photos/gate-tools.jpg)}
 .gate.gate-library{background-image:url(photos/gate-library.jpg)}

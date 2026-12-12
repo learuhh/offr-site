@@ -7,6 +7,7 @@ const CONFIG = {
   supabaseUrl: 'https://brvmdhgecfulhbkabncb.supabase.co',  // Supabase project URL. Blank = tracker saved on this device only, no sign-in (see supabase/README.md)
   supabaseKey: 'sb_publishable_ScnaHw75gdmcwBIJ8fzxwQ_T2iCnqnc',  // Supabase publishable (public) key. Safe to publish: row-level security decides what each account can read
   googleSignIn: false, // true shows Continue with Google (turn on the Google provider in Supabase first)
+  prepCheckoutUrl: '', // live Stripe link for the S$15 Prep Pass (CV Review, Technicals, Library). Blank = "Request to Unlock" collects emails
   fileCheckoutUrl: '', // Stripe payment link for one S$6 firm file. Leave blank until the legal read is in
   forumLive: false,   // true shows the forum; false shows "Coming Soon" (its posts are still samples)
   libraryLive: false, // true shows the interview-question catalogue and guides; false shows "Launching Soon"
@@ -1543,7 +1544,7 @@ function openNotify(topic, title, text) {
   $$('dialog[open]').forEach(d => d.close());
   $('#notifyDlg').showModal(); $('#ndEmail').focus();
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-notify]'); if (b) { e.preventDefault(); openNotify(b.dataset.notify, b.dataset.nTitle, b.dataset.nText); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-notify]'); if (b) { e.preventDefault(); if (CONFIG.prepCheckoutUrl && b.closest('.gate')) return buyPrep(); openNotify(b.dataset.notify, b.dataset.nTitle, b.dataset.nText); } });
 $('#notifyDlg').addEventListener('click', e => { if (e.target === e.currentTarget || e.target.closest('[data-close], a[href^="#"]')) e.currentTarget.close(); });
 $('#notifyForm').onsubmit = async e => {
   e.preventDefault(); const f = e.currentTarget, msg = $('#ndMsg');
@@ -1722,6 +1723,14 @@ async function loadPrep() {
   prepFree = !prepPaid;
   await loadScript(src).catch(() => toast('Couldn’t load this page. Refresh to try again.'));
 }
+// The Prep Pass is tied to an account, so the buyer signs in first; the Stripe webhook reads "<user id>__prep" and adds prep_access
+function buyPrep() {
+  if (!AUTH.user) { location.hash = '#account'; toast('Sign in first, then unlock'); return; }
+  const u = new URL(CONFIG.prepCheckoutUrl);
+  u.searchParams.set('client_reference_id', `${AUTH.user.id}__prep`);
+  if (AUTH.user.email) u.searchParams.set('prefilled_email', AUTH.user.email);
+  location.href = u.href;
+}
 async function initAuth() {
   renderWho();
   if (!authOn()) return;
@@ -1754,7 +1763,12 @@ async function afterAuth() {
   saveApps(); renderAll(); renderAccount();
   // just signed in with Prepare access while this tab has the free file: reload once to get the paid pages
   if (prepFree && !sessionStorage.getItem('prep-reloaded')) {
-    const { data: acc } = await AUTH.sb.from('prep_access').select('user_id').eq('user_id', AUTH.user.id).maybeSingle();
+    let acc = null;
+    const tries = new URLSearchParams(location.search).get('paid') === 'prep' ? 15 : 1;   // back from Stripe: its webhook can take a few seconds
+    for (let i = 0; i < tries && !acc; i++) {
+      if (i) await new Promise(ok => setTimeout(ok, 2000));
+      ({ data: acc } = await AUTH.sb.from('prep_access').select('user_id').eq('user_id', AUTH.user.id).maybeSingle());
+    }
     if (acc) { sessionStorage.setItem('prep-reloaded', '1'); location.reload(); }
   }
 }
