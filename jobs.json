@@ -1,28 +1,6 @@
 {
- "updated": "2026-12-11T20:13:17.903Z",
+ "updated": "2026-12-12T03:49:22.363Z",
  "roles": [
-  {
-   "id": "live-j-p-morgan-es-cx-1001-job-210794830",
-   "firm": "J.P. Morgan",
-   "title": "2027 Global Private Bank Advisor Program – Full Time Analyst – Singapore",
-   "sec": "IB",
-   "tier": "L",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210794830",
-   "posted": "2026-10-08"
-  },
-  {
-   "id": "live-j-p-morgan-es-cx-1001-job-210795711",
-   "firm": "J.P. Morgan",
-   "title": "2027 Global Private Bank Program – Full Time Analyst – Hong Kong",
-   "sec": "IB",
-   "tier": "L",
-   "type": "Graduate",
-   "loc": "Hong Kong",
-   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210795711",
-   "posted": "2026-10-08"
-  },
   {
    "id": "live-point72-689002-gh-jid-8931689002",
    "firm": "Point72",
@@ -148,16 +126,16 @@
    "posted": "2026-08-24"
   },
   {
-   "id": "live-jump-trading-om-hr-job-gh-jid-8027939",
+   "id": "live-jump-trading-om-hr-job-gh-jid-8027900",
    "firm": "Jump Trading",
    "title": "Campus Quantitative Researcher (Intern)",
    "sec": "ST",
    "tier": "L",
    "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027939",
+   "loc": "Hong Kong",
+   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027900",
    "domain": "jumptrading.com",
-   "posted": "2026-08-03"
+   "posted": "2026-08-24"
   },
   {
    "id": "live-jump-trading-om-hr-job-gh-jid-8027898",
@@ -1112,7 +1090,7 @@
    "title": "Equity Research Analyst Intern",
    "sec": "ER",
    "tier": "M",
-   "type": "Internship",
+   "type": "Summer",
    "loc": "Singapore",
    "url": "https://mfs.wd1.myworkdayjobs.com/MFS-Careers/job/Singapore/Research-Analyst-Intern_MFS-231043",
    "posted": "2026-12-09"
