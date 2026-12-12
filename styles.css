@@ -2375,6 +2375,13 @@ html:not(.forum-soon) .fsoon{display:none}
 .fq-tips{padding-top:24px}
 .fq-tips h4{font-size:18px;margin:0 0 12px}
 .fq-tips ul{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink)}
-/* new prep pages are paid: shown blurred under the paywall until payments open (11 Dec 2026) */
-.gate{min-height:640px;overflow:hidden}
-.gate > .prep{filter:blur(8px);max-height:900px;overflow:hidden;user-select:none;pointer-events:none}
+/* paid prep pages: the backdrop is a picture blurred before publishing (photos/gate-*.jpg), so there is no paid text behind it */
+.gate{min-height:760px;background:var(--bg) top center/cover no-repeat}
+.gate.gate-cv{background-image:url(photos/gate-cv.jpg)}
+.gate.gate-tools{background-image:url(photos/gate-tools.jpg)}
+.gate.gate-library{background-image:url(photos/gate-library.jpg)}
+@media(max-width:640px){
+  .gate.gate-cv{background-image:url(photos/gate-cv-m.jpg)}
+  .gate.gate-tools{background-image:url(photos/gate-tools-m.jpg)}
+  .gate.gate-library{background-image:url(photos/gate-library-m.jpg)}
+}
