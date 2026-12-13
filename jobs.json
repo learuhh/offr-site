@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T12:09:46.117Z",
+ "updated": "2026-12-13T18:40:40.731Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -628,14 +628,14 @@
    "logo": "logos/allianz.png"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494284745",
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494299088",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, DC Investment (June – Dec 2027)",
    "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494284745/",
+   "url": "https://www.linkedin.com/jobs/view/4494299088/",
    "posted": "2026-11-29",
    "logo": "logos/keppel-fund-management-and-investment.png"
   },
@@ -706,6 +706,18 @@
    "posted": "2026-12-03"
   },
   {
+   "id": "live-hl-bank-singapore-com-jobs-view-4488927565",
+   "firm": "HL Bank",
+   "title": "Intern – Global Markets (Structured Solutions)",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4488927565/",
+   "posted": "2026-12-04",
+   "logo": "logos/hl-bank.png"
+  },
+  {
    "id": "live-maybank-singapore-com-jobs-view-4494983733",
    "firm": "Maybank",
    "title": "Intern, Wealth Advisory Excellence",
@@ -760,6 +772,17 @@
    "url": "https://www.linkedin.com/jobs/view/4497128514/",
    "posted": "2026-12-03",
    "logo": "logos/indosuez-wealth-management.png"
+  },
+  {
+   "id": "live-ocbc-com-jobs-view-4475786258",
+   "firm": "OCBC",
+   "title": "Internship: Global Consumer Financial Services, Personal & Premier Banking Onshore – Personal and Premier Banking West Cluster [Dec to May 2027]",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4475786258/",
+   "posted": "2026-12-11"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494297102",
@@ -873,7 +896,7 @@
    "title": "Intern – Fixed Income",
    "sec": null,
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://pinebridge.wd5.myworkdayjobs.com/PineBridge_Career_Site/job/Singapore/Intern---Fixed-Income_R-02128",
    "posted": "2026-12-11",
@@ -1129,7 +1152,7 @@
    "title": "Intern – Fullerton Experiential Learning (FUEL) Programme",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4496265921/?trackingId=eSOF6TxG3TJJ2dpJK7wWfg%3D%3D&refId=OqHYD55hBXtj2Vi3FGWkJw%3D%3D&alternateChannel=search&isJobSearch=false",
    "posted": "2026-12-07"
@@ -1145,6 +1168,18 @@
    "url": "https://bwelcome.hr.bnpparibas/en_US/externalcareers/JobDetails?jobId=116074&source=BNP+Paribas+website&src=JB-10800",
    "domain": "bwelcome.hr.bnpparibas",
    "posted": "2026-12-07"
+  },
+  {
+   "id": "live-addx-com-jobs-view-4498079494",
+   "firm": "ADDX",
+   "title": "Intern, Private Capital Market",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4498079494/",
+   "posted": "2026-12-07",
+   "logo": "logos/addx.png"
   },
   {
    "id": "live-pwc-p-jan-to-jun-27-739116wd",
@@ -1878,18 +1913,6 @@
    "url": "https://www.linkedin.com/jobs/view/4498057908/",
    "posted": "2026-12-07",
    "logo": "logos/berge-bulk.png"
-  },
-  {
-   "id": "live-addx-com-jobs-view-4498079494",
-   "firm": "ADDX",
-   "title": "Intern, Private Capital Markets",
-   "sec": "IB",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4498079494/",
-   "posted": "2026-12-07",
-   "logo": "logos/addx.png"
   },
   {
    "id": "live-nuveen-com-jobs-view-4490286632",
