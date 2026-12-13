@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:07:27.843Z",
+ "updated": "2026-12-13T03:53:43.308Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -148,16 +148,16 @@
    "posted": "2026-08-24"
   },
   {
-   "id": "live-jump-trading-om-hr-job-gh-jid-8027900",
+   "id": "live-jump-trading-om-hr-job-gh-jid-8027939",
    "firm": "Jump Trading",
    "title": "Campus Quantitative Researcher (Intern)",
    "sec": "ST",
    "tier": "L",
    "type": "Summer",
-   "loc": "Hong Kong",
-   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027900",
+   "loc": "Singapore",
+   "url": "https://www.jumptrading.com/hr/job?gh_jid=8027939",
    "domain": "jumptrading.com",
-   "posted": "2026-08-24"
+   "posted": "2026-08-03"
   },
   {
    "id": "live-jump-trading-om-hr-job-gh-jid-8027898",
@@ -592,18 +592,6 @@
    "posted": "2026-12-03"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494297103",
-   "firm": "Keppel (Fund Management & Investment)",
-   "title": "Intern, OneInfra Investment (May – Aug/Dec 2027)",
-   "sec": null,
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494297103/",
-   "posted": "2026-11-29",
-   "logo": "logos/keppel-fund-management-and-investment.png"
-  },
-  {
    "id": "live-tnb-aura-com-jobs-view-4491807719",
    "firm": "Tnb Aura",
    "title": "Analyst/Associate Internship – Venture Capital (Jan 2027)",
@@ -772,17 +760,6 @@
    "url": "https://www.linkedin.com/jobs/view/4497128514/",
    "posted": "2026-12-03",
    "logo": "logos/indosuez-wealth-management.png"
-  },
-  {
-   "id": "live-ocbc-com-jobs-view-4475786258",
-   "firm": "OCBC",
-   "title": "Internship: Global Consumer Financial Services, Personal & Premier Banking Onshore – Personal and Premier Banking West Cluster [Dec to May 2027]",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4475786258/",
-   "posted": "2026-12-11"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494297102",
@@ -997,6 +974,18 @@
    "url": "https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/6624",
    "posted": "2026-12-11",
    "logo": "logos/efg.png"
+  },
+  {
+   "id": "live-addx-com-jobs-view-4498079494",
+   "firm": "ADDX",
+   "title": "Intern, Private Capital Market",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4498079494/",
+   "posted": "2026-12-07",
+   "logo": "logos/addx.png"
   },
   {
    "id": "live-amex--sites-cx-1-job-26017298",
@@ -1910,18 +1899,6 @@
    "url": "https://www.linkedin.com/jobs/view/4498057908/",
    "posted": "2026-12-07",
    "logo": "logos/berge-bulk.png"
-  },
-  {
-   "id": "live-addx-com-jobs-view-4498079494",
-   "firm": "ADDX",
-   "title": "Intern, Private Capital Markets",
-   "sec": "IB",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4498079494/",
-   "posted": "2026-12-07",
-   "logo": "logos/addx.png"
   },
   {
    "id": "live-nuveen-com-jobs-view-4490286632",
