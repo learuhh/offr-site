@@ -1704,7 +1704,7 @@ function loadScript(src) { return new Promise((ok, no) => { const s = document.c
    prep_access (supabase/prep-access.sql). That account gets the full file instead, and the paywalls come off. */
 let prepPaid = false, prepFree = false;   // which Prepare file this tab loaded
 async function loadPrep() {
-  let src = 'prep.js?v=8082b34b';
+  let src = 'prep.js?v=5bb34a4a';
   if (AUTH.sb) {
     const { data: { session } } = await AUTH.sb.auth.getSession();
     if (session) {
@@ -2016,7 +2016,7 @@ buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); rend
 { // no saved sign-in on this browser: the free quiz loads straight away instead of waiting for Supabase
   const signedIn = Object.keys(localStorage).some(k => /^sb-.+-auth-token/.test(k));
   if (signedIn) initAuth().finally(loadPrep);
-  else { prepFree = true; initAuth(); loadScript('prep.js?v=8082b34b').catch(() => {}); }
+  else { prepFree = true; initAuth(); loadScript('prep.js?v=5bb34a4a').catch(() => {}); }
 }
 
 /* ---------- dropdowns and date pickers, drawn by us instead of the browser (Zouk style) ---------- */

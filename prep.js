@@ -692,6 +692,400 @@ function hireSnap(all) {
 </div>`;
 }
 
+/* ---------------- reading a CV ----------------
+   PDF: pdf.js gives every run of text with its position, so the review can circle the exact sentence on the page.
+   Word: mammoth turns it into HTML, drawn as a page; each word is measured so circles land in the same way.
+   Both become one model: pages [{w, h}] and lines [{p, text, x, y, w, h, size, bold, bullet, bx, runs}].
+   Nothing is uploaded: the file is read in the browser. */
+
+/* pdf.js 4.7.76 (Mozilla, Apache 2.0) is inside the page, gzipped (build.py, vendor/), so reading a PDF needs no download.
+   Its worker runs on the page's own thread: no worker file to fetch, and a one- or two-page CV doesn't notice.
+   Word files load mammoth from jsdelivr, or unpkg if it doesn't answer. */
+const DOCX_LIB = ['https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js',   // the CDNs the site already uses (privacy notice)
+  'https://unpkg.com/mammoth@1.6.0/mammoth.browser.min.js'];
+const loaded = {};
+function loadScript(src) {
+  return loaded[src] ||= new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = src; s.async = true; s.crossOrigin = 'anonymous';
+    s.onload = ok; s.onerror = () => { delete loaded[src]; s.remove(); no(new Error('Couldn’t load the Word reader. Check your connection and try again, or upload a PDF.')); };
+    document.head.append(s);
+  });
+}
+async function loadFirst(srcs) {
+  let err;
+  for (const src of srcs) { try { return await loadScript(src); } catch (e) { err = e; } }
+  throw err;
+}
+/* pdf.js 4.7.76 (Mozilla, Apache 2.0) from jsdelivr, loaded the first time a PDF is chosen; its worker runs on the page's thread */
+let pdfReady;
+const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.7.76/build/';
+function loadPDFjs() {
+  return pdfReady ||= (async () => {
+    Promise.withResolvers ||= function () { let resolve, reject; const promise = new this((a, b) => { resolve = a; reject = b; }); return { promise, resolve, reject }; };
+    if (!globalThis.pdfjsWorker) globalThis.pdfjsWorker = await import(PDFJS + 'pdf.worker.min.mjs');
+    const lib = await import(PDFJS + 'pdf.min.mjs');
+    globalThis.pdfjsLib = lib;
+    return lib;
+  })().catch(() => { pdfReady = null; throw new Error('Couldn’t load the PDF reader. Check your connection and try again.'); });
+}
+const BULLET = /^[•●▪■◦○‣⁃∙·➢►▸✓✔❖◆♦★–—*\-]$/;
+const BULLET_START = /^[•●▪■◦○‣⁃∙·➢►▸✓✔❖◆♦★]\s*|^[\-–*]\s+/;
+
+let measureCtx;
+function textWidth(s, size = 10) { measureCtx ||= document.createElement('canvas').getContext('2d'); measureCtx.font = `${size}px Arial`; return measureCtx.measureText(s).width; }
+
+/* x-position of character k in a line, from the runs it was built from */
+function charX(line, k) {
+  for (const r of line.runs) {
+    if (k <= r.off + r.s.length) {
+      const j = Math.max(0, k - r.off); if (!r.s.length) return r.x;
+      const full = textWidth(r.s) || 1; return r.x + r.w * (textWidth(r.s.slice(0, j)) / full);
+    }
+  }
+  const last = line.runs.at(-1); return last ? last.x + last.w : line.x + line.w;
+}
+function spanRect(line, a, b) { const x0 = charX(line, a), x1 = charX(line, b); return { p: line.p, x: x0, y: line.y, w: Math.max(4, x1 - x0), h: line.h }; }
+
+/* group positioned runs into lines, and split each line into segments where there's a wide gap (role on the left, dates on the right) */
+function buildLines(items, p) {
+  items.sort((a, b) => a.base - b.base || a.x - b.x);
+  const rows = [];
+  for (const it of items) {
+    const row = rows.find(r => Math.abs(r.base - it.base) < Math.max(2, it.h * .4) && !(it.x < r.maxX - it.h * .2 && Math.abs(r.base - it.base) > 1.2));
+    if (row) { row.items.push(it); row.maxX = Math.max(row.maxX, it.x + it.w); } else rows.push({ base: it.base, items: [it], maxX: it.x + it.w });
+  }
+  rows.sort((a, b) => a.base - b.base);
+  const lines = [];
+  for (const r of rows) {
+    r.items.sort((a, b) => a.x - b.x);
+    const segs = []; let seg = null;
+    for (const it of r.items) {
+      const gap = seg ? it.x - (seg.x + seg.w) : 0;
+      if (!seg || gap > Math.max(it.h * 1.8, 16)) { seg = { items: [], x: it.x, w: 0 }; segs.push(seg); }
+      seg.items.push(it); seg.w = it.x + it.w - seg.x;
+    }
+    let text = '', runs = [];
+    const segOut = segs.map((s, si) => {
+      if (si) text += '   ';
+      const start = text.length;
+      s.items.forEach((it, ii) => {
+        const prev = s.items[ii - 1];
+        if (prev && it.x - (prev.x + prev.w) > it.h * .12 && !/\s$/.test(text) && !/^\s/.test(it.s)) text += ' ';
+        runs.push({ s: it.s, x: it.x, w: it.w, off: text.length }); text += it.s;
+      });
+      return { text: text.slice(start).trim(), x: s.x, w: s.w, a: start, b: text.length };
+    });
+    const sizes = r.items.map(i => i.h), size = Math.max(...sizes);
+    const top = Math.min(...r.items.map(i => i.top)), bottom = Math.max(...r.items.map(i => i.top + i.h));
+    let bullet = false, bx = segs[0].x;
+    const first = r.items[0];
+    if (BULLET.test(first.s.trim()) && r.items.length > 1) { bullet = true; bx = r.items[1].x; }
+    else if (BULLET_START.test(text)) { bullet = true; bx = null; }
+    const line = { p, text, segs: segOut, runs, x: segs[0].x, y: top, w: segs.at(-1).x + segs.at(-1).w - segs[0].x, h: bottom - top, size, base: r.base,
+      bold: r.items.filter(i => i.bold).reduce((a, i) => a + i.s.length, 0) > text.replace(/\s/g, '').length * .6, bullet, bx };
+    // glyph and text came as one run: the text starts after the glyph and its space
+    if (bx == null) line.bx = charX(line, text.match(BULLET_START)[0].length);
+    lines.push(line);
+  }
+  return lines;
+}
+
+async function readPDF(buf) {
+  const lib = await loadPDFjs();
+  const pdf = await lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;
+  const pages = [], lines = [];
+  for (let n = 1; n <= Math.min(pdf.numPages, 4); n++) {
+    const page = await pdf.getPage(n), vp = page.getViewport({ scale: 1 });
+    const tc = await page.getTextContent();
+    let fonts = {};
+    try { await page.getOperatorList(); for (const id of new Set(tc.items.map(i => i.fontName))) { try { const f = page.commonObjs.get(id); fonts[id] = (f && (f.name || '')) + (f && f.bold ? ' Bold' : ''); } catch {} } } catch {}
+    const items = [];
+    for (const it of tc.items) {
+      if (!it.str || !it.str.trim() && it.str.length < 2) continue;
+      const tx = lib.Util.transform(vp.transform, it.transform);
+      const fh = Math.hypot(tx[2], tx[3]); if (fh < 2) continue;
+      const st = tc.styles[it.fontName] || {}, asc = st.ascent && st.ascent > .5 ? st.ascent : .8, desc = st.descent ? Math.abs(st.descent) : .2;
+      const fam = (fonts[it.fontName] || '') + ' ' + (st.fontFamily || '');
+      items.push({ s: it.str, x: tx[4], base: tx[5], top: tx[5] - fh * asc, h: fh * Math.min(1.25, asc + desc), w: it.width * vp.scale, bold: /bold|black|heavy|semibold|demi/i.test(fam) });
+    }
+    pages.push({ w: vp.width, h: vp.height, page });
+    lines.push(...buildLines(items, n - 1));
+  }
+  return { kind: 'pdf', pages, lines, numPages: pdf.numPages, pdf };
+}
+
+/* Word: draw the document as a page, then measure every word */
+async function readDOCX(buf, host) {
+  await loadFirst(DOCX_LIB);
+  const res = await window.mammoth.convertToHtml({ arrayBuffer: buf }, { styleMap: ['b => strong'] });
+  const W = 794, page = document.createElement('div');
+  page.className = 'dpage'; page.style.cssText = `position:absolute;left:-9999px;top:0;width:${W}px`;
+  page.innerHTML = res.value; host.append(page);
+  const base = page.getBoundingClientRect(), lines = [];
+  const blocks = $$('p,li,h1,h2,h3,h4,h5,h6,td', page).filter(b => !b.querySelector('p,li,td'));
+  for (const b of blocks) {
+    const words = [], walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+    let node; while ((node = walker.nextNode())) {
+      const re = /\S+/g; let m;
+      while ((m = re.exec(node.data))) {
+        const r = document.createRange(); r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+        const rc = r.getBoundingClientRect(); if (!rc.width) continue;
+        const el = node.parentElement, cs = getComputedStyle(el);
+        words.push({ s: m[0], x: rc.left - base.left, top: rc.top - base.top, h: rc.height, w: rc.width, base: rc.bottom - base.top, bold: +cs.fontWeight >= 600, size: parseFloat(cs.fontSize) * .75 });
+      }
+    }
+    const rows = [];
+    for (const w of words) { const row = rows.find(r => Math.abs(r.top - w.top) < w.h * .5); if (row) row.items.push(w); else rows.push({ top: w.top, items: [w] }); }
+    rows.forEach((r, ri) => {
+      let text = ''; const runs = [];
+      r.items.forEach((w, i) => { if (i) text += ' '; runs.push({ s: w.s, x: w.x, w: w.w, off: text.length }); text += w.s; });
+      const x = r.items[0].x, last = r.items.at(-1);
+      lines.push({ p: 0, text, segs: [{ text, x, w: last.x + last.w - x, a: 0, b: text.length }], runs, x, y: Math.min(...r.items.map(i => i.top)), w: last.x + last.w - x,
+        h: Math.max(...r.items.map(i => i.h)), size: Math.max(...r.items.map(i => i.size)), base: r.items[0].base,
+        bold: r.items.filter(i => i.bold).length > r.items.length * .6 || /^H\d$/.test(b.tagName), bullet: b.tagName === 'LI' && ri === 0, cont: b.tagName === 'LI' && ri > 0, bx: x });
+    });
+  }
+  const h = Math.max(page.scrollHeight, 1123);
+  page.remove(); page.style.cssText = `width:${W}px`;
+  return { kind: 'docx', pages: [{ w: W, h, el: page }], lines, numPages: Math.max(1, Math.round(page.scrollHeight / 1123 + .35)), estPages: page.scrollHeight / 1123 };
+}
+
+async function readCV(file, host) {
+  const buf = file.data || await file.arrayBuffer();
+  const name = file.name || 'CV.pdf';
+  const isPDF = /\.pdf$/i.test(name) || file.type === 'application/pdf';
+  const isDOCX = /\.docx$/i.test(name);
+  if (!isPDF && !isDOCX) throw new Error(/\.doc$/i.test(name) ? 'That’s an old Word file (.doc). Save it as .docx or PDF and try again.' : 'Upload a PDF or a Word file (.docx).');
+  const doc = isPDF ? await readPDF(buf) : await readDOCX(buf, host);
+  doc.name = name;
+  doc.lines = doc.lines.filter(l => l.text.trim());
+  doc.lines.forEach((l, i) => { l.i = i; });
+  if (doc.lines.length < 8) throw new Error('We couldn’t find much text in that file. If it’s a scan or a picture, export your CV from Word or Google Docs as a PDF instead.');
+  return doc;
+}
+
+/* ---------------- reviewing a CV ----------------
+   Finds the sections, the roles and their bullets, then checks each bullet the way a banker screening CVs would:
+   does it open with a real verb, carry a number, say what the deal or model was, and fit on two lines?
+   Every problem is tied to the exact line on the page, so it can be circled, with a rewrite to start from. */
+
+const HEAD = [
+  ['edu', /^(education|academic (background|qualifications?)|qualifications?)$/i],
+  ['exp', /^((work|professional|relevant|finance|financial services|internship|employment|industry)\s+)*(experience|experiences|employment|internships?|work history)$/i],
+  ['lead', /^(leadership|leadership (and|&) (activities|involvement|experience)|activities|extra-?curricular( activities)?|co-?curricular( activities)?|ccas?|campus involvement|community (service|involvement)|volunteer(ing| work)?|leadership experience)$/i],
+  ['proj', /^(projects?|case competitions?|competitions?|research( experience)?)$/i],
+  ['skills', /^(skills|technical skills|skills (and|&) (interests|languages|certifications|additional information)|additional( information)?|other( information)?|certifications?|languages?|skills, (interests|languages).*)$/i],
+  ['awards', /^(awards?|honou?rs?( and awards)?|achievements?|awards (and|&) (honou?rs|achievements)|scholarships?)$/i],
+  ['int', /^(interests|hobbies|personal interests|interests (and|&) hobbies)$/i],
+  ['summ', /^(summary|profile|personal (statement|profile)|objective|career objective|about me|professional summary)$/i]
+];
+const BODY_SECS = new Set(['exp', 'lead', 'proj']);
+const WEAK = /^(was responsible for|(?:was|were) involved in|was part of|responsible for|assisted (in|with|on)?|assisting( in| with)?|helped( to| with| in)?|helping( to)?|worked on|working on|involved in|participated in|took part in|tasked with|duties included|in charge of|supported|supporting|exposure to|gained exposure( to| in)?|gained experience( in)?|learned|learnt|handled|did)\b/i;
+const METRIC = /\d|%|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|fifty|dozens?|hundreds?|thousands?|millions?|billions?)\b|S\$|US\$|\$|€|£|¥|\bRM\b|\bbn\b|\bmn\b/i;
+
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+
+const DATE_RX = /\b(?<mon>jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s*'?(?<my>\d{4}|\d{2})\b|\b(?<mm>0?[1-9]|1[0-2])\s*[\/.]\s*(?<mmy>20\d{2})\b|\b(?<yy>20\d{2}|19\d{2})\b|\bpresent\b|\bcurrent\b|\bongoing\b|\bnow\b/gi;
+const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+function parseDates(text) {
+  const out = []; let m; DATE_RX.lastIndex = 0;
+  while ((m = DATE_RX.exec(text))) {
+    const g = m.groups, at = { idx: m.index, len: m[0].length };
+    if (g.mon) { let y = +g.my; if (y < 100) y += 2000; out.push({ y, m: MON[g.mon.slice(0, 3).toLowerCase()], style: g.mon.length > 4 && !/^sept$/i.test(g.mon) ? 'Month YYYY' : 'Mon YYYY', ...at }); }
+    else if (g.mm) out.push({ y: +g.mmy, m: +g.mm - 1, style: 'MM/YYYY', ...at });
+    else if (g.yy) out.push({ y: +g.yy, m: 5, style: 'YYYY', ...at });
+    else out.push({ y: 9999, m: 11, present: true, style: 'present', ...at });
+  }
+  return out;
+}
+
+function sectionOf(line, bodySize) {
+  const t = line.text.replace(/[:|]+$/, '').replace(/\s{2,}.*/, '').trim();
+  if (t.length > 46 || /[.,;]$/.test(t)) return null;
+  const caps = t === t.toUpperCase() && /[A-Z]{3}/.test(t);
+  for (const [k, rx] of HEAD) if (rx.test(t.replace(/\s+/g, ' ')) && (caps || line.bold || line.size > bodySize * 1.08 || t.split(' ').length <= 4)) return k;
+  return null;
+}
+const median = a => { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1] || 10; };
+const words = t => t.trim().split(/\s+/).filter(Boolean);
+
+function structure(doc) {
+  const L = doc.lines, bodySize = median(L.map(l => l.size));
+  doc.bodySize = bodySize;
+  let sec = 'top', secLine = null; const sections = [{ k: 'top', line: null, lines: [] }];
+  for (const l of L) {
+    const k = l.bullet ? null : sectionOf(l, bodySize);
+    if (k) { sec = k; secLine = l; sections.push({ k, line: l, lines: [] }); l.heading = k; continue; }
+    l.sec = sec; sections.at(-1).lines.push(l);
+  }
+  doc.sections = sections;
+  // entries and bullets inside experience-like sections
+  doc.entries = []; doc.bullets = [];
+  for (const s of sections) {
+    const hasGlyph = s.lines.some(l => l.bullet);
+    let entry = null, bul = null;
+    for (const l of s.lines) {
+      const dates = parseDates(l.text);
+      const isCont = bul && !l.bullet && (l.cont || (hasGlyph && l.p === bul.lines.at(-1).p && Math.abs(l.x - bul.lines[0].bx) < Math.max(6, l.h * .6) && l.y - bul.lines.at(-1).y < bul.lines.at(-1).h * 1.9) || (!hasGlyph && /^[a-z(]/.test(l.text.trim()) && !/[.]$/.test(bul.lines.at(-1).text.trim())));
+      if (isCont) { bul.lines.push(l); bul.text += ' ' + l.text.trim(); continue; }
+      const sentence = !hasGlyph && BODY_SECS.has(s.k) && words(l.text).length >= 7 && !l.bold && !dates.length;
+      if (l.bullet || sentence) {
+        bul = { lines: [l], text: l.text.replace(BULLET_START, '').replace(/^\S\s/, m => BULLET.test(m.trim()) ? '' : m).trim(), sec: s.k, entry };
+        if (BULLET.test(bul.text[0]) ) bul.text = bul.text.slice(1).trim();
+        doc.bullets.push(bul); if (entry) entry.bullets.push(bul);
+        continue;
+      }
+      bul = null;
+      if (s.k === 'top') continue;
+      // a header line: firm, role or dates. Two header lines in a row belong to the same entry.
+      if (entry && !entry.bullets.length && entry.lines.length < 3 && l.y - entry.lines.at(-1).y < entry.lines.at(-1).h * 2.2) { entry.lines.push(l); entry.dates.push(...dates); entry.text += ' | ' + l.text; }
+      else { entry = { sec: s.k, lines: [l], dates: [...dates], bullets: [], text: l.text }; doc.entries.push(entry); }
+    }
+  }
+  for (const e of doc.entries) {
+    const ds = e.dates.filter(d => d.y > 1990);
+    e.start = ds[0]; e.end = ds.length > 1 ? ds.at(-1) : ds[0];
+    e.present = ds.some(d => d.present);
+    e.past = !e.present && e.end && (e.end.y < TODAY.getFullYear() || e.end.y === TODAY.getFullYear() && e.end.m < TODAY.getMonth());
+    const segs = e.lines.flatMap(l => l.segs.map(s => s.text)).filter(t => !parseDates(t).length || t.replace(DATE_RX, '').replace(/[\s\-–—,|to]+/gi, '').length > 3);
+    e.org = (segs[0] || '').replace(DATE_RX, '').replace(/[\s\-–—,|]+$/, '').trim();
+    e.role = (segs[1] || '').replace(DATE_RX, '').replace(/[\s\-–—,|]+$/, '').trim();
+  }
+  return doc;
+}
+
+
+function openerNote(w, t) {
+  const W = cap(w);
+  if (/^(assist|help|support)/i.test(w)) return [`Replace “${W}” with what you did`, 'whose work?', `“${W}” tells the reader someone else did the work and you were nearby. Say which part was yours: the comps, the industry pages, the buyer list, the first draft.`];
+  if (/^(was |were )?(responsible|in charge|tasked|duties)/i.test(w)) return [`Open with an action instead of “${W}”`, 'weak verb', `“${W}” describes the job ad. Start with what you actually did, in the past tense: built, ran, checked, drafted.`];
+  if (/^((was |were )?(involved|part of)|participated|took part)/i.test(w)) return [`Say what you did there`, 'doing what?', `“${W}” only says you were in the room. Say what you did and how it went: what you built, what you presented, where you placed.`];
+  if (/^(gained|learn|exposure)/i.test(w)) return [`Swap what you learned for what you did`, 'did what?', `“${W}” is about what the role gave you; a screener wants what you gave the role. Turn it into an action: what you built, wrote or checked while learning it.`];
+  return [`Use a sharper verb than “${W}”`, 'weak verb', `“${W}” is too loose to picture. Use the verb for the actual task: built, drafted, checked, ran, negotiated.`];
+}
+function countNote(t, fin, job) {
+  if (/tracker|pipeline|database|crm|dashboard/i.test(t)) return ['Say what it covered', 'how many?', 'Say what it tracked and how much, e.g. “a tracker of 40 live deals used in the Monday pipeline meeting”. Without that it reads as admin.'];
+  if (/social media|content|posts?|instagram|tiktok|linkedin|followers|campaign|marketing/i.test(t)) return ['Give the before and after', 'growth?', 'Give the before and after: followers, open rate, sign-ups. Without it this reads as posting, not marketing.'];
+  if (/model|dcf|lbo|valuation|deal|transaction|m&a|merger|acquisition|mandate/i.test(t)) return ['Give the deal size', 'deal size?', 'Give the deal size, even roughly (“a S$40m sale”). A model with no deal attached reads like a classroom exercise; a size tells the screener it was real and how much was riding on it.'];
+  if (/screen|long ?list|short ?list|\btargets?\b|\bbuyers?\b|\bcompanies\b|\bstocks\b|universe/i.test(t)) return ['Say how many companies', 'how many?', 'Say how many you looked at and how many made the cut (“screened 120, shortlisted 25”). The count shows the size of the job; the cut shows judgement.'];
+  if (/deck|pitch ?books?|presentation|slides|memo|teaser|\bcim\b|report|note|newsletter/i.test(t)) return ['Say how many, and what for', 'for what?', 'Say how many and what they were for: the client’s sector, the deal type or the size. “Pitch books” alone could mean formatting slides; “3 pitch books for a S$60m F&B sale” is something an interviewer can ask you about.'];
+  if (/sample|vouch|testing|controls|working papers|reconcil|statements|audit|tax/i.test(t)) return ['Give the scale', 'how big?', 'Give the scale: how many clients, accounts or samples, and what kind of company. Audit and tax work counts for more when the reader can see the size of the clients.'];
+  if (/client|customer|investor|account/i.test(t)) return ['Say how many clients', 'how many?', 'Say how many clients or investors, and what they had in common (sector, size). It turns a duty into a responsibility someone trusted you with.'];
+  if (/event|workshop|session|talk|seminar|members|attendees|participants|volunteers|camp|orientation/i.test(t)) return ['Say how many came', 'how many?', 'Say how many people came or took part, and how often it ran. Turnout is the plainest evidence that something you ran worked.'];
+  if (/fund ?rais|raised|sponsor/i.test(t)) return ['Give the amount raised', 'how much?', 'Give the amount raised and from how many sponsors. Money raised is the clearest result a club role can show.'];
+  if (/compet|challenge|hackathon|case/i.test(t)) return ['Give your placing', 'placed?', 'Say where you placed and out of how many teams. Without a placing, a competition only says you entered.'];
+  return ['Add something you can count', job ? 'number?' : 'how much?', 'Add one thing you can count: how many, how much, how often, or what changed because of it. Screeners skim, and a number is what sticks.'];
+}
+
+const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+function fmt(t) {
+  return t.split(/\n\s*\n/).map(b => {
+    const L = b.split('\n');
+    if (L[0].startsWith('|')) {
+      const rows = L.filter(l => !/^\|[\s|:-]+\|$/.test(l)).map(l => l.replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+      return `<div class="lb-tbl" tabindex="0"><table><thead><tr>${rows[0].map(c => `<th>${inl(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }
+    const k = L.findIndex(l => l.startsWith('- '));
+    if (k >= 0 && L.slice(k).every(l => l.startsWith('- '))) return (k ? `<p>${L.slice(0, k).map(inl).join('<br>')}</p>` : '') + `<ul>${L.slice(k).map(l => `<li>${inl(l.slice(2))}</li>`).join('')}</ul>`;
+    return `<p>${L.map(inl).join('<br>')}</p>`;
+  }).join('');
+}
+
+const SAMPLE_TOTAL = 132, SAMPLE_QS = [{"id":"fit-why-firm","topic":"Fit and Story","q":"Why our firm?","a":"Name things that are true of this firm and not of its closest three peers. Use three sources.\n\n- Recent deals, from the firm’s press releases, SGX announcements or DealStreetAsia. Know the firm’s role on one of them, such as sole financial adviser to the seller.\n- The shape of the team. A boutique gives analysts more of the model and more client contact. A large bank gives bigger deals, more structure and a larger training programme.\n- People you’ve spoken to. If you had a coffee chat, say what you learnt from it.\n\nFinish with how those facts fit what you want to learn.","test":"Whether you’ve researched the firm past its About page.","trap":"Praising the firm’s culture without one fact to back it up."},{"id":"acc-nwc","topic":"Accounting","q":"What is working capital, and why does it matter?","a":"Operating working capital is receivables plus inventory, minus payables and other operating liabilities. It leaves out cash and debt.\n\nWhen it rises, cash is tied up. A business growing 20% a year with 60 days of receivables needs more cash every year just to fund customers.\n\nSome businesses run negative working capital. A supermarket collects cash at the till and pays suppliers in 45 days, so growth releases cash.","test":"The link between growth and cash.","trap":"Including cash in working capital."},{"id":"ev-diff","topic":"Enterprise and Equity Value","q":"What’s the difference between enterprise value and equity value?","a":"Equity value is the value of the shareholders’ claim. For a listed company it’s share price × diluted shares.\n\nEnterprise value is the value of the operating business to everyone who funds it. It’s equity value plus debt, preferred shares and non-controlling interests, minus cash and non-operating assets.\n\nA house is a good comparison. A S$1m flat with a S$600k mortgage has S$400k of equity. To buy it, you pay the owner S$400k and take on, or repay, the S$600k loan. The flat is worth S$1m either way.","test":"The core idea behind every valuation question.","trap":"Saying EV is what you pay to buy the company and stopping there."},{"id":"dcf-walk","topic":"DCF and WACC","q":"Walk me through a DCF.","a":"- Forecast unlevered free cash flow for five to ten years: EBIT × (1 − tax rate), plus D&A, minus capex, minus the increase in working capital.\n- Discount each year’s cash flow at WACC.\n- Work out a terminal value for the years after the forecast, with a perpetuity growth rate or an exit multiple, and discount it too.\n- Add the present values to get enterprise value.\n- Bridge to equity value by subtracting net debt and other claims, then divide by diluted shares for a value per share.","test":"Whether you know the full sequence.","trap":"Forgetting to discount the terminal value."},{"id":"lbo-walk","topic":"LBO and Private Equity","q":"Walk me through an LBO.","a":"- Set the purchase price, usually an EBITDA multiple.\n- Build sources and uses. Uses are the purchase price and fees. Sources are the debt tranches and the sponsor’s equity, which fills the gap.\n- Project the business for five years and work out the cash available to repay debt each year.\n- Repay debt from that cash, in order of seniority.\n- At exit, value the business on a multiple, subtract remaining net debt and get the equity value.\n- Compare exit equity with the equity put in to get MOIC and IRR.","test":"The model’s logic from start to end.","trap":"Forgetting fees in the uses."}];
+
+/* ---------- free samples: what a visitor without the Prep Pass gets above each lock ----------
+   Only in the public file (make-prep.mjs adds it, with SAMPLE_QS and the CV reader). The paid file never loads next to it. */
+const sampleLock = v => `<button type="button" class="btn" data-tolock="${v}">Unlock the Rest, S$15 <i class="ic ic-go" aria-hidden="true"></i></button>`;
+
+/* one full three-statement walk: depreciation up S$10m at 17% tax, the same numbers the paid tool gives */
+const WALK1 = [
+  ['Income Statement', [['Depreciation', 10], ['Operating income', -10, 'sub'], ['Pre-tax income', -10, 'sub'], ['Tax at 17%', -1.7], ['Net income', -8.3, 'tot']],
+    'Depreciation rises by S$10m, so operating income falls by S$10m. At a 17% tax rate, tax falls by S$1.7m, so net income falls by S$8.3m.'],
+  ['Cash Flow Statement', [['Net income', -8.3], ['Add back depreciation', 10], ['Cash from operations', 1.7, 'sub'], ['Net change in cash', 1.7, 'tot']],
+    'On the cash flow statement, net income is down S$8.3m. Depreciation isn’t a cash cost, so you add back S$10m. Cash from operations rises by S$1.7m, which is the tax saved.'],
+  ['Balance Sheet', [['Cash', 1.7], ['PP&E', -10], ['Total assets', -8.3, 'tot'], ['Retained earnings', -8.3, 'gap'], ['Liabilities and equity', -8.3, 'tot']],
+    'On the balance sheet, cash is up S$1.7m and PP&E is down S$10m, so total assets fall by S$8.3m. Retained earnings fall by S$8.3m, so both sides fall by the same amount.']];
+let walkStep = 0;
+function drawWalk() {
+  const done = walkStep > 2;
+  $('#smWalk').innerHTML = `<div class="lb-panel tw-out"><div class="tw-hd"><div class="tw-qw"><p class="tw-k">The Question</p><p class="tw-q">Depreciation rises by S$10m. Tax is 17%.</p></div></div>
+<div class="tw-fs">${WALK1.map(([name, rows], i) => `<section class="tw-st${i >= walkStep ? ' tw-off' : ''}"><h3 class="tw-sh"><span class="tw-n" aria-hidden="true">${i + 1}</span><span>${name}</span><small>S$m</small></h3><div class="tw-b">${i < walkStep
+    ? `<table class="tw-t" aria-label="${name}"><tbody>${rows.map(([l, v, k]) => `<tr class="tw-${v > 0 ? 'up' : 'dn'}${k ? ' tw-' + k : ''}"><th scope="row">${esc(l)}</th><td><span class="tw-v">${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}</span></td></tr>`).join('')}</tbody></table>`
+    : i === walkStep ? `<button type="button" class="btn ghost" data-smstep>Show the ${name}</button>` : `<p class="sm-next">Then the ${name}</p>`}</div></section>`).join('')}</div>
+<div class="tw-say"><p class="lb-rk">What You’d Say</p><div class="tw-sayb" aria-live="polite">${walkStep ? WALK1.slice(0, walkStep).map(w => `<p>${esc(w[2])}</p>`).join('') : '<p class="tw-ph">Say your answer out loud, then show each statement in turn.</p>'}</div></div></div>
+${done ? `<div class="sm-cta"><p>It balances: assets and the other side are both down S$8.3m. The Prep Pass has ten more changes at any amount and tax rate, plus the DCF, merger and LBO practice.</p>${sampleLock('tools')}</div>` : ''}`;
+}
+
+/* the first three marks on your own CV: weak openers first, then bullets with no number */
+const SM = { busy: false, err: '', out: null };
+function sampleMarks(doc) {
+  structure(doc);
+  const body = doc.bullets.filter(b => BODY_SECS.has(b.sec) && b.text), hits = [];
+  for (const b of body) {
+    const m = b.text.match(WEAK), job = b.sec === 'exp', i = hits.length;
+    if (m) { const [title, , why] = openerNote(m[0].trim(), b.text); hits.push({ i, rank: 0, b, title, why, cut: m[0].trim().length }); }
+    else if (!METRIC.test(b.text) && (job || words(b.text).length > 9)) { const [title, , why] = countNote(b.text, false, job); hits.push({ i, rank: 1, b, title, why, cut: 0 }); }
+  }
+  const show = [...hits].sort((a, b) => a.rank - b.rank || a.i - b.i).slice(0, 3).sort((a, b) => a.i - b.i);
+  return { read: body.length, show, more: hits.length - show.length };
+}
+function drawCv() {
+  const o = SM.out;
+  $('#smCvBox').innerHTML = SM.busy ? '<div class="drop busy"><p aria-live="polite">Reading your CV…</p></div>'
+    : !o ? `<label class="drop" id="smDrop"><input type="file" id="smCvIn" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+<span class="drop-t"><i class="ic ic-upload" aria-hidden="true"></i><b><span class="dz-d">Drop Your CV Here</span><span class="dz-t">Choose Your CV</span></b><span class="dz-s">PDF or Word (.docx)</span><span class="btn">Choose a File <i class="ic ic-go" aria-hidden="true"></i></span></span>
+<span class="drop-art" aria-hidden="true">${miniCV()}</span></label>${SM.err ? `<div class="err" role="alert"><b>We couldn’t read that file.</b> ${esc(SM.err)}</div>` : ''}`
+    : `<div class="lb-panel" tabindex="-1" id="smOut"><h2>${o.show.length ? `${plural(o.show.length, 'Mark')} on Your CV` : 'No Weak Openers or Missing Numbers'}</h2>
+${o.more > 0 ? `<p class="sm-sum">${o.more === 1 ? 'One more bullet has' : `${o.more} more bullets have`} the same kinds of problem.</p>` : ''}
+${o.show.length ? `<ol class="sm-marks">${o.show.map(h => `<li><p class="sm-q">${h.cut ? `<mark>${esc(h.b.text.slice(0, h.cut))}</mark>` : ''}${esc(h.b.text.slice(h.cut))}</p><h3>${esc(h.title)}</h3><p>${esc(h.why)}</p></li>`).join('')}</ol>` : '<p>Those are the two most common problems on student CVs, and yours passes both.</p>'}
+<div class="sm-cta"><p>The Prep Pass runs every check on every line, with a rewrite for each weak one, and shows which firms to aim for.</p>${sampleLock('cv')} <button type="button" class="linkbtn" data-smnew>Try Another CV</button></div></div>`;
+}
+async function runSample(file) {
+  if (SM.busy) return;
+  Object.assign(SM, { busy: true, err: '', out: null }); drawCv();
+  try {
+    const out = sampleMarks(await readCV(file, document.body));
+    if (!out.read) throw new Error('We couldn’t find any bullet points under your experience. Check the section has a heading such as “Work Experience”.');
+    SM.out = out;
+  } catch (e) {
+    console.warn(e);
+    SM.err = /Password/i.test(e?.name) ? 'That PDF has a password on it. Save a copy without one and try again.'
+      : /InvalidPDF|FormatError/i.test(e?.name) ? 'That file looks damaged. Export your CV as a PDF again and retry.' : e?.message || 'Something went wrong reading that file.';
+  }
+  SM.busy = false;
+  if (current === 'cv') { drawCv(); $('#smOut')?.focus({ preventScroll: true }); }
+}
+
+const sampleQ = q => `<article class="lb-q" id="q-${q.id}"><button type="button" class="lb-qr sm-qr" aria-expanded="false" aria-controls="qa-${q.id}" data-smq><span class="lb-qt"><b>${esc(q.q)}</b><span class="sm-topic">${esc(q.topic)}</span></span><i class="ic ic-plus" aria-hidden="true"></i></button>
+<div class="lb-qa" id="qa-${q.id}" role="region" aria-label="Answer"><div><div class="lb-qa-in"><div class="lb-ans">${fmt(q.a)}</div><dl class="lb-tt"><div><dt>What they’re testing</dt><dd>${esc(q.test)}</dd></div><div><dt>Common mistake</dt><dd>${esc(q.trap)}</dd></div></dl></div></div></div></article>`;
+
+const SAMPLES = {
+  cv: ['Your CV’s First 3 Marks, Free', 'Upload your CV and see three lines a screener would stop at, and why.', '<div id="smCvBox"></div>', drawCv,
+    '<p class="hnote"><i class="ic ic-lock" aria-hidden="true"></i>Read in your browser. Your CV isn’t uploaded or stored anywhere.</p>'],
+  tools: ['Try a Three-Statement Walk, Free', 'Most technical rounds ask you to walk a change through the three statements. Say your answer before you read ours.', '<div id="smWalk"></div>', drawWalk],
+  library: ['5 Interview Questions, Answered Free', 'Each one has a model answer, what the interviewer is testing and the mistake most people make. Answer out loud first.',
+    `<div class="lb-qs">${SAMPLE_QS.map(sampleQ).join('')}</div><div class="sm-cta"><p>The Prep Pass has ${SAMPLE_TOTAL - SAMPLE_QS.length} more, with flashcards, guides and templates.</p>${sampleLock('library')}</div>`]
+};
+Object.keys(SAMPLES).forEach(k => { VIEWS[k] = (rest, changed) => {
+  const host = $('#sample-' + k); if (!host || (!changed && host.innerHTML)) return;
+  const [h, lede, body, after, extra] = SAMPLES[k];
+  host.innerHTML = evhero(h, lede, extra) + `<div class="band"><div class="wrap">${body}</div></div>`;
+  after?.(); reveal(host);
+}; });
+document.addEventListener('click', e => {
+  const t = e.target, q = t.closest('[data-smq]'), lock = t.closest('[data-tolock]');
+  if (q) q.setAttribute('aria-expanded', q.parentNode.classList.toggle('open'));
+  if (lock) goTo($('.gate-' + lock.dataset.tolock));
+  if (t.closest('[data-smnew]')) { SM.out = null; drawCv(); }
+  if (t.closest('[data-smstep]')) { walkStep++; drawWalk(); $('#smWalk [data-smstep], #smWalk [data-tolock]')?.focus({ preventScroll: true }); }
+});
+document.addEventListener('change', e => { if (e.target.id === 'smCvIn' && e.target.files[0]) runSample(e.target.files[0]); });
+for (const ev of ['dragover', 'drop']) document.addEventListener(ev, e => {
+  if (current !== 'cv' || ![...(e.dataTransfer?.types || [])].includes('Files')) return;
+  e.preventDefault();   // a CV dropped beside the box shouldn't open in the tab
+  if (ev === 'drop' && e.dataTransfer.files[0]) runSample(e.dataTransfer.files[0]);
+});
+
 /* ---------- the site's router hands these views over (app.js swapView / route) ---------- */
 window.prepRender = h => {
   if (!VIEWS[h]) { current = ''; return; }
@@ -701,7 +1095,7 @@ window.prepRender = h => {
   ROLES.forEach(r => { if (r.path === undefined) r.path = rolePath(r); });   // jobs.json may have added roles since
   const changed = h !== current; current = h;
   // the library and the tools share ids (#lbBody, #lbHero), as the quiz and CV once did on their own pages: only the open view keeps its markup
-  if (changed) document.querySelectorAll('.prep').forEach(p => { if (p.id !== 'prep-' + h) p.innerHTML = ''; });
+  if (changed) document.querySelectorAll('.prep').forEach(p => { if (p.id !== 'prep-' + h && p.id !== 'sample-' + h) p.innerHTML = ''; });
   VIEWS[h](v === h ? rest : [], changed);
 };
 { const v = document.querySelector('.view:not([hidden])')?.dataset.view; if (v) window.prepRender(v); }   // app.js routed before this file loaded

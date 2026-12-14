@@ -2163,3 +2163,18 @@ body.lb-printing input[type=range]{display:none}
 .prep :where(input[type=radio]:checked){background:var(--hi);border-color:var(--hi)}
 .prep :where(input[type=radio]:checked)::before{transform:scale(1)}
 .prep :where(input[type=radio]:focus-visible){outline:2px solid var(--hi);outline-offset:2px}
+/* free samples above the locks (prep-sample.js) */
+.prep .sm-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:32px}
+.prep .sm-cta p{flex:1 1 320px;max-width:38em}
+.prep .sm-next{color:var(--ink)}
+.prep .sm-qr{grid-template-columns:minmax(0,1fr) 20px}
+.prep .sm-topic{display:block;margin-top:4px;font-size:15px;color:var(--ink)}
+.prep .sm-qr+.lb-qa .lb-qa-in{padding-left:8px}
+.prep .sm-sum{margin-top:8px}
+.prep #smOut:focus{outline:0}
+.prep .sm-marks{margin:24px 0 0;padding:0;list-style:none}
+.prep .sm-marks li{padding:20px 0;border-top:1px solid var(--line)}
+.prep .sm-marks h3{margin:12px 0 4px;font-size:18px;font-weight:600}
+.prep .sm-q{font-size:17px;font-weight:500;overflow-wrap:anywhere}
+.prep .sm-q mark{padding:0;background:none;color:inherit;box-shadow:inset 0 -2px 0 var(--pen)}
+.prep #smWalk{container:tw/inline-size}   /* the paid tool's narrow-screen rules apply here too */
