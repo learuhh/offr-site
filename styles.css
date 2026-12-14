@@ -1260,14 +1260,14 @@ input::-webkit-calendar-picker-indicator{display:none !important}
 .btn[disabled],.btn[disabled]:hover,.btn[disabled]:active{box-shadow:none;transform:none}
 @media(prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transform:none}}
 
-/* testimonial profiles (after crimsoneducation.org): a light quote, the name handwritten like a signature, small Name / Offers labels */
+/* testimonial profiles (after crimsoneducation.org): a light quote, the name, small Name / Offers labels */
 .tst .flip-front{justify-content:flex-start;align-items:stretch;gap:12px}
 .tst-mark{font:500 72px/1 var(--font);color:var(--hi);height:40px;margin-top:-8px}
 .tst-q{font-weight:300;font-size:20px;line-height:1.5;color:var(--ink)}
 .tst-id{display:grid;gap:12px;margin:auto 0 0;padding-top:16px;border-top:1px solid var(--line)}
 .tst-id div{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:baseline;gap:8px}
 .tst-id dt{font-size:12px;color:var(--muted)}
-.tst-id dd{margin:0;font:600 28px/1 'Caveat',cursive;color:var(--hi)}
+.tst-id dd{margin:0;font:600 18px/1.3 var(--font);color:var(--hi)}
 /* back of the tile: a compact firm list, so seven firms don't stretch every tile */
 .tst .tst-firms li{padding:4px 0;font-size:15px}
 .tst .tst-firms .logo{width:28px;height:28px}
@@ -2378,6 +2378,11 @@ html:not(.forum-soon) .fsoon{display:none}
 /* paid prep pages: the backdrop is a picture blurred before publishing (photos/gate-*.jpg), so there is no paid text behind it */
 .gate{min-height:760px;background:var(--bg) top center/cover no-repeat}
 .gate .pw-p{margin:0;color:var(--ink)}
+.pw-code{width:100%}
+.pw-code summary{display:inline-block;padding:8px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
+.pw-code summary::-webkit-details-marker{display:none}
+.pw-codef{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 8px}
+.pw-codef .field{flex:1 1 180px}
 .gate.gate-cv{background-image:url(photos/gate-cv.jpg)}
 .gate.gate-tools{background-image:url(photos/gate-tools.jpg)}
 .gate.gate-library{background-image:url(photos/gate-library.jpg)}

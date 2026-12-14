@@ -1704,7 +1704,7 @@ function loadScript(src) { return new Promise((ok, no) => { const s = document.c
    prep_access (supabase/prep-access.sql). That account gets the full file instead, and the paywalls come off. */
 let prepPaid = false, prepFree = false;   // which Prepare file this tab loaded
 async function loadPrep() {
-  let src = 'prep.js?v=5bb34a4a';
+  let src = 'prep.js?v=9fed0f7a';
   if (AUTH.sb) {
     const { data: { session } } = await AUTH.sb.auth.getSession();
     if (session) {
@@ -1729,8 +1729,33 @@ function buyPrep() {
   const u = new URL(CONFIG.prepCheckoutUrl);
   u.searchParams.set('client_reference_id', `${AUTH.user.id}__prep`);
   if (AUTH.user.email) u.searchParams.set('prefilled_email', AUTH.user.email);
+  sessionStorage.removeItem('prep-reloaded');   // a tester whose tab already reloaded once still gets the pages after paying
   location.href = u.href;
 }
+/* ---------- access codes: days of Prepare access, checked and counted by redeem_code (supabase/access-codes.sql) ---------- */
+if (authOn()) $$('.gate .paywall').forEach(p => p.insertAdjacentHTML('beforeend', '<details class="pw-code"><summary>Have a Code?</summary><form class="pw-codef"><div class="field"><input name="code" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your code"></div><button class="btn ghost" type="submit">Use Code</button></form><p class="pw-p" role="status"></p></details>'));
+const CODE_NO = { used: 'This account has already used a code.', ended: 'That code has been used up or has ended.', already: 'You already have the Prep Pass. Refresh the page.', wrong: 'That code doesn’t match. Check it and try again.' };
+async function useCode(code, say) {
+  const { data, error } = await AUTH.sb.rpc('redeem_code', { p_code: code });
+  if (error || !data) { say('We couldn’t check that code. Try again in a minute.'); return false; }
+  if (!data.ok) { say(CODE_NO[data.reason] || CODE_NO.wrong); return false; }
+  say(`Unlocked until ${new Date(data.until).toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' })}.`);
+  await new Promise(ok => setTimeout(ok, 2000));   // long enough to read the date
+  return true;
+}
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('.pw-codef'); if (!f) return;
+  e.preventDefault();
+  const code = f.elements.code.value.trim(), b = f.querySelector('button'), msg = f.nextElementSibling;
+  if (!code) return;
+  if (!AUTH.user) {   // the sign-in link opens a new tab, so the code waits in localStorage (afterAuth uses it)
+    localStorage.setItem('fs-code', JSON.stringify({ code, back: location.hash }));
+    location.hash = '#account'; toast('Sign in and we’ll use your code'); return;
+  }
+  b.disabled = true; msg.textContent = 'Checking…';
+  if (await useCode(code, t => { msg.textContent = t; })) location.reload();
+  b.disabled = false;
+});
 async function initAuth() {
   renderWho();
   if (!authOn()) return;
@@ -1761,13 +1786,19 @@ async function afterAuth() {
   apps = [...remote, ...apps.filter(a => !ids.has(a.id))];   // anything tracked before signing in joins the account
   AUTH.unlocks = new Set((u || []).map(x => x.firm_key));
   saveApps(); renderAll(); renderAccount();
+  const held = JSON.parse(localStorage.getItem('fs-code') || 'null');   // a code typed before signing in
+  if (held) {
+    localStorage.removeItem('fs-code');
+    if (await useCode(held.code, toast)) { history.replaceState(null, '', held.back || '#library'); location.reload(); return; }
+  }
   // just signed in with Prepare access while this tab has the free file: reload once to get the paid pages
   if (prepFree && !sessionStorage.getItem('prep-reloaded')) {
     let acc = null;
     const tries = new URLSearchParams(location.search).get('paid') === 'prep' ? 15 : 1;   // back from Stripe: its webhook can take a few seconds
     for (let i = 0; i < tries && !acc; i++) {
       if (i) await new Promise(ok => setTimeout(ok, 2000));
-      ({ data: acc } = await AUTH.sb.from('prep_access').select('user_id').eq('user_id', AUTH.user.id).maybeSingle());
+      ({ data: acc } = await AUTH.sb.from('prep_access').select('expires_at').eq('user_id', AUTH.user.id).maybeSingle());
+      if (acc?.expires_at && new Date(acc.expires_at) < new Date()) acc = null;   // a code that has run out
     }
     if (acc) { sessionStorage.setItem('prep-reloaded', '1'); location.reload(); }
   }
@@ -2016,7 +2047,7 @@ buildFilters(); renderEvents(); renderFeature(); renderBank(); renderRes(); rend
 { // no saved sign-in on this browser: the free quiz loads straight away instead of waiting for Supabase
   const signedIn = Object.keys(localStorage).some(k => /^sb-.+-auth-token/.test(k));
   if (signedIn) initAuth().finally(loadPrep);
-  else { prepFree = true; initAuth(); loadScript('prep.js?v=5bb34a4a').catch(() => {}); }
+  else { prepFree = true; initAuth(); loadScript('prep.js?v=9fed0f7a').catch(() => {}); }
 }
 
 /* ---------- dropdowns and date pickers, drawn by us instead of the browser (Zouk style) ---------- */

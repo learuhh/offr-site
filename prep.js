@@ -561,6 +561,41 @@ document.addEventListener('keydown', e => {
   else if ((e.key === 'Backspace' || e.key === 'ArrowLeft') && QZ.i > 0) { e.preventDefault(); goQ(QZ.i - 1); }
 });
 
+/* ---- share the result: a 1080 × 1920 story picture, drawn when the result shows so the share sheet can open straight from the tap ---- */
+const SHARE_URL = 'https://offr-sg.com/?ref=quiz-share#quiz';
+let shareCard = null;
+async function drawShare(R) {
+  const mark = new Image(); mark.src = 'brand/offr-wordmark-3d.svg';
+  await Promise.allSettled([mark.decode(), ...[400, 500, 600].map(w => document.fonts.load(w + ' 60px Switzer'))]);
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+  const x = c.getContext('2d'), PINE = '#016030', INK = '#060606', P = PATHS[R.list[0].p], L = 96, RT = 984;
+  const text = (t, px, y, w, size, col = INK) => { x.font = `${w} ${size}px Switzer, sans-serif`; x.fillStyle = col; x.fillText(t, px, y); };
+  x.fillStyle = '#FDFDFD'; x.fillRect(0, 0, 1080, 1920);
+  if (mark.naturalWidth) x.drawImage(mark, L, 260, 84 * mark.naturalWidth / mark.naturalHeight, 84);
+  text('My closest match', L, 520, 500, 46, PINE);
+  const lines = P.name.replace('& ', '& ').split(' ');   // one word a line, as big as fits
+  x.letterSpacing = '-3px'; let size = 172; do { size -= 4; x.font = `600 ${size}px Switzer, sans-serif`; } while (Math.max(...lines.map(l => x.measureText(l).width)) > RT - L || size * 1.04 * lines.length > 480);
+  lines.forEach((l, i) => text(l, L, 560 + size * (.86 + i * 1.04), 600, size)); x.letterSpacing = '0px';
+  R.list.slice(0, 3).forEach((r, i) => {
+    const y = 1190 + i * 128;
+    text(PATHS[r.p].name, L, y, i ? 400 : 600, 44); x.textAlign = 'right'; text(r.pct + '%', RT, y, 600, 44); x.textAlign = 'left';
+    x.fillStyle = '#E6EAE8'; x.fillRect(L, y + 26, RT - L, 12); x.fillStyle = i ? INK : PINE; x.fillRect(L, y + 26, (RT - L) * r.pct / 100, 12);
+  });
+  x.fillStyle = PINE; x.fillRect(0, 1590, 1080, 330);
+  text('What’s Your Finance Path?', L, 1712, 600, 64, '#FDFDFD'); text('offr-sg.com', L, 1790, 400, 48, '#FDFDFD');
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  return { name: P.name, file: new File([blob], 'my-finance-path.png', { type: 'image/png' }) };
+}
+async function shareResult() {
+  const s = shareCard; if (!s) { toast('One moment, still drawing your picture'); return; }
+  const text = `I got ${s.name} on Offr’s career quiz. What do you get? ${SHARE_URL}`;
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [s.file] })) {
+    try { await navigator.share({ files: [s.file], text }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(s.file); a.download = s.file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+  await copyText(text); toast('Picture saved, and a message with the link is copied');
+}
+
 /* ---- the result: the hero becomes your match, and the page below explains it ---- */
 function renderResult(focusKey, first) {
   const R = quizResult(), f = PATHS[focusKey] ? focusKey : R.top, P = PATHS[f], me = R.list.find(x => x.p === f);
@@ -585,8 +620,9 @@ function renderResult(focusKey, first) {
 <h1 tabindex="-1" id="rh">${esc(P.name)}</h1>
 <p class="lede">${esc(P.what)}</p>
 <p class="rstat"><b><span id="pctN">${me.pct}</span>%</b> match with how you work</p>
-<div class="hero-cta"><a class="btn big" href="${LINK.guidance}" data-aim="${f}">Check My CV for ${esc(P.short)} <i class="ic ic-go" aria-hidden="true"></i></a><button type="button" class="btn ghost big" data-qz="retake">Retake the Quiz</button></div>
+<div class="hero-cta"><a class="btn big" href="${LINK.guidance}" data-aim="${f}">Check My CV for ${esc(P.short)} <i class="ic ic-go" aria-hidden="true"></i></a>${isTop ? '<button type="button" class="btn ghost big" data-share>Share My Result</button>' : ''}<button type="button" class="btn ghost big" data-qz="retake">Retake the Quiz</button></div>
 </div></div>`;
+  if (isTop) { shareCard = null; drawShare(R).then(s => { shareCard = s; }).catch(e => console.warn(e)); }
   const box = $('#qbox'); box.removeAttribute('aria-live');
   box.innerHTML = `
 <div class="band rq-band"><div class="wrap rq-in" data-up>
@@ -641,6 +677,7 @@ ${roles.length ? `<ul class="jlist">${roles.map(roleRow).join('')}</ul>` : `<p c
   $('#rh').focus({ preventScroll: true });
 }
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-share]')) shareResult();
   const b = e.target.closest('[data-fit]'); if (b && current === 'quiz') location.hash = '#quiz/result/' + b.dataset.fit;
   const a = e.target.closest('[data-aim]'); if (a) store.set({ aim: a.dataset.aim });
 });
@@ -653,7 +690,7 @@ function afterHTML(p) {
   return `${p ? '' : pathsBand()}<div class="band soft"><div class="wrap">
 <div class="shead center" data-up><p class="lab">${p ? 'Before Your Interviews' : 'After the Quiz'}</p><h2>${p ? 'Practise, Then Ask' : 'Then Get Ready to Apply'}</h2></div>
 <div class="feats" data-up>
-${p ? '' : featRow({ photo: 'p-coaching', h: 'Get Your CV Marked Up', p: `Upload your CV and get it back with the weak lines circled, the reason for each mark, and a rewrite to start from${p ? `, judged for ${esc(PATHS[p].name)}` : ''}.`, cta: `<a class="btn" href="${LINK.guidance}"${p ? ` data-aim="${p}"` : ''}>Check My CV <i class="ic ic-go" aria-hidden="true"></i></a>`, art: miniCV() })}
+${p ? '' : featRow({ photo: 'p-coaching', h: 'Get Your CV Marked Up', p: `Upload your CV and get it back with the weak lines marked, the reason for each mark, and a rewrite to start from${p ? `, judged for ${esc(PATHS[p].name)}` : ''}.`, cta: `<a class="btn" href="${LINK.guidance}"${p ? ` data-aim="${p}"` : ''}>Check My CV <i class="ic ic-go" aria-hidden="true"></i></a>`, art: miniCV() })}
 ${p ? featRow({ photo: 'p-coaching', h: 'Practise the Interview Questions', p: `Questions for ${esc(PATHS[p].name)} with model answers, what the interviewer is testing and the common mistake. Answer out loud, then check.`, cta: `<a class="btn" href="#library/questions">Open the Questions <i class="ic ic-go" aria-hidden="true"></i></a>`, art: libMini(p) }) : ''}
 ${document.documentElement.classList.contains('forum-soon') ? '' : featRow({ photo: 'p-interview', flip: true, h: 'Ask Seniors Who’ve Sat It', p: 'Students who’ve interned at the banks and funds you’re applying to answer questions on the Forum: how many rounds, which technicals, and what the work is like.', cta: `<a class="btn" href="#forum">Open the Forum <i class="ic ic-go" aria-hidden="true"></i></a>`,
     art: `<div class="mini mlist2"><p class="mh"><b>Forum</b><span>Interviews</span></p><ul>${FORUM_ASKS.map(([n, t]) => `<li>${logo(n, '', false)}<span>${esc(t)}</span></li>`).join('')}</ul></div>` })}
@@ -1044,7 +1081,7 @@ async function runSample(file) {
   if (SM.busy) return;
   Object.assign(SM, { busy: true, err: '', out: null }); drawCv();
   try {
-    const out = sampleMarks(await readCV(file, document.body));
+    const out = sampleMarks(await readCV(file, $('#sample-cv')));
     if (!out.read) throw new Error('We couldn’t find any bullet points under your experience. Check the section has a heading such as “Work Experience”.');
     SM.out = out;
   } catch (e) {
