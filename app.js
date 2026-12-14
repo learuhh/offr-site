@@ -1962,7 +1962,17 @@ function swapView() {
   if (h === 'forum') window.forumRender?.(false);
   window.prepRender?.(h);
   if (sub) (h === 'tracker' ? setJt : setLibTab)(sub[1]);
+  countView();
 }
+// visitor counts: one per page opened (/tools, /cv ...), since GoatCounter can't see # addresses. A post's ?ref= tag goes along.
+let countedView = '';
+window.countView = () => {
+  const v = $('.view:not([hidden])')?.dataset.view;
+  if (!v || v === countedView || !window.goatcounter?.count) return;   // count.js calls this again once it has loaded
+  if (/[?&]code=/.test(location.search)) return;   // never send a sign-in code to the counter
+  countedView = v;
+  goatcounter.count({ path: '/' + v, title: document.title });
+};
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const d = a.dataset;
