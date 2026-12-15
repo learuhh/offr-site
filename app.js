@@ -41,7 +41,11 @@ const tidyName = s => {
 /* one display name per firm, and acronyms that must stay in capitals */
 const FIRM_ALIAS = { 'Eza Hill Property Management': 'EZA Hill', 'Eza Hill': 'EZA Hill', 'The Bank of Nova Scotia': 'Scotiabank', 'ScotiaBank': 'Scotiabank', 'CapitaLand Investment Limited (CLI)': 'CapitaLand', 'Macquarie Group': 'Macquarie Capital', 'Citic Clsa': 'CLSA', 'CITIC CLSA': 'CLSA', 'CGS International Securities': 'CGS International', 'Bank Of China': 'Bank of China' };
 const ACRONYMS = /^(citic|clsa|kpmg|hsbc|ubs|dbs|ocbc|uob|gic|kkr|tpg|cvc|eqt|ey|pwc|bnp|smbc|mufg|cdpq|icbc|abn|ing|jsw|sgx|mas|esr|stt|gdc)$/i;
-const firmName = s => { const t = tidyName(s); return FIRM_ALIAS[t] || FIRM_ALIAS[s] || t; };
+// how firms spell their own names, whatever case a feed sends (keep app.js and fetch-jobs.mjs the same)
+const BRANDS = ['KKR', 'MFS', 'PIMCO', 'BlackRock', 'CapitaLand', 'DigitalBridge', 'IQ-EQ', 'TNB Aura', 'TRIREC', 'HKDAG', 'ENGIE', 'LUCA SGP', 'ANEXT', 'ADDX', 'BlueOrchard', 'ExodusPoint', 'PineBridge', 'GrandWay', 'AIA', 'ANZ', 'AXA', 'BBVA', 'BDO', 'BNY', 'CBRE', 'CGS', 'CICC', 'CIMB', 'CITIC', 'CLSA', 'CVC', 'DBS', 'DNB', 'DWS', 'EFG', 'EQT', 'ESR', 'FTI', 'GIC', 'GLP', 'GXS', 'HSBC', 'ICBC', 'ICG', 'JLL', 'KPMG', 'LBBW', 'LGT', 'MUFG', 'OCBC', 'OMERS', 'OUE', 'PGIM', 'PwC', 'QCP', 'RBC', 'REIT', 'RHB', 'RWE', 'SMBC', 'TPG', 'TRIVE', 'UBP', 'UBS', 'UOB'];
+const BRAND_RX = new RegExp(`(?<![\\w.])(?:${BRANDS.join('|')})(?![\\w])`, 'gi'), BRAND_BY = Object.fromEntries(BRANDS.map(b => [b.toLowerCase(), b]));
+const brand = s => s.replace(BRAND_RX, w => BRAND_BY[w.toLowerCase()]);
+const firmName = s => { const t = tidyName(s); return brand(FIRM_ALIAS[t] || FIRM_ALIAS[s] || t); };
 /* feed titles like "2026 | APEJ | Singapore | FICC Sales | Off-Cycle Internship": keep the role parts */
 const roleTitle = s => {
   let t = String(s || '');
@@ -2039,7 +2043,7 @@ heroRoles(); firmStrip();
 fetch('jobs.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
   if (!j?.roles?.length) return;
   const have = new Set(ROLES.map(r => r.id));
-  j.roles.forEach(r => { if (r.domain && !DOMAINS[r.firm]) DOMAINS[r.firm] = r.domain; if (r.logo && !LOGO_FILES[r.firm]) LOGO_FILES[r.firm] = r.logo; });
+  j.roles.forEach(r => { const f = firmName(r.firm); if (r.domain && !DOMAINS[f]) DOMAINS[f] = r.domain; if (r.logo && !LOGO_FILES[f]) LOGO_FILES[f] = r.logo; });
   j.roles.map(r => ({ ...r, firm: firmName(r.firm), title: roleTitle(r.title), url: cleanUrl(r.url) })).filter(isFinanceRole).map(r => ({ ...r, tier: tierOf(r), sec: PB_ROLE.test(r.title) ? 'PB' : r.firm === 'Point72' ? (/trad|quant/i.test(r.title) ? 'ST' : /research|analyst/i.test(r.title) ? 'ER' : null) : r.sec })).filter(r => !have.has(r.id) && isPosting(r.url)).forEach(r => ROLES.push({ ...r, posted: r.posted ? Math.max(0, -daysTo(r.posted)) : 30, due: null, live: true }));
   buildFilters(); renderAll(); heroRoles(); firmStrip();
 }).catch(() => {});
