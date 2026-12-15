@@ -1,9 +1,24 @@
 {
- "updated": "2026-12-15T04:05:03.976Z",
- "slot": "2026-12-15 noon",
+ "updated": "2026-12-15T12:11:48.758Z",
+ "slot": "2026-12-15 evening",
  "ids": [
   "live-j-p-morgan-es-cx-1001-job-210794830",
   "live-j-p-morgan-es-cx-1001-job-210795711",
+  "live-goldman-sachs--campushiring-job-169894",
+  "live-goldman-sachs--campushiring-job-169898",
+  "live-goldman-sachs--campushiring-job-168264",
+  "live-goldman-sachs--campushiring-job-188419",
+  "live-goldman-sachs--campushiring-job-182745",
+  "live-efg-n-sites-cx-1001-job-6624",
+  "live-efg-n-sites-cx-1001-job-6633",
+  "live-dymon-repteltd-jobs-4007225201",
+  "live-dymon-repteltd-jobs-4007696201",
+  "live-dymon-repteltd-jobs-4010070201",
+  "live-dymon-repteltd-jobs-4009744201",
+  "live-dymon-repteltd-jobs-4007167201",
+  "live-dymon-repteltd-jobs-4007295201",
+  "live-dymon-repteltd-jobs-4007400201",
+  "live-pantheon-onpublic-jobs-8981186002",
   "live-point72-689002-gh-jid-8931689002",
   "live-point72-491002-gh-jid-8932491002",
   "live-point72-753002-gh-jid-8899753002",
@@ -15,9 +30,7 @@
   "live-optiver-260002-gh-jid-8642260002",
   "live-flow-traders-flowtraders-jobs-8102618",
   "live-jump-trading-om-hr-job-gh-jid-8027938",
-  "live-jump-trading-om-hr-job-gh-jid-8027900",
-  "live-jump-trading-om-hr-job-gh-jid-8027898",
-  "live-jump-trading-om-hr-job-gh-jid-8027922",
+  "live-jump-trading-om-hr-job-gh-jid-8027941",
   "live-hudson-river-trading-reers-job-gh-jid-7964062",
   "live-tower-research-capital-positions-gh-jid-8168750",
   "live-virtu-financial-io-virtu-jobs-5208637002",
@@ -40,73 +53,87 @@
   "live-emirates-nbd-bank-ecaf40b7f695449c1abdd80a",
   "live-bank-of-china-da830737686a3c8aadc169bb",
   "live-bank-of-china-cd344ff2dd0281939f388743",
+  "live-bank-of-china-b31044a7a3a7dff7809df977",
+  "live-morgan-stanley-asia-singapore-b291d92ea7e0615eed5ccac8",
+  "live-pinpoint-asset-management-singapore-bb5dce5a79bc8887c7291ebf",
+  "live-abaxx-singapore-d1ce51759a32cab63cf4ce91",
+  "live-barclays-bank-plc-1c8b4cb2b72c13aaf02137e8",
+  "live-bnp-paribas-bc651144a0c79b1abbba64dc",
+  "live-ocbc-com-jobs-view-4467944265",
+  "live-jefferies-pm-1-pl-2-opp-2067-en-gb",
+  "live-ocbc-com-jobs-view-4467051176",
+  "live-ocbc-com-jobs-view-4467068086",
+  "live-ocbc-com-jobs-view-4467957149",
+  "live-manulife-intern-corporate-finance",
+  "live-ocbc-com-jobs-view-4467979597",
+  "live-kkr-com-jobs-view-4430213290",
+  "live-select-alternative-investments-com-jobs-view-4500355795",
+  "live-pimco-com-jobs-view-4460983379",
+  "live-capitaland-l-jan-27-jun-27-jr005182",
+  "live-mfs-investment-management-nalyst-intern-mfs-231043",
+  "live-manulife-rnship-intern-investment",
+  "live-semianalysis-com-jobs-view-4502646786",
+  "live-ministry-of-finance-singapore-com-jobs-view-4499181660",
+  "live-macquarie-group-com-jobs-view-4500367867",
+  "live-engie-international-supply-and-energy-management-com-jobs-view-4477179013",
+  "live-cofco-international-com-jobs-view-4491831549",
+  "live-cimb-singapore-com-jobs-view-4490188431",
+  "live-ocbc-com-jobs-view-4475786258",
   "live-ocbc-com-jobs-view-4469843108",
   "live-ocbc-com-jobs-view-4469912338",
   "live-maybank-investment-banking-group-com-jobs-view-4495478032",
-  "live-ocbc-com-jobs-view-4467944265",
   "live-bank-of-america-com-jobs-view-4497183182",
   "live-deutsche-bank-com-jobs-view-4473933311",
   "live-pwc-com-jobs-view-4497791867",
   "live-pwc-com-jobs-view-4497798584",
   "live-sun-venture-com-jobs-view-4495804117",
-  "live-kkr-com-jobs-view-4430213290",
   "live-digitalbridge-com-jobs-view-4455779423",
   "live-allianz-global-investors-com-jobs-view-4491122373",
   "live-academic-capital-partners-com-jobs-view-4490662070",
   "live-blueorchard-finance-com-jobs-view-4496319945",
   "live-tnb-aura-com-jobs-view-4491807719",
-  "live-keppel-fund-management-and-investment-com-jobs-view-4494299088",
+  "live-keppel-fund-management-and-investment-com-jobs-view-4494284745",
   "live-stt-gdc-com-jobs-view-4490842295",
   "live-ocbc-com-jobs-view-4472034152",
   "live-ocbc-com-jobs-view-4472026362",
   "live-ocbc-com-jobs-view-4472021685",
-  "live-engie-international-supply-and-energy-management-com-jobs-view-4477179013",
   "live-ocbc-com-jobs-view-4490316117",
   "live-hl-bank-com-jobs-view-4488927565",
   "live-maybank-com-jobs-view-4494983733",
   "live-citi-com-jobs-view-4486916648",
   "live-citi-com-jobs-view-4486905773",
-  "live-cimb-com-jobs-view-4490188431",
   "live-indosuez-wealth-management-com-jobs-view-4497128514",
-  "live-ocbc-com-jobs-view-4475786258",
   "live-keppel-fund-management-and-investment-com-jobs-view-4494297102",
   "live-keppel-fund-management-and-investment-com-jobs-view-4411195574",
   "live-keppel-fund-management-and-investment-com-jobs-view-4494298108",
   "live-bnp-com-jobs-view-4489096164",
   "live-natixis-com-jobs-view-4495079800",
-  "live-siemens-com-jobs-view-4486060983",
   "live-partners-group-com-jobs-view-4488310273",
   "live-capitaland-com-jobs-view-4491573695",
-  "live-caisse-de-d-p-t-et-placement-du-qu-bec-cdpq-com-jobs-view-4469761032",
-  "live-icg-com-jobs-view-4483485475",
   "live-b-capital-com-jobs-view-4488682548",
   "live-oneteam-com-jobs-view-4497509362",
   "live-luca-sgp-com-jobs-view-4457915651",
   "live-partners-group-com-jobs-view-4495090367",
-  "live-sg-growth-capital-com-jobs-view-4457449157",
-  "live-manulife-intern-corporate-finance",
+  "live-caisse-de-d-p-t-et-placement-du-qu-bec-cdpq-com-jobs-view-4469761032",
+  "live-siemens-com-jobs-view-4486060983",
+  "live-icg-com-jobs-view-4483485475",
   "live-pwc-o-december-2027-779262wd",
   "live-pwc-ay-to-july-2027-779260wd",
+  "live-income-insurance-tes-cx-2001-job-23001081",
+  "live-income-insurance-tes-cx-2001-job-23001080",
   "live-pinebridge-ern-fixed-income-r-02128",
-  "live-pantheon-onpublic-jobs-8981186002",
-  "live-jefferies-pm-1-pl-2-opp-2067-en-gb",
   "live-ing-bank-n-finance-req-10120673-2",
-  "live-barclays--singapore-jr-0000143844",
-  "live-efg-n-sites-cx-1001-job-6624",
   "live-munich-re-job-x-x-3342-47675916608",
   "live-allianz-uity-limited-to-6-months",
   "live-amex--sites-cx-1-job-26017298",
   "live-mufg-uate-trainee-10080776-wd",
-  "live-mfs-investment-management-nalyst-intern-mfs-231043",
   "live-uob-n-jan-june-2027-jr103335",
+  "live-bda-partners-e-4885-86f6-527f3dfa007d",
   "live-mizuho-ed-income-sales-jr100515",
   "live-rhb-bank--credit-analyst-jr008075",
-  "live-capitaland-l-jan-27-jun-27-jr005182",
   "live-iq-eq-com-iqeq-744000166377122",
   "live-uob-p-programme-2026-jr64825",
-  "live-manulife-rnship-intern-investment",
   "live-schneider-electric-n-usandamp-iis-job-board",
-  "live-efg-bank-n-sites-cx-1001-job-6633",
   "live-mizuho-ures-operations-jr100497",
   "live-ocbc-n-to-jun-2027-jr00013050",
   "live-apollo--intern-acs-asia-r255178",
@@ -133,7 +160,6 @@
   "live-income-insurance-tes-cx-2001-job-23001062",
   "live-pwc-ip-jan-jun-27-724686wd-1",
   "live-uob-n-jan-june-2027-jr102771",
-  "live-pinpoint-asset-management-p-event-recommendedjobjd",
   "live-deloitte-e5ae1747a4be1ba3fa94d35d",
   "live-income-insurance-tes-cx-2001-job-23001074",
   "live-capitaland-jan-27-jun-27-jr005111-1",
@@ -178,14 +204,12 @@
   "live-td-bank-y-to-june-2027-r-1522644",
   "live-bnp-448cd94eca7c6c01dff742aa",
   "live-income-insurance-tes-cx-2001-job-23001079",
-  "live-dymon-repteltd-jobs-4009744201",
-  "live-berge-bulk-com-jobs-view-4498057908",
   "live-nuveen-com-jobs-view-4490286632",
   "live-goldman-sachs-asset-management-com-jobs-view-4498371520",
   "live-saison-international-com-jobs-view-4491487061",
-  "live-the-private-infrastructure-development-group-pidg-ource-mcfandevent-search",
   "live-euclid-transactional-com-jobs-view-4497302967",
   "live-evolution-data-centres-ource-mcfandevent-search",
+  "live-berge-bulk-com-jobs-view-4498057908",
   "live-axiom-asia-private-capital-ource-mcfandevent-search",
   "live-citic-clsa-com-jobs-view-4493715954",
   "live-esr-group-com-jobs-view-4494092661",
@@ -194,19 +218,20 @@
   "live-cambridge-associates-com-jobs-view-4490643989",
   "live-guotai-junan-international-com-jobs-view-4491273914",
   "live-macquarie-group-com-jobs-view-4465278994",
-  "live-sun-venture-com-jobs-view-4488676737",
+  "live-sg-growth-capital-com-jobs-view-4457449157",
   "live-vertex-holdings-com-jobs-view-4490255559",
   "live-grandway-family-office-ource-mcfandevent-search",
   "live-academic-capital-partners-com-jobs-view-4490655309",
-  "live-great-eastern-com-jobs-view-4459758501",
   "live-eurazeo-com-jobs-view-4487179334",
   "live-hongkong-land-com-jobs-view-4478826380",
+  "live-sun-venture-com-jobs-view-4488676737",
   "live-capitaland-investment-limited-cli-com-jobs-view-4478753929",
   "live-cambridge-associates-com-jobs-view-4486051833",
   "live-general-atlantic-com-jobs-view-4468165713",
   "live-koru-partners-ource-mcfandevent-search",
   "live-mapletree-com-jobs-view-4486554669",
   "live-esr-group-com-jobs-view-4486580402",
+  "live-great-eastern-com-jobs-view-4459758501",
   "live-blueorchard-com-jobs-view-4486151308",
   "live-banyan-group-com-jobs-view-4484633777",
   "live-cvc-capital-partners-ource-mcfandevent-search",
@@ -222,6 +247,66 @@
   {
    "firm": "J.P. Morgan",
    "title": "2027 Global Private Bank Program – Full Time Analyst – Hong Kong"
+  },
+  {
+   "firm": "Goldman Sachs",
+   "title": "FICC and Equities, Sales and Trading – Summer Analyst"
+  },
+  {
+   "firm": "Goldman Sachs",
+   "title": "FICC and Equities, Sales and Trading – New Analyst"
+  },
+  {
+   "firm": "Goldman Sachs",
+   "title": "Operations – Summer Analyst"
+  },
+  {
+   "firm": "Goldman Sachs",
+   "title": "Operations – New Analyst"
+  },
+  {
+   "firm": "Goldman Sachs",
+   "title": "Asset Management, Alternatives/Private Investing – Summer Associate"
+  },
+  {
+   "firm": "EFG Bank",
+   "title": "Global Markets Summer Intern (Singapore)"
+  },
+  {
+   "firm": "EFG Bank",
+   "title": "CEO Office Summer Intern (Singapore)"
+  },
+  {
+   "firm": "Dymon Asia",
+   "title": "AI Research Intern"
+  },
+  {
+   "firm": "Dymon Asia",
+   "title": "Equity Research Management Intern"
+  },
+  {
+   "firm": "Dymon Asia",
+   "title": "Quantitative Research Internship – Systematic Futures"
+  },
+  {
+   "firm": "Dymon Asia",
+   "title": "Research & Strategy Intern"
+  },
+  {
+   "firm": "Dymon Asia",
+   "title": "Risk Analytics Intern"
+  },
+  {
+   "firm": "Dymon Asia",
+   "title": "Risk Equity/Macro Intern"
+  },
+  {
+   "firm": "Dymon Asia",
+   "title": "Solutions Validation Intern"
+  },
+  {
+   "firm": "Pantheon",
+   "title": "Client Solutions Intern"
   },
   {
    "firm": "Point72",
@@ -266,14 +351,6 @@
   {
    "firm": "Jump Trading",
    "title": "Campus AI/ML Researcher (Intern)"
-  },
-  {
-   "firm": "Jump Trading",
-   "title": "Campus Quantitative Researcher (Intern)"
-  },
-  {
-   "firm": "Jump Trading",
-   "title": "Campus Quantitative Researcher (Off-Cycle – Winter/Spring 2027 Intern)"
   },
   {
    "firm": "Jump Trading",
@@ -352,7 +429,7 @@
    "title": "Investment Analyst Intern"
   },
   {
-   "firm": "Hkdag",
+   "firm": "HKDAG",
    "title": "Trading Operations Intern"
   },
   {
@@ -368,6 +445,110 @@
    "title": "Intern – Credit Analyst Risk Management Department"
   },
   {
+   "firm": "Bank of China",
+   "title": "Intern – Comprehensive Risk"
+  },
+  {
+   "firm": "Morgan Stanley",
+   "title": "2027 Investment Banking Summer Analyst Program"
+  },
+  {
+   "firm": "Pinpoint Asset Management",
+   "title": "2027 Summer Analyst Internship (Pathway to 2028 Graduate Program – Analyst, Fundamental Research)"
+  },
+  {
+   "firm": "Abaxx",
+   "title": "Risk Analyst (Welcome Fresh Graduates)"
+  },
+  {
+   "firm": "Barclays Bank Plc",
+   "title": "Quantitative Analytics Analyst Graduate Programme 2027 Singapore"
+  },
+  {
+   "firm": "BNP",
+   "title": "Global Markets-  Prime Services- AMM ETF Trading Graduate Analyst"
+  },
+  {
+   "firm": "OCBC",
+   "title": "Internship:Global Investment Banking, Mezzanine Capital Unit [Dec26 to May27]"
+  },
+  {
+   "firm": "Jefferies",
+   "title": "2027 Off-Cycle Internship – Investment Banking – Singapore (Mid-Feb'27 Start)"
+  },
+  {
+   "firm": "OCBC",
+   "title": "Internship: Global Corporate Banking, Technology, Media & Telecommunications [Jan to May 2027]"
+  },
+  {
+   "firm": "OCBC",
+   "title": "Internship: Global Corporate Banking, Regional Conglomerates & Diversified Industries, Global Transportation [Jan to May 2027]"
+  },
+  {
+   "firm": "OCBC",
+   "title": "Internship: Global Commercial Banking, EB Mid Market [Dec26 to May27]"
+  },
+  {
+   "firm": "Manulife",
+   "title": "Summer Internship : Intern, Corporate Finance"
+  },
+  {
+   "firm": "OCBC",
+   "title": "Internship: Global Commercial Banking, EB Industries [Jan to May 2027]"
+  },
+  {
+   "firm": "KKR",
+   "title": "Internship (Off Cycle) – Private Equity – Singapore"
+  },
+  {
+   "firm": "Select Alternative Investments",
+   "title": "Intern (6 Months) – Private Equity/Real Estate Investments"
+  },
+  {
+   "firm": "PIMCO",
+   "title": "2027 Summer Internship – Portfolio Management – Special Situations Team, APAC"
+  },
+  {
+   "firm": "CapitaLand",
+   "title": "Intern, Investment & Portfolio Management, CLCTML (Jan 27 – Jun 27)"
+  },
+  {
+   "firm": "MFS Investment Management",
+   "title": "Equity Research Analyst Intern"
+  },
+  {
+   "firm": "Manulife",
+   "title": "Summer Internship: Intern, Investment"
+  },
+  {
+   "firm": "Semianalysis",
+   "title": "Research Intern – Singapore"
+  },
+  {
+   "firm": "Ministry of Finance",
+   "title": "Intern, Reserves & Investment"
+  },
+  {
+   "firm": "Macquarie Capital",
+   "title": "Intern, Quantitative Investment Strategies"
+  },
+  {
+   "firm": "ENGIE - International Supply & Energy Management",
+   "title": "Trading Analyst Intern"
+  },
+  {
+   "firm": "Cofco International",
+   "title": "G&O Trading Intern"
+  },
+  {
+   "firm": "CIMB",
+   "title": "Intern, Consumer Banking SG"
+  },
+  {
+   "firm": "OCBC",
+   "title": "Internship: Global Consumer Financial Services, Personal & Premier Banking Onshore – Personal and Premier Banking West Cluster [Dec to May 2027]"
+  },
+  {
    "firm": "OCBC",
    "title": "Internship: Global Investment Banking, Corporate Finance [Jan – Jun 2027]"
   },
@@ -378,10 +559,6 @@
   {
    "firm": "Maybank Investment Banking Group",
    "title": "Investment Banking & Advisory (Real Estate, Consumer & Retail, Logistics Sector) Intern"
-  },
-  {
-   "firm": "OCBC",
-   "title": "Internship:Global Investment Banking, Mezzanine Capital Unit [Dec26 to May27]"
   },
   {
    "firm": "Bank of America",
@@ -404,11 +581,7 @@
    "title": "Private Equity Direct Investment Intern (Spring 2027)"
   },
   {
-   "firm": "Kkr",
-   "title": "Internship (Off Cycle) – Private Equity – Singapore"
-  },
-  {
-   "firm": "Digitalbridge",
+   "firm": "DigitalBridge",
    "title": "Private Equity Intern"
   },
   {
@@ -424,7 +597,7 @@
    "title": "Intern – Private Equity, Investment"
   },
   {
-   "firm": "Tnb Aura",
+   "firm": "TNB Aura",
    "title": "Analyst/Associate Internship – Venture Capital (Jan 2027)"
   },
   {
@@ -448,10 +621,6 @@
    "title": "Internship: Global Markets, Equities Derivatives [Jan – Jun 2027]"
   },
   {
-   "firm": "Engie - International Supply & Energy Management",
-   "title": "Trading Analyst Intern"
-  },
-  {
    "firm": "OCBC",
    "title": "Internship: Global Markets, Equities – Institutional Dealing [Jan 2027 to Jun 2027]"
   },
@@ -472,16 +641,8 @@
    "title": "Wealth – Citigold, Summer Analyst, Singapore, 2027"
   },
   {
-   "firm": "CIMB",
-   "title": "Intern, Consumer Banking SG"
-  },
-  {
    "firm": "Indosuez Wealth Management",
    "title": "Intern, Advisory Solutions"
-  },
-  {
-   "firm": "OCBC",
-   "title": "Internship: Global Consumer Financial Services, Personal & Premier Banking Onshore – Personal and Premier Banking West Cluster [Dec to May 2027]"
   },
   {
    "firm": "Keppel (Fund Management & Investment)",
@@ -504,24 +665,12 @@
    "title": "Trainee – Global Markets Macro Flow Sales (1-Year Contract)"
   },
   {
-   "firm": "Siemens",
-   "title": "Investment Intern"
-  },
-  {
    "firm": "Partners Group",
    "title": "Portfolio Management Intern"
   },
   {
    "firm": "CapitaLand",
    "title": "Investment & Asset Management Intern"
-  },
-  {
-   "firm": "Caisse de dépôt et placement du Québec (CDPQ)",
-   "title": "Investment Intern"
-  },
-  {
-   "firm": "ICG",
-   "title": "Investment Intern"
   },
   {
    "firm": "B Capital",
@@ -532,7 +681,7 @@
    "title": "Corporate Development & Investments Intern"
   },
   {
-   "firm": "Luca SGP",
+   "firm": "LUCA SGP",
    "title": "Investment Intern"
   },
   {
@@ -540,12 +689,16 @@
    "title": "Investment Intern"
   },
   {
-   "firm": "SG Growth Capital",
+   "firm": "Caisse de dépôt et placement du Québec (CDPQ)",
    "title": "Investment Intern"
   },
   {
-   "firm": "Manulife",
-   "title": "Summer Internship : Intern, Corporate Finance"
+   "firm": "Siemens",
+   "title": "Investment Intern"
+  },
+  {
+   "firm": "ICG",
+   "title": "Investment Intern"
   },
   {
    "firm": "PwC",
@@ -556,28 +709,20 @@
    "title": "Consulting – Financial Crime Mid Year Internship (May to July 2027)"
   },
   {
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Risk Governance & Operational Risk"
+  },
+  {
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Compliance"
+  },
+  {
    "firm": "PineBridge",
    "title": "Intern – Fixed Income"
   },
   {
-   "firm": "Pantheon",
-   "title": "Client Solutions Intern"
-  },
-  {
-   "firm": "Jefferies",
-   "title": "2027 Off-Cycle Internship – Investment Banking – Singapore (Mid-Feb'27 Start)"
-  },
-  {
    "firm": "ING Bank",
    "title": "Intern, Acquisition Finance"
-  },
-  {
-   "firm": "Barclays",
-   "title": "Quantitative Analytics Analyst Graduate Programme 2027 Singapore"
-  },
-  {
-   "firm": "EFG",
-   "title": "Global Markets Summer Intern (Singapore)"
   },
   {
    "firm": "Munich Re",
@@ -596,12 +741,12 @@
    "title": "GCIB Graduate Trainee"
   },
   {
-   "firm": "MFS Investment Management",
-   "title": "Equity Research Analyst Intern"
-  },
-  {
    "firm": "UOB",
    "title": "Digital Engagement Intern (Jan – June 2027)"
+  },
+  {
+   "firm": "BDA Partners",
+   "title": "M&A Analyst Singapore"
   },
   {
    "firm": "Mizuho",
@@ -612,11 +757,7 @@
    "title": "Credit Analyst"
   },
   {
-   "firm": "Capitaland",
-   "title": "Intern, Investment & Portfolio Management, CLCTML (Jan 27 – Jun 27)"
-  },
-  {
-   "firm": "Iq-eq",
+   "firm": "IQ-EQ",
    "title": "Risk & Compliance Intern"
   },
   {
@@ -624,16 +765,8 @@
    "title": "UOB Better U Internship 2027"
   },
   {
-   "firm": "Manulife",
-   "title": "Summer Internship: Intern, Investment"
-  },
-  {
    "firm": "Schneider Electric",
    "title": "Impact Investing Intern"
-  },
-  {
-   "firm": "EFG Bank",
-   "title": "CEO Office Summer Intern (Singapore)"
   },
   {
    "firm": "Mizuho",
@@ -696,7 +829,7 @@
    "title": "AML Operation Analyst"
   },
   {
-   "firm": "Blackrock",
+   "firm": "BlackRock",
    "title": "Client Onboarding Analyst – SMA"
   },
   {
@@ -740,10 +873,6 @@
    "title": "Debt Capital Markets Intern (Jan – June 2027)"
   },
   {
-   "firm": "Pinpoint Asset Management",
-   "title": "2027 Summer Analyst Internship (Pathway to 2028 Graduate Program – Analyst, Fundamental Research)"
-  },
-  {
    "firm": "Deloitte",
    "title": "SR&T Analyst – Forensic & Financial Crime (12 Months Contract)"
   },
@@ -752,7 +881,7 @@
    "title": "Summer Internship 2027 – Investment Management"
   },
   {
-   "firm": "Capitaland",
+   "firm": "CapitaLand",
    "title": "Intern, Asset and Portfolio Management (Jan 27 – Jun 27)"
   },
   {
@@ -872,7 +1001,7 @@
    "title": "Intern"
   },
   {
-   "firm": "Pimco",
+   "firm": "PIMCO",
    "title": "Account Analyst/Associate – South Asia Institutional Team"
   },
   {
@@ -920,14 +1049,6 @@
    "title": "Intern – Risk Governance & Op Risk"
   },
   {
-   "firm": "Dymon",
-   "title": "Research & Strategy Intern"
-  },
-  {
-   "firm": "Berge Bulk",
-   "title": "Investment Analyst, Renewables"
-  },
-  {
    "firm": "Nuveen",
    "title": "Investment Analyst"
   },
@@ -940,16 +1061,16 @@
    "title": "Intern"
   },
   {
-   "firm": "The Private Infrastructure Development Group (PIDG)",
-   "title": "Investment Analyst"
-  },
-  {
    "firm": "Euclid Transactional",
    "title": "M&A Analyst"
   },
   {
    "firm": "Evolution Data Centres",
    "title": "Analyst, Investment & Strategy"
+  },
+  {
+   "firm": "Berge Bulk",
+   "title": "Investment Analyst, Renewables"
   },
   {
    "firm": "Axiom Asia Private Capital",
@@ -984,8 +1105,8 @@
    "title": "Analyst"
   },
   {
-   "firm": "Sun Venture",
-   "title": "Private Equity Analyst"
+   "firm": "SG Growth Capital",
+   "title": "Investment Intern"
   },
   {
    "firm": "Vertex Holdings",
@@ -1000,16 +1121,16 @@
    "title": "Private Equity Analyst"
   },
   {
-   "firm": "Great Eastern",
-   "title": "Analyst"
-  },
-  {
    "firm": "Eurazeo",
    "title": "Investment Intern"
   },
   {
    "firm": "Hongkong Land",
    "title": "Asset Management Intern"
+  },
+  {
+   "firm": "Sun Venture",
+   "title": "Private Equity Analyst"
   },
   {
    "firm": "CapitaLand",
@@ -1036,6 +1157,10 @@
    "title": "Investment Intern"
   },
   {
+   "firm": "Great Eastern",
+   "title": "Analyst"
+  },
+  {
    "firm": "BlueOrchard",
    "title": "Investment Intern"
   },
@@ -1048,7 +1173,7 @@
    "title": "Private Equity Analyst"
   },
   {
-   "firm": "Trirec",
+   "firm": "TRIREC",
    "title": "Investment Intern"
   },
   {
@@ -1074,6 +1199,26 @@
   {
    "firm": "The Private Infrastructure Development Group (PIDG)",
    "title": "Investment Analyst",
+   "day": "2026-12-15"
+  },
+  {
+   "firm": "Abaxx",
+   "title": "Risk Analyst (Welcome Fresh Graduates)",
+   "day": "2026-12-15"
+  },
+  {
+   "firm": "Select Alternative Investments",
+   "title": "Intern (6 Months) – Private Equity/Real Estate Investments",
+   "day": "2026-12-15"
+  },
+  {
+   "firm": "Semianalysis",
+   "title": "Research Intern – Singapore",
+   "day": "2026-12-15"
+  },
+  {
+   "firm": "Macquarie Capital",
+   "title": "Intern, Quantitative Investment Strategies",
    "day": "2026-12-15"
   }
  ]
