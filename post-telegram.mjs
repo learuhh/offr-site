@@ -91,10 +91,12 @@ if (dry) {
   process.exit(0);
 }
 for (const text of messages) {
-  const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+  const send = () => fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: chat, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true } })
   });
+  // GitHub sometimes can't reach Telegram (14 Dec 8pm post was lost that way): four tries, 20s apart
+  let r; for (let i = 1; !r; i++) try { r = await send(); } catch (e) { if (i === 4) throw e; console.log(`Telegram unreachable (try ${i}), trying again`); await new Promise(res => setTimeout(res, 20000)); }
   const j = await r.json();
   if (!j.ok) { console.error('Telegram refused the message:', j.description); process.exit(1); }   // state not saved: these roles go out next run
   await new Promise(res => setTimeout(res, 1500));

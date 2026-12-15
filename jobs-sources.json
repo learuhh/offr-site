@@ -27,6 +27,39 @@
    "tier": "M"
   },
   {
+   "firm": "Goldman Sachs",
+   "ats": "oracle",
+   "host": "hdpc.fa.us2.oraclecloud.com",
+   "site": "CampusHiring",
+   "keyword": "singapore",
+   "max": 200,
+   "tier": "L",
+   "titles": "\\binterns?\\b|internship|summer analyst|summer associate|new analyst|off[- ]?cycle|graduate"
+  },
+  {
+   "firm": "EFG",
+   "ats": "oracle",
+   "host": "fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com",
+   "site": "CX_1001",
+   "keyword": "singapore",
+   "max": 100,
+   "tier": "M"
+  },
+  {
+   "firm": "Dymon",
+   "ats": "greenhouse",
+   "board": "dymonasiacapitalsingaporepteltd",
+   "sec": "ST",
+   "tier": "M"
+  },
+  {
+   "firm": "Pantheon",
+   "ats": "greenhouse",
+   "board": "pantheonpublic",
+   "sec": "PE",
+   "tier": "L"
+  },
+  {
    "firm": "Point72",
    "ats": "greenhouse",
    "board": "point72",
@@ -218,7 +251,7 @@
    "firm": "MyCareersFuture",
    "ats": "mcfsearch",
    "tier": "S",
-   "titles": "(?=.*(\\binterns?\\b|internship|attachment))(?=.*(invest|equity|research|trading|trader|m&a|capital markets|fund|wealth|private bank|banking|financial institutions|credit|quant|portfolio|corporate finance|treasury|valuation|deal))",
+   "titles": "(?=.*(\\binterns?\\b|internship|attachment|graduate|trainee|summer analyst|analyst program|off[- ]?cycle))(?=.*(risk|venture|global markets|invest|equity|research|trading|trader|m&a|capital markets|fund|wealth|private bank|banking|financial institutions|credit|quant|portfolio|corporate finance|treasury|valuation|deal))",
    "queries": [
     "intern finance",
     "investment intern",
@@ -236,10 +269,20 @@
     "wealth management intern",
     "credit intern",
     "risk intern",
-    "capital markets intern"
+    "capital markets intern",
+    "summer analyst",
+    "graduate analyst",
+    "graduate program",
+    "analyst program",
+    "off-cycle",
+    "investment trainee",
+    "banking trainee",
+    "finance trainee",
+    "graduate trainee",
+    "investment graduate"
    ],
-   "excludeCompanies": "recruit|staffing|manpower|agency|personnel|talent|catalyst|adept business|advisors' bloc|wealth asia|apex wealth|league advisors|prestige corporate|a&b organisation|school|foods|concrete|insurance|prudential|great eastern|aia |income insurance|hr |workforce|outsourc|accounting services|corporate services|secretarial|tuition|education",
-   "exclude": "marketing|it support|compliance|accounting|administrat|\\bhr\\b|planning intern|no experience"
+   "excludeCompanies": "recruit|staffing|manpower|agency|personnel|talent|catalyst|adept business|advisors' bloc|wealth asia|apex wealth|league advisors|prestige corporate|a&b organisation|school|foods|concrete|insurance|prudential|great eastern|aia |income insurance|hr |workforce|outsourc|accounting services|corporate services|secretarial|tuition|education|human resource|^j\\.s\\.w|autoestate|greenlane",
+   "exclude": "marketing|it support|compliance|accounting|administrat|\\bhr\\b|planning intern|no experience|credit[- ]bearing|telesales"
   },
   {
    "firm": "LinkedIn",

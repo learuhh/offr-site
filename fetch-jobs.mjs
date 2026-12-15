@@ -33,9 +33,12 @@ const plain = h => dec(dec(String(h || '')).replace(/<[^>]+>/g, ' ')).replace(/\
 // MyCareersFuture search results carry no description: fetched only for the jobs we keep
 const CLOSED = /no longer accepting|not accepting (?:any )?(?:further )?applica|job is (?:no longer|not) available|posting (?:has|might have) (?:been )?closed|might have closed|position has been filled|submissions for this form are now closed|this job has expired|job has been closed/i;
 // LinkedIn, logged out only (no account): one request every 6s, and after its first "too many requests" (429) we stop asking for the rest of the run
-let liNext = 0, liBlocked = false;
+let liNext = 0, liBlocked = false, liStart = 0;
 const liFetch = async url => {
   if (liBlocked) return null;
+  // when LinkedIn does let us in, checking every job takes 12+ minutes and would hold up the 8:05pm Telegram post: stop after 6
+  liStart ||= Date.now();
+  if (Date.now() - liStart > 6 * 60e3) { liBlocked = true; console.log('LinkedIn: 6 minutes used, no more LinkedIn requests this run'); return null; }
   await new Promise(r => setTimeout(r, Math.max(0, liNext - Date.now()))); liNext = Date.now() + 6000;
   const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
   if (r.status === 429 || r.status === 999) { liBlocked = true; console.log('LinkedIn: rate-limited, no more LinkedIn requests this run'); return null; }
@@ -51,6 +54,8 @@ const page = async url => {
       const text = r.ok ? plain((await r.text()).replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ')) : '';
       return { closed: CLOSED.test(text), text };
     }
+    const mcf = /mycareersfuture\.gov\.sg\/job\/.*-([0-9a-f]{32})/.exec(url);   // its page is drawn by script: read the text from its API
+    if (mcf) return { closed: false, text: await mcfText(mcf[1]) };
     const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(15000) });
     if (r.status === 404 || r.status === 410) return { closed: true, text: '' };
     const text = r.ok ? plain((await r.text()).slice(0, 300000).replace(/<(script|style)(?![^>]*ld\+json)[\s\S]*?<\/\1>/gi, ' ')) : '';
@@ -100,19 +105,21 @@ const readers = {
     }
     return [...seen.values()].map(j => ({ firm: tidy(j.postedCompany.name), title: j.title, loc: 'Singapore', url: j.metadata.jobDetailsUrl, posted: j.metadata.newPostingDate, more: () => mcfText(j.uuid) }));
   },
-  // LinkedIn's logged-out job search (Lara, 7 Dec 2026): Singapore, internship + entry level, last 30 days, s.pages x 25 per query
+  // LinkedIn's logged-out job search (Lara, 7 Dec 2026): Singapore, internship + entry level, last 7 days, s.pages x 25 per query
   linkedin: async s => {
     const seen = new Map();
+    // the search covers the last week, newest first; LinkedIn roles already on the board (last 30 days) are always carried over
+    const withBoard = () => {
+      const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+      let prev = []; try { prev = JSON.parse(readFileSync(here('./jobs.json'), 'utf8')).roles.filter(p => liId(p.url) && String(p.posted) >= since); } catch (e) {}
+      for (const p of prev) if (!seen.has(liId(p.url))) seen.set(liId(p.url), { firm: p.firm, title: p.title, loc: p.loc, url: p.url, posted: p.posted });
+      console.log(`LinkedIn: carried over ${prev.length} roles from the last board`);
+      return [...seen.values()];
+    };
     const cut = (c, re) => dec(((c.match(re) || [])[1] || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
     for (const q of s.queries) for (let start = 0; start < (s.pages || 1) * 25; start += 25) {
-      const r = await liFetch(`https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=${encodeURIComponent(q)}&location=Singapore&f_E=1%2C2&f_TPR=r2592000&start=${start}`);
-      if (!r) {   // LinkedIn said no: keep the LinkedIn roles already on the board (last 30 days), so they don't drop off until a run gets through
-        const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-        let prev = []; try { prev = JSON.parse(readFileSync(here('./jobs.json'), 'utf8')).roles.filter(p => liId(p.url) && String(p.posted) >= since); } catch (e) {}
-        for (const p of prev) if (!seen.has(liId(p.url))) seen.set(liId(p.url), { firm: p.firm, title: p.title, loc: p.loc, url: p.url, posted: p.posted });
-        console.log(`LinkedIn: blocked, kept ${prev.length} LinkedIn roles from the last board`);
-        return [...seen.values()];
-      }
+      const r = await liFetch(`https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=${encodeURIComponent(q)}&location=Singapore&f_E=1%2C2&f_TPR=r604800&sortBy=DD&start=${start}`);
+      if (!r) { console.log(`LinkedIn: blocked after ${seen.size} search results`); return withBoard(); }
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const cards = (await r.text()).split('<li>').slice(1);
       for (const c of cards) {
@@ -123,7 +130,7 @@ const readers = {
       }
       if (cards.length < 25) break;
     }
-    return [...seen.values()];
+    return withBoard();
   },
   // Public Telegram job channels, read through Telegram's own web preview (t.me/s/<channel>).
   // We keep the links the posts give; LinkedIn links are checked through LinkedIn's public job page (see page()).
@@ -151,6 +158,9 @@ const readers = {
         for (const l of m3 ? [] : links) {
           const m = l.text.match(/^(.+?)\s+[-–]\s+(.+)$/);
           if (m && /^https?:/.test(l.url) && !/t\.me\//.test(l.url)) {
+            // "Income Insurance" on the first line, then links like "Summer Internship 2027 - Compliance": the first line is the firm
+            const head = text.split('\n').map(t => t.trim()).find(Boolean) || '';
+            if (PROGRAMME.test(m[1]) && head && head.length < 60 && !l.text.includes(head)) { out.push({ firm: firmFrom(alias(head), l.url), title: l.text, loc, url: l.url, posted: when }); continue; }
             const name = alias(m[1].trim()), firm = firmFrom(name, l.url);
             // when the careers site names the firm, the post's first part is a team: keep it in the title ("Markets – Sales and Trading")
             const team = firm !== name && !/^(associate|intern|analyst|graduate|trainee)$/i.test(name) && !name.toLowerCase().includes(firm.toLowerCase().split(' ')[0]);
@@ -181,6 +191,11 @@ const tidy = n => n.replace(/\(?\b(pte\.?|private|ltd\.?|limited|llp|llc|inc\.?|
   .toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()).replace(/\b(Uob|Dbs|Ocbc|Gic|Kgi|Cgs|Hl|Ifast|Nbd|Ubs|Hsbc|Cimb)\b/g, w => w.toUpperCase());
 // sector from the title, for feeds that mix every kind of finance role
 const secOf = t => /private bank|wealth|family office/i.test(t) ? 'PB' : /m&a|investment bank|corporate finance|capital markets|\becm\b|\bdcm\b|advisory/i.test(t) ? 'IB' : /private equity|private credit|buyout|\bpe\b/i.test(t) ? 'PE' : /venture/i.test(t) ? 'VC' : /research|equity analyst/i.test(t) ? 'ER' : /trad|quant|markets|sales|treasury (?:and|&) markets|treasury.*(?:trading|markets)/i.test(t) ? 'ST' : /wealth|private bank|family office/i.test(t) ? 'PB' : null;
+const PROGRAMME = /\b(intern(ship)?s?|graduate|summer|off[- ]?cycle)\b.*(\b20\d\d\b|program)|\b20\d\d\b.*\b(intern(ship)?s?|graduate|summer)\b/i;   // a programme's name, not a firm
+// a plain "Investment Analyst" whose posting asks for 2+ years of experience isn't a student role ("0-2 years" is fine)
+const STUDENT = /\bintern|graduate|\bgrads?\b|trainee|program|summer|off[- ]?cycle|placement|attachment|new analyst/i;
+const YEARS = /(?<![\d.]|\d\s*(?:-|–|to)\s*)([2-9]|1\d)\s*(?:\+|(?:-|–|to)\s*\d+\+?)?\s*(?:or more )?years?['’]?\s[^.]{0,60}experience/i;
+const experienced = (title, text) => !STUDENT.test(title) && YEARS.test(text || '');
 const isGrad = t => /graduate|new grad|\b20\d\d grads?\b|analyst|program|trainee|management associate/i.test(t) && !/\bintern|attachment|placement|summer|off[- ]?cycle/i.test(t);
 // a role is kept only when its link opens that exact posting, not a firm's careers or home page
 const cleanUrl = u => String(u || '').replace(/&amp;/g, '&').replace(/&amp;/g, '&').trim();
@@ -189,7 +204,7 @@ const isPosting = u => {
     const x = new URL(u), path = x.pathname.replace(/\/+$/, ''), q = x.search + x.hash;
     if (/\/go\//i.test(path)) return false;                                   // category pages, e.g. /go/Students/123
     if (!path && !/gh_jid|jobid|jobId|job_id|requisition/i.test(q)) return false; // bare domain
-    if (/^\/(careers?|jobs?|students?|graduates?|opportunities|open-positions|join-us|programmes?|programs?)$/i.test(path) && !/gh_jid|jobid|jobId|id=\d/i.test(q)) return false;
+    if (/^\/(careers?|jobs?|students?|graduates?|opportunities|open-positions|join-us|programmes?|programs?)$/i.test(path) && !/gh_jid|jobid|jobId|id=\d|[?&]job=/i.test(q)) return false;
     return /\d{4,}|[0-9a-f]{8}-[0-9a-f]{4}|\/job\/|\/jobs\/[^/]+|\/position\/|\/offer\/|\/listing\/|jobdetail|requisition|\/view\/|\/forms\//i.test(path + q);
   } catch (e) { return false; }
 };
@@ -208,7 +223,7 @@ const tidyName = s => {
 };
 
 // one display name per firm, and acronyms that must stay in capitals
-const FIRM_ALIAS = { 'Citibank': 'Citi', 'Union Bancaire Privee, Ubp Sa': 'Union Bancaire Privée', 'Eza Hill Property Management': 'EZA Hill', 'Eza Hill': 'EZA Hill', 'The Bank of Nova Scotia': 'Scotiabank', 'ScotiaBank': 'Scotiabank', 'CapitaLand Investment Limited (CLI)': 'CapitaLand', 'Macquarie Group': 'Macquarie Capital', 'Citic Clsa': 'CLSA', 'CITIC CLSA': 'CLSA', 'CGS International Securities': 'CGS International', 'Bank Of China': 'Bank of China', 'Pwc': 'PwC', 'Bnp Paribas': 'BNP', 'BNP Paribas': 'BNP', 'Blueorchard Finance': 'BlueOrchard Finance', 'Sttgdc': 'STT GDC' };
+const FIRM_ALIAS = { 'Citibank': 'Citi', 'Union Bancaire Privee, Ubp Sa': 'Union Bancaire Privée', 'Eza Hill Property Management': 'EZA Hill', 'Eza Hill': 'EZA Hill', 'The Bank of Nova Scotia': 'Scotiabank', 'ScotiaBank': 'Scotiabank', 'CapitaLand Investment Limited (CLI)': 'CapitaLand', 'Macquarie Group': 'Macquarie Capital', 'Citic Clsa': 'CLSA', 'CITIC CLSA': 'CLSA', 'CGS International Securities': 'CGS International', 'Bank Of China': 'Bank of China', 'Pwc': 'PwC', 'Bnp Paribas': 'BNP', 'BNP Paribas': 'BNP', 'Blueorchard Finance': 'BlueOrchard Finance', 'Sttgdc': 'STT GDC', 'Dymon': 'Dymon Asia', 'EFG': 'EFG Bank', 'Morgan Stanley Asia': 'Morgan Stanley' };
 const ACRONYMS = /^(citic|clsa|kpmg|hsbc|ubs|dbs|ocbc|uob|gic|kkr|tpg|cvc|eqt|ey|pwc|bnp|smbc|mufg|cdpq|icbc|abn|ing|jsw|sgx|mas|esr|stt|gdc)$/i;
 // how firms spell their own names, whatever case a feed sends (keep app.js and fetch-jobs.mjs the same)
 const BRANDS = ['KKR', 'MFS', 'PIMCO', 'BlackRock', 'CapitaLand', 'DigitalBridge', 'IQ-EQ', 'TNB Aura', 'TRIREC', 'HKDAG', 'ENGIE', 'LUCA SGP', 'ANEXT', 'ADDX', 'BlueOrchard', 'ExodusPoint', 'PineBridge', 'GrandWay', 'AIA', 'ANZ', 'AXA', 'BBVA', 'BDO', 'BNY', 'CBRE', 'CGS', 'CICC', 'CIMB', 'CITIC', 'CLSA', 'CVC', 'DBS', 'DNB', 'DWS', 'EFG', 'EQT', 'ESR', 'FTI', 'GIC', 'GLP', 'GXS', 'HSBC', 'ICBC', 'ICG', 'JLL', 'KPMG', 'LBBW', 'LGT', 'MUFG', 'OCBC', 'OMERS', 'OUE', 'PGIM', 'PwC', 'QCP', 'RBC', 'REIT', 'RHB', 'RWE', 'SMBC', 'TPG', 'TRIVE', 'UBP', 'UBS', 'UOB'];
@@ -224,7 +239,7 @@ const roleTitle = s => {
 };
 // the board is for finance roles: drop non-finance employers and roles, fix firm size for the big banks
 const NOT_FINANCE_FIRM = /^(broadrick capital|salesforce|stripe|danone|sinochem|etonhouse|global schools|accountant-general|lvmh|ingredion|ihg|coliwoo|carousell|everise|bitdeer|digital realty|st telemedia|raydian|fast-p|torchcast)/i;   // LUCA SGP is an MAS-licensed PE fund manager: finance (wrongly listed here until 7 Dec 2026)
-const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources|\bhr\b|legal|software|developer|engineer|collections|technical operations|infrastructure|applications specialist|enterprise data|data centre|experienced professionals)/i;
+const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources|talent attraction|\bhr\b|legal|software|developer|engineer|collections|technical operations|it intern|infrastructure|applications specialist|enterprise data|data centre|experienced professionals)/i;
 const BAD_TITLE = /(\breq|^\d{4} internship)\s*$|\(2026 graduates\)/i;   // truncated feed titles
 const isFinanceRole = r => !NOT_FINANCE_FIRM.test(r.firm || '') && !NOT_FINANCE_ROLE.test(r.title || '') && !BAD_TITLE.test(String(r.title || '').trim());
 const LARGE_FIRMS = /^(hsbc|standard chartered|credit agricole|deutsche bank|kpmg|deloitte|ey|pwc|ubs|bnp paribas|barclays|citi|j\.p\. morgan|goldman sachs|morgan stanley|bank of america|nomura|mizuho|smbc|mufg|dbs|ocbc|uob|macquarie|scotiabank|the bank of nova scotia|bank of china|blackrock|blackstone|kkr|gic|temasek|point72|citadel|jane street|optiver|imc|flow traders|jump trading|hudson river|tower research|squarepoint|exoduspoint|schonfeld|balyasny|fidelity|allianz|nuveen|general atlantic|cvc|bloomberg)/i;
@@ -286,6 +301,13 @@ if (process.argv.includes('--test-types')) {   // node fetch-jobs.mjs --test-typ
   eq(typeOf('Research Intern', 'Internship period: May/June 2027 to August 2027'), 'Summer');
   eq(typeOf('Investment Intern', 'Availability to work at least three months, preferably for 6 months.'), 'Off-Cycle');
   eq(typeOf('Economist Intern', 'commit to an initial three-month internship, with the possibility of extending for a total of up to six months'), 'Off-Cycle');
+  eq(experienced('Investment Analyst', '2 to 3 years of hands-on work experience in investment banking'), true);
+  eq(experienced('Credit Analyst', 'Minimum 3+ years of relevant experience'), true);
+  eq(experienced('Equity Analyst', 'Candidates with 0-2 years of relevant experience'), false);
+  eq(experienced('Equity Analyst', 'Candidates with 0 to 2 years of relevant experience'), false);
+  eq(experienced('Graduate Trainee', 'led by a manager with 12 years of experience'), false);
+  eq(isPosting('https://bdaway.co/careers?job=dd5397e5-2c4e-4885-86f6-527f3dfa007d'), true); eq(isPosting('https://bdaway.co/careers'), false);
+  eq(PROGRAMME.test('Summer Internship 2027'), true); eq(PROGRAMME.test('Consulting'), false); eq(PROGRAMME.test('Manulife'), false);
   const same = (f, a, b) => sameRole({ firm: f, title: a }, { firm: f, title: b });
   eq(same('Partners Group', 'Intern, Private Credit (6 Months)', 'Private Credit Intern'), true);
   eq(same('Partners Group', 'Intern, Private Real Estate (6 Months)', 'Private Real Estate Investments Intern'), true);
@@ -319,7 +341,7 @@ for (const s of sources) {
     for (const j of jobs) if ((s.ats === 'telegram' || s.ats === 'linkedin' || typeOf(j.title, j.text || '') === 'Internship') && isPosting(cleanUrl(j.url))) {
       const pg = await page(cleanUrl(j.url)); j.closed = pg.closed; j.text = (j.text || '') + ' ' + pg.text; await new Promise(r => setTimeout(r, 300));
     }
-    for (const j of jobs) if (!j.closed && checked[cleanUrl(j.url)] !== 'closed' && isPosting(cleanUrl(j.url)) && isFinanceRole({ firm: firmName(j.firm || s.firm), title: j.title })) out.push({ id: `live-${slug(j.firm || s.firm)}-${slug(j.url).slice(-24)}`, firm: firmName(j.firm || s.firm), title: roleTitle(j.title.trim()), sec: s.sec || secOf(j.title), tier: s.tier, type: checked[cleanUrl(j.url)] || typeOf(j.title, j.text || ''), loc: locOf(j.loc), url: cleanUrl(j.url), domain: siteOf(cleanUrl(j.url)), pic: j.pic, posted: (j.posted || '').slice(0, 10) });
+    for (const j of jobs) if (!j.closed && !experienced(j.title, j.text) && checked[cleanUrl(j.url)] !== 'closed' && isPosting(cleanUrl(j.url)) && isFinanceRole({ firm: firmName(j.firm || s.firm), title: j.title })) out.push({ id: `live-${slug(j.firm || s.firm)}-${slug(j.url).slice(-24)}`, firm: firmName(j.firm || s.firm), title: roleTitle(j.title.trim()), sec: s.sec || secOf(j.title), tier: s.tier, type: checked[cleanUrl(j.url)] || typeOf(j.title, j.text || ''), loc: locOf(j.loc), url: cleanUrl(j.url), domain: siteOf(cleanUrl(j.url)), pic: j.pic, posted: (j.posted || '').slice(0, 10) });
     console.log(`${s.firm}: ${jobs.length}`);
   } catch (e) {
     console.log(`${s.firm}: skipped (${e.message})`);
