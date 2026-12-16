@@ -30,10 +30,10 @@ const sgDay = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });  
 const sgHour = +now.toLocaleString('en-GB', { timeZone: 'Asia/Singapore', hour: '2-digit', hourCycle: 'h23' });
 const noon = sgHour < 16, slot = `${sgDay} ${noon ? 'noon' : 'evening'}`;
 const sgYesterday = new Date(Date.parse(sgDay) - 864e5).toISOString().slice(0, 10);
-// shortcut: one-off for 7 Dec 8pm (Lara): the noon post was deleted, so tonight also carries the 6-7 Dec roles it missed,
-// skipping only the roles hand-posted today (sent). Does nothing after 7 Dec; delete then.
-const catchUp = slot === '2026-12-07 evening';
-const recent = r => String(r.posted || '').slice(0, 10) >= (catchUp ? '2026-12-06' : noon ? sgYesterday : sgDay);   // posted is YYYY-MM-DD
+// shortcut: one-off for 16 Dec 8pm (Lara): these four opened before the bot could see them. Does nothing after that slot; delete then.
+const extra = slot !== '2026-12-16 evening' ? [] : ['live-goldman-sachs--campushiring-job-169894', 'live-morgan-stanley-asia-singapore-b291d92ea7e0615eed5ccac8',
+  'live-bnp-paribas-bc651144a0c79b1abbba64dc', 'live-bda-partners-e-4885-86f6-527f3dfa007d'];
+const recent = r => String(r.posted || '').slice(0, 10) >= (noon ? sgYesterday : sgDay);   // posted is YYYY-MM-DD
 const open = r => !r.due || r.due >= today;
 
 const live = roles.filter(open);
@@ -56,8 +56,7 @@ if (!seen) {
   process.exit(0);
 }
 
-const skip = catchUp ? state.sent || [] : before;
-const fresh = live.filter(r => (catchUp || !seen.has(r.id)) && recent(r) && !skip.some(b => sameRole(b, r))).sort(newest);
+const fresh = live.filter(r => extra.includes(r.id) || (!seen.has(r.id) && recent(r) && !before.some(b => sameRole(b, r)))).sort(newest);
 const post = fresh;
 if (!post.length) { console.log('No new roles.'); if (!dry) save(live.map(r => r.id)); process.exit(0); }
 
@@ -65,7 +64,7 @@ if (!post.length) { console.log('No new roles.'); if (!dry) save(live.map(r => r
 const dm = v => { const d = new Date(v); if (isNaN(d)) return ''; const [{ value: a }, , { value: b }] = new Intl.DateTimeFormat('en-SG', { timeZone: 'Asia/Singapore', day: 'numeric', month: 'numeric' }).formatToParts(d); return `${+a}/${+b}`; };
 // one line per role: firm, the role (linked to its application page), and its type and place when they add something
 const line = r => {
-  const bits = [r.type && r.type !== 'Internship' ? r.type : '', r.loc && r.loc !== 'Singapore' ? r.loc : '', r.posted ? `posted ${dm(r.posted)}` : ''].filter(Boolean).join(' · ');
+  const bits = [/^(Summer|Off-Cycle|Part-Time)$/.test(r.type) ? `${r.type} Internship` : r.type, r.loc && r.loc !== 'Singapore' ? r.loc : '', r.posted ? `posted ${dm(r.posted)}` : ''].filter(Boolean).join(' · ');
   return `- <b>${esc(r.firm)}</b> – <a href="${esc(r.url)}">${esc(r.title)}</a>${bits ? ` <i>(${esc(bits)})</i>` : ''}`;
 };
 const blocks = SECTORS.map(([k, name]) => {

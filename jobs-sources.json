@@ -2,7 +2,7 @@
  "_checked": "checked: postings read by hand in a browser (2 Dec 2026). \"closed\" drops the role; a type overrides the label.",
  "keep": {
   "locations": "singapore|hong kong",
-  "titles": "\\binterns?\\b|internship|summer analyst|summer associate|off[- ]?cycle|placement|industrial attachment|insight|graduate|new grad|\\b20\\d\\d grads?\\b|analyst program|full[- ]time analyst",
+  "titles": "\\b(?:spring|fall|autumn|winter)\\b|\\binterns?\\b|internship|summer analyst|summer associate|off[- ]?cycle|placement|industrial attachment|insight|graduate|new grad|\\b20\\d\\d grads?\\b|analyst program|full[- ]time analyst",
   "exclude": "phd|senior|vice president|director|\\bvp\\b"
  },
  "sources": [
@@ -34,7 +34,7 @@
    "keyword": "singapore",
    "max": 200,
    "tier": "L",
-   "titles": "\\binterns?\\b|internship|summer analyst|summer associate|new analyst|off[- ]?cycle|graduate"
+   "titles": "\\b(?:spring|fall|autumn|winter)\\b|\\binterns?\\b|internship|summer analyst|summer associate|new analyst|off[- ]?cycle|graduate"
   },
   {
    "firm": "EFG",
@@ -251,7 +251,7 @@
    "firm": "MyCareersFuture",
    "ats": "mcfsearch",
    "tier": "S",
-   "titles": "(?=.*(\\binterns?\\b|internship|attachment|graduate|trainee|summer analyst|analyst program|off[- ]?cycle))(?=.*(risk|venture|global markets|invest|equity|research|trading|trader|m&a|capital markets|fund|wealth|private bank|banking|financial institutions|credit|quant|portfolio|corporate finance|treasury|valuation|deal))",
+   "titles": "(?=.*(\\b(?:spring|fall|autumn|winter)\\b|\\binterns?\\b|internship|attachment|graduate|trainee|summer analyst|analyst program|off[- ]?cycle))(?=.*(risk|venture|global markets|invest|equity|research|trading|trader|m&a|capital markets|fund|wealth|private bank|banking|financial institutions|credit|quant|portfolio|corporate finance|treasury|valuation|deal))",
    "queries": [
     "intern finance",
     "investment intern",
@@ -299,7 +299,7 @@
     "asset management intern",
     "finance graduate programme"
    ],
-   "titles": "(?=.*(\\binterns?\\b|internship|graduate|analyst program|trainee|management associate|summer analyst|off[- ]?cycle|attachment))(?=.*(invest|equity|research|trading|trader|m&a|capital markets|fund|wealth|private bank|banking|financial institutions|credit|quant|portfolio|corporate finance|treasury|valuation|deal|markets|venture|advisory|global markets))",
+   "titles": "(?=.*(\\b(?:spring|fall|autumn|winter)\\b|\\binterns?\\b|internship|graduate|analyst program|trainee|management associate|summer analyst|off[- ]?cycle|attachment))(?=.*(invest|equity|research|trading|trader|m&a|capital markets|fund|wealth|private bank|banking|financial institutions|credit|quant|portfolio|corporate finance|treasury|valuation|deal|markets|venture|advisory|global markets))",
    "exclude": "marketing|it support|compliance|accounting|administrat|\\bhr\\b|planning intern|no experience|phd|senior|vice president|director|\\bvp\\b"
   },
   {

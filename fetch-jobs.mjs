@@ -193,10 +193,15 @@ const tidy = n => n.replace(/\(?\b(pte\.?|private|ltd\.?|limited|llp|llc|inc\.?|
 const secOf = t => /private bank|wealth|family office/i.test(t) ? 'PB' : /m&a|investment bank|corporate finance|capital markets|\becm\b|\bdcm\b|advisory/i.test(t) ? 'IB' : /private equity|private credit|buyout|\bpe\b/i.test(t) ? 'PE' : /venture/i.test(t) ? 'VC' : /research|equity analyst/i.test(t) ? 'ER' : /trad|quant|markets|sales|treasury (?:and|&) markets|treasury.*(?:trading|markets)/i.test(t) ? 'ST' : /wealth|private bank|family office/i.test(t) ? 'PB' : null;
 const PROGRAMME = /\b(intern(ship)?s?|graduate|summer|off[- ]?cycle)\b.*(\b20\d\d\b|program)|\b20\d\d\b.*\b(intern(ship)?s?|graduate|summer)\b/i;   // a programme's name, not a firm
 // a plain "Investment Analyst" whose posting asks for 2+ years of experience isn't a student role ("0-2 years" is fine)
-const STUDENT = /\bintern|graduate|\bgrads?\b|trainee|program|summer|off[- ]?cycle|placement|attachment|new analyst/i;
+const STUDENT = /\bintern|graduate|\bgrads?\b|trainee|program|summer|spring|\bfall\b|autumn|winter|off[- ]?cycle|placement|attachment|new analyst/i;
 const YEARS = /(?<![\d.]|\d\s*(?:-|–|to)\s*)([2-9]|1\d)\s*(?:\+|(?:-|–|to)\s*\d+\+?)?\s*(?:or more )?years?['’]?\s[^.]{0,60}experience/i;
 const experienced = (title, text) => !STUDENT.test(title) && YEARS.test(text || '');
-const isGrad = t => /graduate|new grad|\b20\d\d grads?\b|analyst|program|trainee|management associate/i.test(t) && !/\bintern|attachment|placement|summer|off[- ]?cycle/i.test(t);
+// Lara's rule (16 Dec 2026): a season or a fixed timeframe in the title means an internship, never Graduate.
+// A length alone doesn't turn a named graduate or full-time programme into one ("2-Year Graduate Programme").
+const SEASON = /\b(summer|spring|fall|autumn|winter)\b|off[- ]?cycle/i;
+const FIXED = /\b\d+[- ]?(?:months?|weeks?)\b|\b\d+[- ]?years?[- ]contract/i;
+const timed = t => SEASON.test(t) || ((FIXED.test(t) || RANGE.test(t)) && !/graduate|\bgrads?\b|management associate|full[- ]?time/i.test(t));
+const isGrad = t => !timed(t) && /graduate|new grad|\b20\d\d grads?\b|analyst|program|trainee|management associate/i.test(t) && !/\bintern|attachment|placement/i.test(t);
 // a role is kept only when its link opens that exact posting, not a firm's careers or home page
 const cleanUrl = u => String(u || '').replace(/&amp;/g, '&').replace(/&amp;/g, '&').trim();
 const isPosting = u => {
@@ -239,7 +244,7 @@ const roleTitle = s => {
 };
 // the board is for finance roles: drop non-finance employers and roles, fix firm size for the big banks
 const NOT_FINANCE_FIRM = /^(broadrick capital|salesforce|stripe|danone|sinochem|etonhouse|global schools|accountant-general|lvmh|ingredion|ihg|coliwoo|carousell|everise|bitdeer|digital realty|st telemedia|raydian|fast-p|torchcast)/i;   // LUCA SGP is an MAS-licensed PE fund manager: finance (wrongly listed here until 7 Dec 2026)
-const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources|talent attraction|\bhr\b|legal|software|developer|engineer|collections|technical operations|it intern|infrastructure|applications specialist|enterprise data|data centre|experienced professionals)/i;
+const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources?|talent attraction|\bhr\b|legal|software|developer|engineer|collections|technical operations|it intern|infrastructure|applications specialist|enterprise data|data centre|experienced professionals)/i;
 const BAD_TITLE = /(\breq|^\d{4} internship)\s*$|\(2026 graduates\)/i;   // truncated feed titles
 const isFinanceRole = r => !NOT_FINANCE_FIRM.test(r.firm || '') && !NOT_FINANCE_ROLE.test(r.title || '') && !BAD_TITLE.test(String(r.title || '').trim());
 const LARGE_FIRMS = /^(hsbc|standard chartered|credit agricole|deutsche bank|kpmg|deloitte|ey|pwc|ubs|bnp paribas|barclays|citi|j\.p\. morgan|goldman sachs|morgan stanley|bank of america|nomura|mizuho|smbc|mufg|dbs|ocbc|uob|macquarie|scotiabank|the bank of nova scotia|bank of china|blackrock|blackstone|kkr|gic|temasek|point72|citadel|jane street|optiver|imc|flow traders|jump trading|hudson river|tower research|squarepoint|exoduspoint|schonfeld|balyasny|fidelity|allianz|nuveen|general atlantic|cvc|bloomberg)/i;
@@ -274,7 +279,8 @@ const inSummer = r => /^(may|jun)/i.test(r[1]) && /^(jul|aug)/i.test(r[2]);
 const typeOf = (t, text = '') => {
   if (isGrad(t)) return 'Graduate';
   if (/part[- ]?time/i.test(t)) return 'Part-Time';
-  if (/off[- ]?cycle|\d+[- ]month|spring|autumn|winter/i.test(t)) return 'Off-Cycle';
+  if (/\d+[- ]?weeks?\b/i.test(t) && !/off[- ]?cycle|spring|\bfall\b|autumn|winter/i.test(t)) return 'Summer';
+  if (/off[- ]?cycle|\d+[- ]?months?\b|\d+[- ]?years?[- ]contract|\bspring\b|\bfall\b|autumn|winter/i.test(t)) return 'Off-Cycle';
   const r = t.match(RANGE) || text.match(TEXT_RANGE);   // "(Jan to May 2027)", "Duration: January - June 2027"
   if (r) return inSummer(r) ? 'Summer' : 'Off-Cycle';
   if (/summer/i.test(t)) return 'Summer';
@@ -295,6 +301,11 @@ if (process.argv.includes('--test-types')) {   // node fetch-jobs.mjs --test-typ
   eq(typeOf('Investment Intern', 'You will have 12 months of experience in Excel.'), 'Internship');
   eq(typeOf('Investment Intern'), 'Internship');
   eq(typeOf('Graduate Analyst Programme'), 'Graduate');
+  eq(typeOf('2027 Investment Banking Summer Analyst Program'), 'Summer');
+  eq(typeOf('2027 Spring Analyst Program'), 'Off-Cycle'); eq(typeOf('Fall Analyst'), 'Off-Cycle'); eq(typeOf('Winter Analyst Programme'), 'Off-Cycle');
+  eq(typeOf('Operations Analyst, Fixed Income (6-Month)'), 'Off-Cycle'); eq(typeOf('Trainee – Global Markets (1-Year Contract)'), 'Off-Cycle');
+  eq(typeOf('Analyst (Jan to May 2027)'), 'Off-Cycle'); eq(typeOf('10-Week Analyst Program'), 'Summer');
+  eq(typeOf('2-Year Graduate Programme'), 'Graduate'); eq(typeOf('Graduate Analyst (24 Months)'), 'Graduate'); eq(typeOf('Full Time Analyst – 2027'), 'Graduate');
   eq(typeOf('Trading Intern', 'This internship will last for 6 weeks. Have you applied for the Trading Intern position within the last 12 months?'), 'Summer');
   eq(typeOf('Placement', 'Start Date and Duration: May 2027; 12 Weeks'), 'Summer');
   eq(typeOf('Business Excellence Internship', 'Duration : January - June 2027'), 'Off-Cycle');
