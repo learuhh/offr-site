@@ -1,28 +1,6 @@
 {
- "updated": "2026-12-16T14:59:28.459Z",
+ "updated": "2026-12-16T20:45:17.636Z",
  "roles": [
-  {
-   "id": "live-j-p-morgan-es-cx-1001-job-210794830",
-   "firm": "J.P. Morgan",
-   "title": "2027 Global Private Bank Advisor Program – Full Time Analyst – Singapore",
-   "sec": "IB",
-   "tier": "L",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210794830",
-   "posted": "2026-10-08"
-  },
-  {
-   "id": "live-j-p-morgan-es-cx-1001-job-210795711",
-   "firm": "J.P. Morgan",
-   "title": "2027 Global Private Bank Program – Full Time Analyst – Hong Kong",
-   "sec": "IB",
-   "tier": "L",
-   "type": "Graduate",
-   "loc": "Hong Kong",
-   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210795711",
-   "posted": "2026-10-08"
-  },
   {
    "id": "live-goldman-sachs--campushiring-job-169894",
    "firm": "Goldman Sachs",
@@ -2032,19 +2010,6 @@
    "url": "https://apply.careers.hsbc.com/emergingtalent/job/x/1378767157/",
    "domain": "careers.hsbc.com",
    "posted": "2026-12-01"
-  },
-  {
-   "id": "live-munich-re-job-x-x-3342-47361321920",
-   "firm": "Munich Re",
-   "title": "Risk Solutions Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://careers.munichre.com/en/job/x/x/3342/47361321920",
-   "domain": "munichre.com",
-   "posted": "2026-12-01",
-   "logo": "logos/munich-re.png"
   },
   {
    "id": "live-allianz-p-limited-to-6-12-months",
