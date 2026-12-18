@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T10:10:18.213Z",
+ "updated": "2026-12-18T12:06:07.088Z",
  "roles": [
   {
    "id": "live-goldman-sachs--campushiring-job-169898",
@@ -611,7 +611,7 @@
    "posted": "2026-12-17"
   },
   {
-   "id": "live-cimb-singapore-com-jobs-view-4501118270",
+   "id": "live-cimb-com-jobs-view-4501118270",
    "firm": "CIMB",
    "title": "Intern – Wholesale Banking Internship Programme (WBIP) SG",
    "sec": null,
@@ -622,7 +622,7 @@
    "posted": "2026-12-16"
   },
   {
-   "id": "live-kpmg-singapore-com-jobs-view-4503072063",
+   "id": "live-kpmg-com-jobs-view-4503072063",
    "firm": "KPMG",
    "title": "Deal Advisory – Merger & Acquisition – Off-Cycle Internship (Jul 2027 to Dec 2027)",
    "sec": "IB",
@@ -633,7 +633,7 @@
    "posted": "2026-12-16"
   },
   {
-   "id": "live-kpmg-singapore-com-jobs-view-4503067242",
+   "id": "live-kpmg-com-jobs-view-4503067242",
    "firm": "KPMG",
    "title": "Deal Advisory – Merger & Acquisition – Mid-Year Internship (May 2027 to Jul 2027)",
    "sec": "IB",
@@ -644,7 +644,7 @@
    "posted": "2026-12-16"
   },
   {
-   "id": "live-kpmg-singapore-com-jobs-view-4503060426",
+   "id": "live-kpmg-com-jobs-view-4503060426",
    "firm": "KPMG",
    "title": "Deal Advisory – Valuation – Off-Cycle Internship (Jul 2027 to Dec 2027)",
    "sec": "IB",
@@ -666,7 +666,7 @@
    "posted": "2026-12-17"
   },
   {
-   "id": "live-kpmg-singapore-com-jobs-view-4503053790",
+   "id": "live-kpmg-com-jobs-view-4503053790",
    "firm": "KPMG",
    "title": "Deal Advisory – Valuation – Mid-Year Internship (May 2027 to Jul 2027)",
    "sec": "IB",
@@ -675,17 +675,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4503053790/",
    "posted": "2026-12-16"
-  },
-  {
-   "id": "live-ey-s-ne87x6eyxycrjtkmaqdvma",
-   "firm": "EY",
-   "title": "EY-Parthenon – M&A Advisory (Summer/Off-Cycle Jul – Dec 2027)",
-   "sec": "IB",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://eyglobal.yello.co/jobs/ne87X6eYxYCrjtkMaqDVmA",
-   "posted": "2026-11-24"
   },
   {
    "id": "live-kkr-com-jobs-view-4430213290",
@@ -1546,7 +1535,7 @@
    "title": "Equity Research Analyst Intern",
    "sec": "ER",
    "tier": "M",
-   "type": "Internship",
+   "type": "Summer",
    "loc": "Singapore",
    "url": "https://mfs.wd1.myworkdayjobs.com/MFS-Careers/job/Singapore/Research-Analyst-Intern_MFS-231043",
    "posted": "2026-12-09"
@@ -2239,6 +2228,17 @@
    "loc": "Singapore",
    "url": "https://cliffordcapital.darwinbox.com/ms/candidatev2/main/careers/jobDetails/a6aec32ff92d7f?custom_source=a698d752040a76&private=1&id=a6aec470ae360c&custom_type=a6982e3db5ab33&title=Project%20Intern,%20Operational%20Risk%20(January%20to%20June%202027)",
    "posted": "2026-11-23"
+  },
+  {
+   "id": "live-ey-s-ne87x6eyxycrjtkmaqdvma",
+   "firm": "EY",
+   "title": "EY-Parthenon – M&A Advisory (Summer/Off-Cycle Jul – Dec 2027)",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://eyglobal.yello.co/jobs/ne87X6eYxYCrjtkMaqDVmA",
+   "posted": "2026-11-24"
   },
   {
    "id": "live-ey-s-ulm-othkma0qq10th0knsw",
