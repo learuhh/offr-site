@@ -1,6 +1,28 @@
 {
- "updated": "2026-12-19T03:55:23.820Z",
+ "updated": "2026-12-19T09:50:32.676Z",
  "roles": [
+  {
+   "id": "live-j-p-morgan-es-cx-1001-job-210794830",
+   "firm": "J.P. Morgan",
+   "title": "2027 Global Private Bank Advisor Program – Full Time Analyst – Singapore",
+   "sec": "IB",
+   "tier": "L",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210794830",
+   "posted": "2026-10-08"
+  },
+  {
+   "id": "live-j-p-morgan-es-cx-1001-job-210795711",
+   "firm": "J.P. Morgan",
+   "title": "2027 Global Private Bank Program – Full Time Analyst – Hong Kong",
+   "sec": "IB",
+   "tier": "L",
+   "type": "Graduate",
+   "loc": "Hong Kong",
+   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210795711",
+   "posted": "2026-10-08"
+  },
   {
    "id": "live-goldman-sachs--campushiring-job-188419",
    "firm": "Goldman Sachs",
@@ -1369,6 +1391,17 @@
    "posted": "2026-11-20"
   },
   {
+   "id": "live-tnb-aura-com-jobs-view-4491807719",
+   "firm": "TNB Aura",
+   "title": "Analyst/Associate Internship – Venture Capital (Jan 2027)",
+   "sec": "VC",
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4491807719/",
+   "posted": "2026-11-19"
+  },
+  {
    "id": "live-j-p-morgan-es-cx-1001-job-210816159",
    "firm": "J.P. Morgan",
    "title": "Future and Options Operations – Analyst",
@@ -1478,7 +1511,7 @@
    "title": "Intern – Fixed Income",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Summer",
    "loc": "Singapore",
    "url": "https://pinebridge.wd5.myworkdayjobs.com/PineBridge_Career_Site/job/Singapore/Intern---Fixed-Income_R-02128",
    "posted": "2026-12-11",
@@ -2297,17 +2330,6 @@
    "loc": "Singapore",
    "url": "https://jobs.partnersgroup.com/job/Singapore-Intern-(6-months)/1458359633/",
    "domain": "partnersgroup.com",
-   "posted": "2026-11-19"
-  },
-  {
-   "id": "live-tnb-aura-com-jobs-view-4491807719",
-   "firm": "TNB Aura",
-   "title": "Analyst/Associate Internship – Venture Capital (Jan 2027)",
-   "sec": "VC",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4491807719/",
    "posted": "2026-11-19"
   },
   {
