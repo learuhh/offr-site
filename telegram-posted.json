@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T04:05:02.898Z",
- "slot": "2026-12-20 noon",
+ "updated": "2026-12-20T12:05:35.133Z",
+ "slot": "2026-12-20 evening",
  "ids": [
   "live-j-p-morgan-es-cx-1001-job-210794830",
   "live-j-p-morgan-es-cx-1001-job-210795711",
@@ -69,21 +69,18 @@
   "live-siemens-com-jobs-view-4486060983",
   "live-ey-com-jobs-view-4501874345",
   "live-ey-com-jobs-view-4501880005",
-  "live-income-insurance-tes-cx-2001-job-23001074",
   "live-semianalysis-com-jobs-view-4502646786",
   "live-keppel-fund-management-and-investment-com-jobs-view-4411195574",
   "live-ocbc-com-jobs-view-4472022536",
   "live-m-daq-global-com-jobs-view-4503045887",
   "live-glencore-com-jobs-view-4496233079",
-  "live-macquarie-group-com-jobs-view-4500367867",
+  "live-macquarie-capital-com-jobs-view-4500367867",
   "live-ocbc-com-jobs-view-4469866055",
   "live-stashaway-com-jobs-view-4501899511",
   "live-citi-com-jobs-view-4486916648",
   "live-citi-com-jobs-view-4486905773",
-  "live-standard-chartered-mp-utm-source-careersite",
   "live-ocbc-com-jobs-view-4479034721",
   "live-ocbc-com-jobs-view-4479044256",
-  "live-ey-s-vuqgfj9eea13pf4xvfbbbw",
   "live-blackrock-com-jobs-view-4491300178",
   "live-engie-international-supply-and-energy-management-com-jobs-view-4477179013",
   "live-valuation-master-class-com-jobs-view-4502098051",
@@ -130,6 +127,7 @@
   "live-pimco-ions-associate-r107060-1",
   "live-natixis-investment-managers-com-jobs-view-4502113163",
   "live-ocbc-kets-division-jr00013310",
+  "live-standard-chartered-mp-utm-source-careersite",
   "live-manulife-intern-corporate-finance",
   "live-pwc-o-december-2027-779262wd",
   "live-pwc-ay-to-july-2027-779260wd",
@@ -177,6 +175,7 @@
   "live-pwc-ip-jan-jun-27-724686wd-1",
   "live-uob-n-jan-june-2027-jr102771",
   "live-deloitte-e5ae1747a4be1ba3fa94d35d",
+  "live-income-insurance-tes-cx-2001-job-23001074",
   "live-capitaland-jan-27-jun-27-jr005111-1",
   "live-kmxk-investment-pte-ltd-e-mcfandamp-event-search",
   "live-pwc--may-jul-aug-27-777098wd",
@@ -202,6 +201,7 @@
   "live-clifford-capital-nuary-20to-20june-202027",
   "live-ey-s-ulm-othkma0qq10th0knsw",
   "live-cgs-international-securities-com-jobs-view-4493398464",
+  "live-ey-s-vuqgfj9eea13pf4xvfbbbw",
   "live-goldman-sachs--campushiring-job-169558",
   "live-acpg-asset-management-com-jobs-view-4494784242",
   "live-pimco-stitutional-team-r107047",
@@ -521,10 +521,6 @@
    "title": "Intern – EY-Parthenon – Corporate Finance (Summer/Off-Cycle Jul – Dec 2027)"
   },
   {
-   "firm": "Income Insurance",
-   "title": "Summer Internship 2027 – Investment Management"
-  },
-  {
    "firm": "Semianalysis",
    "title": "Research Intern – Singapore"
   },
@@ -565,20 +561,12 @@
    "title": "Wealth – Citigold, Summer Analyst, Singapore, 2027"
   },
   {
-   "firm": "Standard Chartered",
-   "title": "Wealth & Retail Banking Graduate Singapore 2027"
-  },
-  {
    "firm": "OCBC",
    "title": "Internship: Global Consumer Financial Services, Personal & Premier Banking Onshore, Business Management Office [Dec 2026 to Jun 2027]"
   },
   {
    "firm": "OCBC",
    "title": "Internship: Global Consumer Financial Services, Consumer Secured Lending, Home Financing & Secured Lending Portfolio Management [Jan to Jun 2027]"
-  },
-  {
-   "firm": "EY",
-   "title": "EY-Parthenon, Transactions & Corporate Finance – Financial Diligence (2027 Graduates)"
   },
   {
    "firm": "BlackRock",
@@ -763,6 +751,10 @@
   {
    "firm": "OCBC",
    "title": "Junior Credit Analyst/Trader – Global Markets Division"
+  },
+  {
+   "firm": "Standard Chartered",
+   "title": "Wealth & Retail Banking Graduate Singapore 2027"
   },
   {
    "firm": "Manulife",
@@ -953,6 +945,10 @@
    "title": "SR&T Analyst – Forensic & Financial Crime (12 Months Contract)"
   },
   {
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Investment Management"
+  },
+  {
    "firm": "CapitaLand",
    "title": "Intern, Asset and Portfolio Management (Jan 27 – Jun 27)"
   },
@@ -1051,6 +1047,10 @@
   {
    "firm": "CGS International",
    "title": "Compliance Intern"
+  },
+  {
+   "firm": "EY",
+   "title": "EY-Parthenon, Transactions & Corporate Finance – Financial Diligence (2027 Graduates)"
   },
   {
    "firm": "Goldman Sachs",
