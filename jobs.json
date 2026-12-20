@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T03:56:05.621Z",
+ "updated": "2026-12-20T09:56:14.659Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -719,7 +719,7 @@
    "type": "Summer",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4460983379/",
-   "posted": "2026-12-16",
+   "posted": "2026-12-20",
    "logo": "logos/pimco.png"
   },
   {
@@ -1939,7 +1939,7 @@
    "title": "Business Excellence Internship",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://jobs.rwe.com/RWE/job/Singapore-Business-Excellence-Internship-01-48619/1460913533/?feedId=323001",
    "domain": "rwe.com",
