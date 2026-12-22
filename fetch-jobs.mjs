@@ -233,7 +233,7 @@ const tidyName = s => {
 const FIRM_ALIAS = { 'Citibank': 'Citi', 'Union Bancaire Privee, Ubp Sa': 'Union Bancaire Privée', 'Eza Hill Property Management': 'EZA Hill', 'Eza Hill': 'EZA Hill', 'The Bank of Nova Scotia': 'Scotiabank', 'ScotiaBank': 'Scotiabank', 'CapitaLand Investment Limited (CLI)': 'CapitaLand', 'Macquarie Group': 'Macquarie Capital', 'Citic Clsa': 'CLSA', 'CITIC CLSA': 'CLSA', 'CGS International Securities': 'CGS International', 'Bank Of China': 'Bank of China', 'Pwc': 'PwC', 'Bnp Paribas': 'BNP', 'BNP Paribas': 'BNP', 'Blueorchard Finance': 'BlueOrchard Finance', 'Sttgdc': 'STT GDC', 'Dymon': 'Dymon Asia', 'EFG': 'EFG Bank', 'Morgan Stanley Asia': 'Morgan Stanley' };
 const ACRONYMS = /^(citic|clsa|kpmg|hsbc|ubs|dbs|ocbc|uob|gic|kkr|tpg|cvc|eqt|ey|pwc|bnp|smbc|mufg|cdpq|icbc|abn|ing|jsw|sgx|mas|esr|stt|gdc)$/i;
 // how firms spell their own names, whatever case a feed sends (keep app.js and fetch-jobs.mjs the same)
-const BRANDS = ['KKR', 'MFS', 'PIMCO', 'BlackRock', 'CapitaLand', 'DigitalBridge', 'IQ-EQ', 'TNB Aura', 'TRIREC', 'HKDAG', 'ENGIE', 'LUCA SGP', 'ANEXT', 'ADDX', 'BlueOrchard', 'ExodusPoint', 'PineBridge', 'GrandWay', 'AIA', 'ANZ', 'AXA', 'BBVA', 'BDO', 'BNY', 'CBRE', 'CGS', 'CICC', 'CIMB', 'CITIC', 'CLSA', 'CVC', 'DBS', 'DNB', 'DWS', 'EFG', 'EQT', 'ESR', 'FTI', 'GIC', 'GLP', 'GXS', 'HSBC', 'ICBC', 'ICG', 'JLL', 'KPMG', 'LBBW', 'LGT', 'MUFG', 'OCBC', 'OMERS', 'OUE', 'PGIM', 'PwC', 'QCP', 'RBC', 'REIT', 'RHB', 'RWE', 'SMBC', 'TPG', 'TRIVE', 'UBP', 'UBS', 'UOB'];
+const BRANDS = ['KKR', 'MFS', 'PIMCO', 'BlackRock', 'CapitaLand', 'DigitalBridge', 'IQ-EQ', 'TNB Aura', 'TRIREC', 'HKDAG', 'ENGIE', 'LUCA SGP', 'ANEXT', 'ADDX', 'EY', 'ExxonMobil', 'StashAway', 'M-DAQ', 'SemiAnalysis', 'BlueOrchard', 'ExodusPoint', 'PineBridge', 'GrandWay', 'AIA', 'ANZ', 'AXA', 'BBVA', 'BDO', 'BNY', 'CBRE', 'CGS', 'CICC', 'CIMB', 'CITIC', 'CLSA', 'CVC', 'DBS', 'DNB', 'DWS', 'EFG', 'EQT', 'ESR', 'FTI', 'GIC', 'GLP', 'GXS', 'HSBC', 'ICBC', 'ICG', 'JLL', 'KPMG', 'LBBW', 'LGT', 'MUFG', 'OCBC', 'OMERS', 'OUE', 'PGIM', 'PwC', 'QCP', 'RBC', 'REIT', 'RHB', 'RWE', 'SMBC', 'TPG', 'TRIVE', 'UBP', 'UBS', 'UOB'];
 const BRAND_RX = new RegExp(`(?<![\\w.])(?:${BRANDS.join('|')})(?![\\w])`, 'gi'), BRAND_BY = Object.fromEntries(BRANDS.map(b => [b.toLowerCase(), b]));
 const brand = s => s.replace(BRAND_RX, w => BRAND_BY[w.toLowerCase()]);
 // LinkedIn adds the country ("Standard Chartered Singapore", "Hongkong Land (Singapore)"): drop it so one firm has one name
@@ -334,7 +334,7 @@ if (process.argv.includes('--test-types')) {   // node fetch-jobs.mjs --test-typ
   eq(sameRole({ firm: 'UOB', title: 'Investment Intern' }, { firm: 'DBS', title: 'Investment Intern' }), false);
   eq(sameRole({ firm: 'Allianz Global Investors', title: 'Intern, Private Equity Fund & Co-Investment AP' }, { firm: 'Allianz', title: 'Intern, Private Equity Fund & Co-Investment AP' }), true);
   eq(sameRole({ firm: 'Maybank Investment Banking Group', title: 'Intern' }, { firm: 'Maybank', title: 'Intern, Client Engagement' }), false);
-  for (const [a, b] of [['KKR', 'KKR'], ['Kkr', 'KKR'], ['Mfs Investment Management', 'MFS Investment Management'], ['PIMCO', 'PIMCO'], ['HKDAG (SINGAPORE) PTE. LTD.', 'HKDAG'], ['Tnb Aura', 'TNB Aura'], ['BLACKROCK', 'BlackRock'], ['Iq-eq', 'IQ-EQ'], ['Luca SGP', 'LUCA SGP'], ['Apollo', 'Apollo']]) eq(firmName(a), b);
+  for (const [a, b] of [['KKR', 'KKR'], ['Kkr', 'KKR'], ['Mfs Investment Management', 'MFS Investment Management'], ['PIMCO', 'PIMCO'], ['HKDAG (SINGAPORE) PTE. LTD.', 'HKDAG'], ['Tnb Aura', 'TNB Aura'], ['BLACKROCK', 'BlackRock'], ['Iq-eq', 'IQ-EQ'], ['Luca SGP', 'LUCA SGP'], ['Apollo', 'Apollo'], ['Ey', 'EY'], ['Exxonmobil', 'ExxonMobil'], ['M-Daq Global', 'M-DAQ Global'], ['Stashaway', 'StashAway']]) eq(firmName(a), b);
   eq(firmName('Standard Chartered Singapore'), 'Standard Chartered'); eq(firmName('Bnp Paribas'), 'BNP'); eq(firmName('PwC Singapore'), 'PwC'); eq(firmName('Hongkong Land (Singapore)'), 'Hongkong Land'); eq(firmName('Singapore'), 'Singapore');
   console.log(process.exitCode ? 'type tests failed' : 'type tests passed'); process.exit();
 }
@@ -392,17 +392,19 @@ try {
   const key = (app.match(/logoKey:\s*'(pk_[^']+)'/) || [])[1];
   const { existsSync, mkdirSync } = await import('node:fs');
   mkdirSync(here('./logos/'), { recursive: true });
-  const first = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim().split(/\s+/)[0];
   const lookup = async name => {
     for (const q of [name, name.replace(/\s*\(.*?\)\s*/g, ' ').trim()]) {
       const r = await fetch(`https://autocomplete.clearbit.com/v1/companies/suggest?query=${encodeURIComponent(q)}`).then(r => r.ok ? r.json() : []).catch(() => []);
-      const hit = r.find(c => c.domain && first(c.name) === first(name)); // shortcut: first-word match only, guards against a different company
+      const hit = r.find(c => c.domain && fits(c.name, name));
       if (hit) return hit.domain;
     }
   };
   // "RHB Bank", "CGS International Securities Pte Ltd" etc. reuse the logo already saved for "RHB", "CGS International"
   const STOP = /\b(bank|berhad|bhd|group|holdings?|limited|ltd|pte|plc|inc|llc|corp(oration)?|co|company|singapore|sg|asia|securities)\b/g;
   const nameKey = n => n.toLowerCase().replace(/\(.*?\)/g, ' ').replace(/&/g, 'and').replace(/[^a-z0-9 ]/g, ' ').replace(STOP, ' ').replace(/\s+/g, ' ').trim();
+  // a suggested company only counts if every word of its name is in the firm's name: "Keppel" must not match "Keppel Dental"
+  const fits = (c, n) => { const w = nameKey(n).split(' '); return nameKey(c).split(' ').every(x => x && w.includes(x)); };
+  if (fits('Keppel Dental', 'Keppel (Fund Management & Investment)') || !fits('KEPPEL LTD', 'Keppel (Fund Management & Investment)') || !fits('RHB Bank Berhad', 'RHB')) throw new Error('fits() check failed');
   const known = {};
   for (const [n, f] of Object.entries(LOGO_FILES)) if (nameKey(n).length > 2) known[nameKey(n)] ??= f;
   const { find } = await import('./logo-find.mjs');
