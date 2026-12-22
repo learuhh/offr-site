@@ -309,7 +309,7 @@
    "tier": "M",
    "days": 60,
    "pages": 10,
-   "titles": "\\binterns?\\b|internship|analyst|graduate|trainee|program|attachment|placement|off[- ]?cycle",
+   "titles": "\\binterns?\\b|internship|analyst|graduate|trainee|program|attachment|placement|off[- ]?cycle|associate|junior|working student",
    "exclude": "senior|vice president|director|\\bvp\\b|manager|\\bhead\\b|\\blead\\b|principal|partner|executive|officer|specialist|counsel"
   },
   {
@@ -319,7 +319,7 @@
    "tier": "M",
    "days": 60,
    "pages": 10,
-   "titles": "\\binterns?\\b|internship|analyst|graduate|trainee|program|attachment|placement|off[- ]?cycle",
+   "titles": "\\binterns?\\b|internship|analyst|graduate|trainee|program|attachment|placement|off[- ]?cycle|associate|junior|working student",
    "exclude": "senior|vice president|director|\\bvp\\b|manager|\\bhead\\b|\\blead\\b|principal|partner|executive|officer|specialist|counsel"
   }
  ],

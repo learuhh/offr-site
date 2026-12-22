@@ -152,8 +152,10 @@ const readers = {
         const loc = /hong kong/i.test(text) && !/singapore/i.test(text) ? 'Hong Kong' : 'Singapore';
         // style 3: one job per post (NBS since Dec 2026 splits "Firm - Role" over several links), so read the post's first line
         const jobUrls = [...new Set(links.filter(l => /^https?:/.test(l.url) && !/t\.me\/|linkedin\.com\/company\//.test(l.url)).map(l => l.url))];
-        const m3 = jobUrls.length === 1 && (text.split('\n').map(t => t.trim()).find(Boolean) || '').match(/^(.+?)\s+[-–]\s+(.+)$/);
-        if (m3) out.push({ firm: firmFrom(alias(m3[1].trim()), jobUrls[0]), title: m3[2].trim(), loc, url: jobUrls[0], posted: when });
+        const line1 = jobUrls.length === 1 && (text.split('\n').map(t => t.trim()).find(Boolean) || '');
+        // or no dash: "CITIC Securities International Internship Programme 2027" = firm, then the programme
+        const m3 = line1 && (line1.match(/^(.+?)\s+[-–]\s+(.+)$/) || (PROGRAMME.test(line1) && line1.match(/^(.+?)\s+((?:20\d\d\s+)?(?:summer\s+|off[- ]?cycle\s+|spring\s+|winter\s+)?(?:internships?|graduate|analyst)\b.*)$/i)));
+        if (m3) out.push({ firm: firmFrom(alias(m3[1].trim()), jobUrls[0]), title: m3[2].trim(), loc, url: jobUrls[0], posted: when, text });
         // style 1: one line per job, "Firm - Role" as the link text
         for (const l of m3 ? [] : links) {
           const m = l.text.match(/^(.+?)\s+[-–]\s+(.+)$/);
@@ -201,7 +203,7 @@ const experienced = (title, text) => !STUDENT.test(title) && YEARS.test(text || 
 const SEASON = /\b(summer|spring|fall|autumn|winter)\b|off[- ]?cycle/i;
 const FIXED = /\b\d+[- ]?(?:months?|weeks?)\b|\b\d+[- ]?years?[- ]contract/i;
 const timed = t => SEASON.test(t) || ((FIXED.test(t) || RANGE.test(t)) && !/graduate|\bgrads?\b|management associate|full[- ]?time/i.test(t));
-const isGrad = t => !timed(t) && /graduate|new grad|\b20\d\d grads?\b|analyst|program|trainee|management associate/i.test(t) && !/\bintern|attachment|placement/i.test(t);
+const isGrad = t => !timed(t) && /graduate|new grad|\b20\d\d grads?\b|analyst|program|trainee|associate|junior/i.test(t) && !/\bintern|attachment|placement/i.test(t);
 // a role is kept only when its link opens that exact posting, not a firm's careers or home page
 const cleanUrl = u => String(u || '').replace(/&amp;/g, '&').replace(/&amp;/g, '&').trim();
 const isPosting = u => {
@@ -243,7 +245,7 @@ const roleTitle = s => {
   return tc(tidyName(t.replace(/\boff-?cycle\b/ig, 'Off-Cycle').replace(/\s*\/\s*/g, '/').replace(/\s+[-—]\s+/g, ' – ').replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s*-\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g, '$1–$2')));
 };
 // the board is for finance roles: drop non-finance employers and roles, fix firm size for the big banks
-const NOT_FINANCE_FIRM = /^(broadrick capital|salesforce|stripe|danone|sinochem|etonhouse|global schools|accountant-general|lvmh|ingredion|ihg|coliwoo|carousell|everise|bitdeer|digital realty|st telemedia|raydian|fast-p|torchcast)/i;   // LUCA SGP is an MAS-licensed PE fund manager: finance (wrongly listed here until 7 Dec 2026)
+const NOT_FINANCE_FIRM = /^(broadrick capital|salesforce|stripe|danone|sinochem|etonhouse|global schools|accountant-general|lvmh|ingredion|ihg|coliwoo|carousell|everise|bitdeer|digital realty|raydian|fast-p|torchcast)/i;   // LUCA SGP is an MAS-licensed PE fund manager: finance (wrongly listed here until 7 Dec 2026)
 const NOT_FINANCE_ROLE = /\b(audit|actuar|tax\b|accounts payable|teacher|pre-?school|marketing|human resources?|talent attraction|\bhr\b|legal|software|developer|engineer|collections|technical operations|it intern|infrastructure|applications specialist|enterprise data|data centre|experienced professionals)/i;
 const BAD_TITLE = /(\breq|^\d{4} internship)\s*$|\(2026 graduates\)/i;   // truncated feed titles
 const isFinanceRole = r => !NOT_FINANCE_FIRM.test(r.firm || '') && !NOT_FINANCE_ROLE.test(r.title || '') && !BAD_TITLE.test(String(r.title || '').trim());
@@ -294,6 +296,7 @@ if (process.argv.includes('--test-types')) {   // node fetch-jobs.mjs --test-typ
   eq(typeOf('Project Intern, Markets (Jan to May 2027)'), 'Off-Cycle');
   eq(typeOf('Project Intern (Dec 2026 to May 2027)'), 'Off-Cycle');
   eq(typeOf('Summer Analyst (Jun – Aug)'), 'Summer');
+  eq(typeOf('Investment Associate'), 'Graduate'); eq(typeOf('Associate Trader, Securities Lending', 'summer'), 'Graduate'); eq(typeOf('Summer Associate'), 'Summer');
   eq(typeOf('Summer Internship 2027'), 'Summer');
   eq(typeOf('Investment Intern', 'This is a 6-month internship starting in January.'), 'Off-Cycle');
   eq(typeOf('Investment Intern', 'Internship duration: 3 to 6 months'), 'Off-Cycle');
