@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21T12:08:53.549Z",
- "slot": "2026-12-21 evening",
+ "updated": "2026-12-22T04:05:02.362Z",
+ "slot": "2026-12-22 noon",
  "ids": [
   "live-j-p-morgan-es-cx-1001-job-210794830",
   "live-j-p-morgan-es-cx-1001-job-210795711",
@@ -60,29 +60,34 @@
   "live-kpmg-singapore-com-jobs-view-4503053790",
   "live-ocbc-com-jobs-view-4469849911",
   "live-ey-s-ne87x6eyxycrjtkmaqdvma",
-  "live-kkr-com-jobs-view-4430213290",
-  "live-select-alternative-investments-com-jobs-view-4500355795",
   "live-partners-group-edit-6-months-1462797333",
+  "live-keppel-fund-management-and-investment-com-jobs-view-4494297103",
+  "live-keppel-fund-management-and-investment-com-jobs-view-4494277956",
+  "live-keppel-fund-management-and-investment-com-jobs-view-4494285739",
   "live-pimco-com-jobs-view-4460983379",
-  "live-keppel-fund-management-and-investment-com-jobs-view-4411195574",
   "live-siemens-com-jobs-view-4486060983",
+  "live-keppel-fund-management-and-investment-com-jobs-view-4494299088",
   "live-ey-com-jobs-view-4501874345",
   "live-ey-com-jobs-view-4501880005",
   "live-income-insurance-tes-cx-2001-job-23001074",
   "live-semianalysis-com-jobs-view-4502646786",
-  "live-ocbc-com-jobs-view-4472022536",
   "live-ocbc-com-jobs-view-4472026362",
+  "live-ocbc-com-jobs-view-4472021685",
   "live-m-daq-global-com-jobs-view-4503045887",
   "live-exxonmobil-com-jobs-view-4470979656",
   "live-glencore-com-jobs-view-4496233079",
-  "live-macquarie-group-com-jobs-view-4500367867",
   "live-stashaway-com-jobs-view-4501899511",
   "live-citi-com-jobs-view-4486916648",
   "live-citi-com-jobs-view-4486905773",
   "live-standard-chartered-mp-utm-source-careersite",
   "live-ocbc-com-jobs-view-4479034721",
   "live-hl-bank-singapore-com-jobs-view-4485579913",
+  "live-keppel-fund-management-and-investment-com-jobs-view-4411195574",
+  "live-keppel-fund-management-and-investment-com-jobs-view-4494298108",
   "live-ey-s-vuqgfj9eea13pf4xvfbbbw",
+  "live-select-alternative-investments-com-jobs-view-4500355795",
+  "live-ocbc-com-jobs-view-4472022536",
+  "live-kkr-com-jobs-view-4430213290",
   "live-ocbc-com-jobs-view-4472034152",
   "live-ocbc-com-jobs-view-4479044256",
   "live-blackrock-com-jobs-view-4491300178",
@@ -108,21 +113,16 @@
   "live-digitalbridge-com-jobs-view-4455779423",
   "live-allianz-global-investors-com-jobs-view-4491122373",
   "live-blueorchard-finance-com-jobs-view-4496319945",
-  "live-keppel-fund-management-and-investment-com-jobs-view-4494284745",
-  "live-ocbc-com-jobs-view-4472021685",
   "live-ocbc-com-jobs-view-4490316117",
   "live-hl-bank-com-jobs-view-4488927565",
   "live-maybank-com-jobs-view-4494983733",
   "live-indosuez-wealth-management-com-jobs-view-4497128514",
-  "live-keppel-fund-management-and-investment-com-jobs-view-4494297102",
-  "live-keppel-fund-management-and-investment-com-jobs-view-4494298108",
   "live-bnp-com-jobs-view-4489096164",
   "live-natixis-com-jobs-view-4495079800",
   "live-partners-group-com-jobs-view-4488310273",
   "live-capitaland-com-jobs-view-4491573695",
   "live-luca-sgp-com-jobs-view-4457915651",
   "live-caisse-de-d-p-t-et-placement-du-qu-bec-cdpq-com-jobs-view-4469761032",
-  "live-icg-com-jobs-view-4483485475",
   "live-b-capital-com-jobs-view-4488682548",
   "live-oneteam-com-jobs-view-4497509362",
   "live-j-p-morgan-es-cx-1001-job-210816159",
@@ -211,7 +211,6 @@
   "live-eastspring-investments-intern-equities-26110328",
   "live-ocbc-kets-division-jr00012699",
   "live-mizuho--jobdetails-1443618-5812",
-  "live-saison-international-com-jobs-view-4491487061",
   "live-the-radical-fund-e-459c-b5ea-ca0665ce5441",
   "live-cambridge-associates-com-jobs-view-4502146039",
   "live-exeo-global-com-jobs-view-4503469718",
@@ -221,33 +220,34 @@
   "live-berge-bulk-com-jobs-view-4498057908",
   "live-nuveen-com-jobs-view-4490286632",
   "live-goldman-sachs-asset-management-com-jobs-view-4498371520",
+  "live-saison-international-com-jobs-view-4491487061",
   "live-euclid-transactional-com-jobs-view-4497302967",
   "live-evolution-data-centres-ource-mcfandevent-search",
-  "live-insignia-ventures-partners-insignia-vc-position-103",
   "live-axiom-asia-private-capital-ource-mcfandevent-search",
   "live-partners-group-com-jobs-view-4495090367",
-  "live-sg-growth-capital-com-jobs-view-4457449157",
+  "live-icg-com-jobs-view-4483485475",
   "live-esr-group-com-jobs-view-4494092661",
   "live-digitalbridge-com-jobs-view-4487074870",
-  "live-vertex-holdings-com-jobs-view-4490255559",
-  "live-grandway-family-office-ource-mcfandevent-search",
-  "live-academic-capital-partners-com-jobs-view-4490655309",
+  "live-insignia-ventures-partners-insignia-vc-position-103",
   "live-academic-capital-partners-com-jobs-view-4490662070",
   "live-cambridge-associates-com-jobs-view-4490643989",
   "live-guotai-junan-international-com-jobs-view-4491273914",
   "live-eza-hill-ource-mcfandevent-search",
   "live-macquarie-group-com-jobs-view-4465278994",
-  "live-hongkong-land-com-jobs-view-4478826380",
+  "live-sg-growth-capital-com-jobs-view-4457449157",
   "live-sun-venture-com-jobs-view-4488676737",
-  "live-mapletree-com-jobs-view-4486554669",
-  "live-esr-group-com-jobs-view-4486580402",
+  "live-vertex-holdings-com-jobs-view-4490255559",
+  "live-grandway-family-office-ource-mcfandevent-search",
+  "live-academic-capital-partners-com-jobs-view-4490655309",
   "live-great-eastern-com-jobs-view-4459758501",
   "live-eurazeo-com-jobs-view-4487179334",
+  "live-hongkong-land-com-jobs-view-4478826380",
   "live-capitaland-investment-limited-cli-com-jobs-view-4478753929",
   "live-cambridge-associates-com-jobs-view-4486051833",
   "live-general-atlantic-com-jobs-view-4468165713",
   "live-koru-partners-ource-mcfandevent-search",
-  "live-swc-global-com-jobs-view-4479973588",
+  "live-mapletree-com-jobs-view-4486554669",
+  "live-esr-group-com-jobs-view-4486580402",
   "live-blueorchard-com-jobs-view-4486151308",
   "live-banyan-group-com-jobs-view-4484633777"
  ],
@@ -485,28 +485,32 @@
    "title": "EY-Parthenon – M&A Advisory (Summer/Off-Cycle Jul – Dec 2027)"
   },
   {
-   "firm": "KKR",
-   "title": "Internship (Off Cycle) – Private Equity – Singapore"
-  },
-  {
-   "firm": "Select Alternative Investments",
-   "title": "Intern (6 Months) – Private Equity/Real Estate Investments"
-  },
-  {
    "firm": "Partners Group",
    "title": "Intern, Private Credit (6 Months)"
+  },
+  {
+   "firm": "Keppel (Fund Management & Investment)",
+   "title": "Intern, OneInfra Investment (May – Aug/Dec 2027)"
+  },
+  {
+   "firm": "Keppel (Fund Management & Investment)",
+   "title": "Intern, Portfolio Management (June – Dec 2027)"
+  },
+  {
+   "firm": "Keppel (Fund Management & Investment)",
+   "title": "Intern, RE Investment (June – Dec 2027)"
   },
   {
    "firm": "PIMCO",
    "title": "2027 Summer Internship – Portfolio Management – Special Situations Team, APAC"
   },
   {
-   "firm": "Keppel (Fund Management & Investment)",
-   "title": "Intern, RE Asset Management & Portfolio Management – KEAF (June – Aug/Dec 2026)"
-  },
-  {
    "firm": "Siemens",
    "title": "Equity Investment Intern"
+  },
+  {
+   "firm": "Keppel (Fund Management & Investment)",
+   "title": "Intern, DC Investment (June – Dec 2027)"
   },
   {
    "firm": "Ey",
@@ -526,11 +530,11 @@
   },
   {
    "firm": "OCBC",
-   "title": "Internship: Global Markets, Asset Liability Management/Portfolio Intelligence Unit [Jan – Jun 2027]"
+   "title": "Internship: Global Markets, Emerging Markets, Rates & NDF + Global Mkts SGD Rates [Jan – Jun 2027]"
   },
   {
    "firm": "OCBC",
-   "title": "Internship: Global Markets, Emerging Markets, Rates & NDF + Global Mkts SGD Rates [Jan – Jun 2027]"
+   "title": "Internship: Global Markets, Equities Derivatives [Jan – Jun 2027]"
   },
   {
    "firm": "M-Daq Global",
@@ -543,10 +547,6 @@
   {
    "firm": "Glencore",
    "title": "Trading Analyst Intern (H1 2027)"
-  },
-  {
-   "firm": "Macquarie Capital",
-   "title": "Intern, Quantitative Investment Strategies"
   },
   {
    "firm": "Stashaway",
@@ -573,8 +573,28 @@
    "title": "Intern – Business & Corporate Banking (Trade & KYC)"
   },
   {
+   "firm": "Keppel (Fund Management & Investment)",
+   "title": "Intern, RE Asset Management & Portfolio Management – KEAF (June – Aug/Dec 2026)"
+  },
+  {
+   "firm": "Keppel (Fund Management & Investment)",
+   "title": "Intern, DC Portfolio Management & Investor Relations (June – Dec 2027)"
+  },
+  {
    "firm": "EY",
    "title": "EY-Parthenon, Transactions & Corporate Finance – Financial Diligence (2027 Graduates)"
+  },
+  {
+   "firm": "Select Alternative Investments",
+   "title": "Intern (6 Months) – Private Equity/Real Estate Investments"
+  },
+  {
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Asset Liability Management/Portfolio Intelligence Unit [Jan – Jun 2027]"
+  },
+  {
+   "firm": "KKR",
+   "title": "Internship (Off Cycle) – Private Equity – Singapore"
   },
   {
    "firm": "OCBC",
@@ -677,14 +697,6 @@
    "title": "Intern – Private Equity, Investment"
   },
   {
-   "firm": "Keppel (Fund Management & Investment)",
-   "title": "Intern, DC Investment (June – Dec 2027)"
-  },
-  {
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Equities Derivatives [Jan – Jun 2027]"
-  },
-  {
    "firm": "OCBC",
    "title": "Internship: Global Markets, Equities – Institutional Dealing [Jan 2027 to Jun 2027]"
   },
@@ -699,14 +711,6 @@
   {
    "firm": "Indosuez Wealth Management",
    "title": "Intern, Advisory Solutions"
-  },
-  {
-   "firm": "Keppel (Fund Management & Investment)",
-   "title": "Intern, Portfolio Management and Asset Management (May – Aug/Dec 2027)"
-  },
-  {
-   "firm": "Keppel (Fund Management & Investment)",
-   "title": "Intern, DC Portfolio Management & Investor Relations (June – Dec 2027)"
   },
   {
    "firm": "BNP",
@@ -730,10 +734,6 @@
   },
   {
    "firm": "Caisse de dépôt et placement du Québec (CDPQ)",
-   "title": "Investment Intern"
-  },
-  {
-   "firm": "ICG",
    "title": "Investment Intern"
   },
   {
@@ -1089,10 +1089,6 @@
    "title": "Intern, Agency – Specialized Lending (Full-Time, Jan-June 2027)"
   },
   {
-   "firm": "Saison International",
-   "title": "Intern"
-  },
-  {
    "firm": "The Radical Fund",
    "title": "Investment Analyst"
   },
@@ -1129,16 +1125,16 @@
    "title": "Private Alternatives Investment Analyst"
   },
   {
+   "firm": "Saison International",
+   "title": "Intern"
+  },
+  {
    "firm": "Euclid Transactional",
    "title": "M&A Analyst"
   },
   {
    "firm": "Evolution Data Centres",
    "title": "Analyst, Investment & Strategy"
-  },
-  {
-   "firm": "Insignia Ventures Partners",
-   "title": "Investment Analyst"
   },
   {
    "firm": "Axiom Asia Private Capital",
@@ -1149,7 +1145,7 @@
    "title": "Investment Intern"
   },
   {
-   "firm": "SG Growth Capital",
+   "firm": "ICG",
    "title": "Investment Intern"
   },
   {
@@ -1161,16 +1157,8 @@
    "title": "Investor Relations Analyst"
   },
   {
-   "firm": "Vertex Holdings",
+   "firm": "Insignia Ventures Partners",
    "title": "Investment Analyst"
-  },
-  {
-   "firm": "GrandWay Family Office",
-   "title": "Investment Analyst"
-  },
-  {
-   "firm": "Academic Capital Partners",
-   "title": "Private Equity Analyst"
   },
   {
    "firm": "Academic Capital Partners",
@@ -1193,20 +1181,24 @@
    "title": "Analyst"
   },
   {
-   "firm": "Hongkong Land",
-   "title": "Asset Management Intern"
+   "firm": "SG Growth Capital",
+   "title": "Investment Intern"
   },
   {
    "firm": "Sun Venture",
    "title": "Private Equity Analyst"
   },
   {
-   "firm": "Mapletree",
-   "title": "Investor Relations Intern"
+   "firm": "Vertex Holdings",
+   "title": "Investment Analyst"
   },
   {
-   "firm": "ESR Group",
-   "title": "Investment Intern"
+   "firm": "GrandWay Family Office",
+   "title": "Investment Analyst"
+  },
+  {
+   "firm": "Academic Capital Partners",
+   "title": "Private Equity Analyst"
   },
   {
    "firm": "Great Eastern",
@@ -1215,6 +1207,10 @@
   {
    "firm": "Eurazeo",
    "title": "Investment Intern"
+  },
+  {
+   "firm": "Hongkong Land",
+   "title": "Asset Management Intern"
   },
   {
    "firm": "CapitaLand",
@@ -1233,7 +1229,11 @@
    "title": "Investment Analyst"
   },
   {
-   "firm": "SWC Global",
+   "firm": "Mapletree",
+   "title": "Investor Relations Intern"
+  },
+  {
+   "firm": "ESR Group",
    "title": "Investment Intern"
   },
   {
@@ -1247,11 +1247,6 @@
  ],
  "sent": [
   {
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Asset Liability Management/Portfolio Intelligence Unit [Jan – Jun 2027]",
-   "day": "2026-12-20"
-  },
-  {
    "firm": "Exxonmobil",
    "title": "Internship – Trading Analyst (1H2027)",
    "day": "2026-12-21"
@@ -1260,6 +1255,16 @@
    "firm": "AustralAsian Property Group",
    "title": "Investment Analyst",
    "day": "2026-12-21"
+  },
+  {
+   "firm": "Keppel (Fund Management & Investment)",
+   "title": "Intern, OneInfra Investment (May – Aug/Dec 2027)",
+   "day": "2026-12-22"
+  },
+  {
+   "firm": "Keppel (Fund Management & Investment)",
+   "title": "Intern, RE Investment (June – Dec 2027)",
+   "day": "2026-12-22"
   }
  ]
 }
