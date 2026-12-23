@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:11:39.637Z",
+ "updated": "2026-12-23T18:38:18.578Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -602,7 +602,7 @@
    "title": "Equity Investment Intern",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4486060983/",
    "posted": "2026-12-17"
@@ -629,18 +629,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4486916648/",
    "posted": "2026-12-18"
-  },
-  {
-   "id": "live-partners-group-edit-6-months-1462797333",
-   "firm": "Partners Group",
-   "title": "Intern, Private Credit (6 Months)",
-   "sec": "PE",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://jobs.partnersgroup.com/job/Singapore-Intern,-Private-Credit-(6-months)/1462797333",
-   "domain": "partnersgroup.com",
-   "posted": "2026-12-03"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494292282",
@@ -710,18 +698,6 @@
    "posted": "2026-12-21"
   },
   {
-   "id": "live-income-insurance-tes-cx-2001-job-23001074",
-   "firm": "Income Insurance",
-   "title": "Summer Internship 2027 – Investment Management",
-   "sec": null,
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001074",
-   "posted": "2026-12-01",
-   "logo": "logos/income-insurance.png"
-  },
-  {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4411195574",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, RE Asset Management & Portfolio Management – KEAF (June – Aug/Dec 2026)",
@@ -771,7 +747,7 @@
    "title": "Internship – Trading Analyst (1H2027)",
    "sec": "ST",
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4470979656/",
    "posted": "2026-12-20",
@@ -812,18 +788,6 @@
    "posted": "2026-12-18"
   },
   {
-   "id": "live-standard-chartered-mp-utm-source-careersite",
-   "firm": "Standard Chartered",
-   "title": "Wealth & Retail Banking Graduate Singapore 2027",
-   "sec": "PB",
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://jobs.standardchartered.com/job/Singapore-Wealth-&-Retail-Banking-Graduate-Singapore-2027/65340-en_GB/?feedId=363857&utm_source=CareerSite",
-   "domain": "standardchartered.com",
-   "posted": "2026-12-17"
-  },
-  {
    "id": "live-ocbc-com-jobs-view-4479034721",
    "firm": "OCBC",
    "title": "Internship: Global Consumer Financial Services, Personal & Premier Banking Onshore, Business Management Office [Dec 2026 to Jun 2027]",
@@ -835,7 +799,7 @@
    "posted": "2026-12-17"
   },
   {
-   "id": "live-hl-bank-singapore-com-jobs-view-4485579913",
+   "id": "live-hl-bank-com-jobs-view-4485579913",
    "firm": "HL Bank",
    "title": "Intern – Business & Corporate Banking (Trade & KYC)",
    "sec": "ST",
@@ -870,7 +834,7 @@
    "logo": "logos/manulife.png"
   },
   {
-   "id": "live-standard-chartered-singapore-com-jobs-view-4504565933",
+   "id": "live-standard-chartered-com-jobs-view-4504565933",
    "firm": "Standard Chartered",
    "title": "2027 Singapore SC Ventures Graduate",
    "sec": "VC",
@@ -897,7 +861,7 @@
    "title": "Intern – Wholesale Banking Internship Programme (WBIP) SG",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4501118270/",
    "posted": "2026-12-16"
@@ -952,7 +916,7 @@
    "title": "Sales Support Intern (Capital Markets)",
    "sec": "IB",
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4503045887/",
    "posted": "2026-12-16"
@@ -963,7 +927,7 @@
    "title": "Wealth Advisor Intern",
    "sec": "PB",
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4501899511/",
    "posted": "2026-12-16"
@@ -1018,7 +982,7 @@
    "title": "Research Intern – Singapore",
    "sec": "ER",
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4502646786/",
    "posted": "2026-12-15",
@@ -1530,6 +1494,18 @@
    "posted": "2026-12-17"
   },
   {
+   "id": "live-standard-chartered-mp-utm-source-careersite",
+   "firm": "Standard Chartered",
+   "title": "Wealth & Retail Banking Graduate Singapore 2027",
+   "sec": "PB",
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://jobs.standardchartered.com/job/Singapore-Wealth-&-Retail-Banking-Graduate-Singapore-2027/65340-en_GB/?feedId=363857&utm_source=CareerSite",
+   "domain": "standardchartered.com",
+   "posted": "2026-12-17"
+  },
+  {
    "id": "live-guarantco-job-investment-analyst-3",
    "firm": "GuarantCo",
    "title": "Investment Analyst",
@@ -1572,7 +1548,7 @@
    "title": "Intern – Fixed Income",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Summer",
    "loc": "Singapore",
    "url": "https://pinebridge.wd5.myworkdayjobs.com/PineBridge_Career_Site/job/Singapore/Intern---Fixed-Income_R-02128",
    "posted": "2026-12-11",
@@ -1607,7 +1583,7 @@
    "title": "Intern, Acquisition Finance",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://ing.wd3.myworkdayjobs.com/ICSGBLCOR/job/Singapore/Intern--Acquisition-Finance_REQ-10120673-2",
    "posted": "2026-12-11",
@@ -1962,6 +1938,18 @@
    "posted": "2026-12-03"
   },
   {
+   "id": "live-partners-group-edit-6-months-1462797333",
+   "firm": "Partners Group",
+   "title": "Intern, Private Credit (6 Months)",
+   "sec": "PE",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://jobs.partnersgroup.com/job/Singapore-Intern,-Private-Credit-(6-months)/1462797333",
+   "domain": "partnersgroup.com",
+   "posted": "2026-12-03"
+  },
+  {
    "id": "live-mizuho-ates-fx-trading-jr100501",
    "firm": "Mizuho",
    "title": "2027 Summer Internship Program, Fixed Income Rates & FX Trading",
@@ -2166,6 +2154,18 @@
    "loc": "Singapore",
    "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Deals---Corporate-Finance-Off-Cycle-Internship--Jan-to-Jun-27-_739116WD",
    "posted": "2026-12-03"
+  },
+  {
+   "id": "live-income-insurance-tes-cx-2001-job-23001074",
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Investment Management",
+   "sec": null,
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001074",
+   "posted": "2026-12-01",
+   "logo": "logos/income-insurance.png"
   },
   {
    "id": "live-capitaland-jan-27-jun-27-jr005111-1",
@@ -2625,18 +2625,6 @@
    "posted": "2026-11-23"
   },
   {
-   "id": "live-exeo-global-com-jobs-view-4503469718",
-   "firm": "Exeo Global",
-   "title": "Investment Analyst",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4503469718/",
-   "posted": "2026-12-17",
-   "logo": "logos/exeo-global.png"
-  },
-  {
    "id": "live-motion-ventures-com-jobs-view-4503951327",
    "firm": "Motion Ventures",
    "title": "Investment Associate",
@@ -2703,17 +2691,6 @@
    "url": "https://www.linkedin.com/jobs/view/4504632930/",
    "posted": "2026-12-23",
    "logo": "logos/stack-infrastructure.png"
-  },
-  {
-   "id": "live-pantheon-com-jobs-view-4437380509",
-   "firm": "Pantheon",
-   "title": "Investment Associate",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4437380509/",
-   "posted": "2026-12-08"
   },
   {
    "id": "live-goldman-sachs-asset-management-com-jobs-view-4498371520",
@@ -2788,6 +2765,18 @@
    "logo": "logos/cambridge-associates.png"
   },
   {
+   "id": "live-exeo-global-com-jobs-view-4503469718",
+   "firm": "Exeo Global",
+   "title": "Investment Analyst",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4503469718/",
+   "posted": "2026-12-17",
+   "logo": "logos/exeo-global.png"
+  },
+  {
    "id": "live-euclid-transactional-com-jobs-view-4497302967",
    "firm": "Euclid Transactional",
    "title": "M&A Analyst",
@@ -2846,6 +2835,17 @@
    "posted": "2026-12-08"
   },
   {
+   "id": "live-pantheon-com-jobs-view-4437380509",
+   "firm": "Pantheon",
+   "title": "Investment Associate",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4437380509/",
+   "posted": "2026-12-08"
+  },
+  {
    "id": "live-lighthouse-canton-com-jobs-view-4495908632",
    "firm": "Lighthouse Canton",
    "title": "Investment Associate",
@@ -2878,17 +2878,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4486356169/",
    "posted": "2026-12-01"
-  },
-  {
-   "id": "live-icg-com-jobs-view-4483485475",
-   "firm": "ICG",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4483485475/",
-   "posted": "2026-11-21"
   },
   {
    "id": "live-esr-group-com-jobs-view-4494092661",
@@ -3001,6 +2990,17 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4457449157/",
    "posted": "2026-11-20"
+  },
+  {
+   "id": "live-icg-com-jobs-view-4483485475",
+   "firm": "ICG",
+   "title": "Investment Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4483485475/",
+   "posted": "2026-11-21"
   },
   {
    "id": "live-vertex-holdings-com-jobs-view-4490255559",
