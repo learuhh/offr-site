@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:49:26.893Z",
+ "updated": "2026-12-23T03:56:14.380Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -642,15 +642,15 @@
    "posted": "2026-12-17"
   },
   {
-   "id": "live-ey-s-ne87x6eyxycrjtkmaqdvma",
-   "firm": "EY",
-   "title": "EY-Parthenon – M&A Advisory (Summer/Off-Cycle Jul – Dec 2027)",
-   "sec": "IB",
+   "id": "live-maybank-investment-banking-group-com-jobs-view-4493818017",
+   "firm": "Maybank Investment Banking Group",
+   "title": "Intern – Credit Share Financing Support (6 Months)",
+   "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://eyglobal.yello.co/jobs/ne87X6eYxYCrjtkMaqDVmA",
-   "posted": "2026-11-24"
+   "url": "https://www.linkedin.com/jobs/view/4493818017/",
+   "posted": "2026-12-23"
   },
   {
    "id": "live-citi-com-jobs-view-4486926298",
@@ -662,6 +662,17 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4486926298/",
    "posted": "2026-12-18"
+  },
+  {
+   "id": "live-ocbc-com-jobs-view-4469866055",
+   "firm": "OCBC",
+   "title": "Internship: Global Commercial Banking Division, EB International [Jan 2027 – Aug 2027]",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4469866055/",
+   "posted": "2026-12-17"
   },
   {
    "id": "live-partners-group-edit-6-months-1462797333",
@@ -676,14 +687,14 @@
    "posted": "2026-12-03"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494290453",
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494297103",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, OneInfra Investment (May – Aug/Dec 2027)",
    "sec": null,
    "tier": "M",
    "type": "Summer",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494290453/",
+   "url": "https://www.linkedin.com/jobs/view/4494297103/",
    "posted": "2026-12-21"
   },
   {
@@ -732,37 +743,15 @@
    "posted": "2026-12-17"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494299088",
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494284745",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, DC Investment (June – Dec 2027)",
    "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494299088/",
+   "url": "https://www.linkedin.com/jobs/view/4494284745/",
    "posted": "2026-12-21"
-  },
-  {
-   "id": "live-ey-com-jobs-view-4501874345",
-   "firm": "EY",
-   "title": "Intern – EY-Parthenon – Financial Services – Valuation, Modelling, Economics (Summer/Off-Cycle Jul – Dec 2027)",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4501874345/",
-   "posted": "2026-12-16"
-  },
-  {
-   "id": "live-ey-com-jobs-view-4501880005",
-   "firm": "EY",
-   "title": "Intern – EY-Parthenon – Corporate Finance (Summer/Off-Cycle Jul – Dec 2027)",
-   "sec": "IB",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4501880005/",
-   "posted": "2026-12-16"
   },
   {
    "id": "live-income-insurance-tes-cx-2001-job-23001074",
@@ -786,6 +775,17 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4411195574/",
    "posted": "2026-12-17"
+  },
+  {
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494298108",
+   "firm": "Keppel (Fund Management & Investment)",
+   "title": "Intern, DC Portfolio Management & Investor Relations (June – Dec 2027)",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4494298108/",
+   "posted": "2026-12-21"
   },
   {
    "id": "live-ocbc-com-jobs-view-4472026362",
@@ -841,7 +841,7 @@
    "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4496233079/",
-   "posted": "2026-12-21",
+   "posted": "2026-12-22",
    "logo": "logos/glencore.png"
   },
   {
@@ -924,26 +924,15 @@
    "posted": "2026-12-19"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494298108",
-   "firm": "Keppel (Fund Management & Investment)",
-   "title": "Intern, DC Portfolio Management & Investor Relations (June – Dec 2027)",
-   "sec": null,
+   "id": "live-ey-com-jobs-view-4503646645",
+   "firm": "EY",
+   "title": "Intern – Technology Consulting (Financial Services), Wealth & Asset Management (Jan – Jun 2027)",
+   "sec": "PB",
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494298108/",
+   "url": "https://www.linkedin.com/jobs/view/4503646645/",
    "posted": "2026-12-21"
-  },
-  {
-   "id": "live-ey-s-vuqgfj9eea13pf4xvfbbbw",
-   "firm": "EY",
-   "title": "EY-Parthenon, Transactions & Corporate Finance – Financial Diligence (2027 Graduates)",
-   "sec": "IB",
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://eyglobal.yello.co/jobs/VuqgfJ9eEA13pf4Xvfbbbw?job_board_id=c1riT--B2O-KySgYWsZO1Q",
-   "posted": "2026-11-24"
   },
   {
    "id": "live-blackrock-com-jobs-view-4491300178",
@@ -954,6 +943,39 @@
    "type": "Graduate",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4491300178/",
+   "posted": "2026-12-16"
+  },
+  {
+   "id": "live-standard-chartered-singapore-com-jobs-view-4504565933",
+   "firm": "Standard Chartered",
+   "title": "2027 Singapore SC Ventures Graduate",
+   "sec": "VC",
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4504565933/",
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "live-ey-com-jobs-view-4501874345",
+   "firm": "EY",
+   "title": "Intern – EY-Parthenon – Financial Services – Valuation, Modelling, Economics (Summer/Off-Cycle Jul – Dec 2027)",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4501874345/",
+   "posted": "2026-12-16"
+  },
+  {
+   "id": "live-ey-com-jobs-view-4501880005",
+   "firm": "EY",
+   "title": "Intern – EY-Parthenon – Corporate Finance (Summer/Off-Cycle Jul – Dec 2027)",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4501880005/",
    "posted": "2026-12-16"
   },
   {
@@ -1024,23 +1046,12 @@
    "posted": "2026-12-17"
   },
   {
-   "id": "live-ocbc-com-jobs-view-4469866055",
-   "firm": "OCBC",
-   "title": "Internship: Global Commercial Banking Division, EB International [Jan 2027 – Aug 2027]",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4469866055/",
-   "posted": "2026-12-17"
-  },
-  {
    "id": "live-engie-international-supply-and-energy-management-com-jobs-view-4477179013",
    "firm": "ENGIE - International Supply & Energy Management",
    "title": "Trading Analyst Intern",
    "sec": "ST",
    "tier": "M",
-   "type": "Internship",
+   "type": "Summer",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4477179013/",
    "posted": "2026-12-12"
@@ -1051,7 +1062,7 @@
    "title": "Equity Research Intern",
    "sec": "ER",
    "tier": "M",
-   "type": "Internship",
+   "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4502098051/",
    "posted": "2026-12-18",
@@ -1917,6 +1928,17 @@
    "posted": "2026-12-03"
   },
   {
+   "id": "live-gxs-bank-analyst-r-2026-12-102033",
+   "firm": "GXS Bank",
+   "title": "AML Operation Analyst",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://gxs.wd3.myworkdayjobs.com/GXS/job/Singapore-Singapore/AML-Operation-Analyst_R-2026-12-102033",
+   "posted": "2026-12-03"
+  },
+  {
    "id": "live-blackrock-m-job-45831-104122693280",
    "firm": "BlackRock",
    "title": "Client Onboarding Analyst – SMA",
@@ -2351,6 +2373,17 @@
    "posted": "2026-11-23"
   },
   {
+   "id": "live-ey-s-ne87x6eyxycrjtkmaqdvma",
+   "firm": "EY",
+   "title": "EY-Parthenon – M&A Advisory (Summer/Off-Cycle Jul – Dec 2027)",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://eyglobal.yello.co/jobs/ne87X6eYxYCrjtkMaqDVmA",
+   "posted": "2026-11-24"
+  },
+  {
    "id": "live-ey-s-ulm-othkma0qq10th0knsw",
    "firm": "EY",
    "title": "EY-Parthenon – Financial Services – Valuation, Modelling, Economics (2027 Graduates)",
@@ -2370,6 +2403,17 @@
    "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4493398464/",
+   "posted": "2026-11-24"
+  },
+  {
+   "id": "live-ey-s-vuqgfj9eea13pf4xvfbbbw",
+   "firm": "EY",
+   "title": "EY-Parthenon, Transactions & Corporate Finance – Financial Diligence (2027 Graduates)",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://eyglobal.yello.co/jobs/VuqgfJ9eEA13pf4Xvfbbbw?job_board_id=c1riT--B2O-KySgYWsZO1Q",
    "posted": "2026-11-24"
   },
   {
