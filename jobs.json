@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T03:55:56.139Z",
+ "updated": "2026-12-24T11:02:26.468Z",
  "roles": [
   {
    "id": "live-goldman-sachs--campushiring-job-188419",
@@ -463,6 +463,17 @@
    "posted": "2026-12-14"
   },
   {
+   "id": "live-pinpoint-asset-management-singapore-9c114861252790b314833cd6",
+   "firm": "Pinpoint Asset Management",
+   "title": "2027 Summer Analyst Internship (Pathway to 2028 Graduate Program – Analyst, Fundamental Research)",
+   "sec": "ER",
+   "tier": "S",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/2027-summer-analyst-internship-pinpoint-asset-management-2af5b6e59c114861252790b314833cd6",
+   "posted": "2026-12-24"
+  },
+  {
    "id": "live-morgan-stanley-asia-singapore-b291d92ea7e0615eed5ccac8",
    "firm": "Morgan Stanley",
    "title": "2027 Investment Banking Summer Analyst Program",
@@ -472,17 +483,6 @@
    "loc": "Singapore",
    "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/2027-investment-banking-summer-analyst-program-morgan-stanley-asia-5300fcefb291d92ea7e0615eed5ccac8",
    "posted": "2026-12-10"
-  },
-  {
-   "id": "live-pinpoint-asset-management-singapore-bb5dce5a79bc8887c7291ebf",
-   "firm": "Pinpoint Asset Management",
-   "title": "2027 Summer Analyst Internship (Pathway to 2028 Graduate Program – Analyst, Fundamental Research)",
-   "sec": "ER",
-   "tier": "S",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/2027-summer-analyst-internship-pinpoint-asset-management-f552bf41bb5dce5a79bc8887c7291ebf",
-   "posted": "2026-11-25"
   },
   {
    "id": "live-abaxx-singapore-d1ce51759a32cab63cf4ce91",
@@ -580,7 +580,7 @@
    "title": "Equity Investment Intern",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4486060983/",
    "posted": "2026-12-17"
@@ -596,17 +596,6 @@
    "url": "https://www.linkedin.com/jobs/view/4505911558/",
    "posted": "2026-12-23",
    "logo": "logos/singtel.png"
-  },
-  {
-   "id": "live-citi-com-jobs-view-4486916648",
-   "firm": "Citi",
-   "title": "Wealth – Private Bank, Summer Analyst, Singapore, 2027",
-   "sec": "PB",
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4486916648/",
-   "posted": "2026-12-18"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494297103",
@@ -677,6 +666,17 @@
    "posted": "2026-12-21"
   },
   {
+   "id": "live-citi-com-jobs-view-4486916648",
+   "firm": "Citi",
+   "title": "Wealth – Private Bank, Summer Analyst, Singapore, 2027",
+   "sec": "PB",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4486916648/",
+   "posted": "2026-12-18"
+  },
+  {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494299088",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, DC Investment (June – Dec 2027)",
@@ -686,18 +686,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4494299088/",
    "posted": "2026-12-21"
-  },
-  {
-   "id": "live-income-insurance-tes-cx-2001-job-23001074",
-   "firm": "Income Insurance",
-   "title": "Summer Internship 2027 – Investment Management",
-   "sec": null,
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001074",
-   "posted": "2026-12-01",
-   "logo": "logos/income-insurance.png"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4411195574",
@@ -749,7 +737,7 @@
    "title": "Internship – Trading Analyst (1H2027)",
    "sec": "ST",
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4470979656/",
    "posted": "2026-12-20",
@@ -790,18 +778,6 @@
    "posted": "2026-12-18"
   },
   {
-   "id": "live-standard-chartered-mp-utm-source-careersite",
-   "firm": "Standard Chartered",
-   "title": "Wealth & Retail Banking Graduate Singapore 2027",
-   "sec": "PB",
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://jobs.standardchartered.com/job/Singapore-Wealth-&-Retail-Banking-Graduate-Singapore-2027/65340-en_GB/?feedId=363857&utm_source=CareerSite",
-   "domain": "standardchartered.com",
-   "posted": "2026-12-17"
-  },
-  {
    "id": "live-ocbc-com-jobs-view-4479034721",
    "firm": "OCBC",
    "title": "Internship: Global Consumer Financial Services, Personal & Premier Banking Onshore, Business Management Office [Dec 2026 to Jun 2027]",
@@ -813,7 +789,7 @@
    "posted": "2026-12-17"
   },
   {
-   "id": "live-hl-bank-singapore-com-jobs-view-4485579913",
+   "id": "live-hl-bank-com-jobs-view-4485579913",
    "firm": "HL Bank",
    "title": "Intern – Business & Corporate Banking (Trade & KYC)",
    "sec": "ST",
@@ -837,7 +813,7 @@
    "logo": "logos/seatrium.png"
   },
   {
-   "id": "live-standard-chartered-singapore-com-jobs-view-4504565933",
+   "id": "live-standard-chartered-com-jobs-view-4504565933",
    "firm": "Standard Chartered",
    "title": "2027 Singapore SC Ventures Graduate",
    "sec": "VC",
@@ -887,7 +863,7 @@
    "title": "Intern – Wholesale Banking Internship Programme (WBIP) SG",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4501118270/",
    "posted": "2026-12-16"
@@ -942,7 +918,7 @@
    "title": "Sales Support Intern (Capital Markets)",
    "sec": "IB",
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4503045887/",
    "posted": "2026-12-16"
@@ -953,7 +929,7 @@
    "title": "Wealth Advisor Intern",
    "sec": "PB",
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4501899511/",
    "posted": "2026-12-16"
@@ -1008,7 +984,7 @@
    "title": "Research Intern – Singapore",
    "sec": "ER",
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4502646786/",
    "posted": "2026-12-15",
@@ -1517,6 +1493,18 @@
    "type": "Graduate",
    "loc": "Singapore",
    "url": "https://ocbc.wd102.myworkdayjobs.com/External/job/OCBC-Singapore/Junior-Credit-Analyst-Trader---Global-Markets-Division_JR00013310",
+   "posted": "2026-12-17"
+  },
+  {
+   "id": "live-standard-chartered-mp-utm-source-careersite",
+   "firm": "Standard Chartered",
+   "title": "Wealth & Retail Banking Graduate Singapore 2027",
+   "sec": "PB",
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://jobs.standardchartered.com/job/Singapore-Wealth-&-Retail-Banking-Graduate-Singapore-2027/65340-en_GB/?feedId=363857&utm_source=CareerSite",
+   "domain": "standardchartered.com",
    "posted": "2026-12-17"
   },
   {
@@ -2158,6 +2146,18 @@
    "posted": "2026-12-03"
   },
   {
+   "id": "live-income-insurance-tes-cx-2001-job-23001074",
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Investment Management",
+   "sec": null,
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001074",
+   "posted": "2026-12-01",
+   "logo": "logos/income-insurance.png"
+  },
+  {
    "id": "live-capitaland-jan-27-jun-27-jr005111-1",
    "firm": "CapitaLand",
    "title": "Intern, Asset and Portfolio Management (Jan 27 – Jun 27)",
@@ -2683,16 +2683,15 @@
    "logo": "logos/stack-infrastructure.png"
   },
   {
-   "id": "live-goldman-sachs-asset-management-com-jobs-view-4498371520",
-   "firm": "Goldman Sachs Asset Management",
-   "title": "Private Alternatives Investment Analyst",
-   "sec": null,
+   "id": "live-sun-venture-com-jobs-view-4504951862",
+   "firm": "Sun Venture",
+   "title": "Private Equity Analyst",
+   "sec": "PE",
    "tier": "M",
    "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4498371520/",
-   "posted": "2026-12-10",
-   "logo": "logos/goldman-sachs-asset-management.png"
+   "url": "https://www.linkedin.com/jobs/view/4504951862/",
+   "posted": "2026-12-24"
   },
   {
    "id": "live-hexa-renewables-ource-mcfandevent-search",
@@ -2836,6 +2835,18 @@
    "posted": "2026-12-08"
   },
   {
+   "id": "live-goldman-sachs-asset-management-com-jobs-view-4498371520",
+   "firm": "Goldman Sachs Asset Management",
+   "title": "Private Alternatives Investment Analyst",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4498371520/",
+   "posted": "2026-12-10",
+   "logo": "logos/goldman-sachs-asset-management.png"
+  },
+  {
    "id": "live-lighthouse-canton-com-jobs-view-4495908632",
    "firm": "Lighthouse Canton",
    "title": "Investment Associate",
@@ -2936,17 +2947,6 @@
    "loc": "Singapore",
    "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/investment-analyst-axiom-asia-capital-2fac81839695f001e9848c8361a8c3ca?source=MCF&event=Search",
    "posted": "2026-11-27"
-  },
-  {
-   "id": "live-eza-hill-ource-mcfandevent-search",
-   "firm": "EZA Hill",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.mycareersfuture.gov.sg/job/real-estate/investment-analyst-intern-eza-hill-property-management-796c5aa4ba90cda1dc64dd0203634a9f?source=MCF&event=Search",
-   "posted": "2026-11-17"
   },
   {
    "id": "live-macquarie-group-com-jobs-view-4465278994",
@@ -3060,15 +3060,15 @@
    "posted": "2026-11-16"
   },
   {
-   "id": "live-kkr-mcfandevent-suggestedjob",
-   "firm": "KKR",
-   "title": "Associate",
+   "id": "live-eza-hill-ource-mcfandevent-search",
+   "firm": "EZA Hill",
+   "title": "Investment Intern",
    "sec": null,
    "tier": "M",
-   "type": "Graduate",
+   "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/associate-capital-markets-kkr-singapore-858c771cc24eb265ea01d5a32afb5f99?source=MCF&event=SuggestedJob",
-   "posted": "2026-11-09"
+   "url": "https://www.mycareersfuture.gov.sg/job/real-estate/investment-analyst-intern-eza-hill-property-management-796c5aa4ba90cda1dc64dd0203634a9f?source=MCF&event=Search",
+   "posted": "2026-11-17"
   },
   {
    "id": "live-eurazeo-com-jobs-view-4487179334",
@@ -3104,29 +3104,6 @@
    "url": "https://www.linkedin.com/jobs/view/4478826380/",
    "posted": "2026-11-11",
    "logo": "logos/hongkong-land.png"
-  },
-  {
-   "id": "live-sun-venture-com-jobs-view-4488676737",
-   "firm": "Sun Venture",
-   "title": "Private Equity Analyst",
-   "sec": "PE",
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4488676737/",
-   "posted": "2026-11-11"
-  },
-  {
-   "id": "live-cambridge-associates-com-jobs-view-4486051833",
-   "firm": "Cambridge Associates",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4486051833/",
-   "posted": "2026-11-04",
-   "logo": "logos/cambridge-associates.png"
   },
   {
    "id": "live-digitalbridge-mcfandevent-suggestedjob",
@@ -3197,6 +3174,17 @@
    "logo": "logos/great-eastern.png"
   },
   {
+   "id": "live-kkr-mcfandevent-suggestedjob",
+   "firm": "KKR",
+   "title": "Associate",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/associate-capital-markets-kkr-singapore-858c771cc24eb265ea01d5a32afb5f99?source=MCF&event=SuggestedJob",
+   "posted": "2026-11-09"
+  },
+  {
    "id": "live-blueorchard-com-jobs-view-4486151308",
    "firm": "BlueOrchard",
    "title": "Investment Intern",
@@ -3231,6 +3219,18 @@
    "url": "https://www.linkedin.com/jobs/view/4478753929/",
    "posted": "2026-11-03",
    "logo": "logos/capitaland.png"
+  },
+  {
+   "id": "live-cambridge-associates-com-jobs-view-4486051833",
+   "firm": "Cambridge Associates",
+   "title": "Investment Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4486051833/",
+   "posted": "2026-11-04",
+   "logo": "logos/cambridge-associates.png"
   }
  ]
 }
