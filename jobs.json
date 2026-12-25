@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T03:50:18.978Z",
+ "updated": "2026-12-25T11:12:54.639Z",
  "roles": [
   {
    "id": "live-goldman-sachs--campushiring-job-188419",
@@ -520,17 +520,6 @@
    "posted": "2026-12-18"
   },
   {
-   "id": "live-ocbc-n-to-jun-2027-jr00013050",
-   "firm": "OCBC",
-   "title": "Internship: Global Transactional Banking Division, Global Transaction Banking Divisional Office, Client Solutions, Planning & Controls Services [Jan to Jun 2027]",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://ocbc.wd102.myworkdayjobs.com/External/job/OCBC-Singapore/Internship--Global-Transactional-Banking-Division--Global-Transaction-Banking-Divisional-Office--Client-Solutions--Planning---Controls-Services--Jan-to-Jun-2027-_JR00013050",
-   "posted": "2026-12-04"
-  },
-  {
    "id": "live-singtel-com-jobs-view-4505911558",
    "firm": "Singtel",
    "title": "Investment & Strategy Intern",
@@ -585,18 +574,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4494292282/",
    "posted": "2026-12-21"
-  },
-  {
-   "id": "live-income-insurance-hareandamp-src-sns-10000",
-   "firm": "Income Insurance",
-   "title": "Summer Internship 2027 – Investment (Private Markets)",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001085?utm_medium=jobshare&src=SNS-10000",
-   "posted": "2026-12-03",
-   "logo": "logos/income-insurance.png"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494277956",
@@ -1803,6 +1780,17 @@
    "posted": "2026-12-11"
   },
   {
+   "id": "live-ocbc-n-to-jun-2027-jr00013050",
+   "firm": "OCBC",
+   "title": "Internship: Global Transactional Banking Division, Global Transaction Banking Divisional Office, Client Solutions, Planning & Controls Services [Jan to Jun 2027]",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://ocbc.wd102.myworkdayjobs.com/External/job/OCBC-Singapore/Internship--Global-Transactional-Banking-Division--Global-Transaction-Banking-Divisional-Office--Client-Solutions--Planning---Controls-Services--Jan-to-Jun-2027-_JR00013050",
+   "posted": "2026-12-04"
+  },
+  {
    "id": "live-apollo--intern-acs-asia-r255178",
    "firm": "Apollo",
    "title": "Intern, ACS Asia",
@@ -1893,6 +1881,18 @@
    "url": "https://english-stonex.icims.com/jobs/17390/job?mobile=false&width=1249&height=500&bga=true&needsRedirect=false&jan1offset=480&jun1offset=480",
    "posted": "2026-12-07",
    "logo": "logos/stonex.png"
+  },
+  {
+   "id": "live-income-insurance-hareandamp-src-sns-10000",
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Investment (Private Markets)",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001085?utm_medium=jobshare&src=SNS-10000",
+   "posted": "2026-12-03",
+   "logo": "logos/income-insurance.png"
   },
   {
    "id": "live-uob-n-jan-june-2027-jr102814",
