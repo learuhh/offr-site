@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T12:11:18.445Z",
+ "updated": "2026-12-25T18:23:22.869Z",
  "roles": [
   {
    "id": "live-goldman-sachs--campushiring-job-188419",
@@ -520,15 +520,15 @@
    "posted": "2026-12-23"
   },
   {
-   "id": "live-citi-com-jobs-view-4486926298",
-   "firm": "Citi",
-   "title": "Banking – Commercial Banking, Summer Analyst, Singapore – APAC, 2027",
-   "sec": null,
+   "id": "live-ocbc-com-jobs-view-4490316117",
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Equities – Institutional Dealing [Jan 2027 to Jun 2027]",
+   "sec": "ST",
    "tier": "M",
-   "type": "Summer",
+   "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4486926298/",
-   "posted": "2026-12-18"
+   "url": "https://www.linkedin.com/jobs/view/4490316117/",
+   "posted": "2026-12-25"
   },
   {
    "id": "live-ocbc-n-to-jun-2027-jr00013050",
@@ -554,17 +554,6 @@
    "logo": "logos/singtel.png"
   },
   {
-   "id": "live-citi-com-jobs-view-4486916648",
-   "firm": "Citi",
-   "title": "Wealth – Private Bank, Summer Analyst, Singapore, 2027",
-   "sec": "PB",
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4486916648/",
-   "posted": "2026-12-18"
-  },
-  {
    "id": "live-ocbc-com-jobs-view-4472026362",
    "firm": "OCBC",
    "title": "Internship: Global Markets, Emerging Markets, Rates & NDF + Global Mkts SGD Rates [Jan – Jun 2027]",
@@ -574,6 +563,17 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4472026362/",
    "posted": "2026-12-20"
+  },
+  {
+   "id": "live-ocbc-com-jobs-view-4472022536",
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Asset Liability Management/Portfolio Intelligence Unit [Jan – Jun 2027]",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4472022536/",
+   "posted": "2026-12-19"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494290453",
@@ -610,15 +610,15 @@
    "posted": "2026-12-21"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494285739",
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4442846073",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, RE Investment (June – Dec 2027)",
    "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494285739/",
-   "posted": "2026-12-21"
+   "url": "https://www.linkedin.com/jobs/view/4442846073/",
+   "posted": "2026-12-25"
   },
   {
    "id": "live-pimco-com-jobs-view-4460983379",
@@ -701,28 +701,6 @@
    "logo": "logos/glencore.png"
   },
   {
-   "id": "live-ocbc-com-jobs-view-4472022536",
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Asset Liability Management/Portfolio Intelligence Unit [Jan – Jun 2027]",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4472022536/",
-   "posted": "2026-12-19"
-  },
-  {
-   "id": "live-citi-com-jobs-view-4486905773",
-   "firm": "Citi",
-   "title": "Wealth – Citigold, Summer Analyst, Singapore, 2027",
-   "sec": "PB",
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4486905773/",
-   "posted": "2026-12-18"
-  },
-  {
    "id": "live-ocbc-com-jobs-view-4473213498",
    "firm": "OCBC",
    "title": "Internship: Global Markets, Equities – Digital Platforms [Jan 2027 to Jun 2027]",
@@ -768,7 +746,40 @@
    "logo": "logos/seatrium.png"
   },
   {
-   "id": "live-standard-chartered-singapore-com-jobs-view-4504565933",
+   "id": "live-citi-com-jobs-view-4486926298",
+   "firm": "Citi",
+   "title": "Banking – Commercial Banking, Summer Analyst, Singapore – APAC, 2027",
+   "sec": null,
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4486926298/",
+   "posted": "2026-12-18"
+  },
+  {
+   "id": "live-citi-com-jobs-view-4486916648",
+   "firm": "Citi",
+   "title": "Wealth – Private Bank, Summer Analyst, Singapore, 2027",
+   "sec": "PB",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4486916648/",
+   "posted": "2026-12-18"
+  },
+  {
+   "id": "live-citi-com-jobs-view-4486905773",
+   "firm": "Citi",
+   "title": "Wealth – Citigold, Summer Analyst, Singapore, 2027",
+   "sec": "PB",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4486905773/",
+   "posted": "2026-12-18"
+  },
+  {
+   "id": "live-standard-chartered-com-jobs-view-4504565933",
    "firm": "Standard Chartered",
    "title": "2027 Singapore SC Ventures Graduate",
    "sec": "VC",
@@ -951,7 +962,7 @@
    "title": "Wealth Advisor Intern",
    "sec": "PB",
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4501899511/",
    "posted": "2026-12-16"
@@ -1280,17 +1291,6 @@
    "posted": "2026-11-30"
   },
   {
-   "id": "live-ocbc-com-jobs-view-4490316117",
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Equities – Institutional Dealing [Jan 2027 to Jun 2027]",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4490316117/",
-   "posted": "2026-12-03"
-  },
-  {
    "id": "live-hl-bank-com-jobs-view-4488927565",
    "firm": "HL Bank",
    "title": "Intern – Global Markets (Structured Solutions)",
@@ -1550,7 +1550,7 @@
    "title": "Intern – Fixed Income",
    "sec": null,
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://pinebridge.wd5.myworkdayjobs.com/PineBridge_Career_Site/job/Singapore/Intern---Fixed-Income_R-02128",
    "posted": "2026-12-11",
@@ -1812,17 +1812,6 @@
    "loc": "Singapore",
    "url": "https://athene.wd5.myworkdayjobs.com/nonpubapollocareersite/job/Singapore/Intern--ACS-Asia_R255178",
    "posted": "2026-12-04"
-  },
-  {
-   "id": "live-td-securities-income-6-month-r-1523172",
-   "firm": "TD Securities",
-   "title": "Operations Analyst, Fixed Income (6-Month)",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://td.wd3.myworkdayjobs.com/en-US/TD_Bank_Careers/job/Singapore-Singapore/Operations-Analyst--Fixed-Income--6-month-_R_1523172",
-   "posted": "2026-12-07"
   },
   {
    "id": "live-anext-bank-com-jobs-view-4497514042",
