@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T11:12:54.639Z",
+ "updated": "2026-12-25T12:11:18.445Z",
  "roles": [
   {
    "id": "live-goldman-sachs--campushiring-job-188419",
@@ -191,14 +191,14 @@
    "posted": "2026-11-06"
   },
   {
-   "id": "live-point72-287002-gh-jid-8999287002",
+   "id": "live-point72-284002-gh-jid-8999284002",
    "firm": "Point72",
    "title": "Quantitative Researcher Intern",
    "sec": "ER",
    "tier": "L",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://boards.greenhouse.io/point72/jobs/8999287002?gh_jid=8999287002",
+   "type": "Summer",
+   "loc": "Hong Kong",
+   "url": "https://boards.greenhouse.io/point72/jobs/8999284002?gh_jid=8999284002",
    "posted": "2026-12-24"
   },
   {
@@ -498,6 +498,17 @@
    "logo": "logos/barclays.png"
   },
   {
+   "id": "live-bank-of-america-com-jobs-view-4497183182",
+   "firm": "Bank of America",
+   "title": "Global Investment Banking Summer Analyst – 2027 – Singapore",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4497183182/",
+   "posted": "2026-12-25"
+  },
+  {
    "id": "live-maybank-investment-banking-group-com-jobs-view-4493818017",
    "firm": "Maybank Investment Banking Group",
    "title": "Intern – Credit Share Financing Support (6 Months)",
@@ -518,6 +529,17 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4486926298/",
    "posted": "2026-12-18"
+  },
+  {
+   "id": "live-ocbc-n-to-jun-2027-jr00013050",
+   "firm": "OCBC",
+   "title": "Internship: Global Transactional Banking Division, Global Transaction Banking Divisional Office, Client Solutions, Planning & Controls Services [Jan to Jun 2027]",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://ocbc.wd102.myworkdayjobs.com/External/job/OCBC-Singapore/Internship--Global-Transactional-Banking-Division--Global-Transaction-Banking-Divisional-Office--Client-Solutions--Planning---Controls-Services--Jan-to-Jun-2027-_JR00013050",
+   "posted": "2026-12-04"
   },
   {
    "id": "live-singtel-com-jobs-view-4505911558",
@@ -554,26 +576,27 @@
    "posted": "2026-12-20"
   },
   {
-   "id": "live-ocbc-com-jobs-view-4472022536",
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Asset Liability Management/Portfolio Intelligence Unit [Jan – Jun 2027]",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4472022536/",
-   "posted": "2026-12-19"
-  },
-  {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494292282",
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494290453",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, OneInfra Investment (May – Aug/Dec 2027)",
    "sec": null,
    "tier": "M",
    "type": "Summer",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494292282/",
+   "url": "https://www.linkedin.com/jobs/view/4494290453/",
    "posted": "2026-12-21"
+  },
+  {
+   "id": "live-income-insurance-hareandamp-src-sns-10000",
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Investment (Private Markets)",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001085?utm_medium=jobshare&src=SNS-10000",
+   "posted": "2026-12-03",
+   "logo": "logos/income-insurance.png"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494277956",
@@ -621,17 +644,6 @@
    "posted": "2026-12-21"
   },
   {
-   "id": "live-ocbc-com-jobs-view-4469866055",
-   "firm": "OCBC",
-   "title": "Internship: Global Commercial Banking Division, EB International [Jan 2027 – Aug 2027]",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4469866055/",
-   "posted": "2026-12-17"
-  },
-  {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494299088",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, DC Investment (June – Dec 2027)",
@@ -670,7 +682,7 @@
    "title": "Internship – Trading Analyst (1H2027)",
    "sec": "ST",
    "tier": "M",
-   "type": "Internship",
+   "type": "Summer",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4470979656/",
    "posted": "2026-12-20",
@@ -689,6 +701,17 @@
    "logo": "logos/glencore.png"
   },
   {
+   "id": "live-ocbc-com-jobs-view-4472022536",
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Asset Liability Management/Portfolio Intelligence Unit [Jan – Jun 2027]",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4472022536/",
+   "posted": "2026-12-19"
+  },
+  {
    "id": "live-citi-com-jobs-view-4486905773",
    "firm": "Citi",
    "title": "Wealth – Citigold, Summer Analyst, Singapore, 2027",
@@ -698,17 +721,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4486905773/",
    "posted": "2026-12-18"
-  },
-  {
-   "id": "live-ocbc-com-jobs-view-4479034721",
-   "firm": "OCBC",
-   "title": "Internship: Global Consumer Financial Services, Personal & Premier Banking Onshore, Business Management Office [Dec 2026 to Jun 2027]",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4479034721/",
-   "posted": "2026-12-17"
   },
   {
    "id": "live-ocbc-com-jobs-view-4473213498",
@@ -733,6 +745,62 @@
    "posted": "2026-12-21"
   },
   {
+   "id": "live-bnp-paribas-com-jobs-view-4489096164",
+   "firm": "BNP",
+   "title": "2027 APAC Graduate Programme – Transaction Banking – Singapore",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4489096164/",
+   "posted": "2026-12-24"
+  },
+  {
+   "id": "live-seatrium-com-jobs-view-4497268083",
+   "firm": "Seatrium",
+   "title": "M&A Executive (Management Trainee)",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4497268083/",
+   "posted": "2026-12-23",
+   "logo": "logos/seatrium.png"
+  },
+  {
+   "id": "live-standard-chartered-singapore-com-jobs-view-4504565933",
+   "firm": "Standard Chartered",
+   "title": "2027 Singapore SC Ventures Graduate",
+   "sec": "VC",
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4504565933/",
+   "posted": "2026-12-21"
+  },
+  {
+   "id": "live-ocbc-com-jobs-view-4469866055",
+   "firm": "OCBC",
+   "title": "Internship: Global Commercial Banking Division, EB International [Jan 2027 – Aug 2027]",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4469866055/",
+   "posted": "2026-12-17"
+  },
+  {
+   "id": "live-ocbc-com-jobs-view-4479034721",
+   "firm": "OCBC",
+   "title": "Internship: Global Consumer Financial Services, Personal & Premier Banking Onshore, Business Management Office [Dec 2026 to Jun 2027]",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4479034721/",
+   "posted": "2026-12-17"
+  },
+  {
    "id": "live-manulife-com-jobs-view-4495030027",
    "firm": "Manulife",
    "title": "Summer Internship – CPMO Intern (Portfolio Management)",
@@ -743,17 +811,6 @@
    "url": "https://www.linkedin.com/jobs/view/4495030027/",
    "posted": "2026-12-18",
    "logo": "logos/manulife.png"
-  },
-  {
-   "id": "live-bnp-com-jobs-view-4489096164",
-   "firm": "BNP",
-   "title": "2027 APAC Graduate Programme – Transaction Banking – Singapore",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4489096164/",
-   "posted": "2026-12-24"
   },
   {
    "id": "live-ocbc-com-jobs-view-4469912338",
@@ -801,38 +858,15 @@
    "logo": "logos/hl-bank.png"
   },
   {
-   "id": "live-seatrium-com-jobs-view-4497268083",
-   "firm": "Seatrium",
-   "title": "M&A Executive (Management Trainee)",
-   "sec": "IB",
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4497268083/",
-   "posted": "2026-12-23",
-   "logo": "logos/seatrium.png"
-  },
-  {
    "id": "live-siemens-com-jobs-view-4486060983",
    "firm": "Siemens",
    "title": "Equity Investment Intern",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4486060983/",
    "posted": "2026-12-17"
-  },
-  {
-   "id": "live-standard-chartered-com-jobs-view-4504565933",
-   "firm": "Standard Chartered",
-   "title": "2027 Singapore SC Ventures Graduate",
-   "sec": "VC",
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4504565933/",
-   "posted": "2026-12-21"
   },
   {
    "id": "live-societe-generale-com-jobs-view-4474344200",
@@ -851,7 +885,7 @@
    "title": "Intern – Wholesale Banking Internship Programme (WBIP) SG",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4501118270/",
    "posted": "2026-12-16"
@@ -906,7 +940,7 @@
    "title": "Sales Support Intern (Capital Markets)",
    "sec": "IB",
    "tier": "M",
-   "type": "Internship",
+   "type": "Summer",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4503045887/",
    "posted": "2026-12-16"
@@ -917,7 +951,7 @@
    "title": "Wealth Advisor Intern",
    "sec": "PB",
    "tier": "M",
-   "type": "Internship",
+   "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4501899511/",
    "posted": "2026-12-16"
@@ -1166,17 +1200,6 @@
    "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4495478032/",
-   "posted": "2026-12-03"
-  },
-  {
-   "id": "live-bank-of-america-com-jobs-view-4497183182",
-   "firm": "Bank of America",
-   "title": "Global Investment Banking Summer Analyst – 2027 – Singapore",
-   "sec": "IB",
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4497183182/",
    "posted": "2026-12-03"
   },
   {
@@ -1527,7 +1550,7 @@
    "title": "Intern – Fixed Income",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Summer",
    "loc": "Singapore",
    "url": "https://pinebridge.wd5.myworkdayjobs.com/PineBridge_Career_Site/job/Singapore/Intern---Fixed-Income_R-02128",
    "posted": "2026-12-11",
@@ -1780,17 +1803,6 @@
    "posted": "2026-12-11"
   },
   {
-   "id": "live-ocbc-n-to-jun-2027-jr00013050",
-   "firm": "OCBC",
-   "title": "Internship: Global Transactional Banking Division, Global Transaction Banking Divisional Office, Client Solutions, Planning & Controls Services [Jan to Jun 2027]",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://ocbc.wd102.myworkdayjobs.com/External/job/OCBC-Singapore/Internship--Global-Transactional-Banking-Division--Global-Transaction-Banking-Divisional-Office--Client-Solutions--Planning---Controls-Services--Jan-to-Jun-2027-_JR00013050",
-   "posted": "2026-12-04"
-  },
-  {
    "id": "live-apollo--intern-acs-asia-r255178",
    "firm": "Apollo",
    "title": "Intern, ACS Asia",
@@ -1881,18 +1893,6 @@
    "url": "https://english-stonex.icims.com/jobs/17390/job?mobile=false&width=1249&height=500&bga=true&needsRedirect=false&jan1offset=480&jun1offset=480",
    "posted": "2026-12-07",
    "logo": "logos/stonex.png"
-  },
-  {
-   "id": "live-income-insurance-hareandamp-src-sns-10000",
-   "firm": "Income Insurance",
-   "title": "Summer Internship 2027 – Investment (Private Markets)",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001085?utm_medium=jobshare&src=SNS-10000",
-   "posted": "2026-12-03",
-   "logo": "logos/income-insurance.png"
   },
   {
    "id": "live-uob-n-jan-june-2027-jr102814",
