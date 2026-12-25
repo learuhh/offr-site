@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-25T04:05:03.770Z",
- "slot": "2026-12-25 noon",
+ "updated": "2026-12-25T12:11:22.161Z",
+ "slot": "2026-12-25 evening",
  "ids": [
   "live-goldman-sachs--campushiring-job-188419",
   "live-goldman-sachs--campushiring-job-182745",
@@ -19,7 +19,7 @@
   "live-point72-943002-gh-jid-8932943002",
   "live-point72-966002-gh-jid-8878966002",
   "live-point72-750002-gh-jid-8899750002",
-  "live-point72-287002-gh-jid-8999287002",
+  "live-point72-284002-gh-jid-8999284002",
   "live-optiver-349002-gh-jid-8699349002",
   "live-flow-traders-flowtraders-jobs-8102618",
   "live-jump-trading-om-hr-job-gh-jid-8027938",
@@ -46,38 +46,39 @@
   "live-pinpoint-asset-management-singapore-9c114861252790b314833cd6",
   "live-abaxx-singapore-d1ce51759a32cab63cf4ce91",
   "live-barclays-bank-plc-1c8b4cb2b72c13aaf02137e8",
+  "live-bank-of-america-com-jobs-view-4497183182",
   "live-maybank-investment-banking-group-com-jobs-view-4493818017",
   "live-citi-com-jobs-view-4486926298",
   "live-ocbc-n-to-jun-2027-jr00013050",
   "live-singtel-com-jobs-view-4505911558",
   "live-citi-com-jobs-view-4486916648",
   "live-ocbc-com-jobs-view-4472026362",
-  "live-ocbc-com-jobs-view-4472022536",
-  "live-keppel-fund-management-and-investment-com-jobs-view-4494292282",
+  "live-keppel-fund-management-and-investment-com-jobs-view-4494290453",
   "live-income-insurance-hareandamp-src-sns-10000",
   "live-keppel-fund-management-and-investment-com-jobs-view-4494277956",
   "live-keppel-fund-management-and-investment-com-jobs-view-4494285739",
   "live-pimco-com-jobs-view-4460983379",
   "live-keppel-fund-management-and-investment-com-jobs-view-4494290465",
-  "live-ocbc-com-jobs-view-4469866055",
   "live-keppel-fund-management-and-investment-com-jobs-view-4494299088",
   "live-keppel-fund-management-and-investment-com-jobs-view-4494298108",
   "live-ocbc-com-jobs-view-4472021685",
   "live-exxonmobil-com-jobs-view-4470979656",
   "live-glencore-com-jobs-view-4496233079",
+  "live-ocbc-com-jobs-view-4472022536",
   "live-citi-com-jobs-view-4486905773",
-  "live-ocbc-com-jobs-view-4479034721",
   "live-ocbc-com-jobs-view-4473213498",
   "live-ey-com-jobs-view-4503646645",
+  "live-bnp-paribas-com-jobs-view-4489096164",
+  "live-seatrium-com-jobs-view-4497268083",
+  "live-standard-chartered-singapore-com-jobs-view-4504565933",
+  "live-ocbc-com-jobs-view-4469866055",
+  "live-ocbc-com-jobs-view-4479034721",
   "live-manulife-com-jobs-view-4495030027",
-  "live-bnp-com-jobs-view-4489096164",
   "live-ocbc-com-jobs-view-4469912338",
   "live-ocbc-com-jobs-view-4469849911",
   "live-keppel-fund-management-and-investment-com-jobs-view-4411195574",
   "live-hl-bank-com-jobs-view-4485579913",
-  "live-seatrium-com-jobs-view-4497268083",
   "live-siemens-com-jobs-view-4486060983",
-  "live-standard-chartered-com-jobs-view-4504565933",
   "live-societe-generale-com-jobs-view-4474344200",
   "live-cimb-com-jobs-view-4501118270",
   "live-kpmg-com-jobs-view-4503072063",
@@ -108,7 +109,6 @@
   "live-ocbc-com-jobs-view-4467979597",
   "live-cimb-com-jobs-view-4490188431",
   "live-maybank-investment-banking-group-com-jobs-view-4495478032",
-  "live-bank-of-america-com-jobs-view-4497183182",
   "live-deutsche-bank-com-jobs-view-4473933311",
   "live-pwc-com-jobs-view-4497791867",
   "live-pwc-com-jobs-view-4497798584",
@@ -464,6 +464,10 @@
    "title": "Quantitative Analytics Analyst Graduate Programme 2027 Singapore"
   },
   {
+   "firm": "Bank of America",
+   "title": "Global Investment Banking Summer Analyst – 2027 – Singapore"
+  },
+  {
    "firm": "Maybank Investment Banking Group",
    "title": "Intern – Credit Share Financing Support (6 Months)"
   },
@@ -486,10 +490,6 @@
   {
    "firm": "OCBC",
    "title": "Internship: Global Markets, Emerging Markets, Rates & NDF + Global Mkts SGD Rates [Jan – Jun 2027]"
-  },
-  {
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Asset Liability Management/Portfolio Intelligence Unit [Jan – Jun 2027]"
   },
   {
    "firm": "Keppel (Fund Management & Investment)",
@@ -516,10 +516,6 @@
    "title": "Intern, Keppel Credit (May – Aug 2027)"
   },
   {
-   "firm": "OCBC",
-   "title": "Internship: Global Commercial Banking Division, EB International [Jan 2027 – Aug 2027]"
-  },
-  {
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, DC Investment (June – Dec 2027)"
   },
@@ -540,12 +536,12 @@
    "title": "Trading Analyst Intern (H1 2027)"
   },
   {
-   "firm": "Citi",
-   "title": "Wealth – Citigold, Summer Analyst, Singapore, 2027"
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Asset Liability Management/Portfolio Intelligence Unit [Jan – Jun 2027]"
   },
   {
-   "firm": "OCBC",
-   "title": "Internship: Global Consumer Financial Services, Personal & Premier Banking Onshore, Business Management Office [Dec 2026 to Jun 2027]"
+   "firm": "Citi",
+   "title": "Wealth – Citigold, Summer Analyst, Singapore, 2027"
   },
   {
    "firm": "OCBC",
@@ -556,12 +552,28 @@
    "title": "Intern – Technology Consulting (Financial Services), Wealth & Asset Management (Jan – Jun 2027)"
   },
   {
-   "firm": "Manulife",
-   "title": "Summer Internship – CPMO Intern (Portfolio Management)"
-  },
-  {
    "firm": "BNP",
    "title": "2027 APAC Graduate Programme – Transaction Banking – Singapore"
+  },
+  {
+   "firm": "Seatrium",
+   "title": "M&A Executive (Management Trainee)"
+  },
+  {
+   "firm": "Standard Chartered",
+   "title": "2027 Singapore SC Ventures Graduate"
+  },
+  {
+   "firm": "OCBC",
+   "title": "Internship: Global Commercial Banking Division, EB International [Jan 2027 – Aug 2027]"
+  },
+  {
+   "firm": "OCBC",
+   "title": "Internship: Global Consumer Financial Services, Personal & Premier Banking Onshore, Business Management Office [Dec 2026 to Jun 2027]"
+  },
+  {
+   "firm": "Manulife",
+   "title": "Summer Internship – CPMO Intern (Portfolio Management)"
   },
   {
    "firm": "OCBC",
@@ -580,16 +592,8 @@
    "title": "Intern – Business & Corporate Banking (Trade & KYC)"
   },
   {
-   "firm": "Seatrium",
-   "title": "M&A Executive (Management Trainee)"
-  },
-  {
    "firm": "Siemens",
    "title": "Equity Investment Intern"
-  },
-  {
-   "firm": "Standard Chartered",
-   "title": "2027 Singapore SC Ventures Graduate"
   },
   {
    "firm": "Societe Generale",
@@ -710,10 +714,6 @@
   {
    "firm": "Maybank Investment Banking Group",
    "title": "Investment Banking & Advisory (Real Estate, Consumer & Retail, Logistics Sector) Intern"
-  },
-  {
-   "firm": "Bank of America",
-   "title": "Global Investment Banking Summer Analyst – 2027 – Singapore"
   },
   {
    "firm": "Deutsche Bank",
