@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T03:56:07.693Z",
+ "updated": "2026-12-26T10:49:06.152Z",
  "roles": [
   {
    "id": "live-goldman-sachs--campushiring-job-188419",
@@ -191,14 +191,14 @@
    "posted": "2026-11-06"
   },
   {
-   "id": "live-point72-287002-gh-jid-8999287002",
+   "id": "live-point72-284002-gh-jid-8999284002",
    "firm": "Point72",
    "title": "Quantitative Researcher Intern",
    "sec": "ER",
    "tier": "L",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://boards.greenhouse.io/point72/jobs/8999287002?gh_jid=8999287002",
+   "type": "Summer",
+   "loc": "Hong Kong",
+   "url": "https://boards.greenhouse.io/point72/jobs/8999284002?gh_jid=8999284002",
    "posted": "2026-12-24"
   },
   {
@@ -629,7 +629,7 @@
    "type": "Summer",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4460983379/",
-   "posted": "2026-12-22",
+   "posted": "2026-12-26",
    "logo": "logos/pimco.png"
   },
   {
@@ -743,6 +743,17 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4489096164/",
    "posted": "2026-12-24"
+  },
+  {
+   "id": "live-kpmg-singapore-com-jobs-view-4456354978",
+   "firm": "KPMG",
+   "title": "Deal Advisory, Corporate Finance – Valuations – Graduate Associate 2027",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4456354978/",
+   "posted": "2026-12-26"
   },
   {
    "id": "live-seatrium-com-jobs-view-4497268083",
@@ -1812,6 +1823,17 @@
    "loc": "Singapore",
    "url": "https://athene.wd5.myworkdayjobs.com/nonpubapollocareersite/job/Singapore/Intern--ACS-Asia_R255178",
    "posted": "2026-12-04"
+  },
+  {
+   "id": "live-td-securities-income-6-month-r-1523172",
+   "firm": "TD Securities",
+   "title": "Operations Analyst, Fixed Income (6-Month)",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://td.wd3.myworkdayjobs.com/en-US/TD_Bank_Careers/job/Singapore-Singapore/Operations-Analyst--Fixed-Income--6-month-_R_1523172",
+   "posted": "2026-12-07"
   },
   {
    "id": "live-anext-bank-com-jobs-view-4497514042",
