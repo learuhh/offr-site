@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T04:05:03.513Z",
- "slot": "2026-12-26 noon",
+ "updated": "2026-12-26T12:07:06.756Z",
+ "slot": "2026-12-26 evening",
  "ids": [
   "live-goldman-sachs--campushiring-job-188419",
   "live-goldman-sachs--campushiring-job-182745",
@@ -67,7 +67,8 @@
   "live-ocbc-com-jobs-view-4472022536",
   "live-ocbc-com-jobs-view-4473213498",
   "live-ey-com-jobs-view-4503646645",
-  "live-bnp-paribas-com-jobs-view-4489096164",
+  "live-bnp-com-jobs-view-4489096164",
+  "live-kpmg-com-jobs-view-4456354978",
   "live-seatrium-com-jobs-view-4497268083",
   "live-citi-com-jobs-view-4486926298",
   "live-citi-com-jobs-view-4486916648",
@@ -162,6 +163,7 @@
   "live-pwc-o-december-2027-779262wd",
   "live-pwc-ay-to-july-2027-779260wd",
   "live-apollo--intern-acs-asia-r255178",
+  "live-td-securities-income-6-month-r-1523172",
   "live-anext-bank-com-jobs-view-4497514042",
   "live-lion-global-investors-com-jobs-view-4495786582",
   "live-fullerton-fund-management-andamp-isjobsearch-false",
@@ -552,6 +554,10 @@
    "title": "2027 APAC Graduate Programme – Transaction Banking – Singapore"
   },
   {
+   "firm": "KPMG",
+   "title": "Deal Advisory, Corporate Finance – Valuations – Graduate Associate 2027"
+  },
+  {
    "firm": "Seatrium",
    "title": "M&A Executive (Management Trainee)"
   },
@@ -926,6 +932,10 @@
   {
    "firm": "Apollo",
    "title": "Intern, ACS Asia"
+  },
+  {
+   "firm": "TD Securities",
+   "title": "Operations Analyst, Fixed Income (6-Month)"
   },
   {
    "firm": "ANEXT Bank",
@@ -1429,6 +1439,11 @@
   {
    "firm": "OCBC",
    "title": "Internship: Global Markets, Asset Liability Management, Central Liability Unit [Jul to Dec 2026]",
+   "day": "2026-12-26"
+  },
+  {
+   "firm": "KPMG",
+   "title": "Deal Advisory, Corporate Finance – Valuations – Graduate Associate 2027",
    "day": "2026-12-26"
   }
  ]
