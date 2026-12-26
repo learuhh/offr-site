@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T18:23:22.869Z",
+ "updated": "2026-12-26T03:56:07.693Z",
  "roles": [
   {
    "id": "live-goldman-sachs--campushiring-job-188419",
@@ -191,14 +191,14 @@
    "posted": "2026-11-06"
   },
   {
-   "id": "live-point72-284002-gh-jid-8999284002",
+   "id": "live-point72-287002-gh-jid-8999287002",
    "firm": "Point72",
    "title": "Quantitative Researcher Intern",
    "sec": "ER",
    "tier": "L",
-   "type": "Summer",
-   "loc": "Hong Kong",
-   "url": "https://boards.greenhouse.io/point72/jobs/8999284002?gh_jid=8999284002",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://boards.greenhouse.io/point72/jobs/8999287002?gh_jid=8999287002",
    "posted": "2026-12-24"
   },
   {
@@ -554,6 +554,17 @@
    "logo": "logos/singtel.png"
   },
   {
+   "id": "live-ocbc-com-jobs-view-4388380348",
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Asset Liability Management, Central Liability Unit [Jul to Dec 2026]",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4388380348/",
+   "posted": "2026-12-25"
+  },
+  {
    "id": "live-ocbc-com-jobs-view-4472026362",
    "firm": "OCBC",
    "title": "Internship: Global Markets, Emerging Markets, Rates & NDF + Global Mkts SGD Rates [Jan – Jun 2027]",
@@ -565,25 +576,14 @@
    "posted": "2026-12-20"
   },
   {
-   "id": "live-ocbc-com-jobs-view-4472022536",
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Asset Liability Management/Portfolio Intelligence Unit [Jan – Jun 2027]",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4472022536/",
-   "posted": "2026-12-19"
-  },
-  {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494290453",
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494292282",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, OneInfra Investment (May – Aug/Dec 2027)",
    "sec": null,
    "tier": "M",
    "type": "Summer",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494290453/",
+   "url": "https://www.linkedin.com/jobs/view/4494292282/",
    "posted": "2026-12-21"
   },
   {
@@ -699,6 +699,17 @@
    "url": "https://www.linkedin.com/jobs/view/4496233079/",
    "posted": "2026-12-23",
    "logo": "logos/glencore.png"
+  },
+  {
+   "id": "live-ocbc-com-jobs-view-4472022536",
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Asset Liability Management/Portfolio Intelligence Unit [Jan – Jun 2027]",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4472022536/",
+   "posted": "2026-12-19"
   },
   {
    "id": "live-ocbc-com-jobs-view-4473213498",
@@ -951,7 +962,7 @@
    "title": "Sales Support Intern (Capital Markets)",
    "sec": "IB",
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4503045887/",
    "posted": "2026-12-16"
@@ -1267,17 +1278,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4455779423/",
    "posted": "2026-12-05"
-  },
-  {
-   "id": "live-allianz-global-investors-com-jobs-view-4491122373",
-   "firm": "Allianz Global Investors",
-   "title": "Intern, Private Equity Fund & Co-Investment AP",
-   "sec": "PE",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4491122373/",
-   "posted": "2026-11-25"
   },
   {
    "id": "live-blueorchard-finance-com-jobs-view-4496319945",
@@ -3025,6 +3025,17 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4491273914/",
    "posted": "2026-11-16"
+  },
+  {
+   "id": "live-allianz-global-investors-com-jobs-view-4491122373",
+   "firm": "Allianz Global Investors",
+   "title": "Private Equity Intern (Funds & Co-Investments)",
+   "sec": "PE",
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4491122373/",
+   "posted": "2026-11-17"
   },
   {
    "id": "live-eza-hill-ource-mcfandevent-search",
