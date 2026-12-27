@@ -1,28 +1,6 @@
 {
- "updated": "2026-12-27T12:05:32.425Z",
+ "updated": "2026-12-27T17:52:44.329Z",
  "roles": [
-  {
-   "id": "live-j-p-morgan-es-cx-1001-job-210794830",
-   "firm": "J.P. Morgan",
-   "title": "2027 Global Private Bank Advisor Program – Full Time Analyst – Singapore",
-   "sec": "IB",
-   "tier": "L",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210794830",
-   "posted": "2026-10-08"
-  },
-  {
-   "id": "live-j-p-morgan-es-cx-1001-job-210795711",
-   "firm": "J.P. Morgan",
-   "title": "2027 Global Private Bank Program – Full Time Analyst – Hong Kong",
-   "sec": "IB",
-   "tier": "L",
-   "type": "Graduate",
-   "loc": "Hong Kong",
-   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210795711",
-   "posted": "2026-10-08"
-  },
   {
    "id": "live-goldman-sachs--campushiring-job-188419",
    "firm": "Goldman Sachs",
@@ -564,6 +542,17 @@
    "posted": "2026-12-25"
   },
   {
+   "id": "live-ocbc-n-to-jun-2027-jr00013050",
+   "firm": "OCBC",
+   "title": "Internship: Global Transactional Banking Division, Global Transaction Banking Divisional Office, Client Solutions, Planning & Controls Services [Jan to Jun 2027]",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://ocbc.wd102.myworkdayjobs.com/External/job/OCBC-Singapore/Internship--Global-Transactional-Banking-Division--Global-Transaction-Banking-Divisional-Office--Client-Solutions--Planning---Controls-Services--Jan-to-Jun-2027-_JR00013050",
+   "posted": "2026-12-04"
+  },
+  {
    "id": "live-ocbc-com-jobs-view-4471595624",
    "firm": "OCBC",
    "title": "Internship: Global Markets, Market Connectivity/Global Markets Equities [Jan 2027 to Jun 2027]",
@@ -609,15 +598,38 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494290453",
+   "id": "live-digitalbridge-com-jobs-view-4455779423",
+   "firm": "DigitalBridge",
+   "title": "Private Equity Intern",
+   "sec": "PE",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4455779423/",
+   "posted": "2026-12-27"
+  },
+  {
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494292282",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, OneInfra Investment (May – Aug/Dec 2027)",
    "sec": null,
    "tier": "M",
    "type": "Summer",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494290453/",
+   "url": "https://www.linkedin.com/jobs/view/4494292282/",
    "posted": "2026-12-21"
+  },
+  {
+   "id": "live-income-insurance-hareandamp-src-sns-10000",
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Investment (Private Markets)",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001085?utm_medium=jobshare&src=SNS-10000",
+   "posted": "2026-12-03",
+   "logo": "logos/income-insurance.png"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494277956",
@@ -665,14 +677,14 @@
    "posted": "2026-12-21"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494299088",
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494284745",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, DC Investment (June – Dec 2027)",
    "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494299088/",
+   "url": "https://www.linkedin.com/jobs/view/4494284745/",
    "posted": "2026-12-21"
   },
   {
@@ -687,17 +699,6 @@
    "posted": "2026-12-21"
   },
   {
-   "id": "live-ocbc-com-jobs-view-4472026362",
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Emerging Markets, Rates & NDF + Global Mkts SGD Rates [Jan – Jun 2027]",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4472026362/",
-   "posted": "2026-12-20"
-  },
-  {
    "id": "live-ocbc-com-jobs-view-4472021685",
    "firm": "OCBC",
    "title": "Internship: Global Markets, Equities Derivatives [Jan – Jun 2027]",
@@ -709,18 +710,6 @@
    "posted": "2026-12-21"
   },
   {
-   "id": "live-exxonmobil-com-jobs-view-4470979656",
-   "firm": "ExxonMobil",
-   "title": "Internship – Trading Analyst (1H2027)",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4470979656/",
-   "posted": "2026-12-20",
-   "logo": "logos/exxonmobil.png"
-  },
-  {
    "id": "live-glencore-com-jobs-view-4496233079",
    "firm": "Glencore",
    "title": "Trading Analyst Intern (H1 2027)",
@@ -729,7 +718,7 @@
    "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4496233079/",
-   "posted": "2026-12-23",
+   "posted": "2026-12-27",
    "logo": "logos/glencore.png"
   },
   {
@@ -745,7 +734,7 @@
    "logo": "logos/brevan-howard.png"
   },
   {
-   "id": "live-pwc-com-jobs-view-4489563386",
+   "id": "live-pwc-singapore-com-jobs-view-4489563386",
    "firm": "PwC",
    "title": "Asset & Wealth Managed Services (AWMS) – Fund Office Support Services – Off-Cycle Internship",
    "sec": "PB",
@@ -767,7 +756,7 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "live-bnp-com-jobs-view-4489096164",
+   "id": "live-bnp-paribas-com-jobs-view-4489096164",
    "firm": "BNP",
    "title": "2027 APAC Graduate Programme – Transaction Banking – Singapore",
    "sec": null,
@@ -778,7 +767,7 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "live-kpmg-com-jobs-view-4456354978",
+   "id": "live-kpmg-singapore-com-jobs-view-4456354978",
    "firm": "KPMG",
    "title": "Deal Advisory, Corporate Finance – Valuations – Graduate Associate 2027",
    "sec": "IB",
@@ -787,6 +776,29 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4456354978/",
    "posted": "2026-12-26"
+  },
+  {
+   "id": "live-ocbc-com-jobs-view-4472026362",
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Emerging Markets, Rates & NDF + Global Mkts SGD Rates [Jan – Jun 2027]",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4472026362/",
+   "posted": "2026-12-20"
+  },
+  {
+   "id": "live-exxonmobil-com-jobs-view-4470979656",
+   "firm": "ExxonMobil",
+   "title": "Internship – Trading Analyst (1H2027)",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4470979656/",
+   "posted": "2026-12-20",
+   "logo": "logos/exxonmobil.png"
   },
   {
    "id": "live-ocbc-com-jobs-view-4472022536",
@@ -951,7 +963,7 @@
    "title": "Equity Investment Intern",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4486060983/",
    "posted": "2026-12-17"
@@ -973,7 +985,7 @@
    "title": "Intern – Wholesale Banking Internship Programme (WBIP) SG",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4501118270/",
    "posted": "2026-12-16"
@@ -1322,17 +1334,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4495804117/",
    "posted": "2026-11-27"
-  },
-  {
-   "id": "live-digitalbridge-com-jobs-view-4455779423",
-   "firm": "DigitalBridge",
-   "title": "Private Equity Intern",
-   "sec": "PE",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4455779423/",
-   "posted": "2026-12-05"
   },
   {
    "id": "live-blueorchard-finance-com-jobs-view-4496319945",
@@ -1847,17 +1848,6 @@
    "posted": "2026-12-11"
   },
   {
-   "id": "live-ocbc-n-to-jun-2027-jr00013050",
-   "firm": "OCBC",
-   "title": "Internship: Global Transactional Banking Division, Global Transaction Banking Divisional Office, Client Solutions, Planning & Controls Services [Jan to Jun 2027]",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://ocbc.wd102.myworkdayjobs.com/External/job/OCBC-Singapore/Internship--Global-Transactional-Banking-Division--Global-Transaction-Banking-Divisional-Office--Client-Solutions--Planning---Controls-Services--Jan-to-Jun-2027-_JR00013050",
-   "posted": "2026-12-04"
-  },
-  {
    "id": "live-apollo--intern-acs-asia-r255178",
    "firm": "Apollo",
    "title": "Intern, ACS Asia",
@@ -1948,18 +1938,6 @@
    "url": "https://english-stonex.icims.com/jobs/17390/job?mobile=false&width=1249&height=500&bga=true&needsRedirect=false&jan1offset=480&jun1offset=480",
    "posted": "2026-12-07",
    "logo": "logos/stonex.png"
-  },
-  {
-   "id": "live-income-insurance-hareandamp-src-sns-10000",
-   "firm": "Income Insurance",
-   "title": "Summer Internship 2027 – Investment (Private Markets)",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001085?utm_medium=jobshare&src=SNS-10000",
-   "posted": "2026-12-03",
-   "logo": "logos/income-insurance.png"
   },
   {
    "id": "live-uob-n-jan-june-2027-jr102814",
@@ -2822,18 +2800,6 @@
    "posted": "2026-12-19"
   },
   {
-   "id": "live-evolution-data-centres-ource-mcfandevent-search",
-   "firm": "Evolution Data Centres",
-   "title": "Analyst, Investment & Strategy",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/analyst-investment-strategy-evolution-dc-capital-d6500e97b6107413d275eed2bc535583?source=MCF&event=Search",
-   "posted": "2026-12-04",
-   "logo": "logos/evolution-data-centres.png"
-  },
-  {
    "id": "live-gic-com-jobs-view-4430220267",
    "firm": "GIC",
    "title": "Investment Associate",
@@ -2926,16 +2892,16 @@
    "logo": "logos/euclid-transactional.png"
   },
   {
-   "id": "live-british-international-investment-ource-mcfandevent-search",
-   "firm": "British International Investment",
-   "title": "Investment Associate",
+   "id": "live-evolution-data-centres-ource-mcfandevent-search",
+   "firm": "Evolution Data Centres",
+   "title": "Analyst, Investment & Strategy",
    "sec": null,
    "tier": "M",
    "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/investment-associate-infrastructure-climate-south-asia-british-international-investment-2a226b1396b3b2cf3b2d5e7ad2ebac45?source=MCF&event=Search",
-   "posted": "2026-11-24",
-   "logo": "logos/british-international-investment.png"
+   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/analyst-investment-strategy-evolution-dc-capital-d6500e97b6107413d275eed2bc535583?source=MCF&event=Search",
+   "posted": "2026-12-04",
+   "logo": "logos/evolution-data-centres.png"
   },
   {
    "id": "live-digitalbridge-com-jobs-view-4487074870",
@@ -3025,6 +2991,18 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4494092661/",
    "posted": "2026-11-24"
+  },
+  {
+   "id": "live-british-international-investment-ource-mcfandevent-search",
+   "firm": "British International Investment",
+   "title": "Investment Associate",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/investment-associate-infrastructure-climate-south-asia-british-international-investment-2a226b1396b3b2cf3b2d5e7ad2ebac45?source=MCF&event=Search",
+   "posted": "2026-11-24",
+   "logo": "logos/british-international-investment.png"
   },
   {
    "id": "live-vertex-holdings-com-jobs-view-4490255559",
@@ -3162,28 +3140,6 @@
    "logo": "logos/hongkong-land.png"
   },
   {
-   "id": "live-digitalbridge-mcfandevent-suggestedjob",
-   "firm": "DigitalBridge",
-   "title": "Investment Associate",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/associate-digitalbridge-apac-2556ecb204fb6fb7b11e0059a2d616a1?source=MCF&event=SuggestedJob",
-   "posted": "2026-11-04"
-  },
-  {
-   "id": "live-general-atlantic-com-jobs-view-4468165713",
-   "firm": "General Atlantic",
-   "title": "Investment Analyst",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4468165713/",
-   "posted": "2026-11-05"
-  },
-  {
    "id": "live-koru-partners-ource-mcfandevent-search",
    "firm": "Koru Partners",
    "title": "Investment Analyst",
@@ -3252,18 +3208,6 @@
    "posted": "2026-11-10"
   },
   {
-   "id": "live-blueorchard-com-jobs-view-4486151308",
-   "firm": "BlueOrchard",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4486151308/",
-   "posted": "2026-11-02",
-   "logo": "logos/blueorchard.png"
-  },
-  {
    "id": "live-banyan-group-com-jobs-view-4484633777",
    "firm": "Banyan Group",
    "title": "Analyst",
@@ -3298,6 +3242,28 @@
    "url": "https://www.linkedin.com/jobs/view/4486051833/",
    "posted": "2026-11-04",
    "logo": "logos/cambridge-associates.png"
+  },
+  {
+   "id": "live-digitalbridge-mcfandevent-suggestedjob",
+   "firm": "DigitalBridge",
+   "title": "Investment Associate",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/associate-digitalbridge-apac-2556ecb204fb6fb7b11e0059a2d616a1?source=MCF&event=SuggestedJob",
+   "posted": "2026-11-04"
+  },
+  {
+   "id": "live-general-atlantic-com-jobs-view-4468165713",
+   "firm": "General Atlantic",
+   "title": "Investment Analyst",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4468165713/",
+   "posted": "2026-11-05"
   }
  ]
 }
