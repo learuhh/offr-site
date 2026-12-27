@@ -1,7 +1,9 @@
 {
- "updated": "2026-12-26T12:07:06.756Z",
- "slot": "2026-12-26 evening",
+ "updated": "2026-12-27T04:05:03.899Z",
+ "slot": "2026-12-27 noon",
  "ids": [
+  "live-j-p-morgan-es-cx-1001-job-210794830",
+  "live-j-p-morgan-es-cx-1001-job-210795711",
   "live-goldman-sachs--campushiring-job-188419",
   "live-goldman-sachs--campushiring-job-182745",
   "live-efg-n-sites-cx-1001-job-6624",
@@ -19,7 +21,7 @@
   "live-point72-943002-gh-jid-8932943002",
   "live-point72-966002-gh-jid-8878966002",
   "live-point72-750002-gh-jid-8899750002",
-  "live-point72-287002-gh-jid-8999287002",
+  "live-point72-284002-gh-jid-8999284002",
   "live-optiver-349002-gh-jid-8699349002",
   "live-flow-traders-flowtraders-jobs-8102618",
   "live-jump-trading-om-hr-job-gh-jid-8027938",
@@ -47,13 +49,15 @@
   "live-abaxx-singapore-d1ce51759a32cab63cf4ce91",
   "live-barclays-bank-plc-1c8b4cb2b72c13aaf02137e8",
   "live-bank-of-america-com-jobs-view-4497183182",
+  "live-deutsche-bank-com-jobs-view-4473933311",
   "live-maybank-investment-banking-group-com-jobs-view-4493818017",
   "live-ocbc-com-jobs-view-4490316117",
   "live-ocbc-n-to-jun-2027-jr00013050",
+  "live-ocbc-com-jobs-view-4471595624",
   "live-singtel-com-jobs-view-4505911558",
+  "live-ocbc-com-jobs-view-4471597501",
   "live-ocbc-com-jobs-view-4388380348",
-  "live-ocbc-com-jobs-view-4472026362",
-  "live-keppel-fund-management-and-investment-com-jobs-view-4494292282",
+  "live-keppel-fund-management-and-investment-com-jobs-view-4494290453",
   "live-income-insurance-hareandamp-src-sns-10000",
   "live-keppel-fund-management-and-investment-com-jobs-view-4494277956",
   "live-keppel-fund-management-and-investment-com-jobs-view-4442846073",
@@ -61,14 +65,17 @@
   "live-keppel-fund-management-and-investment-com-jobs-view-4494290465",
   "live-keppel-fund-management-and-investment-com-jobs-view-4494299088",
   "live-keppel-fund-management-and-investment-com-jobs-view-4494298108",
+  "live-ocbc-com-jobs-view-4472026362",
   "live-ocbc-com-jobs-view-4472021685",
   "live-exxonmobil-com-jobs-view-4470979656",
   "live-glencore-com-jobs-view-4496233079",
-  "live-ocbc-com-jobs-view-4472022536",
+  "live-brevan-howard-com-jobs-view-4465641253",
+  "live-pwc-singapore-com-jobs-view-4489563386",
   "live-ocbc-com-jobs-view-4473213498",
+  "live-bnp-paribas-com-jobs-view-4489096164",
+  "live-kpmg-singapore-com-jobs-view-4456354978",
+  "live-ocbc-com-jobs-view-4472022536",
   "live-ey-com-jobs-view-4503646645",
-  "live-bnp-com-jobs-view-4489096164",
-  "live-kpmg-com-jobs-view-4456354978",
   "live-seatrium-com-jobs-view-4497268083",
   "live-citi-com-jobs-view-4486926298",
   "live-citi-com-jobs-view-4486916648",
@@ -112,14 +119,12 @@
   "live-ocbc-com-jobs-view-4467979597",
   "live-cimb-com-jobs-view-4490188431",
   "live-maybank-investment-banking-group-com-jobs-view-4495478032",
-  "live-deutsche-bank-com-jobs-view-4473933311",
   "live-pwc-com-jobs-view-4497791867",
   "live-pwc-com-jobs-view-4497798584",
   "live-sun-venture-com-jobs-view-4495804117",
   "live-digitalbridge-com-jobs-view-4455779423",
   "live-blueorchard-finance-com-jobs-view-4496319945",
   "live-hl-bank-com-jobs-view-4488927565",
-  "live-maybank-com-jobs-view-4494983733",
   "live-indosuez-wealth-management-com-jobs-view-4497128514",
   "live-natixis-com-jobs-view-4495079800",
   "live-partners-group-com-jobs-view-4488310273",
@@ -289,6 +294,14 @@
   "live-cambridge-associates-com-jobs-view-4486051833"
  ],
  "board": [
+  {
+   "firm": "J.P. Morgan",
+   "title": "2027 Global Private Bank Advisor Program – Full Time Analyst – Singapore"
+  },
+  {
+   "firm": "J.P. Morgan",
+   "title": "2027 Global Private Bank Program – Full Time Analyst – Hong Kong"
+  },
   {
    "firm": "Goldman Sachs",
    "title": "Operations – New Analyst"
@@ -470,6 +483,10 @@
    "title": "Global Investment Banking Summer Analyst – 2027 – Singapore"
   },
   {
+   "firm": "Deutsche Bank",
+   "title": "Investment Banking Intern – YTP Program"
+  },
+  {
    "firm": "Maybank Investment Banking Group",
    "title": "Intern – Credit Share Financing Support (6 Months)"
   },
@@ -482,16 +499,20 @@
    "title": "Internship: Global Transactional Banking Division, Global Transaction Banking Divisional Office, Client Solutions, Planning & Controls Services [Jan to Jun 2027]"
   },
   {
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Market Connectivity/Global Markets Equities [Jan 2027 to Jun 2027]"
+  },
+  {
    "firm": "Singtel",
    "title": "Investment & Strategy Intern"
   },
   {
    "firm": "OCBC",
-   "title": "Internship: Global Markets, Asset Liability Management, Central Liability Unit [Jul to Dec 2026]"
+   "title": "Internship: Global Markets, GM Equities, Futures and Derivatives Business Development [Jan 2027 to Jun 2027]"
   },
   {
    "firm": "OCBC",
-   "title": "Internship: Global Markets, Emerging Markets, Rates & NDF + Global Mkts SGD Rates [Jan – Jun 2027]"
+   "title": "Internship: Global Markets, Asset Liability Management, Central Liability Unit [Jul to Dec 2026]"
   },
   {
    "firm": "Keppel (Fund Management & Investment)",
@@ -527,6 +548,10 @@
   },
   {
    "firm": "OCBC",
+   "title": "Internship: Global Markets, Emerging Markets, Rates & NDF + Global Mkts SGD Rates [Jan – Jun 2027]"
+  },
+  {
+   "firm": "OCBC",
    "title": "Internship: Global Markets, Equities Derivatives [Jan – Jun 2027]"
   },
   {
@@ -538,16 +563,16 @@
    "title": "Trading Analyst Intern (H1 2027)"
   },
   {
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Asset Liability Management/Portfolio Intelligence Unit [Jan – Jun 2027]"
+   "firm": "Brevan Howard",
+   "title": "2027 Summer Internship Program – Trading, Singapore"
+  },
+  {
+   "firm": "PwC",
+   "title": "Asset & Wealth Managed Services (AWMS) – Fund Office Support Services – Off-Cycle Internship"
   },
   {
    "firm": "OCBC",
    "title": "Internship: Global Markets, Equities – Digital Platforms [Jan 2027 to Jun 2027]"
-  },
-  {
-   "firm": "EY",
-   "title": "Intern – Technology Consulting (Financial Services), Wealth & Asset Management (Jan – Jun 2027)"
   },
   {
    "firm": "BNP",
@@ -556,6 +581,14 @@
   {
    "firm": "KPMG",
    "title": "Deal Advisory, Corporate Finance – Valuations – Graduate Associate 2027"
+  },
+  {
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Asset Liability Management/Portfolio Intelligence Unit [Jan – Jun 2027]"
+  },
+  {
+   "firm": "EY",
+   "title": "Intern – Technology Consulting (Financial Services), Wealth & Asset Management (Jan – Jun 2027)"
   },
   {
    "firm": "Seatrium",
@@ -730,10 +763,6 @@
    "title": "Investment Banking & Advisory (Real Estate, Consumer & Retail, Logistics Sector) Intern"
   },
   {
-   "firm": "Deutsche Bank",
-   "title": "Investment Banking Intern – YTP Program"
-  },
-  {
    "firm": "PwC",
    "title": "Deals – Strategic Capital Solutions Off-Cycle Internship (Jul – Dec 27)"
   },
@@ -756,10 +785,6 @@
   {
    "firm": "HL Bank",
    "title": "Intern – Global Markets (Structured Solutions)"
-  },
-  {
-   "firm": "Maybank",
-   "title": "Intern, Wealth Advisory Excellence"
   },
   {
    "firm": "Indosuez Wealth Management",
@@ -1433,11 +1458,6 @@
  "sent": [
   {
    "firm": "OCBC",
-   "title": "Internship: Global Markets, Equities – Digital Platforms [Jan 2027 to Jun 2027]",
-   "day": "2026-12-25"
-  },
-  {
-   "firm": "OCBC",
    "title": "Internship: Global Markets, Asset Liability Management, Central Liability Unit [Jul to Dec 2026]",
    "day": "2026-12-26"
   },
@@ -1445,6 +1465,26 @@
    "firm": "KPMG",
    "title": "Deal Advisory, Corporate Finance – Valuations – Graduate Associate 2027",
    "day": "2026-12-26"
+  },
+  {
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Market Connectivity/Global Markets Equities [Jan 2027 to Jun 2027]",
+   "day": "2026-12-27"
+  },
+  {
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, GM Equities, Futures and Derivatives Business Development [Jan 2027 to Jun 2027]",
+   "day": "2026-12-27"
+  },
+  {
+   "firm": "Brevan Howard",
+   "title": "2027 Summer Internship Program – Trading, Singapore",
+   "day": "2026-12-27"
+  },
+  {
+   "firm": "PwC",
+   "title": "Asset & Wealth Managed Services (AWMS) – Fund Office Support Services – Off-Cycle Internship",
+   "day": "2026-12-27"
   }
  ]
 }
