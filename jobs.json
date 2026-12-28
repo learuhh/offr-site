@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T03:56:17.607Z",
+ "updated": "2026-12-28T12:11:27.190Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -213,14 +213,14 @@
    "posted": "2026-11-06"
   },
   {
-   "id": "live-point72-287002-gh-jid-8999287002",
+   "id": "live-point72-284002-gh-jid-8999284002",
    "firm": "Point72",
    "title": "Quantitative Researcher Intern",
    "sec": "ER",
    "tier": "L",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://boards.greenhouse.io/point72/jobs/8999287002?gh_jid=8999287002",
+   "type": "Summer",
+   "loc": "Hong Kong",
+   "url": "https://boards.greenhouse.io/point72/jobs/8999284002?gh_jid=8999284002",
    "posted": "2026-12-24"
   },
   {
@@ -631,14 +631,14 @@
    "posted": "2026-12-27"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494297103",
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494292282",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, OneInfra Investment (May – Aug/Dec 2027)",
    "sec": null,
    "tier": "M",
    "type": "Summer",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494297103/",
+   "url": "https://www.linkedin.com/jobs/view/4494292282/",
    "posted": "2026-12-21"
   },
   {
@@ -665,15 +665,15 @@
    "posted": "2026-12-21"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494285739",
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4442846073",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, RE Investment (June – Dec 2027)",
    "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4494285739/",
-   "posted": "2026-12-21"
+   "url": "https://www.linkedin.com/jobs/view/4442846073/",
+   "posted": "2026-12-25"
   },
   {
    "id": "live-pimco-com-jobs-view-4460983379",
@@ -1018,7 +1018,7 @@
    "title": "Intern – Wholesale Banking Internship Programme (WBIP) SG",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4501118270/",
    "posted": "2026-12-16"
@@ -1427,17 +1427,6 @@
    "logo": "logos/capitaland.png"
   },
   {
-   "id": "live-luca-sgp-com-jobs-view-4457915651",
-   "firm": "LUCA SGP",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4457915651/",
-   "posted": "2026-12-05"
-  },
-  {
    "id": "live-caisse-de-d-p-t-et-placement-du-qu-bec-cdpq-com-jobs-view-4469761032",
    "firm": "Caisse de dépôt et placement du Québec (CDPQ)",
    "title": "Investment Intern",
@@ -1646,19 +1635,6 @@
    "url": "https://ing.wd3.myworkdayjobs.com/ICSGBLCOR/job/Singapore/Intern--Acquisition-Finance_REQ-10120673-2",
    "posted": "2026-12-11",
    "logo": "logos/ing.png"
-  },
-  {
-   "id": "live-munich-re-job-x-x-3342-47675916608",
-   "firm": "Munich Re",
-   "title": "Graduate Trainee",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://careers.munichre.com/en/job/x/x/3342/47675916608",
-   "domain": "munichre.com",
-   "posted": "2026-12-13",
-   "logo": "logos/munich-re.png"
   },
   {
    "id": "live-norges-bank-nandamp-link-source-id-0",
@@ -2648,17 +2624,6 @@
    "posted": "2026-11-23"
   },
   {
-   "id": "live-australasian-property-group-com-jobs-view-4504555148",
-   "firm": "AustralAsian Property Group",
-   "title": "Investment Analyst",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4504555148/",
-   "posted": "2026-12-21"
-  },
-  {
    "id": "live-citic-clsa-com-jobs-view-4493715954",
    "firm": "CLSA",
    "title": "Investment Analyst/Associate",
@@ -2705,16 +2670,16 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "live-hexa-renewables-ource-mcfandevent-search",
-   "firm": "HEXA Renewables",
-   "title": "Investment Associate",
+   "id": "live-howden-com-jobs-view-4505546277",
+   "firm": "Howden",
+   "title": "Mergers and Acquisitions Intern",
    "sec": null,
    "tier": "M",
-   "type": "Graduate",
+   "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/investment-associate-hexa-renewables-asia-advisory-e48466f1da46929f4778e8d743d3ad22?source=MCF&event=Search",
-   "posted": "2026-12-11",
-   "logo": "logos/hexa-renewables.png"
+   "url": "https://www.linkedin.com/jobs/view/4505546277/",
+   "posted": "2026-12-28",
+   "logo": "logos/howden.png"
   },
   {
    "id": "live-saison-international-com-jobs-view-4491487061",
@@ -2799,6 +2764,17 @@
    "posted": "2026-12-19"
   },
   {
+   "id": "live-australasian-property-group-com-jobs-view-4504555148",
+   "firm": "AustralAsian Property Group",
+   "title": "Investment Analyst",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4504555148/",
+   "posted": "2026-12-21"
+  },
+  {
    "id": "live-gic-com-jobs-view-4430220267",
    "firm": "GIC",
    "title": "Investment Associate",
@@ -2808,6 +2784,17 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4430220267/",
    "posted": "2026-12-04"
+  },
+  {
+   "id": "live-luca-sgp-com-jobs-view-4457915651",
+   "firm": "LUCA SGP",
+   "title": "Investment Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4457915651/",
+   "posted": "2026-12-05"
   },
   {
    "id": "live-berge-bulk-com-jobs-view-4498057908",
@@ -2856,6 +2843,18 @@
    "logo": "logos/goldman-sachs-asset-management.png"
   },
   {
+   "id": "live-hexa-renewables-ource-mcfandevent-search",
+   "firm": "HEXA Renewables",
+   "title": "Investment Associate",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/investment-associate-hexa-renewables-asia-advisory-e48466f1da46929f4778e8d743d3ad22?source=MCF&event=Search",
+   "posted": "2026-12-11",
+   "logo": "logos/hexa-renewables.png"
+  },
+  {
    "id": "live-genzero-com-jobs-view-4496719124",
    "firm": "GenZero",
    "title": "Investment Associate",
@@ -2901,17 +2900,6 @@
    "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/analyst-investment-strategy-evolution-dc-capital-d6500e97b6107413d275eed2bc535583?source=MCF&event=Search",
    "posted": "2026-12-04",
    "logo": "logos/evolution-data-centres.png"
-  },
-  {
-   "id": "live-digitalbridge-com-jobs-view-4487074870",
-   "firm": "DigitalBridge",
-   "title": "Investor Relations Analyst",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4487074870/",
-   "posted": "2026-11-25"
   },
   {
    "id": "live-insignia-ventures-partners-insignia-vc-position-103",
@@ -3024,6 +3012,17 @@
    "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/investment-associate-infrastructure-climate-south-asia-british-international-investment-2a226b1396b3b2cf3b2d5e7ad2ebac45?source=MCF&event=Search",
    "posted": "2026-11-24",
    "logo": "logos/british-international-investment.png"
+  },
+  {
+   "id": "live-digitalbridge-com-jobs-view-4487074870",
+   "firm": "DigitalBridge",
+   "title": "Investor Relations Analyst",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4487074870/",
+   "posted": "2026-11-25"
   },
   {
    "id": "live-vertex-holdings-com-jobs-view-4490255559",
