@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T12:11:27.190Z",
+ "updated": "2026-12-28T12:36:06.472Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -564,17 +564,6 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "live-ocbc-n-to-jun-2027-jr00013050",
-   "firm": "OCBC",
-   "title": "Internship: Global Transactional Banking Division, Global Transaction Banking Divisional Office, Client Solutions, Planning & Controls Services [Jan to Jun 2027]",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://ocbc.wd102.myworkdayjobs.com/External/job/OCBC-Singapore/Internship--Global-Transactional-Banking-Division--Global-Transaction-Banking-Divisional-Office--Client-Solutions--Planning---Controls-Services--Jan-to-Jun-2027-_JR00013050",
-   "posted": "2026-12-04"
-  },
-  {
    "id": "live-ocbc-com-jobs-view-4471595624",
    "firm": "OCBC",
    "title": "Internship: Global Markets, Market Connectivity/Global Markets Equities [Jan 2027 to Jun 2027]",
@@ -625,7 +614,7 @@
    "title": "Private Equity Intern",
    "sec": "PE",
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4455779423/",
    "posted": "2026-12-27"
@@ -640,18 +629,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4494292282/",
    "posted": "2026-12-21"
-  },
-  {
-   "id": "live-income-insurance-hareandamp-src-sns-10000",
-   "firm": "Income Insurance",
-   "title": "Summer Internship 2027 – Investment (Private Markets)",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001085?utm_medium=jobshare&src=SNS-10000",
-   "posted": "2026-12-03",
-   "logo": "logos/income-insurance.png"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494277956",
@@ -756,7 +733,7 @@
    "logo": "logos/brevan-howard.png"
   },
   {
-   "id": "live-pwc-singapore-com-jobs-view-4489563386",
+   "id": "live-pwc-com-jobs-view-4489563386",
    "firm": "PwC",
    "title": "Asset & Wealth Managed Services (AWMS) – Fund Office Support Services – Off-Cycle Internship",
    "sec": "PB",
@@ -778,7 +755,7 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "live-bnp-paribas-com-jobs-view-4489096164",
+   "id": "live-bnp-com-jobs-view-4489096164",
    "firm": "BNP",
    "title": "2027 APAC Graduate Programme – Transaction Banking – Singapore",
    "sec": null,
@@ -789,7 +766,7 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "live-kpmg-singapore-com-jobs-view-4456354978",
+   "id": "live-kpmg-com-jobs-view-4456354978",
    "firm": "KPMG",
    "title": "Deal Advisory, Corporate Finance – Valuations – Graduate Associate 2027",
    "sec": "IB",
@@ -800,7 +777,7 @@
    "posted": "2026-12-26"
   },
   {
-   "id": "live-kpmg-singapore-com-jobs-view-4456358957",
+   "id": "live-kpmg-com-jobs-view-4456358957",
    "firm": "KPMG",
    "title": "Deal Advisory, Corporate Finance – Merger & Acquisitions – Graduate Associate 2027",
    "sec": "IB",
@@ -827,7 +804,7 @@
    "title": "Internship – Trading Analyst (1H2027)",
    "sec": "ST",
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4470979656/",
    "posted": "2026-12-20",
@@ -996,7 +973,7 @@
    "title": "Equity Investment Intern",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4486060983/",
    "posted": "2026-12-17"
@@ -1018,7 +995,7 @@
    "title": "Intern – Wholesale Banking Internship Programme (WBIP) SG",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4501118270/",
    "posted": "2026-12-16"
@@ -1473,6 +1450,17 @@
    "logo": "logos/st-telemedia-global-data-centres-stt-gdc.png"
   },
   {
+   "id": "live-luca-sgp-com-jobs-view-4457915651",
+   "firm": "LUCA SGP",
+   "title": "Investment Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4457915651/",
+   "posted": "2026-12-05"
+  },
+  {
    "id": "live-j-p-morgan-es-cx-1001-job-210816159",
    "firm": "J.P. Morgan",
    "title": "Future and Options Operations – Analyst",
@@ -1823,6 +1811,17 @@
    "posted": "2026-12-11"
   },
   {
+   "id": "live-ocbc-n-to-jun-2027-jr00013050",
+   "firm": "OCBC",
+   "title": "Internship: Global Transactional Banking Division, Global Transaction Banking Divisional Office, Client Solutions, Planning & Controls Services [Jan to Jun 2027]",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://ocbc.wd102.myworkdayjobs.com/External/job/OCBC-Singapore/Internship--Global-Transactional-Banking-Division--Global-Transaction-Banking-Divisional-Office--Client-Solutions--Planning---Controls-Services--Jan-to-Jun-2027-_JR00013050",
+   "posted": "2026-12-04"
+  },
+  {
    "id": "live-apollo--intern-acs-asia-r255178",
    "firm": "Apollo",
    "title": "Intern, ACS Asia",
@@ -1913,6 +1912,18 @@
    "url": "https://english-stonex.icims.com/jobs/17390/job?mobile=false&width=1249&height=500&bga=true&needsRedirect=false&jan1offset=480&jun1offset=480",
    "posted": "2026-12-07",
    "logo": "logos/stonex.png"
+  },
+  {
+   "id": "live-income-insurance-hareandamp-src-sns-10000",
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Investment (Private Markets)",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001085?utm_medium=jobshare&src=SNS-10000",
+   "posted": "2026-12-03",
+   "logo": "logos/income-insurance.png"
   },
   {
    "id": "live-uob-n-jan-june-2027-jr102814",
@@ -2784,17 +2795,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4430220267/",
    "posted": "2026-12-04"
-  },
-  {
-   "id": "live-luca-sgp-com-jobs-view-4457915651",
-   "firm": "LUCA SGP",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4457915651/",
-   "posted": "2026-12-05"
   },
   {
    "id": "live-berge-bulk-com-jobs-view-4498057908",
