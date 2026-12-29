@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:11:59.568Z",
+ "updated": "2026-12-29T19:42:22.999Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -757,6 +757,17 @@
    "logo": "logos/natixis-corporate-and-investment-banking.png"
   },
   {
+   "id": "live-cimb-singapore-com-jobs-view-4490188431",
+   "firm": "CIMB",
+   "title": "Intern, Consumer Banking SG",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4490188431/",
+   "posted": "2026-12-29"
+  },
+  {
    "id": "live-uob-rn-mar-sep-2027-jr104446",
    "firm": "UOB",
    "title": "Private Banking Intern (Mar – Sep 2027)",
@@ -779,14 +790,14 @@
    "posted": "2026-12-26"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4445460020",
-   "firm": "Keppel (Fund Management & Investment)",
-   "title": "Intern, Investor Relations and Sustainability (Jan – May 2027)",
-   "sec": null,
+   "id": "live-ocbc-com-jobs-view-4388380348",
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Asset Liability Management, Central Liability Unit [Jul to Dec 2026]",
+   "sec": "ST",
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4445460020/",
+   "url": "https://www.linkedin.com/jobs/view/4388380348/",
    "posted": "2026-12-25"
   },
   {
@@ -801,7 +812,18 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "live-kpmg-singapore-com-jobs-view-4456354978",
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4445460020",
+   "firm": "Keppel (Fund Management & Investment)",
+   "title": "Intern, Investor Relations and Sustainability (Jan – May 2027)",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4445460020/",
+   "posted": "2026-12-25"
+  },
+  {
+   "id": "live-kpmg-com-jobs-view-4456354978",
    "firm": "KPMG",
    "title": "Deal Advisory, Corporate Finance – Valuations – Graduate Associate 2027",
    "sec": "IB",
@@ -844,17 +866,6 @@
    "url": "https://www.linkedin.com/jobs/view/4505911558/",
    "posted": "2026-12-23",
    "logo": "logos/singtel.png"
-  },
-  {
-   "id": "live-ocbc-com-jobs-view-4388380348",
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Asset Liability Management, Central Liability Unit [Jul to Dec 2026]",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4388380348/",
-   "posted": "2026-12-25"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4494277956",
@@ -1097,7 +1108,7 @@
    "title": "Equity Investment Intern",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4486060983/",
    "posted": "2026-12-17"
@@ -1415,17 +1426,6 @@
    "posted": "2026-12-11"
   },
   {
-   "id": "live-cimb-com-jobs-view-4490188431",
-   "firm": "CIMB",
-   "title": "Intern, Consumer Banking SG",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4490188431/",
-   "posted": "2026-12-08"
-  },
-  {
    "id": "live-maybank-investment-banking-group-com-jobs-view-4495478032",
    "firm": "Maybank Investment Banking Group",
    "title": "Investment Banking & Advisory (Real Estate, Consumer & Retail, Logistics Sector) Intern",
@@ -1540,32 +1540,6 @@
    "posted": "2026-12-10"
   },
   {
-   "id": "live-guarantco-job-investment-analyst-3",
-   "firm": "GuarantCo",
-   "title": "Investment Analyst",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://pidg.org/job/investment-analyst-3/",
-   "domain": "pidg.org",
-   "posted": "2026-12-22",
-   "logo": "logos/guarantco.png"
-  },
-  {
-   "id": "live-thermo-fisher-yst-corporate-fp-a-apmea",
-   "firm": "Thermo Fisher",
-   "title": "Finance Analyst, Corporate FP&A ( APMEA )",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://jobs.thermofisher.com/global/en/job/TFSCGLOBALR01379977EXTERNALENGLOBAL/Finance-Analyst-Corporate-FP-A-APMEA",
-   "domain": "thermofisher.com",
-   "posted": "2026-12-29",
-   "logo": "logos/thermo-fisher.png"
-  },
-  {
    "id": "live-dbs-surance-services-wd92120",
    "firm": "DBS",
    "title": "2027 Management Associate Programme – PB003 Wealth Planning Family Office Insurance Services",
@@ -1661,17 +1635,40 @@
    "logo": "logos/howden.png"
   },
   {
-   "id": "live-norges-bank-nandamp-link-source-id-0",
-   "firm": "Norges Bank",
-   "title": "Associate Trader, Securities Lending",
-   "sec": "ST",
+   "id": "live-goldman-lateralhiring-job-191951",
+   "firm": "Goldman",
+   "title": "Asset & Wealth Management, Wealth Management Operations – Trade Management and Settlement, Analyst, Singapore",
+   "sec": "PB",
    "tier": "M",
    "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://398280.webcruiter.no/Main/Recruit/Public/5224277110?language=en&link_source_id=0",
-   "domain": "398280.webcruiter.no",
-   "posted": "2026-12-15",
-   "logo": "logos/norges-bank.png"
+   "url": "https://hdpc.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/LateralHiring/job/191951",
+   "posted": "2026-12-29",
+   "logo": "logos/goldman.png"
+  },
+  {
+   "id": "live-allianz-ry-level-fixed-income-ap",
+   "firm": "Allianz",
+   "title": "Portfolio Assistant (Graduate Entry Level) – Fixed Income AP",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://careers.allianz.com/global/en/job/AISAIPGB112616EXTERNALENGLOBAL/Portfolio-Assistant-Graduate-entry-level-Fixed-Income-AP",
+   "domain": "allianz.com",
+   "posted": "2026-12-29",
+   "logo": "logos/allianz.png"
+  },
+  {
+   "id": "live-j-p-morgan-es-cx-1001-job-210820259",
+   "firm": "J.P. Morgan",
+   "title": "International Private Bank, Investor Analyst for China Market, Based in Singapore",
+   "sec": "PB",
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210820259",
+   "posted": "2026-12-29"
   },
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210816159",
@@ -1754,63 +1751,30 @@
    "posted": "2026-12-17"
   },
   {
-   "id": "live-manulife-intern-corporate-finance",
-   "firm": "Manulife",
-   "title": "Summer Internship : Intern, Corporate Finance",
-   "sec": "IB",
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://careers.manulife.com/global/en/job/MFZMFIUSJR26120636EXTERNALENGLOBAL/Summer-Internship-Intern-Corporate-Finance",
-   "domain": "manulife.com",
-   "posted": "2026-12-11",
-   "logo": "logos/manulife.png"
-  },
-  {
-   "id": "live-pwc-o-december-2027-779262wd",
-   "firm": "PwC",
-   "title": "Consulting – Financial Crime Off Cycle Internship (July to December 2027)",
+   "id": "live-guarantco-job-investment-analyst-3",
+   "firm": "GuarantCo",
+   "title": "Investment Analyst",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Consulting---Financial-Crime-Off-Cycle-Internship--July-to-December-2027-_779262WD",
-   "posted": "2026-12-11"
+   "url": "https://pidg.org/job/investment-analyst-3/",
+   "domain": "pidg.org",
+   "posted": "2026-12-22",
+   "logo": "logos/guarantco.png"
   },
   {
-   "id": "live-pwc-ay-to-july-2027-779260wd",
-   "firm": "PwC",
-   "title": "Consulting – Financial Crime Mid Year Internship (May to July 2027)",
+   "id": "live-thermo-fisher-yst-corporate-fp-a-apmea",
+   "firm": "Thermo Fisher",
+   "title": "Finance Analyst, Corporate FP&A ( APMEA )",
    "sec": null,
    "tier": "M",
-   "type": "Summer",
+   "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Consulting---Financial-Crime-Mid-Year-Internship--May-to-July-2027-_779260WD",
-   "posted": "2026-12-11"
-  },
-  {
-   "id": "live-income-insurance-tes-cx-2001-job-23001081",
-   "firm": "Income Insurance",
-   "title": "Summer Internship 2027 – Risk Governance & Operational Risk",
-   "sec": null,
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001081",
-   "posted": "2026-12-11",
-   "logo": "logos/income-insurance.png"
-  },
-  {
-   "id": "live-income-insurance-tes-cx-2001-job-23001080",
-   "firm": "Income Insurance",
-   "title": "Summer Internship 2027 – Compliance",
-   "sec": null,
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001080",
-   "posted": "2026-12-11",
-   "logo": "logos/income-insurance.png"
+   "url": "https://jobs.thermofisher.com/global/en/job/TFSCGLOBALR01379977EXTERNALENGLOBAL/Finance-Analyst-Corporate-FP-A-APMEA",
+   "domain": "thermofisher.com",
+   "posted": "2026-12-29",
+   "logo": "logos/thermo-fisher.png"
   },
   {
    "id": "live-pinebridge-ern-fixed-income-r-02128",
@@ -1871,15 +1835,17 @@
    "posted": "2026-12-11"
   },
   {
-   "id": "live-amex--sites-cx-1-job-26017298",
-   "firm": "Amex",
-   "title": "Data Science Intern",
-   "sec": null,
+   "id": "live-norges-bank-nandamp-link-source-id-0",
+   "firm": "Norges Bank",
+   "title": "Associate Trader, Securities Lending",
+   "sec": "ST",
    "tier": "M",
-   "type": "Internship",
+   "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26017298",
-   "posted": "2026-12-08"
+   "url": "https://398280.webcruiter.no/Main/Recruit/Public/5224277110?language=en&link_source_id=0",
+   "domain": "398280.webcruiter.no",
+   "posted": "2026-12-15",
+   "logo": "logos/norges-bank.png"
   },
   {
    "id": "live-mufg-uate-trainee-10080776-wd",
@@ -2009,27 +1975,63 @@
    "logo": "logos/schneider-electric.png"
   },
   {
-   "id": "live-deutsche-bank-p-professional-job-75605",
-   "firm": "Deutsche Bank",
-   "title": "2027 DWS Graduate Program (P.A.C.E.) – Client Coverage Division – Singapore",
-   "sec": null,
+   "id": "live-manulife-intern-corporate-finance",
+   "firm": "Manulife",
+   "title": "Summer Internship : Intern, Corporate Finance",
+   "sec": "IB",
    "tier": "M",
-   "type": "Graduate",
+   "type": "Summer",
    "loc": "Singapore",
-   "url": "https://careers.db.com/professionals/search-roles/?test.html%3Fkid%3D=linkedinjobwrap#/professional/job/75605",
-   "domain": "db.com",
-   "posted": "2026-12-04"
+   "url": "https://careers.manulife.com/global/en/job/MFZMFIUSJR26120636EXTERNALENGLOBAL/Summer-Internship-Intern-Corporate-Finance",
+   "domain": "manulife.com",
+   "posted": "2026-12-11",
+   "logo": "logos/manulife.png"
   },
   {
-   "id": "live-mizuho-ures-operations-jr100497",
-   "firm": "Mizuho",
-   "title": "Graduate Analyst Program 2027, Collateral & Futures Operations",
+   "id": "live-pwc-o-december-2027-779262wd",
+   "firm": "PwC",
+   "title": "Consulting – Financial Crime Off Cycle Internship (July to December 2027)",
    "sec": null,
    "tier": "M",
-   "type": "Graduate",
+   "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://mizuhogroup.wd102.myworkdayjobs.com/External/job/Singapore/Graduate-Analyst-Program-2027--Collateral---Futures-Operations_JR100497",
-   "posted": "2026-12-04"
+   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Consulting---Financial-Crime-Off-Cycle-Internship--July-to-December-2027-_779262WD",
+   "posted": "2026-12-11"
+  },
+  {
+   "id": "live-pwc-ay-to-july-2027-779260wd",
+   "firm": "PwC",
+   "title": "Consulting – Financial Crime Mid Year Internship (May to July 2027)",
+   "sec": null,
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Consulting---Financial-Crime-Mid-Year-Internship--May-to-July-2027-_779260WD",
+   "posted": "2026-12-11"
+  },
+  {
+   "id": "live-income-insurance-tes-cx-2001-job-23001081",
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Risk Governance & Operational Risk",
+   "sec": null,
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001081",
+   "posted": "2026-12-11",
+   "logo": "logos/income-insurance.png"
+  },
+  {
+   "id": "live-income-insurance-tes-cx-2001-job-23001080",
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Compliance",
+   "sec": null,
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001080",
+   "posted": "2026-12-11",
+   "logo": "logos/income-insurance.png"
   },
   {
    "id": "live-apollo--intern-acs-asia-r255178",
@@ -2124,16 +2126,15 @@
    "logo": "logos/stonex.png"
   },
   {
-   "id": "live-emirates-nbd-bank-p-event-recommendedjobjd",
-   "firm": "Emirates NBD Bank",
-   "title": "Internship for Wealth Management",
-   "sec": "PB",
+   "id": "live-amex--sites-cx-1-job-26017298",
+   "firm": "Amex",
+   "title": "Data Science Intern",
+   "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/internship-wealth-management-emirates-nbd-bank-62898f8becaf40b7f695449c1abdd80a?source=MCF&event=RecommendedJobJD",
-   "posted": "2026-12-03",
-   "logo": "logos/emirates-nbd-bank.png"
+   "url": "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/26017298",
+   "posted": "2026-12-08"
   },
   {
    "id": "live-uob-n-jan-june-2027-jr102814",
@@ -2215,26 +2216,27 @@
    "posted": "2026-12-04"
   },
   {
-   "id": "live-ey-s-fdqpde5vkjuxrhriunlppg",
-   "firm": "EY",
-   "title": "Associate, Assurance – Real Estate Valuation, Other Assurance (2027 Graduates)",
+   "id": "live-deutsche-bank-p-professional-job-75605",
+   "firm": "Deutsche Bank",
+   "title": "2027 DWS Graduate Program (P.A.C.E.) – Client Coverage Division – Singapore",
    "sec": null,
    "tier": "M",
    "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://eyglobal.yello.co/jobs/fdQpdE5vKJUxRHriUNlppg?job_board_id=c1riT--B2O-KySgYWsZO1Q",
-   "posted": "2026-12-01"
+   "url": "https://careers.db.com/professionals/search-roles/?test.html%3Fkid%3D=linkedinjobwrap#/professional/job/75605",
+   "domain": "db.com",
+   "posted": "2026-12-04"
   },
   {
-   "id": "live-morgan-stanley-ate-singapore-jr047285-1",
-   "firm": "Morgan Stanley",
-   "title": "Research – Analyst/Associate, Equity Strategy (Singapore)",
-   "sec": "ER",
+   "id": "live-mizuho-ures-operations-jr100497",
+   "firm": "Mizuho",
+   "title": "Graduate Analyst Program 2027, Collateral & Futures Operations",
+   "sec": null,
    "tier": "M",
    "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://ms.wd5.myworkdayjobs.com/External/job/Singapore-Singapore/Research---Analyst-Associate--Singapore-_JR047285-1",
-   "posted": "2026-12-02"
+   "url": "https://mizuhogroup.wd102.myworkdayjobs.com/External/job/Singapore/Graduate-Analyst-Program-2027--Collateral---Futures-Operations_JR100497",
+   "posted": "2026-12-04"
   },
   {
    "id": "live-standard-chartered--estate-2027-60487-en-gb",
@@ -2330,16 +2332,16 @@
    "posted": "2026-12-03"
   },
   {
-   "id": "live-income-insurance-tes-cx-2001-job-23001074",
-   "firm": "Income Insurance",
-   "title": "Summer Internship 2027 – Investment Management",
-   "sec": null,
+   "id": "live-emirates-nbd-bank-p-event-recommendedjobjd",
+   "firm": "Emirates NBD Bank",
+   "title": "Internship for Wealth Management",
+   "sec": "PB",
    "tier": "M",
-   "type": "Summer",
+   "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001074",
-   "posted": "2026-12-01",
-   "logo": "logos/income-insurance.png"
+   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/internship-wealth-management-emirates-nbd-bank-62898f8becaf40b7f695449c1abdd80a?source=MCF&event=RecommendedJobJD",
+   "posted": "2026-12-03",
+   "logo": "logos/emirates-nbd-bank.png"
   },
   {
    "id": "live-capitaland-jan-27-jun-27-jr005111-1",
@@ -2467,27 +2469,26 @@
    "posted": "2026-12-01"
   },
   {
-   "id": "live-sea-ltd-a-com-position-j02216622",
-   "firm": "Sea",
-   "title": "Intern, Finance (Jan–Jun 2027)",
+   "id": "live-ey-s-fdqpde5vkjuxrhriunlppg",
+   "firm": "EY",
+   "title": "Associate, Assurance – Real Estate Valuation, Other Assurance (2027 Graduates)",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://career.sea.com/position/J02216622",
-   "domain": "sea.com",
-   "posted": "2026-11-25"
+   "url": "https://eyglobal.yello.co/jobs/fdQpdE5vKJUxRHriUNlppg?job_board_id=c1riT--B2O-KySgYWsZO1Q",
+   "posted": "2026-12-01"
   },
   {
-   "id": "live-uob-n-jan-june-2027-jr101968",
-   "firm": "UOB",
-   "title": "Global Market Sales Intern ( Jan – June 2027)",
-   "sec": "ST",
+   "id": "live-morgan-stanley-ate-singapore-jr047285-1",
+   "firm": "Morgan Stanley",
+   "title": "Research – Analyst/Associate, Equity Strategy (Singapore)",
+   "sec": "ER",
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Graduate",
    "loc": "Singapore",
-   "url": "https://uobgroup.wd3.myworkdayjobs.com/SGPrivateUOBExternal/job/Central-Region-City-Area/Global-Market-Sales-Intern---Jan---June-2027-_JR101968",
-   "posted": "2026-11-25"
+   "url": "https://ms.wd5.myworkdayjobs.com/External/job/Singapore-Singapore/Research---Analyst-Associate--Singapore-_JR047285-1",
+   "posted": "2026-12-02"
   },
   {
    "id": "live-tnb-aura-com-jobs-view-4494909006",
@@ -2582,26 +2583,16 @@
    "posted": "2026-12-01"
   },
   {
-   "id": "live-mizuho--jobdetails-1443618-5812",
-   "firm": "Mizuho",
-   "title": "Intern, Agency – Specialized Lending (Full-Time, Jan-June 2027)",
+   "id": "live-income-insurance-tes-cx-2001-job-23001074",
+   "firm": "Income Insurance",
+   "title": "Summer Internship 2027 – Investment Management",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Summer",
    "loc": "Singapore",
-   "url": "https://xjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?PageType=JobDetails&partnerid=26255&siteid=5812&jobId=1443618#jobDetails=1443618_5812",
-   "posted": "2026-11-23"
-  },
-  {
-   "id": "live-clifford-capital-nuary-20to-20june-202027",
-   "firm": "Clifford Capital",
-   "title": "Project Intern, ESG and Operational Risk (January to June 2027)",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://cliffordcapital.darwinbox.com/ms/candidatev2/main/careers/jobDetails/a6aec32ff92d7f?custom_source=a698d752040a76&private=1&id=a6aec470ae360c&custom_type=a6982e3db5ab33&title=Project%20Intern,%20Operational%20Risk%20(January%20to%20June%202027)",
-   "posted": "2026-11-23"
+   "url": "https://etvy.fa.ap2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/23001074",
+   "posted": "2026-12-01",
+   "logo": "logos/income-insurance.png"
   },
   {
    "id": "live-ey-s-ne87x6eyxycrjtkmaqdvma",
@@ -2678,6 +2669,29 @@
    "type": "Graduate",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4494777034/",
+   "posted": "2026-11-25"
+  },
+  {
+   "id": "live-sea-ltd-a-com-position-j02216622",
+   "firm": "Sea",
+   "title": "Intern, Finance (Jan–Jun 2027)",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://career.sea.com/position/J02216622",
+   "domain": "sea.com",
+   "posted": "2026-11-25"
+  },
+  {
+   "id": "live-uob-n-jan-june-2027-jr101968",
+   "firm": "UOB",
+   "title": "Global Market Sales Intern ( Jan – June 2027)",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://uobgroup.wd3.myworkdayjobs.com/SGPrivateUOBExternal/job/Central-Region-City-Area/Global-Market-Sales-Intern---Jan---June-2027-_JR101968",
    "posted": "2026-11-25"
   },
   {
