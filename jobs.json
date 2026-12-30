@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T19:42:22.999Z",
+ "updated": "2026-12-30T03:56:04.821Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -417,18 +417,6 @@
    "logo": "logos/qube-research-and-technologies.png"
   },
   {
-   "id": "live-qube-research-and-technologies-nologies-jobs-8581570002",
-   "firm": "Qube Research & Technologies",
-   "title": "2027 – Internship or Graduate, Quantitative Research and Trading",
-   "sec": "ST",
-   "tier": "L",
-   "type": "Off-Cycle",
-   "loc": "Hong Kong",
-   "url": "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8581570002",
-   "posted": "2026-08-24",
-   "logo": "logos/qube-research-and-technologies.png"
-  },
-  {
    "id": "live-union-bancaire-privee-ubp-sa-1b309c2390f7c324a1336f2b",
    "firm": "Union Bancaire Privée",
    "title": "Intern, Variable Capital Company (VCC) Fund Services (6 Months)",
@@ -652,15 +640,15 @@
    "posted": "2026-12-27"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4445435987",
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4445461023",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, OneInfra Investment (Jan – May 2027)",
    "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4445435987/",
-   "posted": "2026-12-24"
+   "url": "https://www.linkedin.com/jobs/view/4445461023/",
+   "posted": "2026-12-25"
   },
   {
    "id": "live-income-insurance-hareandamp-src-sns-10000",
@@ -790,14 +778,14 @@
    "posted": "2026-12-26"
   },
   {
-   "id": "live-ocbc-com-jobs-view-4388380348",
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Asset Liability Management, Central Liability Unit [Jul to Dec 2026]",
-   "sec": "ST",
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4445460020",
+   "firm": "Keppel (Fund Management & Investment)",
+   "title": "Intern, Investor Relations and Sustainability (Jan – May 2027)",
+   "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4388380348/",
+   "url": "https://www.linkedin.com/jobs/view/4445460020/",
    "posted": "2026-12-25"
   },
   {
@@ -812,14 +800,14 @@
    "posted": "2026-12-24"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4445460020",
-   "firm": "Keppel (Fund Management & Investment)",
-   "title": "Intern, Investor Relations and Sustainability (Jan – May 2027)",
-   "sec": null,
+   "id": "live-ocbc-com-jobs-view-4388380348",
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Asset Liability Management, Central Liability Unit [Jul to Dec 2026]",
+   "sec": "ST",
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4445460020/",
+   "url": "https://www.linkedin.com/jobs/view/4388380348/",
    "posted": "2026-12-25"
   },
   {
@@ -1108,7 +1096,7 @@
    "title": "Equity Investment Intern",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4486060983/",
    "posted": "2026-12-17"
