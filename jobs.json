@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:56:04.821Z",
+ "updated": "2026-12-30T11:24:06.323Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210794830",
@@ -213,14 +213,14 @@
    "posted": "2026-11-06"
   },
   {
-   "id": "live-point72-287002-gh-jid-8999287002",
+   "id": "live-point72-284002-gh-jid-8999284002",
    "firm": "Point72",
    "title": "Quantitative Researcher Intern",
    "sec": "ER",
    "tier": "L",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://boards.greenhouse.io/point72/jobs/8999287002?gh_jid=8999287002",
+   "type": "Summer",
+   "loc": "Hong Kong",
+   "url": "https://boards.greenhouse.io/point72/jobs/8999284002?gh_jid=8999284002",
    "posted": "2026-12-24"
   },
   {
@@ -461,6 +461,18 @@
    "posted": "2026-12-14"
   },
   {
+   "id": "live-british-american-tobacco-singapore-419fbb61d72a9a98a71dcba7",
+   "firm": "British-American Tobacco",
+   "title": "Treasury Intern",
+   "sec": null,
+   "tier": "S",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://www.mycareersfuture.gov.sg/job/accounting/treasury-intern-british-american-tobacco-1d7914cc419fbb61d72a9a98a71dcba7",
+   "posted": "2026-12-30",
+   "logo": "logos/british-american-tobacco.png"
+  },
+  {
    "id": "live-bank-of-china-cd344ff2dd0281939f388743",
    "firm": "Bank of China",
    "title": "Intern – Credit Analyst Risk Management Department",
@@ -578,7 +590,7 @@
    "title": "Investment Intern",
    "sec": null,
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4499215589/",
    "posted": "2026-12-28",
@@ -634,21 +646,32 @@
    "title": "Private Equity Intern",
    "sec": "PE",
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4455779423/",
    "posted": "2026-12-27"
   },
   {
-   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4445461023",
+   "id": "live-blueorchard-finance-com-jobs-view-4507376017",
+   "firm": "BlueOrchard Finance",
+   "title": "Intern – Private Equity, Investment",
+   "sec": "PE",
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4507376017/",
+   "posted": "2026-12-30"
+  },
+  {
+   "id": "live-keppel-fund-management-and-investment-com-jobs-view-4445435987",
    "firm": "Keppel (Fund Management & Investment)",
    "title": "Intern, OneInfra Investment (Jan – May 2027)",
    "sec": null,
    "tier": "M",
    "type": "Off-Cycle",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4445461023/",
-   "posted": "2026-12-25"
+   "url": "https://www.linkedin.com/jobs/view/4445435987/",
+   "posted": "2026-12-24"
   },
   {
    "id": "live-income-insurance-hareandamp-src-sns-10000",
@@ -698,16 +721,15 @@
    "logo": "logos/bloomsbury-capital-investment.png"
   },
   {
-   "id": "live-glencore-com-jobs-view-4496233079",
-   "firm": "Glencore",
-   "title": "Trading Analyst Intern (H1 2027)",
+   "id": "live-engie-international-supply-and-energy-management-com-jobs-view-4477179013",
+   "firm": "ENGIE - International Supply & Energy Management",
+   "title": "Trading Analyst Intern",
    "sec": "ST",
    "tier": "M",
    "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4496233079/",
-   "posted": "2026-12-27",
-   "logo": "logos/glencore.png"
+   "url": "https://www.linkedin.com/jobs/view/4477179013/",
+   "posted": "2026-12-30"
   },
   {
    "id": "live-brevan-howard-com-jobs-view-4465641253",
@@ -745,17 +767,6 @@
    "logo": "logos/natixis-corporate-and-investment-banking.png"
   },
   {
-   "id": "live-cimb-singapore-com-jobs-view-4490188431",
-   "firm": "CIMB",
-   "title": "Intern, Consumer Banking SG",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4490188431/",
-   "posted": "2026-12-29"
-  },
-  {
    "id": "live-uob-rn-mar-sep-2027-jr104446",
    "firm": "UOB",
    "title": "Private Banking Intern (Mar – Sep 2027)",
@@ -776,6 +787,17 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4489563386/",
    "posted": "2026-12-26"
+  },
+  {
+   "id": "live-ocbc-com-jobs-view-4473213498",
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Equities – Digital Platforms [Jan 2027 to Jun 2027]",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4473213498/",
+   "posted": "2026-12-24"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4445460020",
@@ -800,6 +822,29 @@
    "posted": "2026-12-24"
   },
   {
+   "id": "live-glencore-com-jobs-view-4496233079",
+   "firm": "Glencore",
+   "title": "Trading Analyst Intern (H1 2027)",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4496233079/",
+   "posted": "2026-12-27",
+   "logo": "logos/glencore.png"
+  },
+  {
+   "id": "live-cimb-com-jobs-view-4490188431",
+   "firm": "CIMB",
+   "title": "Intern, Consumer Banking SG",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4490188431/",
+   "posted": "2026-12-29"
+  },
+  {
    "id": "live-ocbc-com-jobs-view-4388380348",
    "firm": "OCBC",
    "title": "Internship: Global Markets, Asset Liability Management, Central Liability Unit [Jul to Dec 2026]",
@@ -820,17 +865,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4456354978/",
    "posted": "2026-12-26"
-  },
-  {
-   "id": "live-ocbc-com-jobs-view-4473213498",
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Equities – Digital Platforms [Jan 2027 to Jun 2027]",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4473213498/",
-   "posted": "2026-12-24"
   },
   {
    "id": "live-ocbc-com-jobs-view-4471595624",
@@ -938,7 +972,7 @@
    "title": "Internship – Trading Analyst (1H2027)",
    "sec": "ST",
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4470979656/",
    "posted": "2026-12-20",
@@ -1096,7 +1130,7 @@
    "title": "Equity Investment Intern",
    "sec": null,
    "tier": "M",
-   "type": "Off-Cycle",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4486060983/",
    "posted": "2026-12-17"
@@ -1290,17 +1324,6 @@
    "posted": "2026-12-17"
   },
   {
-   "id": "live-engie-international-supply-and-energy-management-com-jobs-view-4477179013",
-   "firm": "ENGIE - International Supply & Energy Management",
-   "title": "Trading Analyst Intern",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4477179013/",
-   "posted": "2026-12-12"
-  },
-  {
    "id": "live-valuation-master-class-com-jobs-view-4502098051",
    "firm": "Valuation Master Class",
    "title": "Equity Research Intern",
@@ -1423,17 +1446,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4495478032/",
    "posted": "2026-12-03"
-  },
-  {
-   "id": "live-blueorchard-finance-com-jobs-view-4496319945",
-   "firm": "BlueOrchard Finance",
-   "title": "Intern – Private Equity, Investment",
-   "sec": "PE",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4496319945/",
-   "posted": "2026-11-30"
   },
   {
    "id": "live-hl-bank-com-jobs-view-4488927565",
@@ -3038,6 +3050,18 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4495908632/",
    "posted": "2026-11-30"
+  },
+  {
+   "id": "live-blueorchard-com-jobs-view-4496319945",
+   "firm": "BlueOrchard",
+   "title": "Private Equity Intern",
+   "sec": "PE",
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4496319945/",
+   "posted": "2026-11-30",
+   "logo": "logos/blueorchard.png"
   },
   {
    "id": "live-icg-com-jobs-view-4483485475",
