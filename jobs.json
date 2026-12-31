@@ -1,17 +1,6 @@
 {
- "updated": "2026-12-31T12:05:37.875Z",
+ "updated": "2026-12-31T19:29:19.748Z",
  "roles": [
-  {
-   "id": "live-j-p-morgan-es-cx-1001-job-210794830",
-   "firm": "J.P. Morgan",
-   "title": "2027 Global Private Bank Advisor Program – Full Time Analyst – Singapore",
-   "sec": "IB",
-   "tier": "L",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210794830",
-   "posted": "2026-10-08"
-  },
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210795711",
    "firm": "J.P. Morgan",
@@ -404,17 +393,6 @@
    "url": "https://job-boards.greenhouse.io/quberesearchandtechnologies/jobs/8855363002",
    "posted": "2026-12-07",
    "logo": "logos/qube-research-and-technologies.png"
-  },
-  {
-   "id": "live-union-bancaire-privee-ubp-sa-1b309c2390f7c324a1336f2b",
-   "firm": "Union Bancaire Privée",
-   "title": "Intern, Variable Capital Company (VCC) Fund Services (6 Months)",
-   "sec": null,
-   "tier": "S",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/intern-variable-capital-company-fund-services-union-bancaire-privee-ubp-sa-85cf144d1b309c2390f7c324a1336f2b",
-   "posted": "2026-12-01"
   },
   {
    "id": "live-gic-4f23623ce357552a897e807e",
