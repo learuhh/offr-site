@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T19:29:19.748Z",
+ "updated": "2027-01-01T03:55:56.818Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210795711",
@@ -497,6 +497,17 @@
    "logo": "logos/abaxx.png"
   },
   {
+   "id": "live-ocbc-com-jobs-view-4467944265",
+   "firm": "OCBC",
+   "title": "Internship:Global Investment Banking, Mezzanine Capital Unit [Dec26 to May27]",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4467944265/",
+   "posted": "2026-12-31"
+  },
+  {
    "id": "live-bank-of-america-com-jobs-view-4497183182",
    "firm": "Bank of America",
    "title": "Global Investment Banking Summer Analyst – 2027 – Singapore",
@@ -519,7 +530,7 @@
    "posted": "2026-12-26"
   },
   {
-   "id": "live-pwc-com-jobs-view-4497791867",
+   "id": "live-pwc-singapore-com-jobs-view-4497791867",
    "firm": "PwC",
    "title": "Deals – Strategic Capital Solutions Off-Cycle Internship (Jul – Dec 27)",
    "sec": null,
@@ -530,7 +541,7 @@
    "posted": "2026-12-28"
   },
   {
-   "id": "live-pwc-com-jobs-view-4497798584",
+   "id": "live-pwc-singapore-com-jobs-view-4497798584",
    "firm": "PwC",
    "title": "Deals – Corporate Finance Summer Internship (May – Aug 27)",
    "sec": "IB",
@@ -541,16 +552,38 @@
    "posted": "2026-12-28"
   },
   {
+   "id": "live-pwc-p-jan-to-jun-27-739116wd",
+   "firm": "PwC",
+   "title": "Deals – Corporate Finance Off-Cycle Internship (Jan – Jun 27)",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Deals---Corporate-Finance-Off-Cycle-Internship--Jan-to-Jun-27-_739116WD",
+   "posted": "2026-12-03"
+  },
+  {
    "id": "live-techconnect-com-jobs-view-4499215589",
    "firm": "Techconnect",
    "title": "Investment Intern",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Summer",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4499215589/",
    "posted": "2026-12-28",
    "logo": "logos/techconnect.png"
+  },
+  {
+   "id": "live-pwc-ip-jan-jun-27-724686wd-1",
+   "firm": "PwC",
+   "title": "One Deals Off-Cycle Internship (Jan – Jun 27)",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore---Marina-One/One-Deals-Off-Cycle-Internship--Jan---Jun-27-_724686WD-1",
+   "posted": "2026-12-02"
   },
   {
    "id": "live-ocbc-com-jobs-view-4490316117",
@@ -564,7 +597,7 @@
    "posted": "2026-12-25"
   },
   {
-   "id": "live-pwc-com-jobs-view-4497796664",
+   "id": "live-pwc-singapore-com-jobs-view-4497796664",
    "firm": "PwC",
    "title": "One Deals Summer Internship (May – Aug 27)",
    "sec": null,
@@ -580,7 +613,7 @@
    "title": "Private Equity Intern",
    "sec": "PE",
    "tier": "M",
-   "type": "Internship",
+   "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4455779423/",
    "posted": "2026-12-27"
@@ -591,7 +624,7 @@
    "title": "Intern – Private Equity, Investment",
    "sec": "PE",
    "tier": "M",
-   "type": "Internship",
+   "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4507376017/",
    "posted": "2026-12-30"
@@ -631,27 +664,15 @@
    "logo": "logos/pimco.png"
   },
   {
-   "id": "live-bloomsbury-capital-investment-com-jobs-view-4505555715",
-   "firm": "Bloomsbury Capital Investment",
-   "title": "Financial & Investment Analyst Internship (Property)",
-   "sec": null,
+   "id": "live-mfs-investment-management-nalyst-intern-mfs-231043",
+   "firm": "MFS Investment Management",
+   "title": "Equity Research Analyst Intern",
+   "sec": "ER",
    "tier": "M",
    "type": "Internship",
    "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4505555715/",
-   "posted": "2026-12-28",
-   "logo": "logos/bloomsbury-capital-investment.png"
-  },
-  {
-   "id": "live-engie-international-supply-and-energy-management-com-jobs-view-4477179013",
-   "firm": "ENGIE - International Supply & Energy Management",
-   "title": "Trading Analyst Intern",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4477179013/",
-   "posted": "2026-12-30"
+   "url": "https://mfs.wd1.myworkdayjobs.com/MFS-Careers/job/Singapore/Research-Analyst-Intern_MFS-231043",
+   "posted": "2026-12-09"
   },
   {
    "id": "live-brevan-howard-com-jobs-view-4465641253",
@@ -664,6 +685,18 @@
    "url": "https://www.linkedin.com/jobs/view/4465641253/",
    "posted": "2026-12-26",
    "logo": "logos/brevan-howard.png"
+  },
+  {
+   "id": "live-cofco-international-com-jobs-view-4491831549",
+   "firm": "Cofco International",
+   "title": "G&O Trading Intern",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4491831549/",
+   "posted": "2026-12-30",
+   "logo": "logos/cofco-international.png"
   },
   {
    "id": "live-ocbc-com-jobs-view-4471597501",
@@ -689,7 +722,18 @@
    "logo": "logos/natixis-corporate-and-investment-banking.png"
   },
   {
-   "id": "live-pwc-com-jobs-view-4489563386",
+   "id": "live-uob-rn-mar-sep-2027-jr104446",
+   "firm": "UOB",
+   "title": "Private Banking Intern (Mar – Sep 2027)",
+   "sec": "PB",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://uobgroup.wd3.myworkdayjobs.com/UOBExternal/job/Central-Region-City-Area/Private-Banking-Intern--Mar---Sep-2027-_JR104446",
+   "posted": "2026-12-29"
+  },
+  {
+   "id": "live-pwc-singapore-com-jobs-view-4489563386",
    "firm": "PwC",
    "title": "Asset & Wealth Managed Services (AWMS) – Fund Office Support Services – Off-Cycle Internship",
    "sec": "PB",
@@ -698,17 +742,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4489563386/",
    "posted": "2026-12-26"
-  },
-  {
-   "id": "live-ocbc-com-jobs-view-4473213498",
-   "firm": "OCBC",
-   "title": "Internship: Global Markets, Equities – Digital Platforms [Jan 2027 to Jun 2027]",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4473213498/",
-   "posted": "2026-12-24"
   },
   {
    "id": "live-keppel-fund-management-and-investment-com-jobs-view-4445460020",
@@ -720,6 +753,40 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4445460020/",
    "posted": "2026-12-25"
+  },
+  {
+   "id": "live-monee-com-jobs-view-4464341480",
+   "firm": "Monee",
+   "title": "Treasury, MariBank (2027 Graduate)",
+   "sec": null,
+   "tier": "M",
+   "type": "Graduate",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4464341480/",
+   "posted": "2026-12-30",
+   "logo": "logos/monee.png"
+  },
+  {
+   "id": "live-engie-international-supply-and-energy-management-com-jobs-view-4477179013",
+   "firm": "ENGIE - International Supply & Energy Management",
+   "title": "Trading Analyst Intern",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4477179013/",
+   "posted": "2026-12-30"
+  },
+  {
+   "id": "live-ocbc-com-jobs-view-4473213498",
+   "firm": "OCBC",
+   "title": "Internship: Global Markets, Equities – Digital Platforms [Jan 2027 to Jun 2027]",
+   "sec": "ST",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4473213498/",
+   "posted": "2026-12-24"
   },
   {
    "id": "live-bnp-com-jobs-view-4489096164",
@@ -750,7 +817,7 @@
    "title": "Intern, Consumer Banking SG",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Off-Cycle",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4490188431/",
    "posted": "2026-12-29"
@@ -794,7 +861,7 @@
    "title": "Investment & Strategy Intern",
    "sec": null,
    "tier": "M",
-   "type": "Internship",
+   "type": "Summer",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4505911558/",
    "posted": "2026-12-23",
@@ -883,7 +950,7 @@
    "title": "Internship – Trading Analyst (1H2027)",
    "sec": "ST",
    "tier": "M",
-   "type": "Internship",
+   "type": "Summer",
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4470979656/",
    "posted": "2026-12-20",
@@ -1270,17 +1337,6 @@
    "posted": "2026-12-11"
   },
   {
-   "id": "live-ocbc-com-jobs-view-4467944265",
-   "firm": "OCBC",
-   "title": "Internship:Global Investment Banking, Mezzanine Capital Unit [Dec26 to May27]",
-   "sec": "IB",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4467944265/",
-   "posted": "2026-12-10"
-  },
-  {
    "id": "live-ocbc-com-jobs-view-4467051176",
    "firm": "OCBC",
    "title": "Internship: Global Corporate Banking, Technology, Media & Telecommunications [Jan to May 2027]",
@@ -1301,18 +1357,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4467068086/",
    "posted": "2026-12-09"
-  },
-  {
-   "id": "live-cofco-international-com-jobs-view-4491831549",
-   "firm": "Cofco International",
-   "title": "G&O Trading Intern",
-   "sec": "ST",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4491831549/",
-   "posted": "2026-12-09",
-   "logo": "logos/cofco-international.png"
   },
   {
    "id": "live-ocbc-com-jobs-view-4469846964",
@@ -1383,17 +1427,6 @@
    "logo": "logos/indosuez-wealth-management.png"
   },
   {
-   "id": "live-partners-group-com-jobs-view-4488310273",
-   "firm": "Partners Group",
-   "title": "Portfolio Management Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4488310273/",
-   "posted": "2026-12-01"
-  },
-  {
    "id": "live-capitaland-com-jobs-view-4491573695",
    "firm": "CapitaLand",
    "title": "Investment & Asset Management Intern",
@@ -1451,17 +1484,6 @@
    "posted": "2026-12-10"
   },
   {
-   "id": "live-luca-sgp-com-jobs-view-4457915651",
-   "firm": "LUCA SGP",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4457915651/",
-   "posted": "2026-12-05"
-  },
-  {
    "id": "live-dbs-surance-services-wd92120",
    "firm": "DBS",
    "title": "2027 Management Associate Programme – PB003 Wealth Planning Family Office Insurance Services",
@@ -1509,17 +1531,6 @@
    "logo": "logos/esr-group.png"
   },
   {
-   "id": "live-uob-rn-mar-sep-2027-jr104446",
-   "firm": "UOB",
-   "title": "Private Banking Intern (Mar – Sep 2027)",
-   "sec": "PB",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://uobgroup.wd3.myworkdayjobs.com/UOBExternal/job/Central-Region-City-Area/Private-Banking-Intern--Mar---Sep-2027-_JR104446",
-   "posted": "2026-12-29"
-  },
-  {
    "id": "live-morgan-stanley-careers-job-549802008815",
    "firm": "Morgan Stanley",
    "title": "Investment Management – Trading Assistant, Associate, Singapore",
@@ -1530,6 +1541,18 @@
    "url": "https://morganstanley.eightfold.ai/careers/job/549802008815",
    "domain": "morganstanley.eightfold.ai",
    "posted": "2026-12-29"
+  },
+  {
+   "id": "live-bloomsbury-capital-investment-pte-ltd-com-jobs-view-4505555715",
+   "firm": "Bloomsbury Capital Investment",
+   "title": "Financial & Investment Analyst Internship (Property)",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4505555715/",
+   "posted": "2026-12-29",
+   "logo": "logos/bloomsbury-capital-investment.png"
   },
   {
    "id": "live-cr-dit-agricole-cib-com-jobs-view-4503659253",
@@ -1790,17 +1813,6 @@
    "loc": "Singapore",
    "url": "https://mufgub.wd3.myworkdayjobs.com/MUFG-EarlyCareers/job/Singapore-Office-Marina-One/GCIB-Graduate-Trainee_10080776-WD",
    "posted": "2026-12-08"
-  },
-  {
-   "id": "live-mfs-investment-management-nalyst-intern-mfs-231043",
-   "firm": "MFS Investment Management",
-   "title": "Equity Research Analyst Intern",
-   "sec": "ER",
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://mfs.wd1.myworkdayjobs.com/MFS-Careers/job/Singapore/Research-Analyst-Intern_MFS-231043",
-   "posted": "2026-12-09"
   },
   {
    "id": "live-uob-n-jan-june-2027-jr103335",
@@ -2266,17 +2278,6 @@
    "posted": "2026-12-02"
   },
   {
-   "id": "live-pwc-ip-jan-jun-27-724686wd-1",
-   "firm": "PwC",
-   "title": "One Deals Off-Cycle Internship (Jan – Jun 27)",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore---Marina-One/One-Deals-Off-Cycle-Internship--Jan---Jun-27-_724686WD-1",
-   "posted": "2026-12-02"
-  },
-  {
    "id": "live-uob-n-jan-june-2027-jr102771",
    "firm": "UOB",
    "title": "Debt Capital Markets Intern (Jan – June 2027)",
@@ -2309,17 +2310,6 @@
    "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/internship-wealth-management-emirates-nbd-bank-62898f8becaf40b7f695449c1abdd80a?source=MCF&event=RecommendedJobJD",
    "posted": "2026-12-03",
    "logo": "logos/emirates-nbd-bank.png"
-  },
-  {
-   "id": "live-pwc-p-jan-to-jun-27-739116wd",
-   "firm": "PwC",
-   "title": "Deals – Corporate Finance Off-Cycle Internship (Jan – Jun 27)",
-   "sec": "IB",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Deals---Corporate-Finance-Off-Cycle-Internship--Jan-to-Jun-27-_739116WD",
-   "posted": "2026-12-03"
   },
   {
    "id": "live-capitaland-jan-27-jun-27-jr005111-1",
@@ -2719,18 +2709,6 @@
    "posted": "2026-12-31"
   },
   {
-   "id": "live-the-radical-fund-e-459c-b5ea-ca0665ce5441",
-   "firm": "The Radical Fund",
-   "title": "Investment Analyst",
-   "sec": null,
-   "tier": "M",
-   "type": "Graduate",
-   "loc": "Singapore",
-   "url": "https://jobs.ashbyhq.com/the-studio/6625ff6a-7dce-459c-b5ea-ca0665ce5441",
-   "posted": "2026-12-17",
-   "logo": "logos/the-radical-fund.png"
-  },
-  {
    "id": "live-cambridge-associates-com-jobs-view-4502146039",
    "firm": "Cambridge Associates",
    "title": "Investment Analyst (Client Portfolios)",
@@ -2881,6 +2859,17 @@
    "logo": "logos/hamilton-lane.png"
   },
   {
+   "id": "live-partners-group-com-jobs-view-4488310273",
+   "firm": "Partners Group",
+   "title": "Portfolio Management Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4488310273/",
+   "posted": "2026-12-01"
+  },
+  {
    "id": "live-euclid-transactional-com-jobs-view-4497302967",
    "firm": "Euclid Transactional",
    "title": "M&A Analyst",
@@ -2914,6 +2903,17 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4430220267/",
    "posted": "2026-12-04"
+  },
+  {
+   "id": "live-luca-sgp-com-jobs-view-4457915651",
+   "firm": "LUCA SGP",
+   "title": "Investment Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4457915651/",
+   "posted": "2026-12-05"
   },
   {
    "id": "live-berge-bulk-com-jobs-view-4498057908",
