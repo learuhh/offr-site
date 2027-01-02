@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:25:55.026Z",
+ "updated": "2027-01-02T03:49:58.920Z",
  "roles": [
   {
    "id": "live-j-p-morgan-es-cx-1001-job-210795711",
@@ -508,7 +508,7 @@
    "posted": "2026-12-26"
   },
   {
-   "id": "live-pwc-singapore-com-jobs-view-4497791867",
+   "id": "live-pwc-com-jobs-view-4497791867",
    "firm": "PwC",
    "title": "Deals – Strategic Capital Solutions Off-Cycle Internship (Jul – Dec 27)",
    "sec": null,
@@ -519,7 +519,7 @@
    "posted": "2026-12-28"
   },
   {
-   "id": "live-pwc-singapore-com-jobs-view-4497798584",
+   "id": "live-pwc-com-jobs-view-4497798584",
    "firm": "PwC",
    "title": "Deals – Corporate Finance Summer Internship (May – Aug 27)",
    "sec": "IB",
@@ -528,17 +528,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4497798584/",
    "posted": "2026-12-28"
-  },
-  {
-   "id": "live-pwc-p-jan-to-jun-27-739116wd",
-   "firm": "PwC",
-   "title": "Deals – Corporate Finance Off-Cycle Internship (Jan – Jun 27)",
-   "sec": "IB",
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Deals---Corporate-Finance-Off-Cycle-Internship--Jan-to-Jun-27-_739116WD",
-   "posted": "2026-12-03"
   },
   {
    "id": "live-techconnect-com-jobs-view-4499215589",
@@ -553,18 +542,7 @@
    "logo": "logos/techconnect.png"
   },
   {
-   "id": "live-pwc-ip-jan-jun-27-724686wd-1",
-   "firm": "PwC",
-   "title": "One Deals Off-Cycle Internship (Jan – Jun 27)",
-   "sec": null,
-   "tier": "M",
-   "type": "Off-Cycle",
-   "loc": "Singapore",
-   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore---Marina-One/One-Deals-Off-Cycle-Internship--Jan---Jun-27-_724686WD-1",
-   "posted": "2026-12-02"
-  },
-  {
-   "id": "live-pwc-singapore-com-jobs-view-4497796664",
+   "id": "live-pwc-com-jobs-view-4497796664",
    "firm": "PwC",
    "title": "One Deals Summer Internship (May – Aug 27)",
    "sec": null,
@@ -629,19 +607,6 @@
    "url": "https://www.linkedin.com/jobs/view/4460983379/",
    "posted": "2026-12-26",
    "logo": "logos/pimco.png"
-  },
-  {
-   "id": "live-manulife-intern-corporate-finance",
-   "firm": "Manulife",
-   "title": "Summer Internship : Intern, Corporate Finance",
-   "sec": "IB",
-   "tier": "M",
-   "type": "Summer",
-   "loc": "Singapore",
-   "url": "https://careers.manulife.com/global/en/job/MFZMFIUSJR26120636EXTERNALENGLOBAL/Summer-Internship-Intern-Corporate-Finance",
-   "domain": "manulife.com",
-   "posted": "2026-12-11",
-   "logo": "logos/manulife.png"
   },
   {
    "id": "live-bank-of-america-com-jobs-view-4497183182",
@@ -1476,6 +1441,17 @@
    "logo": "logos/bloomsbury-capital-investment.png"
   },
   {
+   "id": "live-luca-sgp-com-jobs-view-4457915651",
+   "firm": "LUCA SGP",
+   "title": "Investment Intern",
+   "sec": null,
+   "tier": "M",
+   "type": "Internship",
+   "loc": "Singapore",
+   "url": "https://www.linkedin.com/jobs/view/4457915651/",
+   "posted": "2026-12-05"
+  },
+  {
    "id": "live-dbs-surance-services-wd92120",
    "firm": "DBS",
    "title": "2027 Management Associate Programme – PB003 Wealth Planning Family Office Insurance Services",
@@ -1729,7 +1705,7 @@
    "title": "Intern – Fixed Income",
    "sec": null,
    "tier": "M",
-   "type": "Summer",
+   "type": "Internship",
    "loc": "Singapore",
    "url": "https://pinebridge.wd5.myworkdayjobs.com/PineBridge_Career_Site/job/Singapore/Intern---Fixed-Income_R-02128",
    "posted": "2026-12-11",
@@ -1920,6 +1896,19 @@
    "domain": "se.com",
    "posted": "2026-12-10",
    "logo": "logos/schneider-electric.png"
+  },
+  {
+   "id": "live-manulife-intern-corporate-finance",
+   "firm": "Manulife",
+   "title": "Summer Internship : Intern, Corporate Finance",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Summer",
+   "loc": "Singapore",
+   "url": "https://careers.manulife.com/global/en/job/MFZMFIUSJR26120636EXTERNALENGLOBAL/Summer-Internship-Intern-Corporate-Finance",
+   "domain": "manulife.com",
+   "posted": "2026-12-11",
+   "logo": "logos/manulife.png"
   },
   {
    "id": "live-pwc-o-december-2027-779262wd",
@@ -2267,6 +2256,17 @@
    "posted": "2026-12-02"
   },
   {
+   "id": "live-pwc-ip-jan-jun-27-724686wd-1",
+   "firm": "PwC",
+   "title": "One Deals Off-Cycle Internship (Jan – Jun 27)",
+   "sec": null,
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore---Marina-One/One-Deals-Off-Cycle-Internship--Jan---Jun-27-_724686WD-1",
+   "posted": "2026-12-02"
+  },
+  {
    "id": "live-uob-n-jan-june-2027-jr102771",
    "firm": "UOB",
    "title": "Debt Capital Markets Intern (Jan – June 2027)",
@@ -2310,6 +2310,17 @@
    "url": "https://www.mycareersfuture.gov.sg/job/banking-finance/internship-wealth-management-emirates-nbd-bank-62898f8becaf40b7f695449c1abdd80a?source=MCF&event=RecommendedJobJD",
    "posted": "2026-12-03",
    "logo": "logos/emirates-nbd-bank.png"
+  },
+  {
+   "id": "live-pwc-p-jan-to-jun-27-739116wd",
+   "firm": "PwC",
+   "title": "Deals – Corporate Finance Off-Cycle Internship (Jan – Jun 27)",
+   "sec": "IB",
+   "tier": "M",
+   "type": "Off-Cycle",
+   "loc": "Singapore",
+   "url": "https://pwc.wd3.myworkdayjobs.com/Global_Campus_Careers/job/Singapore/Deals---Corporate-Finance-Off-Cycle-Internship--Jan-to-Jun-27-_739116WD",
+   "posted": "2026-12-03"
   },
   {
    "id": "live-capitaland-jan-27-jun-27-jr005111-1",
@@ -2892,17 +2903,6 @@
    "loc": "Singapore",
    "url": "https://www.linkedin.com/jobs/view/4430220267/",
    "posted": "2026-12-04"
-  },
-  {
-   "id": "live-luca-sgp-com-jobs-view-4457915651",
-   "firm": "LUCA SGP",
-   "title": "Investment Intern",
-   "sec": null,
-   "tier": "M",
-   "type": "Internship",
-   "loc": "Singapore",
-   "url": "https://www.linkedin.com/jobs/view/4457915651/",
-   "posted": "2026-12-05"
   },
   {
    "id": "live-berge-bulk-com-jobs-view-4498057908",
